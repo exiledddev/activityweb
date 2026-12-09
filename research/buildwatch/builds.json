@@ -83,15 +83,15 @@
   "lowEndRanking": [
     {
       "rank": 1,
-      "url": "https://github.com/lmaoroflexe/victory-lowmem",
-      "score": 74,
-      "name": "victory-lowmem"
-    },
-    {
-      "rank": 2,
       "url": "https://github.com/Androtim/MiniXS",
       "score": 71,
       "name": "MiniXS"
+    },
+    {
+      "rank": 2,
+      "url": "https://github.com/lmaoroflexe/victory-lowmem",
+      "score": 74,
+      "name": "victory-lowmem"
     },
     {
       "rank": 3,
