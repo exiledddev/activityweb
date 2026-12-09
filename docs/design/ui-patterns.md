@@ -11,7 +11,7 @@ The concrete visual patterns the site uses (mesh hero and sections, cards, page 
 | `web/src/lib/components/app/AppShell.svelte` | Website shell: sticky top bar (wordmark, centred nav, search and theme icon buttons), `<main>`, footer, mobile menu dialog, command palette. |
 | `web/src/lib/components/app/PageHeader.svelte` | Centred page opening: eyebrow, giant title, one line, actions. |
 | `web/src/lib/components/app/EmptyState.svelte` | `.mesh-empty.grain` block: icon chip, title, body, action. |
-| `web/src/lib/components/app/ScoreBar.svelte` | `.mesh-bar` progress bar for a 0 to 100 score with `role="progressbar"`. |
+| `web/src/lib/components/app/ScoreBar.svelte` | Segmented progress bar (five 8px pills) for a 0 to 100 score with `role="progressbar"`. |
 | `web/src/lib/components/app/ScoreBreakdown.svelte` | Weighted score parts: label, weight, value, bar, basis and note. |
 | `web/src/lib/components/app/Confidence.svelte` | Confidence in words with a tooltip explaining coverage. |
 | `web/src/lib/components/app/Cover.svelte` | Build icon, falling back to a mesh cover with an initial (`coverClass(id)`). |
@@ -55,7 +55,7 @@ Colour only appears in these places (R-002). Never write your own gradient (R-03
 | Soft row card | `.race-item` (site class in `app.css`): `panel-2` with faint mesh washes, `line` border, radius 12, `line-strong` on hover | `BuildRow.svelte`, `SinceRelease.svelte`, `CreatorNews.svelte`. Not an NCF class. |
 | Cover | `coverClass(id)` from `mesh.ts` gives `mesh-cover mesh-cover-N grain`; N = FNV-1a hash of the id mod 3, so an item always keeps its cover | `Cover.svelte` (fallback when no build icon loads), sized down with `!h-* !w-*`. |
 | Empty state | `.mesh-empty.grain` + `.mesh-empty-icon` | `EmptyState.svelte`. |
-| Progress | `.mesh-bar > span` with `style:width` | `ScoreBar.svelte`, `ScoreBreakdown.svelte` (both override the fill colour, see Gotchas). |
+| Progress | `.mesh-bar > span` with `style:width`; the score bar is segmented | `ScoreBreakdown.svelte` (overrides the fill colour, see Gotchas); `ScoreBar.svelte` (own five-segment bar, see Gotchas). |
 | App mark / marker | `.mesh-mark`, `.mesh-marker`, `.num-badge` | Available in the kit; not used by the site. The site's mark is `LogoMark.svelte` plus the Unbounded `.wordmark` with `.wordmark-vi`. |
 | Grain | `.grain` on the element (children get `z-index: 1`) | Covers, empty state, `.mesh-section`. |
 
@@ -122,7 +122,7 @@ Real use: `routes/builds/[id]/+page.svelte` (vendor, OS, status, verified/estima
 
 ## Score bars
 
-- `ScoreBar.svelte` props: `value: number | null`, `label` (default "Score"), `class`. Renders `.mesh-bar` with `role="progressbar"`, `aria-valuemin/max/now`, and `aria-valuetext` = "N of 100" or "Not measured". `null` gives an empty track.
+- `ScoreBar.svelte` props: `value: number | null`, `label` (default "Score"), `class`. Renders five equal segments (own `.score-bar` styles in the component, 8px pills, 3px gaps); segment i covers (i-1)*20..i*20, full segments are solid in their fixed shade `--score-i`, the partly covered one fills proportionally (`scaleX`, 200 ms ease-out, off under reduced motion), the rest show the `--sunken` track. `role="progressbar"`, `aria-valuemin/max/now`, and `aria-valuetext` = "N of 100" or "Not measured". `null` gives an empty track.
 - `ScoreBreakdown.svelte`: one row per score part: label, "N% of the score" weight in `text-text-3`, value or "Not measured", a bar, then basis ("Measured" / "Tester rating" / "Reported" / "Not measured" from `basisLabel()`) and the note via `Metrics`.
 - `OverallProgress.svelte`: 10 to 12px pill tracks on `bg-sunken`, verified builds as ticks and icons, best score as `.type-number`.
 - Big score numbers: `.type-number` with optional `use:countUp` (once, 600 ms, real value in `aria-label`).
@@ -232,7 +232,7 @@ Before calling a screen done:
 
 ## Gotchas / known inconsistencies
 
-- `ScoreBar.svelte`, `ScoreBreakdown.svelte` and `OverallProgress.svelte` replace the mesh gradient with `progressColor(value)` from `web/src/lib/format.ts`, an `oklch()` red-to-green hue by value. `OverallProgress` also colours the big number. This conflicts with R-002/R-010 and knowledge/18 ("Don't colour numbers green/red"). The token grep will flag `format.ts`.
+- `ScoreBreakdown.svelte` and `OverallProgress.svelte` replace the mesh gradient with `progressColor(value)` from `web/src/lib/format.ts`, an `oklch()` red-to-green hue by value. `OverallProgress` also colours the big number. `ScoreBar.svelte` instead uses five fixed red-to-green segment shades (`--score-1..5` in `app.css`). This conflicts with R-002/R-010 and knowledge/18 ("Don't colour numbers green/red"). The token grep will flag `format.ts`.
 - `.mesh-section` and `.race-item` (`web/src/app.css`), `.wordmark-vi` and `LogoMark.svelte` build their own gradients from mesh tokens (R-030/R-077 say apps never build gradients). `.mesh-section` uses radius 20px, off the scale.
 - `DiscordBanner.svelte` uses `#5865F2`, a hand-built radial gradient and `rounded-[16px]`.
 - `CreatorNews.svelte` uses `animate-pulse` placeholders (knowledge/16: avoid shimmer, prefer "Loading…").

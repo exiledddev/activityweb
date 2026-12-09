@@ -90,3 +90,35 @@
 /* Pinned X posts: X's embed brings its own card, so drop its default margins. */
 .news-pins .twitter-tweet-rendered { margin: 0 !important; }
 .news-pins .twitter-tweet-rendered iframe { border-radius: 12px; }
+
+/* Score bar segment shades (ScoreBar.svelte): five fixed steps from red (0-20) to green (80-100).
+   Site-level tokens, since ncf-mesh token files are generated upstream. The ends reuse --danger and
+   --ok; the middle three are oklch() steps tuned per theme (brighter on dark, deeper on light) so each
+   reads against --sunken. Selectors mirror ncf-tokens.css: dark is the default, light via system
+   preference (no explicit theme) or [data-theme="light"] / .light. */
+:root,
+[data-theme="dark"],
+.dark {
+	--score-1: var(--danger);
+	--score-2: oklch(0.7 0.17 45);
+	--score-3: oklch(0.83 0.15 85);
+	--score-4: oklch(0.8 0.17 128);
+	--score-5: var(--ok);
+}
+@media (prefers-color-scheme: light) {
+	:root:not([data-theme]):not(.dark):not(.light) {
+		--score-1: var(--danger);
+		--score-2: oklch(0.63 0.18 45);
+		--score-3: oklch(0.74 0.15 75);
+		--score-4: oklch(0.66 0.17 128);
+		--score-5: var(--ok);
+	}
+}
+[data-theme="light"],
+.light {
+	--score-1: var(--danger);
+	--score-2: oklch(0.63 0.18 45);
+	--score-3: oklch(0.74 0.15 75);
+	--score-4: oklch(0.66 0.17 128);
+	--score-5: var(--ok);
+}

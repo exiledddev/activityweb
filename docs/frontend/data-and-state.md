@@ -113,7 +113,7 @@ Summary of the formula (full description and the model's origin: [../tracking/es
 | `buildIcons(b)` | Candidate icon URLs: `avatarUrl` if it is `http(s):`, `./` or `/`, then `https://avatars.githubusercontent.com/{owner}?s=96` for GitHub repo URLs. Consumed by `Cover`. |
 | `buildLinks(b)` → `BuildLink[]` | GitHub/Gitea repos: Download (`releasesUrl` or `{webUrl}/releases`) + GitHub/Source. Other `repoUrl`: Discord / Fluxer community link for `discord.gg`, `discord.com`, `fluxer.gg`, else Download. `kind` is `'download' \| 'source' \| 'community'`. |
 | `metricParts(text)` | Splits prose into `{ text, metric }` parts using the `METRIC` regex (ranks, FPS, ms, %, frame counts, resolutions, RTX/RX/Ryzen names, GB, version numbers). Used by `Metrics.svelte`. |
-| `progressColor(value)` | `oklch(0.72 0.17 hue)` with hue 25 → 145 as value goes 0 → 100 (red → green). Used by `ScoreBar`, `ScoreBreakdown`, `OverallProgress`. |
+| `progressColor(value)` | `oklch(0.72 0.17 hue)` with hue 25 → 145 as value goes 0 → 100 (red → green). Used by `ScoreBreakdown`, `OverallProgress` (`ScoreBar` uses the fixed `--score-1..5` segment shades instead). |
 
 Convention: a missing value is never shown as 0. Use these helpers rather than formatting inline. Words come from `t()` and Intl formatters from `i18n.intl`, so every helper follows the chosen language (see [i18n.md](i18n.md)); the examples above are the English output.
 

@@ -4,6 +4,7 @@
 	import { ago, osLabel, vendorLabel, buildIcons, buildLinks, renderPenalty } from '#lib/format.js';
 	import Cover from './Cover.svelte';
 	import ScoreBar from './ScoreBar.svelte';
+	import PenaltyTag from './PenaltyTag.svelte';
 	import ConsoleFps from './ConsoleFps.svelte';
 	import DownloadIcon from '@lucide/svelte/icons/download';
 	import CodeIcon from '@lucide/svelte/icons/code';
@@ -29,24 +30,66 @@
 	const primary = `${base} border-transparent bg-signal text-ink hover:bg-signal-deep`;
 </script>
 
+<!-- Cover with the rank as a small badge on its bottom-right corner, cut out of the avatar ("eclipse"). -->
+{#snippet avatar(coverClass: string, large: boolean)}
+	{@const rank = showRank && build.rank ? build.rank : null}
+	{@const ranked = rank != null}
+	<span class="rank-avatar pointer-events-none relative inline-flex {large ? 'rank-avatar-lg' : ''}">
+		<Cover id={build.id} name={build.name} icons={buildIcons(build)} class={coverClass} cutout={ranked} />
+		{#if rank != null}
+			<span class="rank-dot" aria-label={t('build.rank', { rank })}>{rank}</span>
+		{:else if showRank}
+			<span class="sr-only">{t('build.notRanked')}</span>
+		{/if}
+	</span>
+{/snippet}
+
+<style>
+	/* Badge size and overhang; Cover's .cover-cutout mask reads the same vars. */
+	.rank-avatar {
+		--rank-size: 18px;
+		--rank-overhang: 4px;
+		--rank-gap: 2px;
+	}
+	@media (width >= 760px) {
+		.rank-avatar-lg {
+			--rank-size: 20px;
+		}
+	}
+	.rank-dot {
+		position: absolute;
+		right: calc(var(--rank-overhang) * -1);
+		bottom: calc(var(--rank-overhang) * -1);
+		min-width: var(--rank-size);
+		height: var(--rank-size);
+		padding: 0 4px;
+		border-radius: 999px;
+		display: grid;
+		place-items: center;
+		font: 700 10px/1 var(--font);
+		font-variant-numeric: tabular-nums;
+		color: var(--text);
+		background: var(--panel-2);
+		border: 1px solid var(--line-strong);
+	}
+	.rank-avatar-lg .rank-dot {
+		font-size: 11px;
+	}
+</style>
+
 {#if actions}
 	<!-- Expanded: identity and score on top, the build's links in their own row underneath. -->
 	<div data-reveal class="race-item group relative flex flex-col gap-2 p-2.5 phone:gap-2.5 phone:px-4 phone:py-3.5">
 		<a href="/builds/{build.id}" class="absolute inset-0 rounded-[12px]" aria-label={t('build.details', { name: build.name })}></a>
-		<div class="grid grid-cols-[auto_auto_minmax(0,1fr)_auto] items-center gap-3 phone:grid-cols-[auto_auto_minmax(0,1fr)_220px] phone:gap-4">
-			{#if showRank}
-				<span class="num-badge" aria-label={build.rank ? t('build.rank', { rank: build.rank }) : t('build.notRanked')}>{build.rank ?? '–'}</span>
-			{:else}
-				<span class="w-0"></span>
-			{/if}
-			<Cover id={build.id} name={build.name} icons={buildIcons(build)} class="!h-10 !w-10 !rounded-[9px] phone:!h-12 phone:!w-12 phone:!rounded-[10px]" />
+		<div class="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 phone:grid-cols-[auto_minmax(0,1fr)_220px] phone:gap-4">
+			{@render avatar('!h-10 !w-10 !rounded-[9px] phone:!h-12 phone:!w-12 phone:!rounded-[10px]', true)}
 			<span class="flex min-w-0 flex-col gap-0.5">
 				<span class="truncate text-[14px] font-semibold text-text phone:text-[15px]">{build.name}</span>
 				<span class="truncate text-[12px] text-text-3">
 					{build.author} · {vendorLabel(build.vendors)} · {osLabel(build.os)} · {build.status ?? t('common.unknown')} · {t(build.verified ? 'common.verified' : 'common.estimated')}
 				</span>
 				<span class="hidden truncate text-[12px] text-text-3 phone:block">{activity}</span>
-				{#if penalty}<span class="truncate border-b-2 border-warn pb-0.5 text-[12px] font-medium text-warn" title={penalty}>{penalty}</span>{/if}
+				{#if penalty}<PenaltyTag text={penalty} />{/if}
 				<ConsoleFps list={build.consoleFps} />
 			</span>
 			<span class="flex flex-col items-end gap-1.5 phone:items-stretch">
@@ -59,7 +102,7 @@
 				<ScoreBar value={s} label={t('build.scoreFor', { name: build.name })} class="hidden phone:block" />
 			</span>
 		</div>
-		<div class="flex flex-wrap items-center gap-2 {showRank ? 'pl-9 phone:pl-10' : 'pl-3 phone:pl-4'}">
+		<div class="flex flex-wrap items-center gap-2">
 			{#each links as l, i (l.href + l.label)}
 				{@const Icon = icon[l.kind]}
 				<a href={l.href} target="_blank" rel="noopener noreferrer" class="{i === 0 ? primary : quiet} inline-flex">
@@ -76,21 +119,16 @@
 	<a
 		href="/builds/{build.id}"
 		data-reveal
-		class="race-item grid grid-cols-[auto_auto_minmax(0,1fr)_auto] items-center gap-3 p-2.5 phone:grid-cols-[auto_auto_minmax(0,1fr)_200px]"
+		class="race-item grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 p-2.5 phone:grid-cols-[auto_minmax(0,1fr)_200px]"
 	>
-		{#if showRank}
-			<span class="num-badge" aria-label={build.rank ? t('build.rank', { rank: build.rank }) : t('build.notRanked')}>{build.rank ?? '–'}</span>
-		{:else}
-			<span class="w-0"></span>
-		{/if}
-		<Cover id={build.id} name={build.name} icons={buildIcons(build)} />
+		{@render avatar('', false)}
 		<span class="flex min-w-0 flex-col gap-0.5">
 			<span class="truncate text-[14px] font-semibold text-text">{build.name}</span>
 			<span class="truncate text-[12px] text-text-3">
 				{build.author} · {vendorLabel(build.vendors)} · {osLabel(build.os)} · {build.status ?? t('common.unknown')} · {t(build.verified ? 'common.verified' : 'common.estimated')}
 			</span>
 			<span class="hidden truncate text-[12px] text-text-3 phone:block">{activity}</span>
-			{#if penalty}<span class="truncate border-b-2 border-warn pb-0.5 text-[12px] font-medium text-warn" title={penalty}>{penalty}</span>{/if}
+			{#if penalty}<PenaltyTag text={penalty} />{/if}
 			<ConsoleFps list={build.consoleFps} />
 		</span>
 		<span class="flex flex-col items-end gap-1.5 phone:items-stretch">

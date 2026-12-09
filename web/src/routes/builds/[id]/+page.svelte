@@ -14,6 +14,7 @@
 	import EmptyState from '#lib/components/app/EmptyState.svelte';
 	import FpsBars from '#lib/components/app/FpsBars.svelte';
 	import LineChart from '#lib/components/app/LineChart.svelte';
+	import PenaltyTag from '#lib/components/app/PenaltyTag.svelte';
 	import { reveal, countUp } from '#lib/components/app/motion.js';
 	import { isArchive, renderPenalty, ago, date, num, osLabel, vendorLabel, pct, fps, oldReportsText } from '#lib/format.js';
 	import ExternalIcon from '@lucide/svelte/icons/external-link';
@@ -142,7 +143,7 @@
 				<p class="m-0"><Metrics text={b.summary} /></p>
 			{/if}
 			{#if renderPenalty(b.renderRes)}
-				<p class="m-0 w-fit border-b-2 border-warn pb-0.5 text-[13px] font-medium text-warn">{renderPenalty(b.renderRes)}</p>
+				<PenaltyTag text={renderPenalty(b.renderRes) ?? ''} class="text-[13px]" />
 			{/if}
 			{#snippet actions()}
 				{#if sourceUrl}

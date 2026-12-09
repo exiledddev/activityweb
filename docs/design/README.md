@@ -17,7 +17,7 @@ The site's look is NativeCompute's NCF "Mesh & Grain" framework, vendored read-o
 | `web/src/lib/ncf-mesh/tailwind.css` | Maps shadcn-svelte variables onto NCF roles and exposes NCF roles as Tailwind v4 utilities (`bg-panel`, `text-text-2`, `rounded-lg`, `shadow-ncf-float`...). |
 | `web/src/lib/ncf-mesh/mesh.ts` | `coverFor(id)`, `coverClass(id)`, `MOTION`, `reducedMotion()`. |
 | `web/src/lib/ncf-mesh/fonts/` | `mona-sans-vf.woff2`, `unbounded-vf.woff2` and their OFL licence files. |
-| `web/src/app.css` | Entry stylesheet: imports Tailwind, `tw-animate-css`, the kit; adds site-only utilities (`site-container`, `site-page`) and site-only classes (`.wordmark`, `.wordmark-vi`, `.mesh-section`, `.race-item`). |
+| `web/src/app.css` | Entry stylesheet: imports Tailwind, `tw-animate-css`, the kit; adds site-only utilities (`site-container`, `site-page`) and site-only classes (`.wordmark`, `.wordmark-vi`, `.mesh-section`, `.race-item`) and site tokens (`--score-1..5`, the `ScoreBar` segment shades). |
 | `web/src/routes/+layout.svelte` | Imports `app.css`, preloads Mona Sans, mounts `<ModeWatcher>` (theme switching). |
 | `web/components.json` | shadcn-svelte CLI config (`baseColor: zinc` is irrelevant; `tailwind.css` overrides every colour). |
 | `web/src/lib/components/ui/` | shadcn-svelte components already restyled to Mesh (button, badge, card, table, tabs, dialog, tooltip, sonner, command, input, select, dropdown-menu, separator). |
@@ -121,7 +121,7 @@ NCF itself (tokens, docs, concept) is MIT, © NativeCompute: `design/ncf-mesh/so
 
 The site deviates from the rules in a few places. Do not copy these; do not "fix" them without being asked either.
 
-- **Coloured score bars.** `progressColor()` in `web/src/lib/format.ts` returns an `oklch()` red-to-green hue by value. `ScoreBar.svelte`, `ScoreBreakdown.svelte` and `OverallProgress.svelte` use it to override the `.mesh-bar` gradient, and `OverallProgress` also colours the big number with it. This conflicts with R-002/R-010 and with knowledge/18 ("Don't colour numbers green/red").
+- **Coloured score bars.** `progressColor()` in `web/src/lib/format.ts` returns an `oklch()` red-to-green hue by value. `ScoreBreakdown.svelte` and `OverallProgress.svelte` use it to override the `.mesh-bar` gradient, and `OverallProgress` also colours the big number with it. `ScoreBar.svelte` is a five-segment bar with fixed red-to-green shades (`--score-1..5`, site tokens in `app.css`). This conflicts with R-002/R-010 and with knowledge/18 ("Don't colour numbers green/red").
 - **Site-built gradients in `app.css`.** `.wordmark-vi`, `.mesh-section` and `.race-item` build their own gradients from mesh tokens; `LogoMark.svelte` uses an SVG `linearGradient`. R-030/R-077 say apps never build gradients. `.mesh-section` also uses radius 20px, off the scale (R-040).
 - **Discord banner.** `DiscordBanner.svelte` uses the Discord brand hex `#5865F2`, a hand-built gradient and `rounded-[16px]`, all outside the rules (third-party brand colour).
 - **Skeleton shimmer.** `CreatorNews.svelte` uses `animate-pulse` on loading placeholders; knowledge/16 says avoid shimmer and prefer "Loading…".
