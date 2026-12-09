@@ -2,6 +2,7 @@
 	import * as Card from '#lib/components/ui/card/index.js';
 	import * as Select from '#lib/components/ui/select/index.js';
 	import * as Tabs from '#lib/components/ui/tabs/index.js';
+	import { Input } from '#lib/components/ui/input/index.js';
 	import PageHeader from '#lib/components/app/PageHeader.svelte';
 	import { reveal } from '#lib/components/app/motion.js';
 	import { estimate, type Model } from '#lib/estimator.js';
@@ -17,7 +18,7 @@
 	let cpuId = $state('');
 	let ram = $state('32');
 	let rt = $state('off');
-	let vram = $state<number | null>(null);
+	let vram = $state<number | undefined>(undefined);
 
 	$effect(() => {
 		if (!buildId && builds[0]) buildId = builds[0].id;
@@ -26,10 +27,19 @@
 
 	const gpu = $derived(m?.gpus.find((g) => g.id === gpuId));
 	const cpu = $derived(m?.cpus.find((c) => c.id === cpuId));
-	const vramGb = $derived(vram ?? gpu?.defaultVram ?? 8);
+	const vramGb = $derived(Math.min(64, Math.max(1, Math.round(vram ?? gpu?.defaultVram ?? 8))));
 	const est = $derived(m && gpu && cpu && buildId ? estimate(m, buildId, gpu, cpu, Number(ram), vramGb, rt === 'on') : null);
 	const build = $derived(builds.find((b) => b.id === buildId));
 	const cpuGroups = $derived([...new Set(m?.cpus.map((c) => c.group) ?? [])]);
+
+	$effect(() => {
+		if (gpu && vram === undefined) vram = gpu.defaultVram;
+	});
+
+	function normalizeVram() {
+		if (vram !== undefined && Number.isFinite(vram)) vram = Math.min(64, Math.max(1, Math.round(vram)));
+		else vram = gpu?.defaultVram ?? 8;
+	}
 </script>
 
 <svelte:head><title>{t('estimate.title')} · actiVIty</title></svelte:head>
@@ -57,7 +67,7 @@
 				</label>
 				<label class="flex flex-col gap-1.5">
 					<span class="text-[13px] font-semibold text-text-2">{t('estimate.gpu')}</span>
-					<Select.Root type="single" bind:value={gpuId} onValueChange={() => (vram = null)}>
+					<Select.Root type="single" bind:value={gpuId} onValueChange={() => (vram = undefined)}>
 						<Select.Trigger><span>{gpu?.name}</span></Select.Trigger>
 						<Select.Content>
 							{#each m.gpus as g (g.id)}<Select.Item value={g.id} label={g.name} />{/each}
@@ -92,7 +102,11 @@
 						</Tabs.List>
 					</Tabs.Root>
 				</div>
-				<p class="m-0 text-[12px] text-text-3">{t('estimate.vram', { value: vramGb })}</p>
+				<label class="flex flex-col gap-1.5">
+					<span class="text-[13px] font-semibold text-text-2">{t('estimate.vram')}</span>
+					<Input type="number" bind:value={vram} min="1" max="64" step="1" onblur={normalizeVram} aria-describedby="estimate-vram-hint" />
+					<span id="estimate-vram-hint" class="text-[12px] text-text-3">{t('estimate.vramHint')}</span>
+				</label>
 			</Card.Root>
 
 			{#if est && build}
@@ -103,6 +117,9 @@
 							<p class="type-number m-0 mt-1">{t('common.fps', { value: est.measuredFps })}</p>
 							<p class="m-0 text-text-2">{t('estimate.measuredBody', { build: build.name, gpu: gpu?.name ?? '' })}</p>
 							<p class="m-0 text-[13px] text-text-3">{t('estimate.wouldGuess', { low: est.low, high: est.high })}</p>
+							{#if gpu && vramGb !== gpu.defaultVram}
+								<p class="m-0 text-[12px] text-text-3">{t('estimate.measuredVramNote')}</p>
+							{/if}
 						{:else}
 							<p class="type-number m-0 mt-1">{t('common.fpsRange', { low: est.low, high: est.high })}</p>
 							<p class="m-0 text-text-2">

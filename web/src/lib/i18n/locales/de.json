@@ -397,7 +397,7 @@
 		"rt": "Raytracing",
 		"off": "Aus",
 		"on": "An",
-		"vram": "Grafikspeicher: {value} GB, die übliche Menge für diese Karte.",
+		"vram": "Videospeicher (GB)",
 		"measured": "Von Testern auf dieser Karte gemessen",
 		"projection": "Grobe Hochrechnung",
 		"measuredBody": "Median-Bildrate, die für {build} auf einer {gpu} angegeben wurde, Raytracing aus. Aus alten Benchmark-Berichten importiert.",
@@ -422,7 +422,9 @@
 			"vendorWhy": "Dieser Build ist auf {vendor}-Karten abgestimmt.",
 			"rt": "Raytracing",
 			"rtWhy": "Raytracing kostet etwa ein Viertel bis ein Drittel der Bildrate."
-		}
+		},
+		"vramHint": "Gib den installierten Speicher dieser Karte in ganzen GB an (1–64). Dieser Wert beeinflusst die Projektion.",
+		"measuredVramNote": "Der Testerwert gilt für dieses GPU-Modell; die ausgewählte VRAM-Menge ändert nur den Formelbereich unten."
 	},
 	"method": {
 		"title": "So funktioniert der Score",

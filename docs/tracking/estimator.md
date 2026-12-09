@@ -12,12 +12,12 @@ The `/estimate` page ("Will it run on my PC?") projects a build's FPS on the vis
 | `server/src/api.rs` `estimator()` | `GET /api/estimator`: returns the model file verbatim (`include_str!`, `Content-Type: application/json`). |
 | `web/src/lib/estimator.ts` | Types (`Gpu`, `Cpu`, `Baseline`, `Model`, `Factor`, `Estimate`) and `estimate()`. |
 | `web/src/routes/estimate/+page.ts` | Loads the model from `/api/estimator`. |
-| `web/src/routes/estimate/+page.svelte` | Form (build, GPU, CPU, RAM 8/16/32/64, RT off/on), result card, factor list. |
+| `web/src/routes/estimate/+page.svelte` | Form (build, GPU, CPU, RAM 8/16/32/64, VRAM 1–64 GB, RT off/on), result card, factor list. |
 | `web/src/lib/components/app/SinceRelease.svelte` | Home-page release timer (hard-coded, unrelated to the estimator). |
 
 ## Where it runs
 
-All computation is client-side in `estimate()`. The server only serves the JSON. In the static preview build the model is the snapshot `data/estimator.json` (`web/scripts/build-preview.sh`). The page lists only builds from `/api/overview` whose `id` has an entry in `buildBaselines` (9 today: `cnf`, `darner`, `foxhound`, `jaxe`, `revictory`, `mandy`, `vesper`, `victory-xmem`, `leila`). Defaults: GPU `rtx4060`, CPU `7600x`, RAM 32 GB, RT off, VRAM = the GPU's `defaultVram`.
+All computation is client-side in `estimate()`. The server only serves the JSON. In the static preview build the model is the snapshot `data/estimator.json` (`web/scripts/build-preview.sh`). The page lists only builds from `/api/overview` whose `id` has an entry in `buildBaselines` (9 today: `cnf`, `darner`, `foxhound`, `jaxe`, `revictory`, `mandy`, `vesper`, `victory-xmem`, `leila`). Defaults: GPU `rtx4060`, CPU `7600x`, RAM 32 GB, RT off, and VRAM set to the selected GPU's `defaultVram`. The VRAM field can be changed to any whole-GB value from 1 to 64; changing the GPU resets it to that GPU's catalog default.
 
 ## Formula (`estimate(m, buildId, gpu, cpu, ramGb, vramGb, rt)`)
 
@@ -47,9 +47,14 @@ All outputs are rounded to 1 decimal. `vramShortGb` is returned too.
 
 ### What the page shows
 
-- `kind === 'measured'`: the tester-measured median FPS for that exact card (RT off), labelled "Imported from old bench reports", plus "The formula below would have guessed {low}-{high} FPS."
+- `kind === 'measured'`: the tester-measured median FPS associated with that GPU id (RT off), labelled "Imported from old bench reports", plus "The formula below would have guessed {low}-{high} FPS."
+- If the entered VRAM differs from `gpu.defaultVram`, the measured result also says that the tester number is for the GPU model and that the selected VRAM only changes the formula range. The measurement table is keyed by GPU id and does not distinguish capacity variants.
 - `kind === 'projected'`: "{low}-{high} FPS" and "1% lows near {onePercent}".
 - A bar of the middle figure against 30 FPS, and the factor list with each `value` and `why`.
+
+### VRAM input
+
+The form starts from `gpu.defaultVram`, then passes the selected capacity to `estimate()` as `vramGb`. The input accepts whole GB from 1 through 64, is clamped and rounded when it loses focus, and resets to the catalog default when the GPU changes. An empty field returns to that default. The existing VRAM penalty formula is unchanged: it compares the selected capacity with `base.vramNeed`, applies the current shortfall factor to the projected range, and does not alter a tester-reported median. `defaultVram` remains the fallback and initial value; it is not a claim that every card of that model has the same capacity.
 
 ### Example
 
@@ -65,7 +70,7 @@ See [seed-data.md](seed-data.md) for the full schema. In short:
 
 | Key | Type | Used by `estimator.ts` |
 |---|---|---|
-| `gpus` | 42 x `{id, name, vendor ('nvidia'/'amd'), perf, defaultVram}`; `perf` relative to RTX 5060 Ti = 1.0 | yes |
+| `gpus` | 42 x `{id, name, vendor ('nvidia'/'amd'), perf, defaultVram}`; `perf` relative to RTX 5060 Ti = 1.0 | yes; `defaultVram` seeds the editable VRAM field |
 | `cpus` | 57 x `{id, name, group, perf}` | yes |
 | `buildBaselines` | 9 x `{avg, low, peak, gpuPerf, cpuPerf, cpuW, gpuW, vramNeed, ramNeed, amdPenalty, nvPenalty, baseStab}` keyed by build id | yes (`peak`, `cpuW`, `baseStab` are not used) |
 | `measuredRtOffMedianFpsByGpu` | `{buildId: {gpuId: fps}}` for 6 builds | yes, exact GPU match only |

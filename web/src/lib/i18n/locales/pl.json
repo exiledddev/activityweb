@@ -417,7 +417,7 @@
 		"rt": "Ray tracing",
 		"off": "Wył.",
 		"on": "Wł.",
-		"vram": "Pamięć wideo: {value} GB, typowa ilość dla tej karty.",
+		"vram": "Pamięć wideo (GB)",
 		"measured": "Zmierzone przez testerów na tej karcie",
 		"projection": "Przybliżona prognoza",
 		"measuredBody": "Mediana liczby klatek zgłoszona dla {build} na {gpu}, ray tracing wyłączony. Zaimportowano ze starych raportów z testów.",
@@ -442,7 +442,9 @@
 			"vendorWhy": "Ten build jest dostrojony pod karty {vendor}.",
 			"rt": "Ray tracing",
 			"rtWhy": "Włączenie ray tracingu zabiera mniej więcej od jednej czwartej do jednej trzeciej klatek."
-		}
+		},
+		"vramHint": "Podaj pojemność zainstalowaną w tej karcie w całych GB (1–64). Wpływa ona na prognozę.",
+		"measuredVramNote": "Wynik testera dotyczy tego modelu GPU; wybrana ilość VRAM zmienia tylko zakres z formuły poniżej."
 	},
 	"method": {
 		"title": "Jak liczymy wynik",

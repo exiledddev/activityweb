@@ -397,7 +397,7 @@
 		"rt": "Ray tracing",
 		"off": "Off",
 		"on": "On",
-		"vram": "Video memory: {value} GB, the usual amount for this card.",
+		"vram": "Video memory (GB)",
 		"measured": "Measured by testers on this card",
 		"projection": "Rough projection",
 		"measuredBody": "Median frame rate reported for {build} on a {gpu}, ray tracing off. Imported from old bench reports.",
@@ -422,7 +422,9 @@
 			"vendorWhy": "This build is tuned for {vendor} cards.",
 			"rt": "Ray tracing",
 			"rtWhy": "Turning ray tracing on costs about a quarter to a third of the frame rate."
-		}
+		},
+		"vramHint": "Enter the capacity installed on this card in whole GB (1–64). This affects the projection.",
+		"measuredVramNote": "The tester result is for this GPU model; the selected VRAM only changes the formula range below."
 	},
 	"method": {
 		"title": "How scoring works",

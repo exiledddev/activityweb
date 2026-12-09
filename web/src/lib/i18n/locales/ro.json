@@ -407,7 +407,7 @@
 		"rt": "Ray tracing",
 		"off": "Oprit",
 		"on": "Pornit",
-		"vram": "Memorie video: {value} GB, cantitatea obișnuită pentru această placă.",
+		"vram": "Memorie video (GB)",
 		"measured": "Măsurat de testeri pe această placă",
 		"projection": "Proiecție aproximativă",
 		"measuredBody": "Frame rate median raportat pentru {build} pe un {gpu}, ray tracing oprit. Importat din rapoartele vechi de benchmark.",
@@ -432,7 +432,9 @@
 			"vendorWhy": "Acest build este optimizat pentru plăcile {vendor}.",
 			"rt": "Ray tracing",
 			"rtWhy": "Activarea ray tracingului costă între un sfert și o treime din frame rate."
-		}
+		},
+		"vramHint": "Introdu capacitatea instalată pe această placă în GB întregi (1–64). Aceasta influențează proiecția.",
+		"measuredVramNote": "Rezultatul testerilor este pentru acest model de GPU; VRAM-ul selectat modifică doar intervalul calculat mai jos."
 	},
 	"method": {
 		"title": "Cum calculăm scorul",

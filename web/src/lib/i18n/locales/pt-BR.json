@@ -407,7 +407,7 @@
 		"rt": "Ray tracing",
 		"off": "Desligado",
 		"on": "Ligado",
-		"vram": "Memória de vídeo: {value} GB, a quantidade comum para esta placa.",
+		"vram": "Memória de vídeo (GB)",
 		"measured": "Medido por testadores nesta placa",
 		"projection": "Projeção aproximada",
 		"measuredBody": "Taxa de quadros mediana informada para {build} numa {gpu}, com ray tracing desligado. Importado dos relatórios de benchmark antigos.",
@@ -432,7 +432,9 @@
 			"vendorWhy": "Esta build é otimizada para placas {vendor}.",
 			"rt": "Ray tracing",
 			"rtWhy": "Ligar o ray tracing custa de um quarto a um terço da taxa de quadros."
-		}
+		},
+		"vramHint": "Informe a capacidade instalada nesta placa em GB inteiros (1–64). Isso afeta a projeção.",
+		"measuredVramNote": "O resultado dos testers é deste modelo de GPU; a VRAM selecionada altera apenas o intervalo calculado abaixo."
 	},
 	"method": {
 		"title": "Como a pontuação funciona",

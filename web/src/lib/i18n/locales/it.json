@@ -407,7 +407,7 @@
 		"rt": "Ray tracing",
 		"off": "Off",
 		"on": "On",
-		"vram": "Memoria video: {value} GB, la quantità tipica per questa scheda.",
+		"vram": "Memoria video (GB)",
 		"measured": "Misurato dai tester su questa scheda",
 		"projection": "Proiezione approssimativa",
 		"measuredBody": "Frame rate mediano dichiarato per {build} su una {gpu}, ray tracing disattivato. Importato dai vecchi report dei benchmark.",
@@ -432,7 +432,9 @@
 			"vendorWhy": "Questa build è ottimizzata per le schede {vendor}.",
 			"rt": "Ray tracing",
 			"rtWhy": "Attivare il ray tracing costa da un quarto a un terzo circa del frame rate."
-		}
+		},
+		"vramHint": "Inserisci la capacità installata su questa scheda, in GB interi (1–64). Questo valore modifica la proiezione.",
+		"measuredVramNote": "Il risultato dei tester riguarda questo modello di GPU; la VRAM selezionata modifica solo l'intervallo calcolato qui sotto."
 	},
 	"method": {
 		"title": "Come funziona il punteggio",

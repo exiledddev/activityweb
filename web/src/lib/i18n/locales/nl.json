@@ -397,7 +397,7 @@
 		"rt": "Raytracing",
 		"off": "Uit",
 		"on": "Aan",
-		"vram": "Videogeheugen: {value} GB, de gebruikelijke hoeveelheid voor deze kaart.",
+		"vram": "Videogeheugen (GB)",
 		"measured": "Gemeten door testers op deze kaart",
 		"projection": "Ruwe projectie",
 		"measuredBody": "Mediane framerate opgegeven voor {build} op een {gpu}, raytracing uit. Geïmporteerd uit oude benchmarkrapporten.",
@@ -422,7 +422,9 @@
 			"vendorWhy": "Deze build is afgestemd op {vendor}-kaarten.",
 			"rt": "Raytracing",
 			"rtWhy": "Raytracing aanzetten kost ongeveer een kwart tot een derde van de framerate."
-		}
+		},
+		"vramHint": "Vul de geïnstalleerde capaciteit van deze kaart in hele GB in (1–64). Dit beïnvloedt de projectie.",
+		"measuredVramNote": "De testermeting geldt voor dit GPU-model; de gekozen VRAM-capaciteit verandert alleen de formule-uitkomst hieronder."
 	},
 	"method": {
 		"title": "Zo werkt de score",

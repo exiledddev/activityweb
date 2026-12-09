@@ -397,7 +397,7 @@
 		"rt": "Işın izleme",
 		"off": "Kapalı",
 		"on": "Açık",
-		"vram": "Video belleği: {value} GB, bu kart için olağan miktar.",
+		"vram": "Video belleği (GB)",
 		"measured": "Test edenler tarafından bu kartta ölçüldü",
 		"projection": "Kaba tahmin",
 		"measuredBody": "{gpu} üzerinde {build} için bildirilen medyan kare hızı, ışın izleme kapalı. Eski test raporlarından aktarıldı.",
@@ -422,7 +422,9 @@
 			"vendorWhy": "Bu build {vendor} kartlar için ayarlandı.",
 			"rt": "Işın izleme",
 			"rtWhy": "Işın izlemeyi açmak kare hızının yaklaşık dörtte biri ile üçte biri arasını götürür."
-		}
+		},
+		"vramHint": "Bu karta takılı kapasiteyi tam GB olarak girin (1–64). Bu değer tahmini etkiler.",
+		"measuredVramNote": "Test sonucu bu GPU modeli içindir; seçilen VRAM yalnızca aşağıdaki formül aralığını değiştirir."
 	},
 	"method": {
 		"title": "Puanlama nasıl çalışır",

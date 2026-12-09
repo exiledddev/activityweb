@@ -407,7 +407,7 @@
 		"rt": "Trazado de rayos",
 		"off": "No",
 		"on": "Sí",
-		"vram": "Memoria de vídeo: {value} GB, lo habitual en esta tarjeta.",
+		"vram": "Memoria de vídeo (GB)",
 		"measured": "Medido por testers con esta tarjeta",
 		"projection": "Proyección aproximada",
 		"measuredBody": "FPS medianos declarados para {build} con una {gpu}, sin trazado de rayos. Importado de los antiguos informes de benchmark.",
@@ -432,7 +432,9 @@
 			"vendorWhy": "Esta build está optimizada para tarjetas {vendor}.",
 			"rt": "Trazado de rayos",
 			"rtWhy": "Activar el trazado de rayos cuesta entre un cuarto y un tercio de los FPS."
-		}
+		},
+		"vramHint": "Indica la capacidad instalada en esta tarjeta, en GB enteros (1–64). Este valor afecta a la proyección.",
+		"measuredVramNote": "El resultado de los testers corresponde a este modelo de GPU; la VRAM seleccionada solo cambia el rango de la fórmula de abajo."
 	},
 	"method": {
 		"title": "Cómo funciona la puntuación",
