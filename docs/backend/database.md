@@ -14,7 +14,7 @@ The SQLite schema in `server/migrations/` (`0001_init.sql` through `0007_first_p
 | `server/migrations/0004_render_res.sql` | Adds `builds.render_res`. |
 | `server/migrations/0005_console_fps.sql` | Adds `builds.console_fps`. |
 | `server/migrations/0006_api_keys.sql` | Adds `api_keys` (keys for the public `/api/v1`). |
-| `server/migrations/0007_first_partner_key.sql` | Inserts one `api_keys` row (hash only) for the first partner key, handed out before the server was deployed. |
+| `server/migrations/0007_first_partner_key.sql` | Inserts one `api_keys` row (hash only) for the first partner key, handed out before the server could mint keys. An ordinary migration: it runs when the server starts, like the others. |
 | `server/src/main.rs` | Opens the DB (WAL, foreign keys, busy timeout) and runs `sqlx::migrate!`. |
 | `server/src/seed.rs` | Fills `builds`, `snapshots`, `benchmarks`, `images`, `repos`, `meta` on first start; `sync` adds rows (and `benchmark_retirements`) when `builds.json` changes. |
 | `server/src/tracker.rs` | Writes `repos` status, `repo_stats`, `events`, `http_cache`, `tracker_runs`. |
@@ -266,7 +266,7 @@ Writes: `public_api::create` (INSERT, from `POST /api/editor/keys` and `activity
 
 ## Gotchas / known inconsistencies
 
-- `sqlx::migrate!` embeds `server/migrations/` at compile time, and there is no `build.rs`, so a new migration file alone does not make `cargo build` recompile locally. Touch `server/src/main.rs` (or `cargo clean -p activity-server`) after adding one. CI builds from scratch and is not affected.
+- `sqlx::migrate!` embeds `server/migrations/` at compile time. `server/build.rs` (`cargo:rerun-if-changed=migrations`) makes Cargo rebuild when a migration is added, changed or removed; don't remove it, or a commit that only adds a `.sql` file reuses the cached binary and the migration never runs.
 - `benchmarks.source` comment says `lab | developer | community`; the seed writes `buildwatch`.
 - `snapshots.source` comment lists `benchmark`; nothing writes it.
 - `README.md` says SQLite "backs up by copying one file". With WAL that is only safe after a checkpoint or with the server stopped; prefer `.backup`.

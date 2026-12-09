@@ -9,6 +9,7 @@ One Rust binary (`activity-server`) that serves the JSON API under `/api` (plus 
 | Path | What it does |
 |---|---|
 | `server/Cargo.toml` | Crate `activity-server`, edition 2024, dependency list (see [config.md](config.md#dependencies)). |
+| `server/build.rs` | Tells Cargo to rebuild when `migrations/` changes (`sqlx::migrate!` embeds them). Don't remove it. |
 | `server/.env.example` | Example environment (production paths). Not loaded automatically, see [config.md](config.md). |
 | `server/src/main.rs` | Entry point: logging, config from env, DB open + migrate + seed, background tasks, router, static files, `sync` subcommand. |
 | `server/src/api.rs` | Every HTTP route, response shaping, ranking, editor auth, `AppState`, `ApiError`. |
@@ -119,7 +120,7 @@ Same as above with `post(...)`, take `h: HeaderMap`, and call `check_editor(&st,
 ### Add a migration
 
 1. Create the next numbered file, e.g. `server/migrations/0007_<what>.sql` (sqlx orders by the numeric prefix). Never edit `0001_init.sql`: sqlx stores a checksum per applied migration and refuses to start if an applied file changed.
-2. Migrations are embedded at compile time by `sqlx::migrate!`, so rebuild (`cargo build`). They run automatically at startup, including for `sync`.
+2. Migrations are embedded at compile time by `sqlx::migrate!`, so rebuild (`cargo build`); `server/build.rs` makes Cargo notice a changed `migrations/` folder. They run automatically at startup, including for `sync`.
 3. Update the row structs in `api.rs` if you add columns that endpoints read. Note `load_world` uses `SELECT *` into `BuildRow`/`SnapRow`/`BenchRow`/`RepoRow`; `sqlx::FromRow` ignores extra columns, so adding columns is safe, removing or renaming one breaks those queries at runtime.
 4. If the seed should fill the new column, update `server/src/seed.rs`. The seed only fills an empty DB and `sync` (`seed::sync_if_changed`) only adds rows and refreshes descriptive `builds` fields, so existing databases need a backfill in the migration itself.
 5. Update [database.md](database.md).

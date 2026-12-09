@@ -35,6 +35,10 @@ Pushes that only touch `docs/**`, `brand/**` or `*.md` files don't deploy. Run i
 
 The database (`/var/lib/activity/activity.db` and its `-wal`/`-shm` files) is never copied, replaced or deleted by a deploy. Migrations in a new binary run on its first start, as before. If the release carries a changed `research/buildwatch/builds.json`, that first start also applies it to the live DB, append-only (`seed::sync_if_changed`, see [../tracking/seed-data.md](../tracking/seed-data.md#syncing-a-changed-buildsjson)). The `deploy/remote-deploy.sh` backup taken just before is the way back.
 
+### How activity.wtf actually deploys (2026-12-09)
+
+The live server at activity.wtf does not use this pipeline. It runs its own `/usr/local/bin/activity-update` on a timer: every minute it pulls `main`, builds, swaps the release symlink and restarts the app. `deploy/remote-deploy.sh` is not used there, and the deploy secrets are not set in GitHub, which is why the workflow's deploy step reports that it is skipping. The workflow still builds and checks every push. The server script is not in this repo.
+
 ## Server layout
 
 | Path | Owner | What |

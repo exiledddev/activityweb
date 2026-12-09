@@ -259,6 +259,7 @@ Downtime is a few seconds. Old browser tabs keep working for the hashed assets t
 
 ## Gotchas / known inconsistencies
 
+- **activity.wtf (as of 2026-12-09):** nginx there allows only `GET`/`HEAD` and `EDITOR_TOKEN` is not set, so the editor routes (`POST`/`DELETE` on `/api/editor/...`, including `/api/editor/keys`) return 405 or 403. Making or revoking keys over the web needs `EDITOR_TOKEN` set and nginx allowing `POST`/`DELETE` on `/api/editor/`. Its nginx also never adds `Cache-Control: no-store` to `/api/`, so the separate `/api/v1/embed/` location above is not needed there: the app's own `public, max-age=60` already gets through.
 - No `.env` loading in the binary; `server/.env.example`'s "Copy to .env" works only via `EnvironmentFile=` or shell export.
 - `server/.env.example` omits `X_BEARER_TOKEN`, `X_HANDLES`, `X_POLL_SECONDS`, `DISCORD_INVITE` (it does have `SITE_URL`).
 - The top-level `README.md` "Why SQLite" says it "backs up by copying one file". With WAL that is only safe when the server is stopped; use `.backup`.

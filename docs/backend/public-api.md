@@ -214,7 +214,7 @@ Embeds load on every visit to the page they sit on, so:
 - Each rendered card is cached in memory for 60 seconds (`EMBED_TTL`), per card, theme and limit (and origin for `top.html`), shared by all keys.
 - A cached card is served without counting against the key's rate limit. The key is still checked, so a revoked key stops working at once, and `uses` still goes up.
 - Only a render (cache miss) counts against the limit.
-- Embed responses send `Cache-Control: public, max-age=60` and `Access-Control-Allow-Origin: *`. The nginx `/api/` block in [../ops/deploy.md](../ops/deploy.md) adds `no-store`; give `/api/v1/embed/` its own location without it (shown there) so browsers can keep cards for that minute.
+- Embed responses send `Cache-Control: public, max-age=60` and `Access-Control-Allow-Origin: *`. If your nginx `/api/` block adds `no-store` (the [../ops/deploy.md](../ops/deploy.md) example does), give `/api/v1/embed/` its own location without it (shown there) so browsers can keep cards for that minute.
 
 ### Snippets
 
@@ -248,7 +248,7 @@ Adjust `height` for the row count (about 48 px per row plus 100 px for header an
 
 ### With the editor API
 
-Needs `EDITOR_TOKEN` set on the server (403 if unset, 401 if the token is wrong). See [config.md](config.md).
+Needs `EDITOR_TOKEN` set on the server (403 if unset, 401 if the token is wrong), and a reverse proxy that passes `POST`/`DELETE` on `/api/editor/` through. Neither is the case on activity.wtf yet, so keys can't be made or revoked over the web there (see [../ops/deploy.md](../ops/deploy.md#gotchas--known-inconsistencies)). See [config.md](config.md).
 
 ```sh
 # Create: the response is the only time the key is shown
