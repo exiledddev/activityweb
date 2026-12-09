@@ -53,7 +53,8 @@ pub struct Sync {
 
 /// `owner/repo` as Discord shows it: GitHub/Gitea-style owner and repo names, nothing else.
 pub fn parse_name(raw: &str) -> Option<(String, String)> {
-    let name = raw.trim().to_ascii_lowercase();
+    // Discord may store the slash as a look-alike (division slash, fraction slash, full-width solidus).
+    let name: String = raw.trim().to_ascii_lowercase().chars().map(|c| if matches!(c, '\u{2215}' | '\u{2044}' | '\u{FF0F}') { '/' } else { c }).collect();
     let (owner, repo) = name.split_once('/')?;
     let ok_owner = !owner.is_empty()
         && owner.len() <= 39
@@ -155,5 +156,6 @@ mod tests {
         assert_eq!(parse_name("-x/repo"), None);
         assert_eq!(parse_name("owner/.."), None);
         assert_eq!(parse_name("ticket-12"), None);
+        assert_eq!(parse_name("prime1997\u{2215}xel"), Some(("prime1997".into(), "xel".into())));
     }
 }

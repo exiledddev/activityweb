@@ -36,7 +36,7 @@ or, with the channel's creation time (shown as "added ..."; otherwise the time t
 
 Answer: `{ count, added, removed, skipped: string[], syncedAt }`. At most 500 entries.
 
-`parse_name` accepts `owner/repo`, lower-cased and trimmed: owner 1-39 characters of `a-z 0-9 - _ .` starting with a letter or digit; repo 1-100 characters of `a-z 0-9 - _ .`. Anything else (for example `general` or `ticket-12`) is listed in `skipped` and left out. Duplicates are kept once.
+`parse_name` accepts `owner/repo`, lower-cased and trimmed (a look-alike slash, U+2215, U+2044 or U+FF0F, counts as `/`): owner 1-39 characters of `a-z 0-9 - _ .` starting with a letter or digit; repo 1-100 characters of `a-z 0-9 - _ .`. Anything else (for example `general` or `ticket-12`) is listed in `skipped` and left out. Duplicates are kept once.
 
 `GET /api/review` (public): `{ repos: { name, owner, repo, position, openedAt, firstSeenAt }[], syncedAt: string|null }`.
 
