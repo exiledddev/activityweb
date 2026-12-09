@@ -7,6 +7,7 @@ use axum::{
     extract::State,
     http::{header, HeaderMap, StatusCode, Uri},
     response::{Html, IntoResponse, Response},
+    Json,
 };
 use sqlx::SqlitePool;
 
@@ -30,11 +31,11 @@ fn meta(page_title: &str, title: &str, description: &str, image: &'static str) -
     Meta { page_title: page_title.into(), title: title.into(), description: description.into(), image }
 }
 
-async fn route_meta(pool: &SqlitePool, path: &str) -> Meta {
+async fn route_meta(pool: &SqlitePool, path: &str) -> Option<Meta> {
     let segs: Vec<&str> = path.split('/').filter(|s| !s.is_empty()).collect();
     match segs.as_slice() {
-        [] => meta("actiVIty · GTA VI PC build tracker", "Track Progress of Translation Layers", "Community GTA VI PC builds, scored and benchmarked.", "og-home"),
-        ["builds"] => meta("Builds · actiVIty", "Every build", "Every community GTA VI PC build, ranked by a published score, with benchmarks and repo activity.", "og-builds"),
+        [] => Some(meta("actiVIty · GTA VI PC build tracker", "Track Progress of Translation Layers", "Community GTA VI PC builds, scored and benchmarked.", "og-home")),
+        ["builds"] => Some(meta("Builds · actiVIty", "Every build", "Every community GTA VI PC build, ranked by a published score, with benchmarks and repo activity.", "og-builds")),
         ["builds", id] => {
             let row: Option<(String, String)> = sqlx::query_as("SELECT name, summary FROM builds WHERE id = ?")
                 .bind(*id)
@@ -49,16 +50,16 @@ async fn route_meta(pool: &SqlitePool, path: &str) -> Meta {
                     } else {
                         clip(summary, 200)
                     };
-                    Meta { page_title: format!("{name} · actiVIty"), title: name, description, image: "og-build-detail" }
+                    Some(Meta { page_title: format!("{name} · actiVIty"), title: name, description, image: "og-build-detail" })
                 }
-                None => not_found(),
+                None => None,
             }
         }
-        ["activity"] => meta("Activity · actiVIty", "Activity", "Every score change, release and repo update across the tracked builds, newest first.", "og-activity"),
-        ["compare"] => meta("Compare · actiVIty", "Compare two builds", "Put two GTA VI PC builds side by side: score parts, benchmarks and stability.", "og-compare"),
-        ["estimate"] => meta("Estimate · actiVIty", "Will it run on my PC?", "Estimate how the GTA VI PC builds run on your hardware, with the factors and a range.", "og-estimate"),
-        ["method"] => meta("How scoring works · actiVIty", "How scoring works", "The published formula behind every score: weights, confidence and test rigs.", "og-method"),
-        _ => not_found(),
+        ["activity"] => Some(meta("Activity · actiVIty", "Activity", "Every score change, release and repo update across the tracked builds, newest first.", "og-activity")),
+        ["compare"] => Some(meta("Compare · actiVIty", "Compare two builds", "Put two GTA VI PC builds side by side: score parts, benchmarks and stability.", "og-compare")),
+        ["estimate"] => Some(meta("Estimate · actiVIty", "Will it run on my PC?", "Estimate how the GTA VI PC builds run on your hardware, with the factors and a range.", "og-estimate")),
+        ["method"] => Some(meta("How scoring works · actiVIty", "How scoring works", "The published formula behind every score: weights, confidence and test rigs.", "og-method")),
+        _ => None,
     }
 }
 
@@ -118,13 +119,77 @@ fn render(html: &str, m: &Meta, origin: &str, url: &str) -> String {
 
 /// Fallback for every path that is not an API route or a built file.
 pub async fn shell(State(og): State<Og>, headers: HeaderMap, uri: Uri) -> Response {
+    if uri.path() == "/api" || uri.path().starts_with("/api/") {
+        return (
+            StatusCode::NOT_FOUND,
+            Json(serde_json::json!({"error": "API route not found."})),
+        )
+            .into_response();
+    }
     let Ok(html) = tokio::fs::read_to_string(format!("{}/index.html", og.web_dir)).await else {
         return (StatusCode::NOT_FOUND, "The front end is not built (see WEB_DIR).").into_response();
     };
     let m = route_meta(&og.pool, uri.path()).await;
+    let status = if m.is_some() { StatusCode::OK } else { StatusCode::NOT_FOUND };
+    let m = m.unwrap_or_else(not_found);
     let origin = origin(&og, &headers);
     let url = format!("{origin}{}", uri.path());
-    ([(header::CACHE_CONTROL, "no-cache")], Html(render(&html, &m, &origin, &url))).into_response()
+    (
+        status,
+        [(header::CACHE_CONTROL, "no-cache")],
+        Html(render(&html, &m, &origin, &url)),
+    )
+        .into_response()
+}
+
+/// A sitemap for the public routes and every build detail page.
+pub async fn sitemap(State(og): State<Og>, headers: HeaderMap) -> Response {
+    let ids: Vec<(String,)> = match sqlx::query_as("SELECT id FROM builds ORDER BY id")
+        .fetch_all(&og.pool)
+        .await
+    {
+        Ok(ids) => ids,
+        Err(error) => {
+            tracing::error!("could not build sitemap: {error}");
+            return (StatusCode::INTERNAL_SERVER_ERROR, "Could not build sitemap.").into_response();
+        }
+    };
+    let origin = origin(&og, &headers);
+    let mut xml = String::from(
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n",
+    );
+    for path in ["/", "/builds", "/activity", "/compare", "/estimate", "/method"] {
+        xml.push_str(&format!("  <url><loc>{}</loc></url>\n", esc(&format!("{origin}{path}"))));
+    }
+    for (id,) in ids {
+        let path = format!("/builds/{id}");
+        xml.push_str(&format!("  <url><loc>{}</loc></url>\n", esc(&format!("{origin}{path}"))));
+    }
+    xml.push_str("</urlset>\n");
+    (
+        [
+            (header::CONTENT_TYPE, "application/xml; charset=utf-8"),
+            (header::CACHE_CONTROL, "public, max-age=300"),
+        ],
+        xml,
+    )
+        .into_response()
+}
+
+/// Include the absolute sitemap URL for crawlers.
+pub async fn robots(State(og): State<Og>, headers: HeaderMap) -> Response {
+    let origin = origin(&og, &headers);
+    let body = format!(
+        "# allow crawling everything by default\nUser-agent: *\nDisallow:\nSitemap: {origin}/sitemap.xml\n"
+    );
+    (
+        [
+            (header::CONTENT_TYPE, "text/plain; charset=utf-8"),
+            (header::CACHE_CONTROL, "public, max-age=300"),
+        ],
+        body,
+    )
+        .into_response()
 }
 
 #[cfg(test)]

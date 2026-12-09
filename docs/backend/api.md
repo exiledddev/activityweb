@@ -12,7 +12,7 @@ Every route registered in `server/src/api.rs` (`router()`), with parameters, res
 | `server/src/score.rs` | `Score` / `Part` JSON shape and the `/api/method` constants. |
 | `server/src/news.rs`, `server/src/discord.rs` | `snapshot()` methods behind `/api/news` and `/api/discord`. |
 | `server/src/public_api.rs`, `server/src/embed.rs` | The public `/api/v1` routes, embeds and `/api/editor/keys`, merged into `router()`. See [public-api.md](public-api.md). |
-| `server/src/og.rs` | Not an API route: `og::shell` serves `index.html` with per-route link-preview tags for every non-API, non-file path. |
+| `server/src/og.rs` | SPA fallback with per-route link-preview tags and crawler routes (`/robots.txt`, `/sitemap.xml`). |
 | `web/src/lib/api.ts` | TypeScript types for these responses and the `api<T>(fetch, path)` helper every caller uses. |
 
 ## Conventions
@@ -56,7 +56,14 @@ Every route registered in `server/src/api.rs` (`router()`), with parameters, res
 
 The `/api/v1` routes and the key routes are documented in [public-api.md](public-api.md), not below.
 
-Anything else (including unknown `/api/...` paths) falls through to `ServeDir(WEB_DIR)`; if no file matches, `og::shell` returns `index.html` with status 200, `Cache-Control: no-cache` and "Page not found" link-preview tags (404 plain text only if `index.html` itself is missing). See [README.md](README.md#startup-sequence-serversrcmainrs) and [../ops/brand-assets.md](../ops/brand-assets.md#open-graph-link-preview-images).
+## SPA and crawler routes
+
+| Method | Path | Response |
+|---|---|---|
+| GET | `/robots.txt` | Allows crawling and points to the absolute sitemap URL. The origin comes from `SITE_URL`, or forwarded host/protocol headers. |
+| GET | `/sitemap.xml` | Sitemap XML for the public page routes and every build detail page, with a five-minute cache. |
+
+Unknown `/api/...` paths return `404` JSON (`{"error":"API route not found."}`). Unknown page paths and unknown build slugs return the HTML shell with `404` and the not-found link-preview tags. Existing page routes still return the shell with `200`. See [README.md](README.md#startup-sequence-serversrcmainrs) and [../ops/brand-assets.md](../ops/brand-assets.md#open-graph-link-preview-images).
 
 ## Shared shapes
 
@@ -296,7 +303,6 @@ Header `Authorization: Bearer <EDITOR_TOKEN>`. Deletes the pin with that post id
 - `Method.importedFrom` in `api.ts` is typed `{repo, commit, liveSite}`; the server sends the whole `source` object (also `file`, `extractedAt`, `activityFeed`).
 - Snapshot and benchmark objects also carry `buildId`, which the TS types omit (harmless).
 - `README.md`'s API table does not list `/api/health`, `/api/news` or `/api/discord` (it does list the two `editor/news` routes).
-- Unknown `/api/...` paths return the HTML shell with 200, not a JSON 404.
 - `minimumCoverage: 0.5` in `/api/method` is a literal, not shared with the `0.5` threshold inside `score::compute`; change both together.
 - `/api/overview`, `/api/builds` and `/api/builds/{id}` read every row of `snapshots` on each request (`load_world`). Fine at current size; a cache or "latest snapshot" query would be needed if history grows a lot.
 

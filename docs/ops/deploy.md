@@ -262,8 +262,7 @@ Downtime is a few seconds. Old browser tabs keep working for the hashed assets t
 - No `.env` loading in the binary; `server/.env.example`'s "Copy to .env" works only via `EnvironmentFile=` or shell export.
 - `server/.env.example` omits `X_BEARER_TOKEN`, `X_HANDLES`, `X_POLL_SECONDS`, `DISCORD_INVITE` (it does have `SITE_URL`).
 - The top-level `README.md` "Why SQLite" says it "backs up by copying one file". With WAL that is only safe when the server is stopped; use `.backup`.
-- The server sets `Cache-Control: no-cache` only on the HTML shell (`og::shell`); nothing else (tower-http `set-header` and `cors` features are enabled in `server/Cargo.toml` but not used in `server/src`); caching is entirely up to nginx.
-- Unknown `/api/...` paths fall through to `og::shell` and return `index.html` (200, "Page not found" preview tags) rather than a JSON 404.
+- The HTML shell uses `Cache-Control: no-cache`; `/robots.txt` and `/sitemap.xml` use `public, max-age=300`. The site's `/api/*` responses set no cache headers, so caching is up to nginx.
 - Relative defaults (`sqlite://activity.db`, `../web/build`) depend on the working directory; always set absolute paths in production.
 - If `TRACKER=off`, the Discord banner and X news never refresh either.
 

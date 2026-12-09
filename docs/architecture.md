@@ -23,11 +23,12 @@ How the front end, server, database and background pollers fit together, and how
 ```
                     browser (client-only SvelteKit app, ssr = false)
                          |  GET /, /builds/x -> index.html with per-route OG tags (og.rs)
+                         |  GET /robots.txt, /sitemap.xml -> crawler routes (og.rs)
                          |  GET /_app/..., /og/*.jpg -> static files
                          |  GET /api/...     -> JSON
                          v
    nginx (planned, TLS) -> activity-server  (one Rust binary, BIND=127.0.0.1:8080)
-                            |-- Axum router: /api/* (api.rs) + static WEB_DIR, fallback og::shell
+                            |-- Axum router: /api/* (api.rs), crawler routes, static WEB_DIR, fallback og::shell
                             |-- tracker loop (tracker.rs)  every POLL_SECONDS  -> GitHub / Gitea APIs
                             |-- news loop    (news.rs)     every X_POLL_SECONDS -> X API (in memory)
                             |-- discord loop (discord.rs)                       -> Discord invite API (in memory)
@@ -44,7 +45,7 @@ How the front end, server, database and background pollers fit together, and how
 1. **Build time.** `sqlx::migrate!` embeds `server/migrations/`; `include_str!` embeds `research/buildwatch/builds.json` and `estimator-model.json`. `pnpm build` writes `web/build`.
 2. **Start.** Open DB in WAL mode, run migrations, `seed::seed_if_empty` imports `builds.json` if `builds` is empty, otherwise `seed::sync_if_changed` applies a changed `builds.json`, spawn loops, serve.
 3. **Background.** The tracker appends `events`, `repo_stats` and `tracker_runs` rows and caches ETags in `http_cache`. Repo activity never changes scores.
-4. **Page request.** `og::shell` reads `WEB_DIR/index.html`, rewrites `<title>` and the og block for the route (build pages look up `builds.name/summary`), and returns it. The browser app then calls the API.
+4. **Page request.** `og::shell` reads `WEB_DIR/index.html`, rewrites `<title>` and the og block for the route (build pages look up `builds.name/summary`), and returns it. Unknown routes/builds keep the not-found card and use HTTP 404. Unknown `/api/...` paths return JSON 404s. The browser app then calls the API.
 5. **API request.** A handler loads rows, picks each build's newest `snapshots` row and newest `benchmarks` row, runs `score::compute`, and returns JSON. Scores are never stored.
 6. **Edits.** The only writes from outside are the `/api/editor/*` routes behind `EDITOR_TOKEN`: new snapshots (append-only history), a manual sync, pinning/unpinning X posts (`news_pins`), and creating/revoking public API keys (`api_keys`). Other sites read data through the key-protected `/api/v1` (see [backend/public-api.md](backend/public-api.md)).
 

@@ -44,7 +44,6 @@ Bugs, doc/code mismatches and design-rule violations found while these docs were
 - `.env.example` omits `X_BEARER_TOKEN`, `X_HANDLES`, `X_POLL_SECONDS`, `DISCORD_INVITE`. README omits `RUST_LOG`, `/api/health`, `/api/news`, `/api/discord`.
 - `TRACKER=off` also stops the X and Discord loops (README says only the tracker).
 - README says backups are "copying one file"; unsafe under WAL while running. Use `sqlite3 .backup` or `VACUUM INTO` ([ops/deploy.md](ops/deploy.md)).
-- Unknown `/api/...` paths (and unknown pages and build ids) return the `og::shell` HTML with 200 and "Page not found" preview tags instead of a 404.
 - Only the HTML shell sets `Cache-Control` (`no-cache`); tower-http `cors` and `set-header` features are enabled but unused.
 - `og::render` swaps the tab title only if `app.html` still has the literal `<title>actiVIty</title>`; `og::shell` re-reads `index.html` from disk on every page request.
 - `/api/news` now reads `news_pins` from SQLite and can 500; pins accept any handle (no check against `X_HANDLES`) and are ordered by post id, not pin time.

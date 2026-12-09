@@ -63,8 +63,8 @@ One Rust binary (`activity-server`) that serves the JSON API under `/api` (plus 
 8. Build `news::News` from `X_BEARER_TOKEN` and `X_HANDLES` (default `nathanRdev,tlafinas`, `@` stripped). If tracker enabled, `news.spawn(X_POLL_SECONDS or 1800)`; `spawn` itself returns immediately if there is no token.
 9. Build `discord::Discord` from `DISCORD_INVITE` (default `V3PH3NQwAy`). If tracker enabled, `discord.spawn(1800 s)` (fixed, not configurable).
 10. Read `WEB_DIR` (default `../web/build`) and `SITE_URL` (trailing `/` trimmed), build `og::Og { pool, web_dir, site_url }`, `public_api::Public::new(API_RATE_LIMIT or 120)`, then `api::AppState { pool, tracker, news, discord, editor_token, poll_secs, tracker_enabled, site_url, public }`.
-11. Static files: `ServeDir::new(WEB_DIR).append_index_html_on_directories(false)` with fallback `get(og::shell)`. Real files (`/_app/...`, `/og/*.jpg`, `/favicon.svg`) are served as-is; every other path, including `/`, gets `index.html` from `og::shell` with that route's link-preview tags, status 200 and `Cache-Control: no-cache`, and the SvelteKit client router takes over.
-12. `Router::new().merge(api::router(state)).fallback_service(spa).layer(CompressionLayer).layer(TraceLayer)`.
+11. Static files: `ServeDir::new(WEB_DIR).append_index_html_on_directories(false)` with fallback `get(og::shell)`. Real files (`/_app/...`, `/og/*.jpg`, `/favicon.svg`) are served as-is; known page routes get `index.html` with route link-preview tags and status 200, while unknown pages/builds get the same shell with status 404. Unknown `/api/...` paths return JSON 404s.
+12. Register `/robots.txt` and `/sitemap.xml` from `og.rs`; the sitemap lists public pages and build details, and robots points to it. Then `Router::new().merge(api::router(state)).fallback_service(spa).layer(CompressionLayer).layer(TraceLayer)`.
 13. Parse `BIND` (default `127.0.0.1:8080`), bind a `TcpListener`, `axum::serve`.
 
 There is no graceful shutdown handler. Only the `/api/v1` routes have a CORS layer (`public_api::router`); the site's own `/api/*` routes have none (the dev front end uses Vite's `/api` proxy instead, see `web/vite.config.ts`).
@@ -132,7 +132,6 @@ Both JSON files are compiled in with `include_str!`. Edit them in `research/buil
 
 - `.env.example` says "Copy to .env", but nothing loads a `.env` file (no dotenv crate). Set variables in the shell or a systemd `EnvironmentFile=`.
 - `TRACKER=off` also stops the X news poller and the Discord poller (both spawns are inside `if tracker_enabled`). The README only says it turns the tracker off.
-- Unknown `/api/...` paths are not 404: they fall through to `og::shell` and return `index.html` with status 200 and "Page not found" preview tags. Unknown page routes and unknown build ids are also 200. Only a missing `WEB_DIR/index.html` gives a 404 (plain text).
 - `og::shell` re-reads `index.html` from disk on every page request (no cache); fine at this traffic, but a hot path if it grows.
 - The `<title>` swap in `og::render` only matches the literal `<title>actiVIty</title>`; if `app.html`'s title changes, page titles stop being rewritten (the og block still is).
 - `POST /api/editor/sync` spawns `run_once` without any lock, so it can overlap a scheduled run.

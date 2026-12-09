@@ -89,6 +89,7 @@ How it works:
 - The block written per route: `og:type`, `og:site_name`, `og:title`, `og:description`, `og:url`, `og:image` (+ `:type`, `:width` 1200, `:height` 630), `twitter:card=summary_large_image`, `twitter:title`, `twitter:description`, `twitter:image`. All values are HTML-escaped.
 - Absolute URLs come from `SITE_URL` if set, else `X-Forwarded-Host` / `Host` plus `X-Forwarded-Proto` (default `http`). Behind nginx, either set `SITE_URL` or forward those headers, or previews get `http://127.0.0.1:8080/...` images. See [deploy.md](deploy.md).
 - Only `og::shell` (production server) rewrites tags. `pnpm dev` and the preview build serve `app.html`'s default home block.
+- The server returns `404` for unknown pages/builds and unknown `/api/...` paths. `/sitemap.xml` lists the public routes and build details; `/robots.txt` includes its absolute URL.
 
 Changing or adding a card:
 
