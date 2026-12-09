@@ -1,6 +1,6 @@
 # Database
 
-The SQLite schema in `server/migrations/` (`0001_init.sql` through `0007_first_partner_key.sql`), table by table, with which code writes and reads each table.
+The SQLite schema in `server/migrations/` (`0001_init.sql` through `0008_review_queue.sql`), table by table, with which code writes and reads each table.
 
 > Read this when: you query or change the schema, add a migration, debug data on a live server, or set up backups.
 
@@ -15,6 +15,7 @@ The SQLite schema in `server/migrations/` (`0001_init.sql` through `0007_first_p
 | `server/migrations/0005_console_fps.sql` | Adds `builds.console_fps`. |
 | `server/migrations/0006_api_keys.sql` | Adds `api_keys` (keys for the public `/api/v1`). |
 | `server/migrations/0007_first_partner_key.sql` | Inserts one `api_keys` row (hash only) for the first partner key, handed out before the server could mint keys. An ordinary migration: it runs when the server starts, like the others. |
+| `server/migrations/0008_review_queue.sql` | Adds `review_queue` and `review_sync` (repos under review, sent by the Discord bot). |
 | `server/src/main.rs` | Opens the DB (WAL, foreign keys, busy timeout) and runs `sqlx::migrate!`. |
 | `server/src/seed.rs` | Fills `builds`, `snapshots`, `benchmarks`, `images`, `repos`, `meta` on first start; `sync` adds rows (and `benchmark_retirements`) when `builds.json` changes. |
 | `server/src/tracker.rs` | Writes `repos` status, `repo_stats`, `events`, `http_cache`, `tracker_runs`. |
@@ -237,6 +238,23 @@ Added by `0006_api_keys.sql`. Keys for the public data API (`/api/v1`). Only a h
 | `uses` | INTEGER NOT NULL DEFAULT 0 | Accepted requests, cached embed hits included; counted in memory, added about once a minute. |
 
 Writes: `public_api::create` (INSERT, from `POST /api/editor/keys` and `activity-server keys new`), `public_api::revoke` (UPDATE `revoked_at` once), `Public::flush` (UPDATE `last_used_at`, `uses` once a minute from the in-memory counts that `public_api::authorize` keeps). Reads: `public_api::authorize` (by `key_hash`), `public_api::list`. Not append-only history: rows are updated in place, but never deleted, so a revoked key keeps its row. See [public-api.md](public-api.md).
+
+### `review_queue`
+
+Repos under review, one row per Discord review channel. Written only by `review::replace`, which replaces the whole list (rows are updated and deleted: a live list, not history). See [../tracking/under-review.md](../tracking/under-review.md).
+
+| Column | Type | Notes |
+|---|---|---|
+| `name` | TEXT PK COLLATE NOCASE | `owner/repo`, lower case. |
+| `owner`, `repo` | TEXT NOT NULL | The two halves of `name`. |
+| `position` | INTEGER NOT NULL | Order the bot sent (channel order). |
+| `opened_at` | TEXT | Channel creation time, if the bot sent it. |
+| `first_seen_at` | TEXT NOT NULL | First sync that listed it. |
+| `updated_at` | TEXT NOT NULL | Last sync that listed it. |
+
+### `review_sync`
+
+One row (`id = 1`): `synced_at` and `count` of the last bot sync.
 
 ## Append-only conventions
 

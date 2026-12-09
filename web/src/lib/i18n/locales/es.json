@@ -48,7 +48,8 @@
 		"compare": "Comparar",
 		"estimate": "Estimar",
 		"method": "Método",
-		"howScoringWorks": "Cómo funciona la puntuación"
+		"howScoringWorks": "Cómo funciona la puntuación",
+		"review": "En revisión"
 	},
 	"shell": {
 		"home": "Inicio de actiVIty",
@@ -329,6 +330,27 @@
 		"otherRig": "Medido en {gpu}, no en el equipo de referencia",
 		"noneSeen": "Nada visto",
 		"otherRigNote": "* FPS medidos con una tarjeta gráfica distinta a la del equipo de referencia con RTX 5060 Ti, así que no son directamente comparables."
+	},
+	"review": {
+		"title": "En revisión",
+		"eyebrow": {
+			"one": "actiVIty / {count} repo en revisión",
+			"other": "actiVIty / {count} repos en revisión"
+		},
+		"heading": "En revisión",
+		"intro": "Repos que el equipo está revisando ahora. Todavía no tienen puntuación, benchmarks ni descargas.",
+		"badge": "En revisión",
+		"added": "añadido {ago}",
+		"listLabel": "Repos en revisión",
+		"updated": "Lista actualizada {ago}",
+		"emptyTitle": "Nada en revisión ahora mismo",
+		"emptyBody": "Los repos aparecen aquí mientras el equipo los revisa, antes de tener puntuación.",
+		"homeTitle": "En revisión",
+		"homeIntro": "En revisión ahora. Sin puntuación ni descargas todavía.",
+		"seeAll": {
+			"one": "Ver {count} repo en revisión →",
+			"other": "Ver los {count} en revisión →"
+		}
 	},
 	"activity": {
 		"title": "Actividad",

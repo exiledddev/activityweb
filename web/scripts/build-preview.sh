@@ -23,6 +23,7 @@ get method method.json
 get estimator estimator.json
 get news news.json
 get discord discord.json
+get review review.json
 for id in $(python3 -c "import json,sys;print(' '.join(b['id'] for b in json.load(open('$out/builds-all.json'))['builds']))"); do
   get "builds/$id" "builds/$id.json"
 done

@@ -46,7 +46,8 @@
 		"compare": "比較",
 		"estimate": "推定",
 		"method": "評価方法",
-		"howScoringWorks": "スコアの仕組み"
+		"howScoringWorks": "スコアの仕組み",
+		"review": "審査中"
 	},
 	"shell": {
 		"home": "actiVIty ホーム",
@@ -311,6 +312,25 @@
 		"otherRig": "基準環境ではなく {gpu} で計測",
 		"noneSeen": "なし",
 		"otherRigNote": "* FPS は基準環境の RTX 5060 Ti とは異なるグラフィックカードで計測されているため、直接比較はできません。"
+	},
+	"review": {
+		"title": "審査中",
+		"eyebrow": {
+			"other": "actiVIty / 審査中のリポジトリ {count} 件"
+		},
+		"heading": "審査中",
+		"intro": "チームが今チェックしているリポジトリです。まだスコア、ベンチマーク、ダウンロードはありません。",
+		"badge": "審査中",
+		"added": "{ago}に追加",
+		"listLabel": "審査中のリポジトリ",
+		"updated": "リスト更新: {ago}",
+		"emptyTitle": "今は審査中のものはありません",
+		"emptyBody": "チームがチェックしている間、スコアが付く前のリポジトリがここに表示されます。",
+		"homeTitle": "審査中",
+		"homeIntro": "チェック中です。スコアとダウンロードはまだありません。",
+		"seeAll": {
+			"other": "審査中の {count} 件をすべて見る →"
+		}
 	},
 	"activity": {
 		"title": "アクティビティ",

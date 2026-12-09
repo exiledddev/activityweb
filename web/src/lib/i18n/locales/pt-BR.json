@@ -48,7 +48,8 @@
 		"compare": "Comparar",
 		"estimate": "Estimar",
 		"method": "Método",
-		"howScoringWorks": "Como a pontuação funciona"
+		"howScoringWorks": "Como a pontuação funciona",
+		"review": "Em análise"
 	},
 	"shell": {
 		"home": "Início do actiVIty",
@@ -329,6 +330,27 @@
 		"otherRig": "Medido em {gpu}, não na máquina de referência",
 		"noneSeen": "Nada visto",
 		"otherRigNote": "* FPS medido numa placa de vídeo diferente da máquina de referência com RTX 5060 Ti, então não dá para comparar diretamente."
+	},
+	"review": {
+		"title": "Em análise",
+		"eyebrow": {
+			"one": "actiVIty / {count} repositório em análise",
+			"other": "actiVIty / {count} repositórios em análise"
+		},
+		"heading": "Em análise",
+		"intro": "Repositórios que a equipe está verificando agora. Ainda não têm pontuação, benchmarks nem downloads.",
+		"badge": "Em análise",
+		"added": "adicionado {ago}",
+		"listLabel": "Repositórios em análise",
+		"updated": "Lista atualizada {ago}",
+		"emptyTitle": "Nada em análise agora",
+		"emptyBody": "Os repositórios aparecem aqui enquanto a equipe verifica, antes de ganharem pontuação.",
+		"homeTitle": "Em análise",
+		"homeIntro": "Sendo verificados agora. Sem pontuação nem downloads ainda.",
+		"seeAll": {
+			"one": "Ver {count} repositório em análise →",
+			"other": "Ver todos os {count} em análise →"
+		}
 	},
 	"activity": {
 		"title": "Atividade",

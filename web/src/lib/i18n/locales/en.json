@@ -47,7 +47,8 @@
 		"compare": "Compare",
 		"estimate": "Estimate",
 		"method": "Method",
-		"howScoringWorks": "How scoring works"
+		"howScoringWorks": "How scoring works",
+		"review": "In review"
 	},
 	"shell": {
 		"home": "actiVIty home",
@@ -320,6 +321,27 @@
 		"otherRig": "Measured on {gpu}, not the reference rig",
 		"noneSeen": "None seen",
 		"otherRigNote": "* FPS measured on a different graphics card than the reference RTX 5060 Ti rig, so it is not directly comparable."
+	},
+	"review": {
+		"title": "Under review",
+		"eyebrow": {
+			"one": "actiVIty / {count} repo in review",
+			"other": "actiVIty / {count} repos in review"
+		},
+		"heading": "Under review",
+		"intro": "Repos the team is checking right now. They have no score, benchmarks or downloads yet.",
+		"badge": "In review",
+		"added": "added {ago}",
+		"listLabel": "Repos under review",
+		"updated": "List updated {ago}",
+		"emptyTitle": "Nothing in review right now",
+		"emptyBody": "Repos show up here while the team checks them, before they get a score.",
+		"homeTitle": "Under review",
+		"homeIntro": "Being checked right now. No score or downloads yet.",
+		"seeAll": {
+			"one": "See {count} repo in review →",
+			"other": "See all {count} in review →"
+		}
 	},
 	"activity": {
 		"title": "Activity",

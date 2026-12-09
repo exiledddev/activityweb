@@ -48,7 +48,8 @@
 		"compare": "Comparer",
 		"estimate": "Estimer",
 		"method": "Méthode",
-		"howScoringWorks": "Comment marche le score"
+		"howScoringWorks": "Comment marche le score",
+		"review": "En revue"
 	},
 	"shell": {
 		"home": "Accueil actiVIty",
@@ -329,6 +330,27 @@
 		"otherRig": "Mesuré sur {gpu}, pas sur la config de référence",
 		"noneSeen": "Rien vu",
 		"otherRigNote": "* FPS mesurés sur une autre carte graphique que la config de référence RTX 5060 Ti, donc pas directement comparables."
+	},
+	"review": {
+		"title": "En revue",
+		"eyebrow": {
+			"one": "actiVIty / {count} dépôt en revue",
+			"other": "actiVIty / {count} dépôts en revue"
+		},
+		"heading": "En revue",
+		"intro": "Les dépôts que l’équipe vérifie en ce moment. Ils n’ont pas encore de score, de benchmarks ni de téléchargements.",
+		"badge": "En revue",
+		"added": "ajouté {ago}",
+		"listLabel": "Dépôts en revue",
+		"updated": "Liste mise à jour {ago}",
+		"emptyTitle": "Rien en revue pour l’instant",
+		"emptyBody": "Les dépôts apparaissent ici pendant que l’équipe les vérifie, avant d’avoir un score.",
+		"homeTitle": "En revue",
+		"homeIntro": "En cours de vérification. Pas encore de score ni de téléchargement.",
+		"seeAll": {
+			"one": "Voir {count} dépôt en revue →",
+			"other": "Voir les {count} en revue →"
+		}
 	},
 	"activity": {
 		"title": "Activité",

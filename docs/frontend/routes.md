@@ -11,7 +11,8 @@ Every route in `web/src/routes/`: its URL, what it loads, which components it us
 | `web/src/routes/+layout.ts` | Root loader: `/overview` for every page; re-exports `ssr`/`prerender` from `#lib/page-options.js`. |
 | `web/src/routes/+layout.svelte` | App frame: CSS, font preload, `ModeWatcher`, `Tooltip.Provider`, `AppShell`, `Toaster`, 60 s refresh, preview link rewriting. |
 | `web/src/routes/+error.svelte` | Error page (404 and loader errors). |
-| `web/src/routes/+page.svelte` | `/` overview / landing page. |
+| `web/src/routes/+page.{ts,svelte}` | `/` overview / landing page; `+page.ts` loads `/api/review` for the under-review card. |
+| `web/src/routes/review/+page.{ts,svelte}` | `/review` repos under review. |
 | `web/src/routes/builds/+page.svelte` | `/builds` sortable table of every build. |
 | `web/src/routes/builds/[id]/+page.{ts,svelte}` | `/builds/:id` build detail with tabs. |
 | `web/src/routes/activity/+page.{ts,svelte}` | `/activity` repo activity feed. |
@@ -24,7 +25,8 @@ Every route in `web/src/routes/`: its URL, what it loads, which components it us
 | URL | Loader | Endpoints | Main components |
 |---|---|---|---|
 | (all) | `+layout.ts` | `GET /api/overview` | `AppShell`, `CommandPalette` |
-| `/` | none (layout data) | overview; `/api/news`, `/api/discord` from components | `OverallProgress`, `SinceRelease`, `BuildRow`, `DiscordBanner`, `CreatorNews`, `EventRow`, `ScoreBar`, `Confidence` |
+| `/review` | `review/+page.ts` | `/api/review` | `PageHeader`, `ReviewRow`, `EmptyState` |
+| `/` | `+page.ts` (`/api/review`, null on failure) | overview; `/api/news`, `/api/discord` from components | `OverallProgress`, `SinceRelease`, `BuildRow`, `DiscordBanner`, `CreatorNews`, `EventRow`, `ScoreBar`, `Confidence` |
 | `/builds` | none (layout data) | overview; `/api/builds?removed=true` on demand | `PageHeader`, `Cover`, `Confidence`, ui `Table`, `Tabs`, `Input` |
 | `/builds/:id` | `builds/[id]/+page.ts` | `/api/builds/{id}` | `ScoreBreakdown`, `Facts`, `FpsBars`, `LineChart`, `EventRow`, `Badge`, `Dialog` |
 | `/activity` | `activity/+page.ts` | `/api/activity?build=&kind=&limit=50`, then `&before=` | `EventRow`, `EmptyState`, ui `Tabs`, `Select` |

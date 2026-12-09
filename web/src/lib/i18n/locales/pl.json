@@ -49,7 +49,8 @@
 		"compare": "Porównaj",
 		"estimate": "Kalkulator",
 		"method": "Metoda",
-		"howScoringWorks": "Jak liczymy wynik"
+		"howScoringWorks": "Jak liczymy wynik",
+		"review": "W weryfikacji"
 	},
 	"shell": {
 		"home": "Strona główna actiVIty",
@@ -338,6 +339,31 @@
 		"otherRig": "Zmierzone na {gpu}, nie na zestawie referencyjnym",
 		"noneSeen": "Brak",
 		"otherRigNote": "* FPS zmierzony na innej karcie graficznej niż referencyjny zestaw z RTX 5060 Ti, więc nie da się go bezpośrednio porównać."
+	},
+	"review": {
+		"title": "W weryfikacji",
+		"eyebrow": {
+			"one": "actiVIty / {count} repozytorium w weryfikacji",
+			"few": "actiVIty / {count} repozytoria w weryfikacji",
+			"many": "actiVIty / {count} repozytoriów w weryfikacji",
+			"other": "actiVIty / {count} repozytorium w weryfikacji"
+		},
+		"heading": "W weryfikacji",
+		"intro": "Repozytoria, które zespół właśnie sprawdza. Nie mają jeszcze wyniku, benchmarków ani plików do pobrania.",
+		"badge": "W weryfikacji",
+		"added": "dodano {ago}",
+		"listLabel": "Repozytoria w weryfikacji",
+		"updated": "Lista zaktualizowana {ago}",
+		"emptyTitle": "Nic nie jest teraz weryfikowane",
+		"emptyBody": "Repozytoria pojawiają się tu, gdy zespół je sprawdza, zanim dostaną wynik.",
+		"homeTitle": "W weryfikacji",
+		"homeIntro": "Właśnie sprawdzane. Bez wyniku i pobrań na razie.",
+		"seeAll": {
+			"one": "Zobacz {count} repozytorium →",
+			"few": "Wszystkie {count} w weryfikacji →",
+			"many": "Wszystkie {count} w weryfikacji →",
+			"other": "Wszystkie {count} w weryfikacji →"
+		}
 	},
 	"activity": {
 		"title": "Aktywność",

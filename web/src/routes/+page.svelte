@@ -14,6 +14,7 @@
 	import OverallProgress from '#lib/components/app/OverallProgress.svelte';
 	import SinceRelease from '#lib/components/app/SinceRelease.svelte';
 	import DiscordBanner from '#lib/components/app/DiscordBanner.svelte';
+	import ReviewRow from '#lib/components/app/ReviewRow.svelte';
 	import { reveal, countUp } from '#lib/components/app/motion.js';
 	import { ago, osLabel, vendorLabel } from '#lib/format.js';
 	import PlugIcon from '@lucide/svelte/icons/plug-zap';
@@ -130,6 +131,22 @@
 			</Tabs.Root>
 			<a href="/builds" class="self-center pt-1 font-semibold text-signal-hi">{t('home.seeAll', { count: lists[tab as keyof typeof lists].length })}</a>
 		</Card.Root>
+
+		<!-- Under review: repos being checked, no score yet. Only shown when the list has entries. -->
+		{#if data.review?.repos.length}
+			<Card.Root class="relative mx-auto mt-4 w-full max-w-[900px] gap-3 border-line-strong !p-3 phone:mt-6 phone:!p-[22px]" data-reveal>
+				<div class="flex min-w-0 flex-col gap-0.5 px-1">
+					<h2 class="type-section m-0">{t('review.homeTitle')}</h2>
+					<p class="m-0 text-[12px] text-text-2 phone:text-[13px]">{t('review.homeIntro')}</p>
+				</div>
+				<ul class="m-0 grid list-none grid-cols-1 gap-2 p-0 md:grid-cols-2" aria-label={t('review.listLabel')}>
+					{#each data.review.repos.slice(0, 6) as r (r.name)}
+						<li class="min-w-0"><ReviewRow repo={r} /></li>
+					{/each}
+				</ul>
+				<a href="/review" class="self-center pt-1 font-semibold text-signal-hi">{t('review.seeAll', { count: data.review.repos.length })}</a>
+			</Card.Root>
+		{/if}
 
 		<!-- Leading the race: one product block -->
 		{#if top}

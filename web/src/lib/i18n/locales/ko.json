@@ -46,7 +46,8 @@
 		"compare": "비교",
 		"estimate": "예측",
 		"method": "방법",
-		"howScoringWorks": "점수 산정 방식"
+		"howScoringWorks": "점수 산정 방식",
+		"review": "검토 중"
 	},
 	"shell": {
 		"home": "actiVIty 홈",
@@ -311,6 +312,25 @@
 		"otherRig": "기준 시스템이 아닌 {gpu}에서 측정됨",
 		"noneSeen": "없음",
 		"otherRigNote": "* 기준 시스템인 RTX 5060 Ti가 아닌 다른 그래픽카드에서 측정한 FPS라서 직접 비교할 수 없어요."
+	},
+	"review": {
+		"title": "검토 중",
+		"eyebrow": {
+			"other": "actiVIty / 검토 중인 저장소 {count}개"
+		},
+		"heading": "검토 중",
+		"intro": "팀이 지금 확인하고 있는 저장소예요. 아직 점수, 벤치마크, 다운로드가 없어요.",
+		"badge": "검토 중",
+		"added": "{ago} 추가됨",
+		"listLabel": "검토 중인 저장소",
+		"updated": "목록 업데이트: {ago}",
+		"emptyTitle": "지금 검토 중인 저장소가 없어요",
+		"emptyBody": "팀이 확인하는 동안, 점수를 받기 전의 저장소가 여기에 표시돼요.",
+		"homeTitle": "검토 중",
+		"homeIntro": "지금 확인 중이에요. 아직 점수와 다운로드가 없어요.",
+		"seeAll": {
+			"other": "검토 중인 {count}개 모두 보기 →"
+		}
 	},
 	"activity": {
 		"title": "활동",

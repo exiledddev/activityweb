@@ -31,6 +31,7 @@ Numbers that fail to parse silently fall back to the default (`.parse().ok()`). 
 | `POLL_SECONDS` | `300` if `GITHUB_TOKEN` set, else `3600` | Seconds between tracker runs (sleep after each run). Also reported as `sync.intervalSeconds`. | yes | yes |
 | `TRACKER` | on | Any value except exactly `off` = on. `off` disables the tracker loop **and** the X and Discord pollers. `sync` subcommand and `POST /api/editor/sync` still work. | yes | yes |
 | `EDITOR_TOKEN` | unset | Enables `/api/editor/*` (snapshots, sync, news pins, API keys). Unset = 403 on those routes. Compared exactly against `Authorization: Bearer <token>`. | yes | yes |
+| `REVIEW_TOKEN` | unset | Bearer token the Discord bot sends to `PUT /api/editor/review` (the under-review list). `EDITOR_TOKEN` works there too. Neither set = 403. See [../tracking/under-review.md](../tracking/under-review.md). | no | yes |
 | `X_BEARER_TOKEN` | unset | X API v2 app token. Unset = news poller never starts, `/api/news` has `enabled: false` and the site shows editor-pinned posts instead. | no | yes |
 | `X_HANDLES` | `nathanRdev,tlafinas` | Comma-separated X handles; whitespace and leading `@` stripped, empties dropped. | no | yes |
 | `X_POLL_SECONDS` | `1800` | Seconds between X refreshes. | no | yes |

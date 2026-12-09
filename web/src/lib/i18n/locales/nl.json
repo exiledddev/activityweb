@@ -47,7 +47,8 @@
 		"compare": "Vergelijken",
 		"estimate": "Schatten",
 		"method": "Methode",
-		"howScoringWorks": "Zo werkt de score"
+		"howScoringWorks": "Zo werkt de score",
+		"review": "In review"
 	},
 	"shell": {
 		"home": "actiVIty-home",
@@ -320,6 +321,27 @@
 		"otherRig": "Gemeten op {gpu}, niet op het referentiesysteem",
 		"noneSeen": "Niets gezien",
 		"otherRigNote": "* FPS gemeten op een andere videokaart dan het referentiesysteem met RTX 5060 Ti, dus niet direct vergelijkbaar."
+	},
+	"review": {
+		"title": "In review",
+		"eyebrow": {
+			"one": "actiVIty / {count} repo in review",
+			"other": "actiVIty / {count} repo's in review"
+		},
+		"heading": "In review",
+		"intro": "Repo's die het team nu controleert. Ze hebben nog geen score, benchmarks of downloads.",
+		"badge": "In review",
+		"added": "toegevoegd {ago}",
+		"listLabel": "Repo's in review",
+		"updated": "Lijst bijgewerkt {ago}",
+		"emptyTitle": "Er is nu niets in review",
+		"emptyBody": "Repo's verschijnen hier zolang het team ze controleert, voordat ze een score krijgen.",
+		"homeTitle": "In review",
+		"homeIntro": "Wordt nu gecontroleerd. Nog geen score of downloads.",
+		"seeAll": {
+			"one": "Bekijk {count} repo in review →",
+			"other": "Bekijk alle {count} in review →"
+		}
 	},
 	"activity": {
 		"title": "Activiteit",

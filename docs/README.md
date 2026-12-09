@@ -53,6 +53,7 @@ Agent-oriented documentation for every part of the site. Each file opens with a 
 | [tracking/estimator.md](tracking/estimator.md) | Hardware estimator formula and model file; the home-page release timer. |
 | [tracking/x-feed.md](tracking/x-feed.md) | "From the creators" X API integration and fallback. |
 | [tracking/discord-banner.md](tracking/discord-banner.md) | Discord invite data and banner. |
+| [tracking/under-review.md](tracking/under-review.md) | Repos under review: Discord bot sync, `/review`. |
 | [tracking/seed-data.md](tracking/seed-data.md) | `research/buildwatch/` data set schemas and the seed import. |
 
 ## Operations and brand ([ops/](ops/README.md))

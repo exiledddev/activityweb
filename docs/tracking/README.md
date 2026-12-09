@@ -105,6 +105,7 @@ Each loop runs once immediately, then sleeps the interval after each run.
 | [estimator.md](estimator.md) | `/estimate` page, `estimator.ts`, the model file, and the home-page release timer (`SinceRelease`). |
 | [x-feed.md](x-feed.md) | `news.rs` and `CreatorNews` / `CreatorChip`. |
 | [discord-banner.md](discord-banner.md) | `discord.rs` and `DiscordBanner`. |
+| [under-review.md](under-review.md) | `review.rs`, the Discord bot's sync and `/review`. |
 | [seed-data.md](seed-data.md) | `builds.json` / `estimator-model.json` schemas and the importer. |
 
 ## Common tasks

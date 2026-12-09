@@ -48,7 +48,8 @@
 		"compare": "Compară",
 		"estimate": "Estimator",
 		"method": "Metodă",
-		"howScoringWorks": "Cum calculăm scorul"
+		"howScoringWorks": "Cum calculăm scorul",
+		"review": "În verificare"
 	},
 	"shell": {
 		"home": "Pagina principală actiVIty",
@@ -329,6 +330,29 @@
 		"otherRig": "Măsurat pe {gpu}, nu pe sistemul de referință",
 		"noneSeen": "Nimic văzut",
 		"otherRigNote": "* FPS măsurat pe o altă placă video decât sistemul de referință cu RTX 5060 Ti, deci nu e direct comparabil."
+	},
+	"review": {
+		"title": "În verificare",
+		"eyebrow": {
+			"one": "actiVIty / {count} repo în verificare",
+			"few": "actiVIty / {count} repo-uri în verificare",
+			"other": "actiVIty / {count} de repo-uri în verificare"
+		},
+		"heading": "În verificare",
+		"intro": "Repo-urile pe care echipa le verifică acum. Nu au încă scor, benchmark-uri sau descărcări.",
+		"badge": "În verificare",
+		"added": "adăugat {ago}",
+		"listLabel": "Repo-uri în verificare",
+		"updated": "Listă actualizată {ago}",
+		"emptyTitle": "Nimic în verificare acum",
+		"emptyBody": "Repo-urile apar aici cât timp echipa le verifică, înainte să primească un scor.",
+		"homeTitle": "În verificare",
+		"homeIntro": "Se verifică acum. Încă fără scor sau descărcări.",
+		"seeAll": {
+			"one": "Vezi {count} repo în verificare →",
+			"few": "Vezi toate cele {count} în verificare →",
+			"other": "Vezi toate cele {count} în verificare →"
+		}
 	},
 	"activity": {
 		"title": "Activitate",

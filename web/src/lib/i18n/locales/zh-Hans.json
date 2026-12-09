@@ -46,7 +46,8 @@
 		"compare": "对比",
 		"estimate": "估算",
 		"method": "方法",
-		"howScoringWorks": "评分方式"
+		"howScoringWorks": "评分方式",
+		"review": "审核中"
 	},
 	"shell": {
 		"home": "actiVIty 首页",
@@ -311,6 +312,25 @@
 		"otherRig": "在 {gpu} 上测得，并非参考平台",
 		"noneSeen": "暂无",
 		"otherRigNote": "* FPS 是在与 RTX 5060 Ti 参考平台不同的显卡上测得的，无法直接比较。"
+	},
+	"review": {
+		"title": "审核中",
+		"eyebrow": {
+			"other": "actiVIty / {count} 个仓库审核中"
+		},
+		"heading": "审核中",
+		"intro": "团队正在检查的仓库。它们还没有评分、基准测试或下载。",
+		"badge": "审核中",
+		"added": "{ago}加入",
+		"listLabel": "审核中的仓库",
+		"updated": "列表更新于{ago}",
+		"emptyTitle": "目前没有审核中的仓库",
+		"emptyBody": "团队检查仓库期间，它们会在评分之前出现在这里。",
+		"homeTitle": "审核中",
+		"homeIntro": "正在检查。暂无评分和下载。",
+		"seeAll": {
+			"other": "查看全部 {count} 个审核中的仓库 →"
+		}
 	},
 	"activity": {
 		"title": "动态",

@@ -38,6 +38,8 @@ Every route registered in `server/src/api.rs` (`router()`), with parameters, res
 | GET | `/api/estimator` | `estimator` | none | `web/src/routes/estimate/+page.ts` |
 | GET | `/api/news` | `news` | none | `web/src/lib/components/app/CreatorNews.svelte` |
 | GET | `/api/discord` | `discord` | none | `web/src/lib/components/app/DiscordBanner.svelte` |
+| GET | `/api/review` | `review::list` | none | `web/src/routes/review/+page.ts`, `web/src/routes/+page.ts` |
+| PUT | `/api/editor/review` | `review::replace` | review or editor token | the Discord bot on the server, see [../tracking/under-review.md](../tracking/under-review.md) |
 | POST | `/api/editor/builds/{id}/snapshots` | `add_snapshot` | editor token | none (curl / scripts) |
 | POST | `/api/editor/sync` | `sync_now` | editor token | none |
 | POST | `/api/editor/news` | `pin_post` | editor token | none (curl) |
@@ -253,6 +255,10 @@ When `enabled` is false (or there are no posts) the front end shows up to 6 pins
 ```
 
 All but `inviteUrl` are null until the first successful refresh (and stay null if `TRACKER=off`, since the poller is not started). See [../tracking/discord-banner.md](../tracking/discord-banner.md).
+
+### `GET /api/review`, `PUT /api/editor/review`
+
+The repos under review and the bot's sync that replaces them. Shapes, the name rule and the token are in [../tracking/under-review.md](../tracking/under-review.md#contract).
 
 ### `POST /api/editor/builds/{id}/snapshots`
 

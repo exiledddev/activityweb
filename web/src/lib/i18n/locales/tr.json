@@ -47,7 +47,8 @@
 		"compare": "Karşılaştır",
 		"estimate": "Tahmin",
 		"method": "Yöntem",
-		"howScoringWorks": "Puanlama nasıl çalışır"
+		"howScoringWorks": "Puanlama nasıl çalışır",
+		"review": "İncelemede"
 	},
 	"shell": {
 		"home": "actiVIty ana sayfa",
@@ -320,6 +321,27 @@
 		"otherRig": "Referans sistemde değil, {gpu} üzerinde ölçüldü",
 		"noneSeen": "Görülmedi",
 		"otherRigNote": "* FPS, referans RTX 5060 Ti sisteminden farklı bir ekran kartında ölçüldü, bu yüzden doğrudan karşılaştırılamaz."
+	},
+	"review": {
+		"title": "İncelemede",
+		"eyebrow": {
+			"one": "actiVIty / incelemede {count} depo",
+			"other": "actiVIty / incelemede {count} depo"
+		},
+		"heading": "İncelemede",
+		"intro": "Ekibin şu anda kontrol ettiği depolar. Henüz puanları, benchmark'ları veya indirmeleri yok.",
+		"badge": "İncelemede",
+		"added": "eklendi: {ago}",
+		"listLabel": "İncelemedeki depolar",
+		"updated": "Liste güncellendi: {ago}",
+		"emptyTitle": "Şu anda incelemede bir şey yok",
+		"emptyBody": "Depolar, ekip onları kontrol ederken puan almadan önce burada görünür.",
+		"homeTitle": "İncelemede",
+		"homeIntro": "Şu anda kontrol ediliyor. Henüz puan veya indirme yok.",
+		"seeAll": {
+			"one": "İncelemedeki {count} depoyu gör →",
+			"other": "İncelemedeki {count} deponun hepsini gör →"
+		}
 	},
 	"activity": {
 		"title": "Etkinlik",

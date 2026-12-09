@@ -247,6 +247,25 @@ export interface ActivityPage {
 	sync: SyncState;
 }
 
+/** A repo whose Discord review channel is open (server/src/review.rs). No score or links yet. */
+export interface ReviewRepo {
+	/** "owner/repo", lower case as Discord names the channel. */
+	name: string;
+	owner: string;
+	repo: string;
+	position: number;
+	/** When the review channel was made, if the bot sent it. */
+	openedAt: string | null;
+	/** First sync that listed the repo. */
+	firstSeenAt: string;
+}
+
+export interface ReviewList {
+	repos: ReviewRepo[];
+	/** Last time the Discord bot sent the list; null before the first sync. */
+	syncedAt: string | null;
+}
+
 export interface Method {
 	weights: { key: string; label: string; weight: number; how: string }[];
 	targetFps: number;

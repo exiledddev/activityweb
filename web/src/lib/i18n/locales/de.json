@@ -47,7 +47,8 @@
 		"compare": "Vergleichen",
 		"estimate": "Schätzen",
 		"method": "Methode",
-		"howScoringWorks": "So funktioniert der Score"
+		"howScoringWorks": "So funktioniert der Score",
+		"review": "In Prüfung"
 	},
 	"shell": {
 		"home": "actiVIty-Startseite",
@@ -320,6 +321,27 @@
 		"otherRig": "Gemessen auf {gpu}, nicht auf dem Referenzsystem",
 		"noneSeen": "Keine gesehen",
 		"otherRigNote": "* FPS auf einer anderen Grafikkarte gemessen als dem Referenzsystem mit RTX 5060 Ti, daher nicht direkt vergleichbar."
+	},
+	"review": {
+		"title": "In Prüfung",
+		"eyebrow": {
+			"one": "actiVIty / {count} Repo in Prüfung",
+			"other": "actiVIty / {count} Repos in Prüfung"
+		},
+		"heading": "In Prüfung",
+		"intro": "Repos, die das Team gerade prüft. Sie haben noch keinen Score, keine Benchmarks und keine Downloads.",
+		"badge": "In Prüfung",
+		"added": "hinzugefügt {ago}",
+		"listLabel": "Repos in Prüfung",
+		"updated": "Liste aktualisiert {ago}",
+		"emptyTitle": "Gerade ist nichts in Prüfung",
+		"emptyBody": "Repos erscheinen hier, solange das Team sie prüft, bevor sie einen Score bekommen.",
+		"homeTitle": "In Prüfung",
+		"homeIntro": "Wird gerade geprüft. Noch kein Score und keine Downloads.",
+		"seeAll": {
+			"one": "{count} Repo in Prüfung ansehen →",
+			"other": "Alle {count} in Prüfung ansehen →"
+		}
 	},
 	"activity": {
 		"title": "Aktivität",

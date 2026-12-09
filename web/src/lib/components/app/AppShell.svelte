@@ -45,7 +45,7 @@
 
 	// Titles and labels are i18n keys.
 	const footer = [
-		{ title: 'shell.footer.buildsTitle', links: [{ href: '/', label: 'nav.overview' }, { href: '/builds', label: 'shell.footer.everyBuild' }, { href: '/activity', label: 'nav.activity' }] },
+		{ title: 'shell.footer.buildsTitle', links: [{ href: '/', label: 'nav.overview' }, { href: '/builds', label: 'shell.footer.everyBuild' }, { href: '/review', label: 'nav.review' }, { href: '/activity', label: 'nav.activity' }] },
 		{ title: 'shell.footer.toolsTitle', links: [{ href: '/compare', label: 'shell.compareBuilds' }, { href: '/estimate', label: 'shell.footer.willItRun' }] },
 		{ title: 'shell.footer.aboutTitle', links: [{ href: '/method', label: 'nav.howScoringWorks' }, { href: 'https://github.com/exiledddev/activityweb', label: 'shell.footer.source' }] }
 	];

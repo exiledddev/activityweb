@@ -54,6 +54,7 @@ async fn route_meta(pool: &SqlitePool, path: &str) -> Meta {
                 None => not_found(),
             }
         }
+        ["review"] => meta("Under review · actiVIty", "Under review", "Builds that are being checked before they get a score: the repos in review right now.", "og-builds"),
         ["activity"] => meta("Activity · actiVIty", "Activity", "Every score change, release and repo update across the tracked builds, newest first.", "og-activity"),
         ["compare"] => meta("Compare · actiVIty", "Compare two builds", "Put two GTA VI PC builds side by side: score parts, benchmarks and stability.", "og-compare"),
         ["estimate"] => meta("Estimate · actiVIty", "Will it run on my PC?", "Estimate how the GTA VI PC builds run on your hardware, with the factors and a range.", "og-estimate"),

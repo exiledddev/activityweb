@@ -24,6 +24,8 @@ pub struct AppState {
     pub news: crate::news::News,
     pub discord: crate::discord::Discord,
     pub editor_token: Option<String>,
+    /// Token the Discord bot sends to replace the under-review list (REVIEW_TOKEN).
+    pub review_token: Option<String>,
     pub poll_secs: u64,
     pub tracker_enabled: bool,
     /// Public origin (SITE_URL), used for links in /api/v1 responses and embeds.
@@ -59,6 +61,8 @@ pub fn router(state: AppState) -> Router {
         .route("/api/estimator", get(estimator))
         .route("/api/news", get(news))
         .route("/api/discord", get(discord))
+        .route("/api/review", get(crate::review::list))
+        .route("/api/editor/review", axum::routing::put(crate::review::replace))
         .route("/api/editor/builds/{id}/snapshots", post(add_snapshot))
         .route("/api/editor/sync", post(sync_now))
         .route("/api/editor/news", post(pin_post))
