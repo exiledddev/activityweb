@@ -2,7 +2,6 @@
 	import { Button } from '#lib/components/ui/button/index.js';
 	import * as Card from '#lib/components/ui/card/index.js';
 	import * as Tabs from '#lib/components/ui/tabs/index.js';
-	import * as Dialog from '#lib/components/ui/dialog/index.js';
 	import BuildRow from '#lib/components/app/BuildRow.svelte';
 	import EventRow from '#lib/components/app/EventRow.svelte';
 	import EmptyState from '#lib/components/app/EmptyState.svelte';
@@ -28,26 +27,12 @@
 	import GaugeIcon from '@lucide/svelte/icons/gauge';
 	import VendorIcon from '#lib/components/app/brand/VendorIcon.svelte';
 	import { prefs } from '#lib/prefs.svelte.js';
-	import { note as noteText, noteBlocks, linkParts, type NoteKey } from '#lib/buildwatch-notes.js';
 	import type { BuildSummary } from '#lib/api.js';
 	import type { PageProps } from './$types';
 	import { t, i18n } from '#lib/i18n/index.svelte.js';
 
 	let { data }: PageProps = $props();
 	const o = $derived(data.overview);
-
-	// Hero info buttons about the old BuildWatch site; texts live in #lib/buildwatch-notes.ts.
-	let note = $state<NoteKey>('happened');
-	// Both notes are written by tlafinas; the header shows who is speaking.
-	const NOTE_AUTHOR = 'tlafinas';
-	let authorImgFailed = $state(false);
-	let noteOpen = $state(false);
-	const noteData = $derived(noteText(note));
-	const noteBody = $derived(noteBlocks(noteData.body));
-	function showNote(key: NoteKey) {
-		note = key;
-		noteOpen = true;
-	}
 
 	let tab = $state('all');
 	const expanded = $derived(prefs.raceLayout === 'expanded');
@@ -98,8 +83,6 @@
 			<div class="mt-1 flex flex-wrap justify-center gap-2 phone:mt-3 phone:gap-2.5">
 				<a href="/builds" class="inline-flex h-10 items-center rounded-sm px-3.5 text-[13px] phone:h-[46px] phone:px-[22px] phone:text-[15px] font-semibold hero-primary transition-opacity duration-150 hover:opacity-90 active:translate-y-px">{t('home.seeEveryBuild')}</a>
 				<a href="/method" class="inline-flex h-10 items-center rounded-sm px-3.5 text-[13px] phone:h-[46px] phone:px-[22px] phone:text-[15px] font-semibold hero-secondary transition-colors duration-150 hover:bg-white/20 active:translate-y-px">{t('home.howScoring')}</a>
-				<button type="button" class="inline-flex h-10 items-center rounded-sm px-3.5 text-[13px] phone:h-[46px] phone:px-[22px] phone:text-[15px] font-semibold hero-secondary transition-colors duration-150 hover:bg-white/20 active:translate-y-px" onclick={() => showNote('happened')}>{t('notes.happened.title')}</button>
-				<button type="button" class="inline-flex h-10 items-center rounded-sm px-3.5 text-[13px] phone:h-[46px] phone:px-[22px] phone:text-[15px] font-semibold hero-secondary transition-colors duration-150 hover:bg-white/20 active:translate-y-px" onclick={() => showNote('access')}>{t('notes.access.title')}</button>
 			</div>
 		</section>
 
@@ -240,43 +223,3 @@
 	</div>
 {/if}
 
-{#snippet rich(text: string)}
-	{#each linkParts(text) as part, i (i)}
-		{#if part.href}<a href={part.href} target="_blank" rel="noopener noreferrer" class="break-all font-semibold text-signal-hi underline-offset-2 hover:underline">{part.text}</a>{:else}{part.text}{/if}
-	{/each}
-{/snippet}
-
-<Dialog.Root bind:open={noteOpen}>
-	<Dialog.Content class="w-[calc(100vw-24px)] phone:w-[min(680px,calc(100vw-32px))]">
-		<Dialog.Header class="gap-3 px-4 py-3.5 pr-12 phone:px-[18px] phone:py-4 phone:pr-14">
-			<Dialog.Title class="!text-[17px] leading-snug phone:!text-[20px]">{noteData.title}</Dialog.Title>
-			<a href="https://x.com/{NOTE_AUTHOR}" target="_blank" rel="noopener noreferrer" class="flex w-fit items-center gap-2.5">
-				{#if authorImgFailed}
-					<span class="grid size-9 place-items-center rounded-full bg-sunken text-[13px] font-semibold text-text-2" aria-hidden="true">{NOTE_AUTHOR.charAt(0).toUpperCase()}</span>
-				{:else}
-					<img src="https://unavatar.io/x/{NOTE_AUTHOR}?fallback=false" alt="" width="36" height="36" referrerpolicy="no-referrer" class="size-9 rounded-full bg-sunken object-cover" onerror={() => (authorImgFailed = true)} />
-				{/if}
-				<span class="flex flex-col leading-tight">
-					<span class="text-[14px] font-semibold text-text">{NOTE_AUTHOR}</span>
-					<span class="text-[12px] text-text-3">{t('home.noteAuthor', { handle: NOTE_AUTHOR })}</span>
-				</span>
-			</a>
-		</Dialog.Header>
-		<div class="flex min-h-0 flex-col gap-2.5 overflow-auto px-4 py-4 phone:gap-3 phone:p-5">
-			{#each noteBody as block, i (i)}
-				{#if block.kind === 'heading'}
-					<h3 class="type-heading m-0 pt-2 text-text first:pt-0">{block.text}</h3>
-				{:else if block.kind === 'list'}
-					<ul class="m-0 flex list-disc flex-col gap-1.5 pl-5 text-[13.5px] leading-relaxed text-text-2 phone:text-[14px]">
-						{#each block.items as item, j (j)}<li>{@render rich(item)}</li>{/each}
-					</ul>
-				{:else}
-					<p class="m-0 text-[13.5px] leading-relaxed text-text-2 phone:text-[14px]">{@render rich(block.text)}</p>
-				{/if}
-			{/each}
-		</div>
-		<Dialog.Footer class="px-4 py-2.5 phone:px-[18px] phone:py-3.5">
-			<Button variant="secondary" size="sm" onclick={() => (noteOpen = false)}>{t('common.close')}</Button>
-		</Dialog.Footer>
-	</Dialog.Content>
-</Dialog.Root>
