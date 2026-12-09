@@ -143,7 +143,48 @@
       "cons": [
         "Occasional presentation spikes (longest 2,425.2 ms) during heavy pipeline compilation."
       ],
-      "images": [],
+      "images": [
+        {
+          "src": "research/buildwatch/images/larpcity/prologue-01.jpg",
+          "caption": "Prologue, 0:35 into the run",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8d25da161fd72199289800f707a4dab0abd81437/research/buildwatch/images/larpcity/prologue-01.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/larpcity/prologue-02.jpg",
+          "caption": "Prologue, 1:25 into the run",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8d25da161fd72199289800f707a4dab0abd81437/research/buildwatch/images/larpcity/prologue-02.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/larpcity/prologue-03.jpg",
+          "caption": "Prologue, 2:25 into the run",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8d25da161fd72199289800f707a4dab0abd81437/research/buildwatch/images/larpcity/prologue-03.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/larpcity/prologue-04.jpg",
+          "caption": "Prologue, 3:15 into the run",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8d25da161fd72199289800f707a4dab0abd81437/research/buildwatch/images/larpcity/prologue-04.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/larpcity/open-world-01.jpg",
+          "caption": "Open world, 0:45 into the run",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8d25da161fd72199289800f707a4dab0abd81437/research/buildwatch/images/larpcity/open-world-01.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/larpcity/open-world-02.jpg",
+          "caption": "Open world, 1:55 into the run",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8d25da161fd72199289800f707a4dab0abd81437/research/buildwatch/images/larpcity/open-world-02.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/larpcity/open-world-03.jpg",
+          "caption": "Open world, 3:05 into the run",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8d25da161fd72199289800f707a4dab0abd81437/research/buildwatch/images/larpcity/open-world-03.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/larpcity/open-world-04.jpg",
+          "caption": "Open world, 4:25 into the run",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8d25da161fd72199289800f707a4dab0abd81437/research/buildwatch/images/larpcity/open-world-04.jpg"
+        }
+      ],
       "benchmark": {
         "title": "larpcity · actiVIty bench, 7 Dec 2026 (Series S)",
         "specs": {
@@ -976,7 +1017,48 @@
         },
         "note": "Our bench on 7 Dec 2026: 180 s warm-up, then 300 s measured on the prologue save and 300 s on the open-world save. Series S, CNF's default half-scale render (960 × 544) with FSR, frame generation off. Series X ran too; this block is the Series S run. FPS and memory are measured on our PC; frame times are estimated from the per-second samples (no per-frame log that night)."
       },
-      "images": [],
+      "images": [
+        {
+          "src": "research/buildwatch/images/cnf/prologue-01.jpg",
+          "caption": "Prologue, 0:45 into the run",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8d25da161fd72199289800f707a4dab0abd81437/research/buildwatch/images/cnf/prologue-01.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/cnf/prologue-02.jpg",
+          "caption": "Prologue, 1:55 into the run",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8d25da161fd72199289800f707a4dab0abd81437/research/buildwatch/images/cnf/prologue-02.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/cnf/prologue-03.jpg",
+          "caption": "Prologue, 3:05 into the run",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8d25da161fd72199289800f707a4dab0abd81437/research/buildwatch/images/cnf/prologue-03.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/cnf/prologue-04.jpg",
+          "caption": "Prologue, 4:25 into the run",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8d25da161fd72199289800f707a4dab0abd81437/research/buildwatch/images/cnf/prologue-04.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/cnf/open-world-01.jpg",
+          "caption": "Open world, 0:45 into the run",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8d25da161fd72199289800f707a4dab0abd81437/research/buildwatch/images/cnf/open-world-01.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/cnf/open-world-02.jpg",
+          "caption": "Open world, 1:55 into the run",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8d25da161fd72199289800f707a4dab0abd81437/research/buildwatch/images/cnf/open-world-02.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/cnf/open-world-03.jpg",
+          "caption": "Open world, 3:15 into the run",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8d25da161fd72199289800f707a4dab0abd81437/research/buildwatch/images/cnf/open-world-03.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/cnf/open-world-04.jpg",
+          "caption": "Open world, 4:25 into the run",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8d25da161fd72199289800f707a4dab0abd81437/research/buildwatch/images/cnf/open-world-04.jpg"
+        }
+      ],
       "derived": {
         "vendors": [
           "nvidia"
@@ -1180,7 +1262,48 @@
         "Black shaders flicker frequently during gameplay.",
         "Visuals are solid, though not on CNF's level."
       ],
-      "images": [],
+      "images": [
+        {
+          "src": "research/buildwatch/images/oceandrive/prologue-01.jpg",
+          "caption": "Prologue, 0:45 into the run",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8d25da161fd72199289800f707a4dab0abd81437/research/buildwatch/images/oceandrive/prologue-01.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/oceandrive/prologue-02.jpg",
+          "caption": "Prologue, 1:45 into the run",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8d25da161fd72199289800f707a4dab0abd81437/research/buildwatch/images/oceandrive/prologue-02.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/oceandrive/prologue-03.jpg",
+          "caption": "Prologue, 2:45 into the run",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8d25da161fd72199289800f707a4dab0abd81437/research/buildwatch/images/oceandrive/prologue-03.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/oceandrive/prologue-04.jpg",
+          "caption": "Prologue, 3:55 into the run",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8d25da161fd72199289800f707a4dab0abd81437/research/buildwatch/images/oceandrive/prologue-04.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/oceandrive/open-world-01.jpg",
+          "caption": "Open world, 0:45 into the run",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8d25da161fd72199289800f707a4dab0abd81437/research/buildwatch/images/oceandrive/open-world-01.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/oceandrive/open-world-02.jpg",
+          "caption": "Open world, 1:55 into the run",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8d25da161fd72199289800f707a4dab0abd81437/research/buildwatch/images/oceandrive/open-world-02.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/oceandrive/open-world-03.jpg",
+          "caption": "Open world, 3:15 into the run",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8d25da161fd72199289800f707a4dab0abd81437/research/buildwatch/images/oceandrive/open-world-03.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/oceandrive/open-world-04.jpg",
+          "caption": "Open world, 4:25 into the run",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8d25da161fd72199289800f707a4dab0abd81437/research/buildwatch/images/oceandrive/open-world-04.jpg"
+        }
+      ],
       "benchmark": {
         "title": "OceanDrive · actiVIty bench, 7 Dec 2026 (Series S)",
         "specs": {
@@ -9968,7 +10091,48 @@
       "cons": [
         "Holds input for about 5.5 minutes on first start while it builds pipelines"
       ],
-      "images": [],
+      "images": [
+        {
+          "src": "research/buildwatch/images/vodka/prologue-01.jpg",
+          "caption": "Prologue, 0:45 into the run",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8d25da161fd72199289800f707a4dab0abd81437/research/buildwatch/images/vodka/prologue-01.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/vodka/prologue-02.jpg",
+          "caption": "Prologue, 1:55 into the run",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8d25da161fd72199289800f707a4dab0abd81437/research/buildwatch/images/vodka/prologue-02.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/vodka/prologue-03.jpg",
+          "caption": "Prologue, 2:55 into the run",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8d25da161fd72199289800f707a4dab0abd81437/research/buildwatch/images/vodka/prologue-03.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/vodka/prologue-04.jpg",
+          "caption": "Prologue, 4:25 into the run",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8d25da161fd72199289800f707a4dab0abd81437/research/buildwatch/images/vodka/prologue-04.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/vodka/open-world-01.jpg",
+          "caption": "Open world, 0:45 into the run",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8d25da161fd72199289800f707a4dab0abd81437/research/buildwatch/images/vodka/open-world-01.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/vodka/open-world-02.jpg",
+          "caption": "Open world, 1:55 into the run",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8d25da161fd72199289800f707a4dab0abd81437/research/buildwatch/images/vodka/open-world-02.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/vodka/open-world-03.jpg",
+          "caption": "Open world, 3:15 into the run",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8d25da161fd72199289800f707a4dab0abd81437/research/buildwatch/images/vodka/open-world-03.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/vodka/open-world-04.jpg",
+          "caption": "Open world, 4:25 into the run",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8d25da161fd72199289800f707a4dab0abd81437/research/buildwatch/images/vodka/open-world-04.jpg"
+        }
+      ],
       "benchmark": {
         "title": "vodka v0.2.2 · actiVIty bench, 7 Dec 2026 (Series S)",
         "specs": {
@@ -10379,7 +10543,63 @@
         "The shader compiler box stays on screen on Series S",
         "Free RAM fell to about 1 GB in the open world"
       ],
-      "images": [],
+      "images": [
+        {
+          "src": "research/buildwatch/images/luna/prologue-01.jpg",
+          "caption": "Prologue, 0:15 into the run, ray tracing on",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8d25da161fd72199289800f707a4dab0abd81437/research/buildwatch/images/luna/prologue-01.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/luna/prologue-02.jpg",
+          "caption": "Prologue, 0:25 into the run, ray tracing on",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8d25da161fd72199289800f707a4dab0abd81437/research/buildwatch/images/luna/prologue-02.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/luna/prologue-03.jpg",
+          "caption": "Prologue, 0:45 into the run, ray tracing on",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8d25da161fd72199289800f707a4dab0abd81437/research/buildwatch/images/luna/prologue-03.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/luna/open-world-01.jpg",
+          "caption": "Open world, 0:55 into the run, ray tracing on",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8d25da161fd72199289800f707a4dab0abd81437/research/buildwatch/images/luna/open-world-01.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/luna/open-world-02.jpg",
+          "caption": "Open world, 1:55 into the run, ray tracing on",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8d25da161fd72199289800f707a4dab0abd81437/research/buildwatch/images/luna/open-world-02.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/luna/open-world-03.jpg",
+          "caption": "Open world, 3:05 into the run, ray tracing on",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8d25da161fd72199289800f707a4dab0abd81437/research/buildwatch/images/luna/open-world-03.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/luna/open-world-04.jpg",
+          "caption": "Open world, 4:25 into the run, ray tracing on",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8d25da161fd72199289800f707a4dab0abd81437/research/buildwatch/images/luna/open-world-04.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/luna/open-world-rt-low-01.jpg",
+          "caption": "Open world, 1:05 into the run, ray tracing off",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8d25da161fd72199289800f707a4dab0abd81437/research/buildwatch/images/luna/open-world-rt-low-01.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/luna/open-world-rt-low-02.jpg",
+          "caption": "Open world, 2:05 into the run, ray tracing off",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8d25da161fd72199289800f707a4dab0abd81437/research/buildwatch/images/luna/open-world-rt-low-02.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/luna/open-world-rt-low-03.jpg",
+          "caption": "Open world, 3:05 into the run, ray tracing off",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8d25da161fd72199289800f707a4dab0abd81437/research/buildwatch/images/luna/open-world-rt-low-03.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/luna/open-world-rt-low-04.jpg",
+          "caption": "Open world, 4:05 into the run, ray tracing off",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8d25da161fd72199289800f707a4dab0abd81437/research/buildwatch/images/luna/open-world-rt-low-04.jpg"
+        }
+      ],
       "benchmark": {
         "title": "Luna v2026.12.08 · actiVIty bench, 8 Dec 2026 (Series S, ray tracing off)",
         "verdict": "Scored with ray tracing off; unstable with it on",
