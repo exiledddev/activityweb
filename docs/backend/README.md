@@ -20,7 +20,7 @@ One Rust binary (`activity-server`) that serves the JSON API under `/api` (plus 
 | `server/src/public_api.rs` | Public data API `/api/v1`, embeds, API keys and `/api/editor/keys`, per-key rate limit. Unit tests. See [public-api.md](public-api.md). |
 | `server/src/embed.rs` | Renders the embed cards (SVG leaderboard, SVG build card, iframe HTML). Unit tests. |
 | `server/src/og.rs` | Link previews: serves the SPA shell (`index.html`) with Open Graph / Twitter tags rewritten per route (`og::shell`). Unit test. |
-| `server/migrations/0001_init.sql` ... `0006_api_keys.sql` | The schema (see [database.md](database.md)). |
+| `server/migrations/0001_init.sql` ... `0007_first_partner_key.sql` | The schema (see [database.md](database.md)). |
 | `research/buildwatch/builds.json` | Seed data, compiled into the binary with `include_str!` (`seed::BUILDWATCH_JSON`). |
 | `research/buildwatch/estimator-model.json` | Served verbatim by `GET /api/estimator`, also compiled in with `include_str!`. |
 

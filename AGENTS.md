@@ -60,7 +60,7 @@ Start here, then open the one doc for the area you are touching. Full index: [`d
 - **Navigate with `navigate()` from `#lib/nav.js`, never `goto()`**, or the hash-routed preview build breaks. All fetches go through `api()` in `web/src/lib/api.ts`.
 - **Scores are never stored.** `api.rs` calls `score::compute` on every request from the newest snapshot + newest non-retired benchmark. Changing `score.rs` changes every current and historical score. Keep `/method` page text in step with `score.rs`.
 - **History is append-only.** Insert new `snapshots`/`events`/`repo_stats` rows; never update or delete. Retire builds via `removed_at`.
-- **Never edit an existing migration** (`server/migrations/0001_init.sql` ... `0006_api_keys.sql`). Add the next number; sqlx checksums applied migrations.
+- **Never edit an existing migration** (`server/migrations/0001_init.sql` ... `0007_first_partner_key.sql`). Add the next number; sqlx checksums applied migrations.
 - **Keep `web/src/app.html`'s `<!-- og:start` / `<!-- og:end -->` markers and literal `<title>actiVIty</title>`**: `server/src/og.rs` rewrites them per route for link previews.
 - **`builds.json` and `estimator-model.json` are compiled in** (`include_str!`). Edits need a rebuild. An empty DB is seeded from `builds.json`; an existing one is synced on the next start after the file changes (`seed::sync_if_changed`: new builds added, changed records appended, dropped benchmarks retired; image lists mirror the file, the only rows sync deletes).
 - **No `.env` loading.** Set env vars in the shell / systemd unit. `TRACKER=off` also stops the X and Discord pollers.

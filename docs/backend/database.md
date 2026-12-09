@@ -1,6 +1,6 @@
 # Database
 
-The SQLite schema in `server/migrations/` (`0001_init.sql` through `0006_api_keys.sql`), table by table, with which code writes and reads each table.
+The SQLite schema in `server/migrations/` (`0001_init.sql` through `0007_first_partner_key.sql`), table by table, with which code writes and reads each table.
 
 > Read this when: you query or change the schema, add a migration, debug data on a live server, or set up backups.
 
@@ -14,6 +14,7 @@ The SQLite schema in `server/migrations/` (`0001_init.sql` through `0006_api_key
 | `server/migrations/0004_render_res.sql` | Adds `builds.render_res`. |
 | `server/migrations/0005_console_fps.sql` | Adds `builds.console_fps`. |
 | `server/migrations/0006_api_keys.sql` | Adds `api_keys` (keys for the public `/api/v1`). |
+| `server/migrations/0007_first_partner_key.sql` | Inserts one `api_keys` row (hash only) for the first partner key, handed out before the server was deployed. |
 | `server/src/main.rs` | Opens the DB (WAL, foreign keys, busy timeout) and runs `sqlx::migrate!`. |
 | `server/src/seed.rs` | Fills `builds`, `snapshots`, `benchmarks`, `images`, `repos`, `meta` on first start; `sync` adds rows (and `benchmark_retirements`) when `builds.json` changes. |
 | `server/src/tracker.rs` | Writes `repos` status, `repo_stats`, `events`, `http_cache`, `tracker_runs`. |
@@ -257,7 +258,7 @@ Writes: `public_api::create` (INSERT, from `POST /api/editor/keys` and `activity
 
 ## How to change the schema
 
-1. Add the next numbered file, e.g. `server/migrations/0007_<name>.sql`. Do not edit an existing migration such as `0001_init.sql` (sqlx checksums applied migrations and will refuse to start).
+1. Add the next numbered file, e.g. `server/migrations/0008_<name>.sql`. Do not edit an existing migration such as `0001_init.sql` (sqlx checksums applied migrations and will refuse to start).
 2. Backfill existing rows inside the migration if needed; the seed only runs on an empty `builds` table and `sync` does not backfill new columns.
 3. Update the writers (`seed.rs`, `tracker.rs`, `api.rs`) and the row structs in `api.rs` if the API should expose the column.
 4. `cargo build && cargo run` against a copy of a real DB to check the migration applies; `cargo test`.
@@ -265,6 +266,7 @@ Writes: `public_api::create` (INSERT, from `POST /api/editor/keys` and `activity
 
 ## Gotchas / known inconsistencies
 
+- `sqlx::migrate!` embeds `server/migrations/` at compile time, and there is no `build.rs`, so a new migration file alone does not make `cargo build` recompile locally. Touch `server/src/main.rs` (or `cargo clean -p activity-server`) after adding one. CI builds from scratch and is not affected.
 - `benchmarks.source` comment says `lab | developer | community`; the seed writes `buildwatch`.
 - `snapshots.source` comment lists `benchmark`; nothing writes it.
 - `README.md` says SQLite "backs up by copying one file". With WAL that is only safe after a checkpoint or with the server stopped; prefer `.backup`.
