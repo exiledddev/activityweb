@@ -407,10 +407,12 @@
 		"rt": "Ray tracing",
 		"off": "Off",
 		"on": "On",
+		"console": "Profil console",
+		"consoleHint": "La Series S est plus légère et tourne plus vite que la Series X.",
 		"vram": "Mémoire vidéo : {value} GB, la quantité habituelle pour cette carte.",
 		"measured": "Mesuré par des testeurs sur cette carte",
 		"projection": "Projection approximative",
-		"measuredBody": "Fréquence d'images médiane déclarée pour {build} sur une {gpu}, ray tracing désactivé. Importé des anciens rapports de bench.",
+		"measuredBody": "Fréquence d'images médiane déclarée pour {build} sur une {gpu}, profil Series X, ray tracing désactivé. Importé des anciens rapports de bench.",
 		"wouldGuess": "La formule ci-dessous aurait estimé {low}–{high} FPS.",
 		"projectedBody": "Moyenne probable pour {build}, avec des 1 % low autour de {low} FPS. Personne n'a testé cette config exacte, prends-le comme une indication.",
 		"barLabel": "Par rapport à un objectif de 30 FPS",
@@ -430,6 +432,8 @@
 			"vramWhy": "Elle a culminé vers {need} GB ; ta carte a {have} GB.",
 			"vendor": "Support constructeur",
 			"vendorWhy": "Cette build est optimisée pour les cartes {vendor}.",
+			"console": "Profil console",
+			"consoleWhy": "Sur le même PC, la Series X tournait à environ {pct} % des FPS de la Series S dans nos benchs.",
 			"rt": "Ray tracing",
 			"rtWhy": "Activer le ray tracing coûte environ un quart à un tiers des FPS."
 		}

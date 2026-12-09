@@ -407,10 +407,12 @@
 		"rt": "Ray tracing",
 		"off": "Desligado",
 		"on": "Ligado",
+		"console": "Perfil de console",
+		"consoleHint": "O Series S é mais leve e roda mais rápido que o Series X.",
 		"vram": "Memória de vídeo: {value} GB, a quantidade comum para esta placa.",
 		"measured": "Medido por testadores nesta placa",
 		"projection": "Projeção aproximada",
-		"measuredBody": "Taxa de quadros mediana informada para {build} numa {gpu}, com ray tracing desligado. Importado dos relatórios de benchmark antigos.",
+		"measuredBody": "Taxa de quadros mediana informada para {build} numa {gpu}, perfil Series X, com ray tracing desligado. Importado dos relatórios de benchmark antigos.",
 		"wouldGuess": "A fórmula abaixo teria estimado {low}–{high} FPS.",
 		"projectedBody": "Média provável para {build}, com 1% low perto de {low} FPS. Ninguém testou essa configuração exata, então use como referência.",
 		"barLabel": "Em relação a uma meta de 30 FPS",
@@ -430,6 +432,8 @@
 			"vramWhy": "O pico ficou perto de {need} GB; sua placa tem {have} GB.",
 			"vendor": "Suporte do fabricante",
 			"vendorWhy": "Esta build é otimizada para placas {vendor}.",
+			"console": "Perfil de console",
+			"consoleWhy": "No mesmo PC, o Series X rodou a cerca de {pct}% da taxa de quadros do Series S nos nossos benchmarks.",
 			"rt": "Ray tracing",
 			"rtWhy": "Ligar o ray tracing custa de um quarto a um terço da taxa de quadros."
 		}

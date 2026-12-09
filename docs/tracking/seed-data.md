@@ -91,7 +91,8 @@ See [history-and-events.md](history-and-events.md) for how renames and removals 
 | `_about` | string |
 | `gpus` | 42 x `{id, name, vendor: "nvidia"|"amd", perf (RTX 5060 Ti = 1.0), defaultVram (GB)}` |
 | `cpus` | 57 x `{id, name, group, perf}` |
-| `buildBaselines` | `{buildId: {avg, low, peak, gpuPerf, cpuPerf, cpuW, gpuW, vramNeed, ramNeed, amdPenalty, nvPenalty, baseStab}}` for 9 builds |
+| `buildBaselines` | `{buildId: {avg, low, peak, gpuPerf, cpuPerf, cpuW, gpuW, vramNeed, ramNeed, amdPenalty, nvPenalty, baseStab}}` for 10 builds (vodka derived from CNF, see estimator.md) |
+| `consoleProfile` | `{baseline, seriesXOverS, _basis}`: baselines are Series X; Series X / Series S FPS ratio on the same PC |
 | `measuredRtOffMedianFpsByGpu` | `{buildId: {gpuId: fps}}` for 6 builds |
 | `fallbackBaseline` | string (BuildWatch's rule for builds without a baseline; not implemented) |
 | `formula` | object of strings documenting BuildWatch's formula (`measuredPath`, `modelPath`, `sub4060Penalty`, `cpuAdj`, `ramPenalty`, `vramPenalty`, `rtMult`, `softCap`, `low`, `peak`, `low01`, `medianFrameMs`, `stability`, `verdict`, `bottleneck`, `stutterRisk`, `uiTheatre`) |

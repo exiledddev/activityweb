@@ -16,7 +16,11 @@ export interface Model {
 	cpus: Cpu[];
 	buildBaselines: Record<string, Baseline>;
 	measuredRtOffMedianFpsByGpu: Record<string, Record<string, number>>;
+	/** Baselines are Series X runs; seriesXOverS is Series X FPS / Series S FPS on the same PC. */
+	consoleProfile?: { baseline: Console; seriesXOverS: number };
 }
+
+export type Console = 'series-s' | 'series-x';
 
 export interface Factor { label: string; value: number; why: string }
 export interface Estimate {
@@ -32,7 +36,7 @@ export interface Estimate {
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 
-export function estimate(m: Model, buildId: string, gpu: Gpu, cpu: Cpu, ramGb: number, vramGb: number, rt: boolean): Estimate | null {
+export function estimate(m: Model, buildId: string, gpu: Gpu, cpu: Cpu, ramGb: number, vramGb: number, rt: boolean, profile: Console = 'series-x'): Estimate | null {
 	const base = m.buildBaselines[buildId];
 	if (!base) return null;
 	const factors: Factor[] = [];
@@ -57,14 +61,19 @@ export function estimate(m: Model, buildId: string, gpu: Gpu, cpu: Cpu, ramGb: n
 	const vendorF = gpu.vendor === 'amd' ? base.amdPenalty : base.nvPenalty;
 	if (vendorF !== 1) factors.push({ label: t('estimate.factor.vendor'), value: vendorF, why: t('estimate.factor.vendorWhy', { vendor: base.nvPenalty < 1 ? 'AMD' : 'NVIDIA' }) });
 
+	const cp = m.consoleProfile ?? { baseline: 'series-x', seriesXOverS: 1 };
+	const consoleF = profile === cp.baseline ? 1 : profile === 'series-s' ? 1 / cp.seriesXOverS : cp.seriesXOverS;
+	if (consoleF !== 1) factors.push({ label: t('estimate.factor.console'), value: consoleF, why: t('estimate.factor.consoleWhy', { pct: Math.round(cp.seriesXOverS * 100) }) });
+
 	const rtF = rt ? (gpu.vendor === 'amd' ? 0.66 : 0.74) : 1;
 	if (rt) factors.push({ label: t('estimate.factor.rt'), value: rtF, why: t('estimate.factor.rtWhy') });
 
-	let avg = base.avg * gpuF * sub * cpuF * ramF * vramF * vendorF * rtF;
+	let avg = base.avg * gpuF * sub * cpuF * ramF * vramF * vendorF * consoleF * rtF;
 	if (avg > 26) avg = 26 + 9 * (1 - Math.exp(-(avg - 26) / 9));
 	avg = clamp(avg, 1, 35);
 
-	const measured = !rt ? (m.measuredRtOffMedianFpsByGpu[buildId]?.[gpu.id] ?? null) : null;
+	// Measured medians are old Series X bench reports with ray tracing off.
+	const measured = !rt && profile === 'series-x' ? (m.measuredRtOffMedianFpsByGpu[buildId]?.[gpu.id] ?? null) : null;
 	const onePercent = Math.max(0.4, Math.min(avg * 0.72, avg * (base.low / base.avg) * ramF));
 	return {
 		kind: measured !== null ? 'measured' : 'projected',

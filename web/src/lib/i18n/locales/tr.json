@@ -397,10 +397,12 @@
 		"rt": "Işın izleme",
 		"off": "Kapalı",
 		"on": "Açık",
+		"console": "Konsol profili",
+		"consoleHint": "Series S daha hafiftir ve Series X'ten daha hızlı çalışır.",
 		"vram": "Video belleği: {value} GB, bu kart için olağan miktar.",
 		"measured": "Test edenler tarafından bu kartta ölçüldü",
 		"projection": "Kaba tahmin",
-		"measuredBody": "{gpu} üzerinde {build} için bildirilen medyan kare hızı, ışın izleme kapalı. Eski test raporlarından aktarıldı.",
+		"measuredBody": "{gpu} üzerinde {build} için bildirilen medyan kare hızı, Series X profili, ışın izleme kapalı. Eski test raporlarından aktarıldı.",
 		"wouldGuess": "Aşağıdaki formül {low}–{high} FPS tahmin ederdi.",
 		"projectedBody": "{build} için olası ortalama; %1 düşükler {low} FPS civarında. Bu sistemi tam olarak kimse test etmedi, o yüzden bunu bir rehber olarak gör.",
 		"barLabel": "30 FPS hedefine göre",
@@ -420,6 +422,8 @@
 			"vramWhy": "Zirvede {need} GB civarına çıktı; senin kartında {have} GB var.",
 			"vendor": "Üretici desteği",
 			"vendorWhy": "Bu build {vendor} kartlar için ayarlandı.",
+			"console": "Konsol profili",
+			"consoleWhy": "Aynı PC'de Series X, testlerimizde Series S'in kare hızının yaklaşık %{pct} oranına ulaştı.",
 			"rt": "Işın izleme",
 			"rtWhy": "Işın izlemeyi açmak kare hızının yaklaşık dörtte biri ile üçte biri arasını götürür."
 		}

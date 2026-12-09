@@ -1,6 +1,6 @@
 # Hardware estimator
 
-The `/estimate` page ("Will it run on my PC?") projects a build's FPS on the visitor's GPU, CPU, RAM and ray-tracing choice, from a fixed model file, entirely in the browser. Also covers the home page's "Since EXE was released" timer, which is not the estimator.
+The `/estimate` page ("Will it run on my PC?") projects a build's FPS on the visitor's GPU, CPU, RAM, console profile (Series S / Series X) and ray-tracing choice, from a fixed model file, entirely in the browser. Also covers the home page's "Since EXE was released" timer, which is not the estimator.
 
 > Read this when: you change `web/src/lib/estimator.ts`, the estimate page, or `research/buildwatch/estimator-model.json`, or someone asks how the "prediction" is made.
 
@@ -8,18 +8,18 @@ The `/estimate` page ("Will it run on my PC?") projects a build's FPS on the vis
 
 | Path | What it does |
 |---|---|
-| `research/buildwatch/estimator-model.json` | The model: `gpus`, `cpus`, `buildBaselines`, `measuredRtOffMedianFpsByGpu`, plus documentation-only keys. |
+| `research/buildwatch/estimator-model.json` | The model: `gpus`, `cpus`, `buildBaselines`, `consoleProfile`, `measuredRtOffMedianFpsByGpu`, plus documentation-only keys. |
 | `server/src/api.rs` `estimator()` | `GET /api/estimator`: returns the model file verbatim (`include_str!`, `Content-Type: application/json`). |
 | `web/src/lib/estimator.ts` | Types (`Gpu`, `Cpu`, `Baseline`, `Model`, `Factor`, `Estimate`) and `estimate()`. |
 | `web/src/routes/estimate/+page.ts` | Loads the model from `/api/estimator`. |
-| `web/src/routes/estimate/+page.svelte` | Form (build, GPU, CPU, RAM 8/16/32/64, RT off/on), result card, factor list. |
+| `web/src/routes/estimate/+page.svelte` | Form (build, GPU, CPU, RAM 8/16/32/64, console profile Series S/X, RT off/on), result card, factor list. |
 | `web/src/lib/components/app/SinceRelease.svelte` | Home-page release timer (hard-coded, unrelated to the estimator). |
 
 ## Where it runs
 
-All computation is client-side in `estimate()`. The server only serves the JSON. In the static preview build the model is the snapshot `data/estimator.json` (`web/scripts/build-preview.sh`). The page lists only builds from `/api/overview` whose `id` has an entry in `buildBaselines` (9 today: `cnf`, `darner`, `foxhound`, `jaxe`, `revictory`, `mandy`, `vesper`, `victory-xmem`, `leila`). Defaults: GPU `rtx4060`, CPU `7600x`, RAM 32 GB, RT off, VRAM = the GPU's `defaultVram`.
+All computation is client-side in `estimate()`. The server only serves the JSON. In the static preview build the model is the snapshot `data/estimator.json` (`web/scripts/build-preview.sh`). The page lists only builds from `/api/overview` whose `id` has an entry in `buildBaselines` (10 today: `cnf`, `darner`, `foxhound`, `jaxe`, `revictory`, `mandy`, `vesper`, `victory-xmem`, `leila`, `vodka`). Defaults: GPU `rtx4060`, CPU `7600x`, RAM 32 GB, Series X, RT off, VRAM = the GPU's `defaultVram`.
 
-## Formula (`estimate(m, buildId, gpu, cpu, ramGb, vramGb, rt)`)
+## Formula (`estimate(m, buildId, gpu, cpu, ramGb, vramGb, rt, profile)`)
 
 Returns `null` if the build has no baseline. `base = m.buildBaselines[buildId]`.
 
@@ -31,15 +31,16 @@ Returns `null` if the build has no baseline. `base = m.buildBaselines[buildId]`.
 | System memory | `ram <= 8: 0.58`; `< 16: 0.75`; `< base.ramNeed: max(0.84, 1 - (ramNeed - ram) * 0.01)`; else 1 | `< 1` |
 | Video memory | `short = max(0, base.vramNeed - vramGb)`; `short > 0 ? max(0.52, 1 - short * 0.052) : 1` | `< 1` |
 | Vendor support | `gpu.vendor === 'amd' ? base.amdPenalty : base.nvPenalty` | `!= 1` |
+| Console profile | `profile === consoleProfile.baseline` (`series-x`): 1; Series S: `1 / seriesXOverS` (1/0.74 = 1.35) | Series S |
 | Ray tracing | RT on: 0.66 AMD, 0.74 otherwise | RT on |
 
 ```ts
-avg = base.avg * gpuF * sub * cpuF * ramF * vramF * vendorF * rtF;
+avg = base.avg * gpuF * sub * cpuF * ramF * vramF * vendorF * consoleF * rtF;
 if (avg > 26) avg = 26 + 9 * (1 - Math.exp(-(avg - 26) / 9));   // soft cap
 avg = clamp(avg, 1, 35);
 onePercent = max(0.4, min(avg * 0.72, avg * (base.low / base.avg) * ramF));
 low  = avg * 0.75;  high = avg * 1.25;                           // the ±25% range
-measured = !rt ? m.measuredRtOffMedianFpsByGpu[buildId]?.[gpu.id] ?? null : null;
+measured = !rt && profile === 'series-x' ? m.measuredRtOffMedianFpsByGpu[buildId]?.[gpu.id] ?? null : null;
 kind = measured !== null ? 'measured' : 'projected';
 ```
 
@@ -59,6 +60,12 @@ Darner on an RTX 3060 (`perf 0.56`, 12 GB), Ryzen 5 7600X (`perf 0.96`), 32 GB, 
 - `avg = 18.0 x 0.727 x 0.880 x 0.991 = 11.4`, range 8.6-14.3, 1% low about 5.7.
 - `measuredRtOffMedianFpsByGpu.darner.rtx3060 = 15.0` exists, so the page shows **15 FPS, measured**, and notes the formula would have said 8.6-14.3.
 
+## Console profile and the vodka baseline
+
+- **Baselines are Series X.** Each old baseline `avg` equals that build's Series X tester bench in `builds.json` `consoleFps` (darner 17.1 vs 18.0 is the one near miss), so the default profile is Series X and old numbers are unchanged. Measured medians are Series X too, so they only show with Series X and RT off.
+- **`seriesXOverS = 0.74`** is the mean of our two same-PC Series S vs X benches (RTX 5050 Laptop): CNF 22.5 / 27.0 = 0.83 and Luna 11.1 / 17.2 = 0.65 (RT off). Add new same-PC pairs here as they are benched and re-average.
+- **vodka** (a CNF fork) has no old bench report. Its baseline is CNF's with `avg`, `low` and `peak` scaled by vodka / CNF from the same 7 Dec Series S bench (28.2 / 27.0, 1% low 10.8 / 9.5, high 37 / 40), `vramNeed` and `ramNeed` by their peak VRAM / RAM ratios, `baseStab` = its stability 72. Both ran at their shipped settings (vodka with RT on), so the RT switch applies on top as for every other build. Basis text: `_vodkaBasis` in the model.
+
 ## The model file
 
 See [seed-data.md](seed-data.md) for the full schema. In short:
@@ -67,9 +74,10 @@ See [seed-data.md](seed-data.md) for the full schema. In short:
 |---|---|---|
 | `gpus` | 42 x `{id, name, vendor ('nvidia'/'amd'), perf, defaultVram}`; `perf` relative to RTX 5060 Ti = 1.0 | yes |
 | `cpus` | 57 x `{id, name, group, perf}` | yes |
-| `buildBaselines` | 9 x `{avg, low, peak, gpuPerf, cpuPerf, cpuW, gpuW, vramNeed, ramNeed, amdPenalty, nvPenalty, baseStab}` keyed by build id | yes (`peak`, `cpuW`, `baseStab` are not used) |
+| `buildBaselines` | 10 x `{avg, low, peak, gpuPerf, cpuPerf, cpuW, gpuW, vramNeed, ramNeed, amdPenalty, nvPenalty, baseStab}` keyed by build id | yes (`peak`, `cpuW`, `baseStab` are not used) |
+| `consoleProfile` | `{baseline: 'series-x', seriesXOverS: 0.74, _basis}`: every baseline is a Series X run; `seriesXOverS` is Series X FPS / Series S FPS on the same PC | yes |
 | `measuredRtOffMedianFpsByGpu` | `{buildId: {gpuId: fps}}` for 6 builds | yes, exact GPU match only |
-| `_about`, `fallbackBaseline`, `formula` | strings / object of strings describing BuildWatch's original estimator | no (documentation) |
+| `_about`, `_vodkaBasis`, `fallbackBaseline`, `formula` | strings / object of strings describing BuildWatch's original estimator | no (documentation) |
 
 ## Differences from BuildWatch's original estimator (`formula` in the model)
 

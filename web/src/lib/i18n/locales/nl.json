@@ -397,10 +397,12 @@
 		"rt": "Raytracing",
 		"off": "Uit",
 		"on": "Aan",
+		"console": "Consoleprofiel",
+		"consoleHint": "Series S is lichter en draait sneller dan Series X.",
 		"vram": "Videogeheugen: {value} GB, de gebruikelijke hoeveelheid voor deze kaart.",
 		"measured": "Gemeten door testers op deze kaart",
 		"projection": "Ruwe projectie",
-		"measuredBody": "Mediane framerate opgegeven voor {build} op een {gpu}, raytracing uit. Geïmporteerd uit oude benchmarkrapporten.",
+		"measuredBody": "Mediane framerate opgegeven voor {build} op een {gpu}, Series X-profiel, raytracing uit. Geïmporteerd uit oude benchmarkrapporten.",
 		"wouldGuess": "De formule hieronder zou {low}–{high} FPS hebben geschat.",
 		"projectedBody": "Waarschijnlijk gemiddelde voor {build}, met 1% lows rond {low} FPS. Niemand heeft deze exacte setup getest, dus zie het als richtlijn.",
 		"barLabel": "Tegenover een doel van 30 FPS",
@@ -420,6 +422,8 @@
 			"vramWhy": "De piek lag rond {need} GB; jouw kaart heeft {have} GB.",
 			"vendor": "Fabrikantondersteuning",
 			"vendorWhy": "Deze build is afgestemd op {vendor}-kaarten.",
+			"console": "Consoleprofiel",
+			"consoleWhy": "Op dezelfde pc haalde Series X in onze benchmarks ongeveer {pct}% van de framerate van Series S.",
 			"rt": "Raytracing",
 			"rtWhy": "Raytracing aanzetten kost ongeveer een kwart tot een derde van de framerate."
 		}

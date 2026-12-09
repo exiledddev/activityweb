@@ -4,7 +4,7 @@
 	import * as Tabs from '#lib/components/ui/tabs/index.js';
 	import PageHeader from '#lib/components/app/PageHeader.svelte';
 	import { reveal } from '#lib/components/app/motion.js';
-	import { estimate, type Model } from '#lib/estimator.js';
+	import { estimate, type Console, type Model } from '#lib/estimator.js';
 	import type { PageProps } from './$types';
 	import { t } from '#lib/i18n/index.svelte.js';
 
@@ -17,6 +17,7 @@
 	let cpuId = $state('');
 	let ram = $state('32');
 	let rt = $state('off');
+	let consoleProfile = $state<Console>('series-x');
 	let vram = $state<number | null>(null);
 
 	$effect(() => {
@@ -27,7 +28,7 @@
 	const gpu = $derived(m?.gpus.find((g) => g.id === gpuId));
 	const cpu = $derived(m?.cpus.find((c) => c.id === cpuId));
 	const vramGb = $derived(vram ?? gpu?.defaultVram ?? 8);
-	const est = $derived(m && gpu && cpu && buildId ? estimate(m, buildId, gpu, cpu, Number(ram), vramGb, rt === 'on') : null);
+	const est = $derived(m && gpu && cpu && buildId ? estimate(m, buildId, gpu, cpu, Number(ram), vramGb, rt === 'on', consoleProfile) : null);
 	const build = $derived(builds.find((b) => b.id === buildId));
 	const cpuGroups = $derived([...new Set(m?.cpus.map((c) => c.group) ?? [])]);
 </script>
@@ -82,6 +83,16 @@
 							{#each ['8', '16', '32', '64'] as r (r)}<Tabs.Trigger value={r} class="flex-1">{t('common.gb', { value: r })}</Tabs.Trigger>{/each}
 						</Tabs.List>
 					</Tabs.Root>
+				</div>
+				<div class="flex flex-col gap-1.5">
+					<span class="text-[13px] font-semibold text-text-2">{t('estimate.console')}</span>
+					<Tabs.Root bind:value={consoleProfile}>
+						<Tabs.List class="flex w-full">
+							<Tabs.Trigger value="series-s" class="flex-1">{t('build.console.series-s')}</Tabs.Trigger>
+							<Tabs.Trigger value="series-x" class="flex-1">{t('build.console.series-x')}</Tabs.Trigger>
+						</Tabs.List>
+					</Tabs.Root>
+					<span class="text-[12px] text-text-3">{t('estimate.consoleHint')}</span>
 				</div>
 				<div class="flex flex-col gap-1.5">
 					<span class="text-[13px] font-semibold text-text-2">{t('estimate.rt')}</span>

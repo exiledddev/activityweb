@@ -407,10 +407,12 @@
 		"rt": "Ray tracing",
 		"off": "Oprit",
 		"on": "Pornit",
+		"console": "Profil consolă",
+		"consoleHint": "Series S e mai ușor și rulează mai repede decât Series X.",
 		"vram": "Memorie video: {value} GB, cantitatea obișnuită pentru această placă.",
 		"measured": "Măsurat de testeri pe această placă",
 		"projection": "Proiecție aproximativă",
-		"measuredBody": "Frame rate median raportat pentru {build} pe un {gpu}, ray tracing oprit. Importat din rapoartele vechi de benchmark.",
+		"measuredBody": "Frame rate median raportat pentru {build} pe un {gpu}, profil Series X, ray tracing oprit. Importat din rapoartele vechi de benchmark.",
 		"wouldGuess": "Formula de mai jos ar fi estimat {low}–{high} FPS.",
 		"projectedBody": "Media probabilă pentru {build}, cu 1% low în jur de {low} FPS. Nimeni n-a testat exact configurația asta, așa că ia-o ca pe un ghid.",
 		"barLabel": "Față de o țintă de 30 FPS",
@@ -430,6 +432,8 @@
 			"vramWhy": "A atins un vârf de aproximativ {need} GB; placa ta are {have} GB.",
 			"vendor": "Suport producător",
 			"vendorWhy": "Acest build este optimizat pentru plăcile {vendor}.",
+			"console": "Profil consolă",
+			"consoleWhy": "Pe același PC, Series X a rulat la aproximativ {pct}% din frame rate-ul Series S în benchmark-urile noastre.",
 			"rt": "Ray tracing",
 			"rtWhy": "Activarea ray tracingului costă între un sfert și o treime din frame rate."
 		}

@@ -387,10 +387,12 @@
 		"rt": "레이 트레이싱",
 		"off": "끔",
 		"on": "켬",
+		"console": "콘솔 프로필",
+		"consoleHint": "Series S는 더 가볍고 Series X보다 빠르게 돌아가요.",
 		"vram": "비디오 메모리: {value} GB, 이 카드의 일반적인 용량이에요.",
 		"measured": "테스터가 이 카드에서 측정",
 		"projection": "대략적인 예측",
-		"measuredBody": "{gpu}에서 {build}의 보고된 중앙값 프레임 레이트예요. 레이 트레이싱 꺼짐. 이전 벤치 보고서에서 가져왔어요.",
+		"measuredBody": "{gpu}에서 {build}의 보고된 중앙값 프레임 레이트예요. Series X 프로필, 레이 트레이싱 꺼짐. 이전 벤치 보고서에서 가져왔어요.",
 		"wouldGuess": "아래 공식으로는 {low}–{high} FPS로 예측했을 거예요.",
 		"projectedBody": "{build}의 예상 평균이에요. 1% 최저는 {low} FPS 정도예요. 이 사양으로 테스트한 사람은 아직 없으니 참고용으로만 봐 주세요.",
 		"barLabel": "30 FPS 목표 대비",
@@ -410,6 +412,8 @@
 			"vramWhy": "최대 약 {need} GB까지 썼어요. 내 카드는 {have} GB예요.",
 			"vendor": "제조사 지원",
 			"vendorWhy": "이 빌드는 {vendor} 카드에 맞춰 최적화돼 있어요.",
+			"console": "콘솔 프로필",
+			"consoleWhy": "같은 PC에서 Series X는 저희 벤치에서 Series S 프레임 레이트의 약 {pct}% 수준이었어요.",
 			"rt": "레이 트레이싱",
 			"rtWhy": "레이 트레이싱을 켜면 프레임 레이트가 약 4분의 1에서 3분의 1 정도 줄어요."
 		}

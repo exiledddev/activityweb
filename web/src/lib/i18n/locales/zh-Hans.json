@@ -387,10 +387,12 @@
 		"rt": "光线追踪",
 		"off": "关",
 		"on": "开",
+		"console": "主机配置",
+		"consoleHint": "Series S 负载更轻，运行比 Series X 更快。",
 		"vram": "显存：{value} GB，这张显卡的常见容量。",
 		"measured": "测试员在这张显卡上的实测",
 		"projection": "粗略推算",
-		"measuredBody": "{build} 在 {gpu} 上报告的中位帧率，光线追踪关闭。导入自旧测试报告。",
+		"measuredBody": "{build} 在 {gpu} 上报告的中位帧率，Series X 配置，光线追踪关闭。导入自旧测试报告。",
 		"wouldGuess": "下面的公式原本会估算为 {low}–{high} FPS。",
 		"projectedBody": "{build} 的大致平均帧率，1% 低帧约 {low} FPS。还没人测过这套配置，仅供参考。",
 		"barLabel": "对比 30 FPS 目标",
@@ -410,6 +412,8 @@
 			"vramWhy": "峰值接近 {need} GB；你的显卡有 {have} GB。",
 			"vendor": "厂商支持",
 			"vendorWhy": "这个构建版针对 {vendor} 显卡做了优化。",
+			"console": "主机配置",
+			"consoleWhy": "在我们的测试中，同一台电脑上 Series X 的帧率约为 Series S 的 {pct}%。",
 			"rt": "光线追踪",
 			"rtWhy": "开启光线追踪会让帧率下降约四分之一到三分之一。"
 		}

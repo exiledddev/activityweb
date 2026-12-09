@@ -856,8 +856,28 @@
       "amdPenalty": 0.9,
       "nvPenalty": 1.0,
       "baseStab": 68.0
+    },
+    "vodka": {
+      "avg": 17.0,
+      "low": 10.3,
+      "peak": 32.0,
+      "gpuPerf": 1.0,
+      "cpuPerf": 0.96,
+      "cpuW": 0.45,
+      "gpuW": 0.55,
+      "vramNeed": 13.3,
+      "ramNeed": 24.5,
+      "amdPenalty": 0.92,
+      "nvPenalty": 1.0,
+      "baseStab": 72.0
     }
   },
+  "consoleProfile": {
+    "baseline": "series-x",
+    "seriesXOverS": 0.74,
+    "_basis": "Every baseline is a Series X run (each avg equals that build's Series X tester bench). seriesXOverS = Series X FPS / Series S FPS on the same PC, mean of actiVIty benches on the RTX 5050 Laptop: CNF 22.5/27.0 = 0.83 (7 Dec), Luna 11.1/17.2 = 0.65 (8 Dec, RT off)."
+  },
+  "_vodkaBasis": "vodka is a CNF fork without an old bench report: its baseline is CNF's with avg, low and peak scaled by vodka/CNF on the same actiVIty bench (7 Dec, RTX 5050 Laptop, Series S, both at their shipped settings: avg 28.2/27.0, 1% low 10.8/9.5, high 37/40), VRAM by peak VRAM 6547/6745 MB, RAM by peak RAM 11722/11460 MB, baseStab = its stability 72.",
   "fallbackBaseline": "For builds without an exact baseline: avg = metrics.fps*0.78 (or score*0.2, min 5); low = avg*(0.35+stab/100*0.25); peak = avg*1.45; gpuPerf 0.62 if name contains lowmem/3050 else 1.0; cpuPerf 0.95; cpuW 0.58/gpuW 0.42; vramNeed 8.2 or 13.5; ramNeed 16 or 24; vendor penalty 0.88 for single-vendor builds on the other vendor; baseStab = metrics.stability or 65.",
   "formula": {
     "measuredPath": "estAvg = measuredFps(gpu, exact or linearly interpolated by perf within vendor; extrapolated with ^0.75 below / ^0.45 above) * sub4060Penalty * cpuAdj * ramPenalty * vramPenalty * rtMult",

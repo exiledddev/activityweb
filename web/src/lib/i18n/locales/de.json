@@ -397,10 +397,12 @@
 		"rt": "Raytracing",
 		"off": "Aus",
 		"on": "An",
+		"console": "Konsolenprofil",
+		"consoleHint": "Series S ist leichter und läuft schneller als Series X.",
 		"vram": "Grafikspeicher: {value} GB, die übliche Menge für diese Karte.",
 		"measured": "Von Testern auf dieser Karte gemessen",
 		"projection": "Grobe Hochrechnung",
-		"measuredBody": "Median-Bildrate, die für {build} auf einer {gpu} angegeben wurde, Raytracing aus. Aus alten Benchmark-Berichten importiert.",
+		"measuredBody": "Median-Bildrate, die für {build} auf einer {gpu} angegeben wurde, Series-X-Profil, Raytracing aus. Aus alten Benchmark-Berichten importiert.",
 		"wouldGuess": "Die Formel unten hätte {low}–{high} FPS geschätzt.",
 		"projectedBody": "Wahrscheinlicher Durchschnitt für {build}, mit 1 % Lows um {low} FPS. Niemand hat genau dieses Setup getestet, nimm es also als Richtwert.",
 		"barLabel": "Gegenüber einem Ziel von 30 FPS",
@@ -420,6 +422,8 @@
 			"vramWhy": "Spitze bei etwa {need} GB; deine Karte hat {have} GB.",
 			"vendor": "Herstellersupport",
 			"vendorWhy": "Dieser Build ist auf {vendor}-Karten abgestimmt.",
+			"console": "Konsolenprofil",
+			"consoleWhy": "Auf demselben PC lief Series X in unseren Benchmarks mit etwa {pct} % der Bildrate von Series S.",
 			"rt": "Raytracing",
 			"rtWhy": "Raytracing kostet etwa ein Viertel bis ein Drittel der Bildrate."
 		}
