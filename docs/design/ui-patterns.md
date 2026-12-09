@@ -234,7 +234,7 @@ Before calling a screen done:
 
 - `ScoreBreakdown.svelte` and `OverallProgress.svelte` replace the mesh gradient with `progressColor(value)` from `web/src/lib/format.ts`, an `oklch()` red-to-green hue by value. `OverallProgress` also colours the big number. `ScoreBar.svelte` instead uses five fixed red-to-green segment shades (`--score-1..5` in `app.css`). This conflicts with R-002/R-010 and knowledge/18 ("Don't colour numbers green/red"). The token grep will flag `format.ts`.
 - `.mesh-section` and `.race-item` (`web/src/app.css`), `.wordmark-vi` and `LogoMark.svelte` build their own gradients from mesh tokens (R-030/R-077 say apps never build gradients). `.mesh-section` uses radius 20px, off the scale.
-- `DiscordBanner.svelte` uses `#5865F2`, a hand-built radial gradient and `rounded-[16px]`.
+- `DiscordBanner.svelte` uses `#5865F2`, a hand-built radial gradient and `rounded-[12px]`.
 - `CreatorNews.svelte` uses `animate-pulse` placeholders (knowledge/16: avoid shimmer, prefer "Loading…").
 - `SinceRelease.svelte` zero-pads timer numbers (`padStart(2, '0')`), against R-085, and uses sub-scale text sizes (`!text-[10px]`, `text-[9.5px]`).
 - Home page hero (`routes/+page.svelte`): Title Case heading "Track Progress of Translation Layers" and a "Track Progress" Title Case section heading; R-052.

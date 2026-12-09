@@ -76,6 +76,9 @@
 	</div>
 {:else}
 	<div use:reveal class="site-container flex flex-col pb-20 pt-6 phone:pt-10">
+		<!-- Discord: first block of the page -->
+		<div class="mb-4"><DiscordBanner /></div>
+
 		<!-- Creator credit, just above the hero -->
 		<div class="mb-3 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[11.5px] text-text-3" data-reveal>
 			<span>{t('home.createdBy')}</span>
@@ -144,9 +147,6 @@
 			</Tabs.Root>
 			<a href="/builds" class="self-center pt-1 font-semibold text-signal-hi">{t('home.seeAll', { count: lists[tab as keyof typeof lists].length })}</a>
 		</Card.Root>
-
-		<!-- Discord -->
-		<div class="mt-10"><DiscordBanner /></div>
 
 		<!-- Leading the race: one product block -->
 		{#if top}

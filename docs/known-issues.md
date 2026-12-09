@@ -66,7 +66,7 @@ Bugs, doc/code mismatches and design-rule violations found while these docs were
 
 - `progressColor()` in `format.ts` returns red-to-green `oklch()`; used by `ScoreBreakdown`, `OverallProgress` (against R-002, R-010). `ScoreBar` uses five fixed red-to-green segment shades (`--score-1..5` in `app.css`) instead.
 - Home-made gradients in `app.css` (`.wordmark-vi`, `.mesh-section` with off-scale 20px radius, `.race-item`) and `LogoMark.svelte` (R-030, R-077).
-- `DiscordBanner` uses hex `#5865F2`, its own gradient and `rounded-[16px]`.
+- `DiscordBanner` uses hex `#5865F2`, its own gradient and `rounded-[12px]`.
 - `CreatorNews` skeleton uses looping `animate-pulse`; `reveal` stagger runs past the 600 ms cap on long lists.
 - `SinceRelease` zero-pads numbers (R-085) and uses off-scale text sizes.
 - Home hero heading uses Title Case (R-052).

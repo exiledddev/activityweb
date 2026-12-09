@@ -34,7 +34,7 @@
 {#snippet avatar(coverClass: string, large: boolean)}
 	{@const rank = showRank && build.rank ? build.rank : null}
 	{@const ranked = rank != null}
-	<span class="rank-avatar pointer-events-none relative inline-flex {large ? 'rank-avatar-lg' : ''}">
+	<span class="rank-avatar pointer-events-none relative inline-flex self-start {large ? 'rank-avatar-lg' : ''}">
 		<Cover id={build.id} name={build.name} icons={buildIcons(build)} class={coverClass} cutout={ranked} />
 		{#if rank != null}
 			<span class="rank-dot" aria-label={t('build.rank', { rank })}>{rank}</span>
@@ -79,18 +79,17 @@
 
 {#if actions}
 	<!-- Expanded: identity and score on top, the build's links in their own row underneath. -->
-	<div data-reveal class="race-item group relative flex flex-col gap-2 p-2.5 phone:gap-2.5 phone:px-4 phone:py-3.5">
+	<div data-reveal class="race-item group relative flex flex-col gap-2 p-2.5 phone:gap-2.5 phone:px-4 phone:py-3">
 		<a href="/builds/{build.id}" class="absolute inset-0 rounded-[12px]" aria-label={t('build.details', { name: build.name })}></a>
 		<div class="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 phone:grid-cols-[auto_minmax(0,1fr)_220px] phone:gap-4">
-			{@render avatar('!h-10 !w-10 !rounded-[9px] phone:!h-12 phone:!w-12 phone:!rounded-[10px]', true)}
-			<span class="flex min-w-0 flex-col gap-0.5">
-				<span class="truncate text-[14px] font-semibold text-text phone:text-[15px]">{build.name}</span>
+			{@render avatar('!h-10 !w-10 !rounded-[9px] phone:!h-[60px] phone:!w-[60px] phone:!rounded-[12px]', true)}
+			<span class="flex min-w-0 flex-col gap-1">
+				<span class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1"><span class="min-w-0 truncate text-[14px] font-semibold text-text phone:text-[15px]">{build.name}</span><ConsoleFps list={build.consoleFps} compact /></span>
 				<span class="truncate text-[12px] text-text-3">
 					{build.author} · {vendorLabel(build.vendors)} · {osLabel(build.os)} · {build.status ?? t('common.unknown')} · {t(build.verified ? 'common.verified' : 'common.estimated')}
 				</span>
 				<span class="hidden truncate text-[12px] text-text-3 phone:block">{activity}</span>
 				{#if penalty}<PenaltyTag text={penalty} />{/if}
-				<ConsoleFps list={build.consoleFps} />
 			</span>
 			<span class="flex flex-col items-end gap-1.5 phone:items-stretch">
 				<span class="flex items-baseline justify-end gap-1.5">
@@ -123,13 +122,12 @@
 	>
 		{@render avatar('', false)}
 		<span class="flex min-w-0 flex-col gap-0.5">
-			<span class="truncate text-[14px] font-semibold text-text">{build.name}</span>
+			<span class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1"><span class="min-w-0 truncate text-[14px] font-semibold text-text">{build.name}</span><ConsoleFps list={build.consoleFps} compact /></span>
 			<span class="truncate text-[12px] text-text-3">
 				{build.author} · {vendorLabel(build.vendors)} · {osLabel(build.os)} · {build.status ?? t('common.unknown')} · {t(build.verified ? 'common.verified' : 'common.estimated')}
 			</span>
 			<span class="hidden truncate text-[12px] text-text-3 phone:block">{activity}</span>
 			{#if penalty}<PenaltyTag text={penalty} />{/if}
-			<ConsoleFps list={build.consoleFps} />
 		</span>
 		<span class="flex flex-col items-end gap-1.5 phone:items-stretch">
 			<span class="flex items-baseline justify-end gap-1.5">

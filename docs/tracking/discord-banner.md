@@ -1,6 +1,6 @@
 # Discord banner
 
-`server/src/discord.rs` reads the Discord server's name, icon and member counts from Discord's public invite endpoint; `DiscordBanner.svelte` shows them as a "Join our Discord" card on the home page.
+`server/src/discord.rs` reads the Discord server's name, icon and member counts from Discord's public invite endpoint; `DiscordBanner.svelte` shows them as a compact "Join our Discord" card, the first block on the home page (above the creator credit and hero).
 
 > Read this when: the Discord banner shows the wrong server, no counts, or you change the invite.
 
@@ -55,6 +55,8 @@ Before the first successful refresh, all fields except `inviteUrl` are `null`.
 - "Join the {name ?? 'actiVIty'} Discord",
 - "{members} members · {online} online." only when `members` is truthy,
 - a "Join our Discord" button. The whole card links to `inviteUrl`.
+
+The card is kept small: one row from the `phone` breakpoint (760px) up, with a 40px icon, 15px title, 12.5px text and a 32px (`h-8`) button; below that the icon and text share a row and the button goes full width underneath.
 
 A failed fetch is silent; the hard-coded invite still works.
 

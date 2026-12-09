@@ -58,11 +58,11 @@ All routes are client-rendered (`ssr = false`). All loaders call `api()` from `w
 Data: `data.overview` only (`o`). If `o` is null: `EmptyState` "Could not reach the server" with `data.overviewError` and a Reload button (`location.reload()`).
 
 Sections, top to bottom:
-1. Creator credit: "Created by" + two `CreatorChip small` (handles `tlafinas`, `nathanRdev`, hard-coded).
-2. Hero (`mesh-hero`): date, `o.counts.builds`, heading, links to `/builds` and `/method`, then two buttons, "What happened to BuildWatch?" and "How can I access BuildWatch?", styled like the `/method` link (`hero-secondary`). Each opens one shared `Dialog` (default size, scrolls inside) showing its entry from `notes` in `web/src/lib/buildwatch-notes.ts`. Edit the texts there: one line per paragraph, `# ` for a heading, `• ` for a bullet; `https://` links become anchors (`noteBlocks`, `linkParts`; never rendered as raw HTML).
-3. "Overall progress" card: `OverallProgress builds={o.builds}` and `SinceRelease` (time since the EXE release).
-4. "Track Progress" card: list layout toggle (expanded/compact, stored in `prefs.raceLayout`), `Tabs` with `all` / `nvidia` / `amd` / `lowend` (counts shown on wide screens). Each tab shows the first 8 of its list as `BuildRow build={b} actions={expanded}`. `lowend` is builds with `lowEnd`, sorted by `lowEnd.rank`, with an explanatory note. Footer link "See all N builds" to `/builds` (N follows the active tab).
-5. `DiscordBanner`.
+1. `DiscordBanner` (compact, first block of the page, `mb-4`).
+2. Creator credit: "Created by" + two `CreatorChip small` (handles `tlafinas`, `nathanRdev`, hard-coded).
+3. Hero (`mesh-hero`): date, `o.counts.builds`, heading, links to `/builds` and `/method`, then two buttons, "What happened to BuildWatch?" and "How can I access BuildWatch?", styled like the `/method` link (`hero-secondary`). Each opens one shared `Dialog` (default size, scrolls inside) showing its entry from `notes` in `web/src/lib/buildwatch-notes.ts`. Edit the texts there: one line per paragraph, `# ` for a heading, `• ` for a bullet; `https://` links become anchors (`noteBlocks`, `linkParts`; never rendered as raw HTML).
+4. "Overall progress" card: `OverallProgress builds={o.builds}` and `SinceRelease` (time since the EXE release).
+5. "Track Progress" card: list layout toggle (expanded/compact, stored in `prefs.raceLayout`), `Tabs` with `all` / `nvidia` / `amd` / `lowend` (counts shown on wide screens). Each tab shows the first 8 of its list as `BuildRow build={b} actions={expanded}`. `lowend` is builds with `lowEnd`, sorted by `lowEnd.rank`, with an explanatory note. Footer link "See all N builds" to `/builds` (N follows the active tab).
 6. "Leading the race" (`mesh-section`): `top = o.builds[0]`; summary through `Metrics`; three cards: score (`countUp`, `Confidence`, `ScoreBar`), and best verified NVIDIA / AMD from `o.bestVerified` (each `countUp` + `ScoreBar`, linked to the build).
 7. `CreatorNews` ("Latest on X").
 8. "Why trust these numbers": three cards with counts from `o.counts.highConfidence`, `o.counts.retired`, `o.sync.trackedRepos`.

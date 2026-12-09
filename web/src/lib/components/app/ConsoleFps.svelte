@@ -5,7 +5,8 @@
 	// Average FPS per console profile under a build's name. Another tester's number (measured on their own PC)
 	// gets a dashed border; the note says where each number comes from. Ours first, then other testers', each
 	// Series S before Series X; a console can appear once per tester.
-	let { list }: { list: ConsoleFps[] | null } = $props();
+	// compact: smaller chips that sit on the same line as the build name (BuildRow).
+	let { list, compact = false }: { list: ConsoleFps[] | null; compact?: boolean } = $props();
 	const order = { 'series-s': 0, 'series-x': 1 } as const;
 	const items = $derived(
 		[...(list ?? [])].sort((a, b) => Number(b.ours) - Number(a.ours) || order[a.console] - order[b.console])
@@ -13,10 +14,10 @@
 </script>
 
 {#if items.length}
-	<span class="relative z-10 flex w-fit flex-wrap gap-1.5 pt-1">
+	<span class="relative z-10 flex w-fit flex-wrap {compact ? 'gap-1' : 'gap-1.5 pt-1'}">
 		{#each items as c, i (`${c.console}-${c.ours}-${i}`)}
 			<span
-				class="inline-flex h-6 items-center gap-1 whitespace-nowrap rounded-sm border bg-panel px-2 text-[12px] text-text-3 {c.ours ? 'border-line-strong' : 'border-dashed border-line-strong'}"
+				class="inline-flex items-center gap-1 whitespace-nowrap rounded-sm border bg-panel text-text-3 {compact ? 'h-5 px-1.5 text-[11px]' : 'h-6 px-2 text-[12px]'} {c.ours ? 'border-line-strong' : 'border-dashed border-line-strong'}"
 				title={c.note ?? t(c.ours ? 'build.console.ours' : 'build.console.theirs')}
 			>
 				{t(`build.console.${c.console}`)} ·
