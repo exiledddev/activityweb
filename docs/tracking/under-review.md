@@ -7,6 +7,7 @@ Repos that are being checked before they become builds: no score, rank, benchmar
 The project's Discord has a category of review channels, one per repo, named `owner/repo` (for example `jrjy3/revive`). A Discord bot that runs on the same server reads that category and sends the whole list of matching channel names to the site. The site never talks to Discord for this.
 
 - The bot always sends the **full** list. The server replaces what it had: names not in the new list are deleted, so a closed, moved or renamed channel drops off at the next sync. Sending an empty list clears it.
+- Repos the site already shows as builds are hidden from `/api/review` (and so from `/review` and the home card), because some review tickets stay open after a build is added. Match is `owner/repo`, case-insensitive, against every `repos` row (`owner`, `name`) and every `builds.repo_url`, retired builds included (`review::shown_repos`). The row stays in `review_queue`; it is only left out of the answer.
 - Order is the order the bot sends (channel position in the category).
 - This is a live list, not history: unlike `snapshots`/`events`, its rows are updated and deleted.
 

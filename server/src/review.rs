@@ -31,8 +31,33 @@ pub async fn list(State(st): State<AppState>) -> Result<Json<Value>, ApiError> {
     )
     .fetch_all(&st.pool)
     .await?;
+    // Repos the site already shows as builds (race, /builds, /activity repo list) are left out:
+    // some review tickets stay open after a build is added.
+    let shown = shown_repos(&st.pool).await?;
+    let repos: Vec<Row> = repos.into_iter().filter(|r| !shown.contains(&r.name.to_ascii_lowercase())).collect();
     let synced: Option<(String,)> = sqlx::query_as("SELECT synced_at FROM review_sync WHERE id = 1").fetch_optional(&st.pool).await?;
     Ok(Json(json!({ "repos": repos, "syncedAt": synced.map(|s| s.0) })))
+}
+
+/// Lower-case `owner/repo` of every repo the site lists: tracked repos plus each build's repo link.
+async fn shown_repos(pool: &sqlx::SqlitePool) -> Result<HashSet<String>, sqlx::Error> {
+    let mut out = HashSet::new();
+    let repos: Vec<(String, String)> = sqlx::query_as("SELECT owner, name FROM repos").fetch_all(pool).await?;
+    for (o, n) in repos {
+        out.insert(format!("{o}/{n}").to_ascii_lowercase());
+    }
+    let urls: Vec<(String,)> = sqlx::query_as("SELECT repo_url FROM builds WHERE repo_url IS NOT NULL").fetch_all(pool).await?;
+    out.extend(urls.iter().filter_map(|(u,)| repo_from_url(u)));
+    Ok(out)
+}
+
+/// `https://host/owner/repo[.git][/...]` -> `owner/repo`, lower case.
+fn repo_from_url(url: &str) -> Option<String> {
+    let path = url.split_once("://").map_or(url, |(_, rest)| rest);
+    let mut segs = path.split('/').skip(1).filter(|s| !s.is_empty());
+    let owner = segs.next()?;
+    let repo = segs.next()?.trim_end_matches(".git");
+    Some(format!("{owner}/{repo}").to_ascii_lowercase())
 }
 
 #[derive(Deserialize)]
@@ -142,7 +167,14 @@ pub async fn replace(State(st): State<AppState>, h: HeaderMap, Json(body): Json<
 
 #[cfg(test)]
 mod tests {
-    use super::parse_name;
+    use super::{parse_name, repo_from_url};
+
+    #[test]
+    fn urls() {
+        assert_eq!(repo_from_url("https://github.com/JRJY3/Revive"), Some("jrjy3/revive".into()));
+        assert_eq!(repo_from_url("https://git.example.org/a/b.git/releases"), Some("a/b".into()));
+        assert_eq!(repo_from_url("https://github.com/a"), None);
+    }
 
     #[test]
     fn names() {
