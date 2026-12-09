@@ -11015,7 +11015,7 @@
       "releasesUrl": "https://github.com/shadder6/SHADDER/releases",
       "updated": "2026-12-09T12:17:00Z",
       "desc": "SHADDER v9.0: 21.6 FPS in the open world on Series S with ray tracing at its lowest, the fastest larp-based build in our 9 Dec runs; no crashes on either console.",
-      "details": "SHADDER v9.0 (larp-dilih 1.2.4.2 and larpcity base) benched on 9 Dec on a RTX 5050 Laptop GPU 8 GB, Ryzen 7 260, 31 GB RAM, on Series S and Series X. The score uses the Series S open world with ray tracing at its lowest (21.6 FPS, peaks of 38; Series X 15.5 FPS). With ray tracing on high: prologue 14.7 FPS, open world 7.3 FPS (Series X 10.9 and 6.7). No crashes or freezes in any pass. Built from source without its 154 replacement shaders, which ship only in the release zip, and with its NVIDIA driver profile write switched off.",
+      "details": "SHADDER v9.0 (larp-dilih 1.2.4.2 and larpcity base) benched on 9 Dec on a RTX 5050 Laptop GPU 8 GB, Ryzen 7 260, 31 GB RAM, on Series S and Series X. The score uses the Series S open world with ray tracing at its lowest (21.6 FPS, peaks of 38; Series X 15.5 FPS). With ray tracing on high: prologue 14.7 FPS, open world 7.3 FPS (Series X 10.9 and 6.7). No crashes or freezes in any pass. Built from source without its 154 replacement shaders, which ship only in the release zip, and with its NVIDIA driver profile write switched off. Tested by 2 testers: our bench above, and another tester's run of the actiVIty bench kit on an RTX 5070 12 GB desktop (Ryzen 7 9850X3D): 38.9 FPS on Series S and 35.8 FPS on Series X in the open world with ray tracing at its lowest (8.8 and 7.7 FPS on high). Its Series X prologue with ray tracing on high crashed once after 44 s (GPU device reset). That run is shown for reference and isn't part of the score: it has no run code or frame-time log, and results from different PCs aren't directly comparable.",
       "metrics": {
         "story": "N/A",
         "stability": "92%",
@@ -11484,6 +11484,18 @@
           "fps": 15.5,
           "ours": true,
           "note": "Our bench, 9 Dec 2026, RTX 5050 Laptop 8 GB: open world with ray tracing at its lowest (on high: 6.7 FPS)."
+        },
+        {
+          "console": "series-s",
+          "fps": 38.9,
+          "ours": false,
+          "note": "Another tester's benchmark, 9 Dec 2026, on their RTX 5070 12 GB desktop (Ryzen 7 9850X3D, 31 GB RAM): open world with ray tracing at its lowest (on high: 8.8 FPS). Not directly comparable with our bench."
+        },
+        {
+          "console": "series-x",
+          "fps": 35.8,
+          "ours": false,
+          "note": "Another tester's benchmark, 9 Dec 2026, on their RTX 5070 12 GB desktop (Ryzen 7 9850X3D, 31 GB RAM): open world with ray tracing at its lowest (on high: 7.7 FPS). Its prologue with ray tracing on high crashed once after 44 s (GPU device reset). Not directly comparable with our bench."
         }
       ]
     },
@@ -11504,7 +11516,7 @@
       "releasesUrl": "https://github.com/Androtim/MiniXS/releases",
       "updated": "2026-12-09T12:17:00Z",
       "desc": "MiniXS v2.1.1-rc.4: 18.7 FPS in the open world on Series S with ray tracing at its lowest, the lowest video memory of the larp builds we ran; no crashes.",
-      "details": "MiniXS v2.1.1-rc.4 (larp base, formerly MiniVI) benched on 9 Dec on a RTX 5050 Laptop GPU 8 GB, Ryzen 7 260, 31 GB RAM, on Series S and Series X. The score uses the Series S open world with ray tracing at its lowest (18.7 FPS; Series X 16.3 FPS). With ray tracing on high: prologue 16.7 FPS, open world 7.7 FPS (Series X 14.6 and 6.5), the best of the three larp builds with ray tracing on. Video memory peaked at 6.0 GB on Series S and 6.5 GB on Series X. No crashes or freezes in any pass.",
+      "details": "MiniXS v2.1.1-rc.4 (larp base, formerly MiniVI) benched on 9 Dec on a RTX 5050 Laptop GPU 8 GB, Ryzen 7 260, 31 GB RAM, on Series S and Series X. The score uses the Series S open world with ray tracing at its lowest (18.7 FPS; Series X 16.3 FPS). With ray tracing on high: prologue 16.7 FPS, open world 7.7 FPS (Series X 14.6 and 6.5), the best of the three larp builds with ray tracing on. Video memory peaked at 6.0 GB on Series S and 6.5 GB on Series X. No crashes or freezes in any pass. Tested by 2 testers: our bench above, and another tester's run of the actiVIty bench kit on an RTX 5070 12 GB desktop (Ryzen 7 9850X3D): 38.9 FPS on Series S and 34.9 FPS on Series X in the open world with ray tracing at its lowest (9.5 and 7.5 FPS on high), with no crashes or freezes. That run is shown for reference and isn't part of the score: it has no run code or frame-time log, and results from different PCs aren't directly comparable.",
       "metrics": {
         "story": "N/A",
         "stability": "92%",
@@ -11972,6 +11984,18 @@
           "fps": 16.3,
           "ours": true,
           "note": "Our bench, 9 Dec 2026, RTX 5050 Laptop 8 GB: open world with ray tracing at its lowest (on high: 6.5 FPS)."
+        },
+        {
+          "console": "series-s",
+          "fps": 38.9,
+          "ours": false,
+          "note": "Another tester's benchmark, 9 Dec 2026, on their RTX 5070 12 GB desktop (Ryzen 7 9850X3D, 31 GB RAM): open world with ray tracing at its lowest (on high: 9.5 FPS). Not directly comparable with our bench."
+        },
+        {
+          "console": "series-x",
+          "fps": 34.9,
+          "ours": false,
+          "note": "Another tester's benchmark, 9 Dec 2026, on their RTX 5070 12 GB desktop (Ryzen 7 9850X3D, 31 GB RAM): open world with ray tracing at its lowest (on high: 7.5 FPS). Not directly comparable with our bench."
         }
       ]
     },
