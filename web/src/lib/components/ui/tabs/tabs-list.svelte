@@ -8,6 +8,6 @@
 <TabsPrimitive.List
 	bind:ref
 	data-slot="tabs-list"
-	class={cn('inline-flex h-auto w-fit max-w-full gap-0.5 overflow-x-auto rounded-md border border-line bg-sunken p-[3px]', className)}
+	class={cn('inline-flex h-auto w-fit max-w-full gap-0.5 overflow-x-auto overscroll-x-contain rounded-md [scrollbar-width:none] [&::-webkit-scrollbar]:hidden border border-line bg-sunken p-[3px]', className)}
 	{...restProps}
 />

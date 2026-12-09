@@ -143,7 +143,7 @@
 				<p class="m-0"><Metrics text={b.summary} /></p>
 			{/if}
 			{#if renderPenalty(b.renderRes)}
-				<PenaltyTag text={renderPenalty(b.renderRes) ?? ''} class="text-[13px]" />
+				<PenaltyTag text={renderPenalty(b.renderRes) ?? ''} wrap class="text-[13px]" />
 			{/if}
 			{#snippet actions()}
 				{#if sourceUrl}
@@ -222,7 +222,7 @@
 				</div>
 
 				<section class="flex flex-col gap-[18px] pt-6 xl:col-span-2" aria-labelledby="glance-title">
-					<div class="mx-auto flex max-w-[62ch] flex-col items-center gap-1.5 text-center" data-reveal>
+					<div class="mx-auto flex w-full max-w-[62ch] flex-col items-center [overflow-wrap:anywhere] gap-1.5 text-center" data-reveal>
 						<h2 id="glance-title" class="type-section m-0">{t('detail.glance')}</h2>
 						<p class="m-0 text-[14px] text-text-2">{t('detail.glanceIntro')}</p>
 					</div>

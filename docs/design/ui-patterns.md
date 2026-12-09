@@ -80,6 +80,8 @@ The mesh never animates (R-033).
 ## Page headers
 
 `PageHeader.svelte`: centred column, max 760px, `gap-3`.
+
+Phone widths (360px up): nothing may be wider than the viewport. Inside `site-page` (a flex column) a centred block with `mx-auto max-w-[...]` shrinks to its content, so one `whitespace-nowrap` child widens the whole page. Give such blocks `w-full`, give flex items that hold a `Tabs.List` `min-w-0 max-w-full` (the list then scrolls sideways, scrollbar hidden), and let long text wrap (`[overflow-wrap:anywhere]`).
 - Eyebrow: `.type-eyebrow`, written in sentence case (CSS upper-cases it). Convention on this site: `actiVIty / <section or count>` or `Builds / <author>`.
 - Title: `h1.type-title` (34px display cut, wide 115%), `break-words` so long build names wrap.
 - Body: `max-w-[62ch] text-[15px] text-text-2`.

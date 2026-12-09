@@ -143,7 +143,7 @@
 </div>
 
 {#snippet sectionHead(id: string, title: string, intro: string)}
-	<div class="mx-auto flex max-w-[640px] flex-col items-center gap-2 text-center" data-reveal>
+	<div class="mx-auto flex w-full max-w-[640px] flex-col items-center [overflow-wrap:anywhere] gap-2 text-center" data-reveal>
 		<h2 {id} class="type-title m-0 text-[28px]">{title}</h2>
 		<p class="m-0 text-[15px] text-text-2">{intro}</p>
 	</div>

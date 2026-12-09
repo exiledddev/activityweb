@@ -65,7 +65,7 @@
 	</PageHeader>
 
 	<div class="flex flex-wrap items-center justify-center gap-2" data-reveal>
-		<Tabs.Root value={kind} onValueChange={(v) => setFilter('kind', v)}>
+		<Tabs.Root value={kind} onValueChange={(v) => setFilter('kind', v)} class="min-w-0 max-w-full">
 			<Tabs.List>
 				<Tabs.Trigger value="all" class="h-7 px-[11px]">{t('common.all')}</Tabs.Trigger>
 				<Tabs.Trigger value="commit" class="h-7 px-[11px]">{t('activity.commits')}</Tabs.Trigger>
@@ -110,7 +110,7 @@
 		</Card.Root>
 
 	<section class="mt-10 flex flex-col gap-[18px]" aria-labelledby="follow-heading">
-		<div class="mx-auto flex max-w-[640px] flex-col items-center gap-2 text-center" data-reveal>
+		<div class="mx-auto flex w-full max-w-[640px] flex-col items-center [overflow-wrap:anywhere] gap-2 text-center" data-reveal>
 			<h2 id="follow-heading" class="type-title m-0 text-[28px]">{t('activity.followTitle')}</h2>
 			<p class="m-0 text-[15px] text-text-2">
 				{t('activity.followIntro', { minutes: Math.round((data.page?.sync.intervalSeconds ?? 300) / 60) })}
