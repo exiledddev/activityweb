@@ -142,6 +142,13 @@
       "defaultVram": 8
     },
     {
+      "id": "rtx5050m",
+      "name": "NVIDIA RTX 5050 Laptop",
+      "vendor": "nvidia",
+      "perf": 0.5,
+      "defaultVram": 8
+    },
+    {
       "id": "rtx5060",
       "name": "NVIDIA RTX 5060",
       "vendor": "nvidia",
@@ -728,6 +735,25 @@
       "rtx5060": 11.0,
       "rtx4060": 10.5,
       "rtx3060": 9.5
+    },
+    "shadder": {
+      "rtx5050m": 15,
+      "rtx5070": 36
+    },
+    "minixs": {
+      "rtx5050m": 16,
+      "rtx5070": 31.5,
+      "rtx5070ti": 39
+    },
+    "dilih": {
+      "rtx5050m": 16
+    },
+    "vicious": {
+      "rtx5070": 19.6,
+      "rtx5070ti": 22.8
+    },
+    "revive": {
+      "rx9070xt": 8.4
     }
   },
   "buildBaselines": {
@@ -870,12 +896,82 @@
       "amdPenalty": 0.92,
       "nvPenalty": 1.0,
       "baseStab": 72.0
+    },
+    "shadder": {
+      "avg": 29.5,
+      "low": 22.5,
+      "peak": 50.5,
+      "gpuPerf": 1.0,
+      "cpuPerf": 0.96,
+      "cpuW": 0.45,
+      "gpuW": 0.55,
+      "vramNeed": 7.1,
+      "ramNeed": 18.5,
+      "amdPenalty": 0.92,
+      "nvPenalty": 1.0,
+      "baseStab": 92.0
+    },
+    "minixs": {
+      "avg": 28.7,
+      "low": 23.4,
+      "peak": 42.9,
+      "gpuPerf": 1.0,
+      "cpuPerf": 0.96,
+      "cpuW": 0.45,
+      "gpuW": 0.55,
+      "vramNeed": 7.8,
+      "ramNeed": 19.8,
+      "amdPenalty": 0.92,
+      "nvPenalty": 1.0,
+      "baseStab": 92.0
+    },
+    "dilih": {
+      "avg": 29.1,
+      "low": 13.6,
+      "peak": 48.5,
+      "gpuPerf": 1.0,
+      "cpuPerf": 0.96,
+      "cpuW": 0.45,
+      "gpuW": 0.55,
+      "vramNeed": 8.0,
+      "ramNeed": 18.4,
+      "amdPenalty": 0.92,
+      "nvPenalty": 1.0,
+      "baseStab": 92.0
+    },
+    "vicious": {
+      "avg": 17.1,
+      "low": 12.8,
+      "peak": 27.3,
+      "gpuPerf": 1.0,
+      "cpuPerf": 0.96,
+      "cpuW": 0.45,
+      "gpuW": 0.55,
+      "vramNeed": 11.4,
+      "ramNeed": 24.9,
+      "amdPenalty": 0.92,
+      "nvPenalty": 1.0,
+      "baseStab": 75.0
+    },
+    "revive": {
+      "avg": 8.0,
+      "low": 4.0,
+      "peak": 16.0,
+      "gpuPerf": 1.0,
+      "cpuPerf": 0.96,
+      "cpuW": 0.45,
+      "gpuW": 0.55,
+      "vramNeed": 12.8,
+      "ramNeed": 12.1,
+      "amdPenalty": 1.0,
+      "nvPenalty": 0.25,
+      "baseStab": 80.0
     }
   },
   "consoleProfile": {
     "baseline": "series-x",
-    "seriesXOverS": 0.74,
-    "_basis": "Every baseline is a Series X run (each avg equals that build's Series X tester bench). seriesXOverS = Series X FPS / Series S FPS on the same PC, mean of actiVIty benches on the RTX 5050 Laptop: CNF 22.5/27.0 = 0.83 (7 Dec), Luna 11.1/17.2 = 0.65 (8 Dec, RT off)."
+    "seriesXOverS": 0.82,
+    "_basis": "Every baseline is a Series X run. seriesXOverS = Series X FPS / Series S FPS on the same PC, ray tracing off or at its lowest, mean of 12 same-PC pairs: CNF 0.83 and Luna 0.65 (actiVIty, RTX 5050 Laptop, 7-8 Dec) and the 9 Dec open-world runs shadder ours 0.718, shadder pc2 0.92, minixs ours 0.872, minixs pc2 0.897, minixs pc3 0.878, minixs pc4 0.874, dilih ours 0.94, vicious pc2 0.625, vicious pc3 0.856, revive pc5 0.78 (ours = RTX 5050 Laptop; pc2 = RTX 5070 + Ryzen 7 9850X3D; pc3 = RTX 5070 Ti + Ryzen 7 7800X3D; pc4 = RTX 5070 + i5-14600KF; pc5 = RX 9070 XT + Ryzen 7 5800X3D on Linux)."
   },
   "_vodkaBasis": "vodka is a CNF fork without an old bench report: its baseline is CNF's with avg, low and peak scaled by vodka/CNF on the same actiVIty bench (7 Dec, RTX 5050 Laptop, Series S, both at their shipped settings: avg 28.2/27.0, 1% low 10.8/9.5, high 37/40), VRAM by peak VRAM 6547/6745 MB, RAM by peak RAM 11722/11460 MB, baseStab = its stability 72.",
   "fallbackBaseline": "For builds without an exact baseline: avg = metrics.fps*0.78 (or score*0.2, min 5); low = avg*(0.35+stab/100*0.25); peak = avg*1.45; gpuPerf 0.62 if name contains lowmem/3050 else 1.0; cpuPerf 0.95; cpuW 0.58/gpuW 0.42; vramNeed 8.2 or 13.5; ramNeed 16 or 24; vendor penalty 0.88 for single-vendor builds on the other vendor; baseStab = metrics.stability or 65.",
@@ -897,5 +993,6 @@
     "bottleneck": "Sub-4060 GPU | VRAM Pressure (overflow>1.5) | System RAM Pressure | CPU Translation Bound (jaxe or cpuRatio<0.88) | GPU Rasterization Bound (gpuRatio<0.85) | Balanced",
     "stutterRisk": "High if vramOverflow>2 or RAM<=16; Moderate if overflow>0 or cpuRatio<0.85; else Low–Moderate",
     "uiTheatre": "runSpecEstimator shows fake staged progress messages (\"Analyzing GPU compute headroom...\", \"Synthesizing AI benchmark projection...\") before showing the deterministic result."
-  }
+  },
+  "_dec9Basis": "shadder, minixs, dilih, vicious and revive baselines (9 Dec): fitted from every Series X open-world run with ray tracing off (or at its lowest where a build has no off switch) by actiVIty and by testers using the actiVIty bench kit. Each run's average is divided by the estimator's own factors for that PC (graphics card, entry-level card, processor, vendor) to give the RTX 5060 Ti equivalent, and the runs are averaged. The RTX 5050 Laptop is taken as perf 0.50 and the Ryzen 7 260 as 0.86; the Ryzen 7 9850X3D as the 9800X3D. low and peak keep each build's mean 1% low / average and highest / average; vramNeed is the mean Series X peak video memory on cards with 12 GB or more; ramNeed the highest game RAM (working set or private) seen; baseStab the site's stability rating. revive is an AMD build measured only on Linux (Proton): nvPenalty 0.25 as ReVIctory. Measured medians are the Series X open-world medians on each card (two RTX 5070 PCs averaged)."
 }

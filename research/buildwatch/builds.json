@@ -12656,7 +12656,68 @@
         "Stutters in the prologue: 1% lows near 1.3 FPS",
         "Not benched on our PC yet: FPS is an estimate"
       ],
-      "images": [],
+      "images": [
+        {
+          "src": "research/buildwatch/images/vicious/prologue-01.jpg",
+          "caption": "Prologue, 1:00 into the run, ray tracing on (another tester's RTX 5070 PC)",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8b63a3294b1a0f89cd54df0fe99729671171e2ff/research/buildwatch/images/vicious/prologue-01.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/vicious/prologue-02.jpg",
+          "caption": "Prologue, 2:00 into the run, ray tracing on (another tester's RTX 5070 PC)",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8b63a3294b1a0f89cd54df0fe99729671171e2ff/research/buildwatch/images/vicious/prologue-02.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/vicious/prologue-03.jpg",
+          "caption": "Prologue, 3:00 into the run, ray tracing on (another tester's RTX 5070 PC)",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8b63a3294b1a0f89cd54df0fe99729671171e2ff/research/buildwatch/images/vicious/prologue-03.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/vicious/prologue-04.jpg",
+          "caption": "Prologue, 4:00 into the run, ray tracing on (another tester's RTX 5070 PC)",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8b63a3294b1a0f89cd54df0fe99729671171e2ff/research/buildwatch/images/vicious/prologue-04.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/vicious/open-world-01.jpg",
+          "caption": "Open world, 0:40 into the run, ray tracing on (another tester's RTX 5070 PC)",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8b63a3294b1a0f89cd54df0fe99729671171e2ff/research/buildwatch/images/vicious/open-world-01.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/vicious/open-world-02.jpg",
+          "caption": "Open world, 1:30 into the run, ray tracing on (another tester's RTX 5070 PC)",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8b63a3294b1a0f89cd54df0fe99729671171e2ff/research/buildwatch/images/vicious/open-world-02.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/vicious/open-world-03.jpg",
+          "caption": "Open world, 3:10 into the run, ray tracing on (another tester's RTX 5070 PC)",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8b63a3294b1a0f89cd54df0fe99729671171e2ff/research/buildwatch/images/vicious/open-world-03.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/vicious/open-world-04.jpg",
+          "caption": "Open world, 4:00 into the run, ray tracing on (another tester's RTX 5070 PC)",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8b63a3294b1a0f89cd54df0fe99729671171e2ff/research/buildwatch/images/vicious/open-world-04.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/vicious/open-world-rt-off-01.jpg",
+          "caption": "Open world, 0:20 into the run, ray tracing off (another tester's RTX 5070 PC)",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8b63a3294b1a0f89cd54df0fe99729671171e2ff/research/buildwatch/images/vicious/open-world-rt-off-01.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/vicious/open-world-rt-off-02.jpg",
+          "caption": "Open world, 0:40 into the run, ray tracing off (another tester's RTX 5070 PC)",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8b63a3294b1a0f89cd54df0fe99729671171e2ff/research/buildwatch/images/vicious/open-world-rt-off-02.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/vicious/open-world-rt-off-03.jpg",
+          "caption": "Open world, 1:00 into the run, ray tracing off (another tester's RTX 5070 PC)",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8b63a3294b1a0f89cd54df0fe99729671171e2ff/research/buildwatch/images/vicious/open-world-rt-off-03.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/vicious/open-world-rt-off-04.jpg",
+          "caption": "Open world, 1:20 into the run, ray tracing off (another tester's RTX 5070 PC)",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8b63a3294b1a0f89cd54df0fe99729671171e2ff/research/buildwatch/images/vicious/open-world-rt-off-04.jpg"
+        }
+      ],
       "benchmark": {
         "title": "VIcious Cycle v1.0 - another tester's run of the actiVIty bench kit, 9 Dec 2026 (Series S, ray tracing off)",
         "verdict": "About 13.3 FPS estimated on our RTX 5050 laptop; heavy on memory",
@@ -12795,7 +12856,48 @@
         "Grainy, dithered hair and edges",
         "Only tested on one PC, on Linux"
       ],
-      "images": [],
+      "images": [
+        {
+          "src": "research/buildwatch/images/revive/prologue-01.jpg",
+          "caption": "Prologue, early in the run, as the build ships (another tester's RX 9070 XT PC, Linux; MangoHud overlay)",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8b63a3294b1a0f89cd54df0fe99729671171e2ff/research/buildwatch/images/revive/prologue-01.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/revive/prologue-02.jpg",
+          "caption": "Prologue, 1:00 into the run, as the build ships (another tester's RX 9070 XT PC, Linux; MangoHud overlay)",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8b63a3294b1a0f89cd54df0fe99729671171e2ff/research/buildwatch/images/revive/prologue-02.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/revive/prologue-03.jpg",
+          "caption": "Prologue, 3:00 into the run, as the build ships (another tester's RX 9070 XT PC, Linux; MangoHud overlay)",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8b63a3294b1a0f89cd54df0fe99729671171e2ff/research/buildwatch/images/revive/prologue-03.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/revive/prologue-04.jpg",
+          "caption": "Prologue, 4:00 into the run, as the build ships (another tester's RX 9070 XT PC, Linux; MangoHud overlay)",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8b63a3294b1a0f89cd54df0fe99729671171e2ff/research/buildwatch/images/revive/prologue-04.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/revive/open-world-01.jpg",
+          "caption": "Open world, 0:40 into the run, as the build ships (another tester's RX 9070 XT PC, Linux; MangoHud overlay)",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8b63a3294b1a0f89cd54df0fe99729671171e2ff/research/buildwatch/images/revive/open-world-01.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/revive/open-world-02.jpg",
+          "caption": "Open world, 1:30 into the run, as the build ships (another tester's RX 9070 XT PC, Linux; MangoHud overlay)",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8b63a3294b1a0f89cd54df0fe99729671171e2ff/research/buildwatch/images/revive/open-world-02.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/revive/open-world-03.jpg",
+          "caption": "Open world, 2:20 into the run, as the build ships (another tester's RX 9070 XT PC, Linux; MangoHud overlay)",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8b63a3294b1a0f89cd54df0fe99729671171e2ff/research/buildwatch/images/revive/open-world-03.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/revive/open-world-04.jpg",
+          "caption": "Open world, 3:10 into the run, as the build ships (another tester's RX 9070 XT PC, Linux; MangoHud overlay)",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8b63a3294b1a0f89cd54df0fe99729671171e2ff/research/buildwatch/images/revive/open-world-04.jpg"
+        }
+      ],
       "benchmark": {
         "title": "ReVIve - another tester's run on Linux (Proton), 9 Dec 2026 (Series S, open world)",
         "verdict": "Runs on AMD under Linux, but frame pacing is very uneven",

@@ -413,7 +413,7 @@
 		"vram": "Video memory: {value} GB, the usual amount for this card.",
 		"measured": "Measured by testers on this card",
 		"projection": "Rough projection",
-		"measuredBody": "Median frame rate reported for {build} on a {gpu}, Series X profile, ray tracing off. Imported from old bench reports.",
+		"measuredBody": "Median frame rate reported for {build} on a {gpu}, Series X profile, ray tracing off (or at its lowest where the build has no off switch). From testers' and our own bench runs.",
 		"wouldGuess": "The formula below would have guessed {low}–{high} FPS.",
 		"projectedBody": "Likely average for {build}, with 1% lows near {low} FPS. Nobody has tested this exact setup, so treat it as a guide.",
 		"barLabel": "Against a 30 FPS target",
