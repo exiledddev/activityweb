@@ -6,6 +6,7 @@
 	import ScoreBar from './ScoreBar.svelte';
 	import PenaltyTag from './PenaltyTag.svelte';
 	import ConsoleFps from './ConsoleFps.svelte';
+	import IconTip from './IconTip.svelte';
 	import DownloadIcon from '@lucide/svelte/icons/download';
 	import CodeIcon from '@lucide/svelte/icons/code';
 	import UsersIcon from '@lucide/svelte/icons/users';
@@ -27,6 +28,9 @@
 	const base =
 		'relative z-10 h-7 items-center gap-1.5 rounded-sm border px-2.5 text-[12px] font-semibold transition-colors duration-150 [&_svg]:size-3.5 phone:h-8 phone:px-3 phone:text-[13px] phone:[&_svg]:size-4';
 	const quiet = `${base} border-line-strong bg-panel text-text hover:bg-hover`;
+	// Details / Compare: icon only, no background; the tooltip names them.
+	const iconBtn =
+		'relative z-10 inline-grid size-8 place-items-center rounded-sm text-text-2 transition-colors duration-150 hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [&_svg]:size-[18px]';
 	const primary = `${base} border-transparent bg-signal text-ink hover:bg-signal-deep`;
 </script>
 
@@ -108,9 +112,17 @@
 					<Icon aria-hidden="true" />{l.label}
 				</a>
 			{/each}
-			<span class="ml-auto hidden gap-2 phone:flex">
-				<a href="/builds/{build.id}" class="{quiet} inline-flex"><InfoIcon aria-hidden="true" />{t('build.detailsButton')}</a>
-				<a href="/compare?a={encodeURIComponent(build.id)}" class="{quiet} inline-flex"><ScaleIcon aria-hidden="true" />{t('build.compareButton')}</a>
+			<span class="-mr-[7px] ml-auto hidden gap-1 phone:flex">
+				<IconTip text={t('build.detailsButton')}>
+					{#snippet children(tipProps)}
+						<a {...tipProps} href="/builds/{build.id}" class={iconBtn} aria-label={t('build.details', { name: build.name })}><InfoIcon strokeWidth={1.8} aria-hidden="true" /></a>
+					{/snippet}
+				</IconTip>
+				<IconTip text={t('build.compareButton')}>
+					{#snippet children(tipProps)}
+						<a {...tipProps} href="/compare?a={encodeURIComponent(build.id)}" class={iconBtn} aria-label={t('build.compareButton')}><ScaleIcon strokeWidth={1.8} aria-hidden="true" /></a>
+					{/snippet}
+				</IconTip>
 			</span>
 		</div>
 	</div>
