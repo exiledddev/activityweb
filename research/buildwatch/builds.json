@@ -11545,7 +11545,7 @@
       "releasesUrl": "https://github.com/Androtim/MiniXS/releases",
       "updated": "2026-12-09T12:17:00Z",
       "desc": "MiniXS v2.1.1-rc.4: 18.7 FPS in the open world on Series S with ray tracing at its lowest, the lowest video memory of the larp builds we ran; no crashes.",
-      "details": "MiniXS v2.1.1-rc.4 (larp base, formerly MiniVI) benched on 9 Dec on a RTX 5050 Laptop GPU 8 GB, Ryzen 7 260, 31 GB RAM, on Series S and Series X. The score uses the Series S open world with ray tracing at its lowest (18.7 FPS; Series X 16.3 FPS). With ray tracing on high: prologue 16.7 FPS, open world 7.7 FPS (Series X 14.6 and 6.5), the best of the three larp builds with ray tracing on. Video memory peaked at 6.0 GB on Series S and 6.5 GB on Series X. No crashes or freezes in any pass. Tested by 2 testers: the other tester's results are under PC 2 in the Benchmark tab, for reference only (not scored).",
+      "details": "MiniXS v2.1.1-rc.4 (larp base, formerly MiniVI) benched on 9 Dec on a RTX 5050 Laptop GPU 8 GB, Ryzen 7 260, 31 GB RAM, on Series S and Series X. The score uses the Series S open world with ray tracing at its lowest (18.7 FPS; Series X 16.3 FPS). With ray tracing on high: prologue 16.7 FPS, open world 7.7 FPS (Series X 14.6 and 6.5), the best of the three larp builds with ray tracing on. Video memory peaked at 6.0 GB on Series S and 6.5 GB on Series X. No crashes or freezes in any pass. Tested by 4 testers: the other testers' results are under PC 2 to PC 4 in the Benchmark tab, for reference only (not scored). AMD: it also ran on an RX 9070 XT under Linux (Proton), with FSR; no Windows AMD run yet.",
       "metrics": {
         "story": "N/A",
         "stability": "92%",
@@ -11664,6 +11664,84 @@
                 "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
               }
             }
+          },
+          {
+            "title": "MiniXS - another tester's run of the actiVIty bench kit, 9 Dec 2026 (Series S, ray tracing lowest)",
+            "gpu": "NVIDIA RTX 5070 Ti 16 GB (desktop)",
+            "cpu": "AMD Ryzen 7 7800X3D",
+            "ram": "31 GB",
+            "consoleProfile": "Xbox Series S",
+            "resolution": "1920 × 1080 output, 1280 × 720 render",
+            "upscaling": "DLSS Quality",
+            "frameGen": "Off",
+            "rayTracing": "Lowest (no off switch); high in the comparison",
+            "targetFps": 30,
+            "avgFps": 44.1,
+            "medianFps": 45,
+            "low1Fps": 37.3,
+            "minFps": 37,
+            "maxFps": 53,
+            "duration": "300 s",
+            "detail": {
+              "memory": {
+                "peakVramMb": 9058,
+                "avgVramMb": 8979,
+                "budgetVramMb": 16303,
+                "peakRamMb": 9815,
+                "avgRamMb": 8773,
+                "privateRamMb": 18160,
+                "commitPeakMb": 31925,
+                "minFreeRamMb": 13399,
+                "note": "Game memory is the game process's working set."
+              },
+              "rayTracing": {
+                "mode": "On: on (high); off: lowest (this build has no off switch)",
+                "onFps": 8.8,
+                "offFps": 44.1,
+                "onVramMb": 9652,
+                "offVramMb": 9058
+              }
+            },
+            "note": "Run by another tester with the actiVIty bench kit, same passes as ours, no crashes or freezes. Open world on Series X: 38.7 FPS with ray tracing at its lowest, 8.9 FPS on high. No per-frame log, so frame times are not measured. This run has no run code. Not part of the score."
+          },
+          {
+            "title": "MiniXS - another tester's run of the actiVIty bench kit, 9 Dec 2026 (Series S, ray tracing lowest)",
+            "gpu": "NVIDIA RTX 5070 12 GB (desktop)",
+            "cpu": "Intel Core i5-14600KF",
+            "ram": "32 GB",
+            "consoleProfile": "Xbox Series S",
+            "resolution": "1920 × 1080 output, 1280 × 720 render",
+            "upscaling": "DLSS Quality",
+            "frameGen": "Off",
+            "rayTracing": "Lowest (no off switch); high in the comparison",
+            "targetFps": 30,
+            "avgFps": 32.5,
+            "medianFps": 33,
+            "low1Fps": 24,
+            "minFps": 20,
+            "maxFps": 40,
+            "duration": "300 s",
+            "detail": {
+              "memory": {
+                "peakVramMb": 6675,
+                "avgVramMb": 6619,
+                "budgetVramMb": 12227,
+                "peakRamMb": 9829,
+                "avgRamMb": 8818,
+                "privateRamMb": 16538,
+                "commitPeakMb": 33109,
+                "minFreeRamMb": 10395,
+                "note": "Game memory is the game process's working set."
+              },
+              "rayTracing": {
+                "mode": "On: on (high); off: lowest (this build has no off switch)",
+                "onFps": 8.9,
+                "offFps": 32.5,
+                "onVramMb": 7386,
+                "offVramMb": 6675
+              }
+            },
+            "note": "Run by another tester with the actiVIty bench kit. On Series S the first warm-up crashed at once (access violation, exit -1073741819) and the measured prologue recorded no FPS; the open-world passes ran normally. Open world on Series X: 28.4 FPS with ray tracing at its lowest (344 of 8556 frames over 50 ms), 7.8 FPS on high, no crashes. This run has no run code. Not part of the score."
           }
         ],
         "title": "MiniXS v2.1.1-rc.4 · actiVIty bench, 9 Dec 2026 (Series S, ray tracing lowest)",
@@ -12543,6 +12621,256 @@
           "fps": 15.6,
           "ours": true,
           "note": "Our bench, 8 Dec 2026, RTX 5050 Laptop 8 GB: open world with ray tracing at its lowest (on high: 6.8 FPS)."
+        }
+      ]
+    },
+    {
+      "id": "vicious",
+      "name": "VIcious Cycle",
+      "author": "BvtterFvcker",
+      "avatar": "https://github.com/BvtterFvcker.png?size=88",
+      "score": 64,
+      "status": "Playable",
+      "vendor": [
+        "nvidia"
+      ],
+      "os": "windows",
+      "verified": true,
+      "url": "https://github.com/BvtterFvcker/VIcious-Cycle",
+      "releasesUrl": "https://github.com/BvtterFvcker/VIcious-Cycle/releases",
+      "updated": "2026-12-09T19:52:00Z",
+      "desc": "VIcious Cycle v1.0: about 13.3 FPS estimated on our RTX 5050 laptop with ray tracing off; the fastest build tested with ray tracing on, but heavy on memory.",
+      "details": "VIcious Cycle v1.0 has not been benched on our PC yet: it is scored from two other testers' runs of the actiVIty bench kit (RTX 5070 and RTX 5070 Ti desktops), anchored to MiniXS on the same PCs. Estimated 13.3 FPS on our RTX 5050 laptop in the Series S open world with ray tracing off. With ray tracing on it was the fastest build on those PCs (Series S open world 20.2 and 17.4 FPS, against about 9 for MiniXS and SHADDER). It uses a lot of memory: up to 21 GB of game RAM, and on Series X the 12 GB card ran out (prologue 2.6 FPS, 2 freezes). No crashes. Tested by 2 testers; both runs are in the Benchmark tab (PC 1 and PC 2). Frame pacing is not measured (no per-frame log).",
+      "metrics": {
+        "story": "N/A",
+        "stability": "75%",
+        "graphics": "80%",
+        "fps": "13.3"
+      },
+      "pros": [
+        "Fastest with ray tracing on in testers' runs: 17.4 to 20.2 FPS in the Series S open world",
+        "No crashes on Series S or Series X"
+      ],
+      "cons": [
+        "Heavy on memory: about 20 GB of game RAM; Series X ran out on a 12 GB card",
+        "Stutters in the prologue: 1% lows near 1.3 FPS",
+        "Not benched on our PC yet: FPS is an estimate"
+      ],
+      "images": [],
+      "benchmark": {
+        "title": "VIcious Cycle v1.0 - another tester's run of the actiVIty bench kit, 9 Dec 2026 (Series S, ray tracing off)",
+        "verdict": "About 13.3 FPS estimated on our RTX 5050 laptop; heavy on memory",
+        "specs": {
+          "consoleProfile": "Xbox Series S",
+          "gpu": "NVIDIA RTX 5070 Ti 16 GB (desktop)",
+          "cpu": "AMD Ryzen 7 7800X3D",
+          "ram": "31 GB",
+          "resolution": "1920 × 1080 output, 1280 × 720 render",
+          "upscaling": "DLSS Quality",
+          "frameGen": "Off",
+          "rayTracing": "Off for the scored run; on in the comparison",
+          "source": "tester"
+        },
+        "performance": {
+          "targetFps": 30,
+          "bars": [
+            {
+              "label": "Median",
+              "value": 25.8
+            },
+            {
+              "label": "1% low",
+              "value": 21.1
+            },
+            {
+              "label": "Lowest sample",
+              "value": 20.3
+            },
+            {
+              "label": "Highest sample",
+              "value": 36.1
+            }
+          ],
+          "footerLeft": "Open world, ray tracing off: 27 FPS average on this PC. The score uses 13.3 FPS, the estimate for our RTX 5050 laptop (see notes)",
+          "duration": "300 s"
+        },
+        "memory": {
+          "peakVramMb": 11556,
+          "avgVramMb": 11063,
+          "budgetVramMb": 16303,
+          "peakRamMb": 15424,
+          "avgRamMb": 14737,
+          "privateRamMb": 20226,
+          "commitPeakMb": 37850,
+          "minFreeRamMb": 8653,
+          "note": "Game memory is the game process's working set."
+        },
+        "rayTracing": {
+          "mode": "On: on; off: off (VICIOUS_RT)",
+          "onFps": 17.4,
+          "offFps": 27,
+          "onVramMb": 12357,
+          "offVramMb": 11556
+        },
+        "note": "VIcious has not been benched on our PC yet, so its FPS is estimated from two other testers' runs of the actiVIty bench kit. On each of their PCs it is compared with MiniXS, which they also ran: Series S open world, VIcious with ray tracing off against MiniXS with ray tracing at its lowest. VIcious reached 81% of MiniXS's FPS on an RTX 5070 desktop (31.5 vs 38.9) and 61% on an RTX 5070 Ti desktop (27 vs 44.1). The average, 71%, times MiniXS's 18.7 FPS on our RTX 5050 laptop gives 13.3 FPS. The runs have no run code or per-frame log, so frame pacing is not measured.",
+        "otherRuns": [
+          {
+            "title": "VIcious Cycle v1.0 - another tester's run of the actiVIty bench kit, 9 Dec 2026 (Series S, ray tracing off)",
+            "gpu": "NVIDIA RTX 5070 12 GB (desktop)",
+            "cpu": "AMD Ryzen 7 9850X3D",
+            "ram": "31 GB DDR5-4800",
+            "consoleProfile": "Xbox Series S",
+            "resolution": "1920 × 1080 output, 1280 × 720 render",
+            "upscaling": "DLSS Quality",
+            "frameGen": "Off",
+            "rayTracing": "Off for this run; on in the comparison",
+            "targetFps": 30,
+            "avgFps": 31.5,
+            "medianFps": 31,
+            "low1Fps": 18.6,
+            "minFps": 12.6,
+            "maxFps": 40.9,
+            "duration": "300 s",
+            "detail": {
+              "memory": {
+                "peakVramMb": 8764,
+                "avgVramMb": 7673,
+                "budgetVramMb": 12227,
+                "peakRamMb": 20679,
+                "avgRamMb": 20156,
+                "privateRamMb": 19734,
+                "commitPeakMb": 40275,
+                "minFreeRamMb": 2671,
+                "note": "Game memory is the game process's working set."
+              },
+              "rayTracing": {
+                "mode": "On: on; off: off (VICIOUS_RT)",
+                "onFps": 20.2,
+                "offFps": 31.5,
+                "onVramMb": 9342,
+                "offVramMb": 8764
+              }
+            },
+            "note": "Run by another tester with the actiVIty bench kit. Series X ran out of memory: the prologue with ray tracing on averaged 2.6 FPS with 2 freezes, 11816 of 12227 MB video memory used and free RAM down to 338 MB; open world 19.7 FPS with ray tracing off, 8.7 on. No crashes. This run has no run code. Not part of the score."
+          }
+        ]
+      },
+      "scoreHistory": [],
+      "consoleFps": [
+        {
+          "console": "series-s",
+          "fps": 13.3,
+          "ours": true,
+          "note": "Estimate for our RTX 5050 laptop from two testers' runs, anchored to MiniXS: open world with ray tracing off."
+        }
+      ]
+    },
+    {
+      "id": "revive",
+      "name": "ReVIve",
+      "author": "Jrjy3",
+      "score": 54,
+      "status": "Playable",
+      "vendor": [
+        "amd"
+      ],
+      "os": "windows",
+      "verified": true,
+      "url": "https://gitgud.io/Jrjy3/ReVIve",
+      "updated": "2026-12-09T19:52:00Z",
+      "desc": "ReVIve, an AMD-focused VIctory port: 13.2 FPS in the Series S open world on an RX 9070 XT under Linux, with very uneven frame pacing.",
+      "details": "ReVIve (AMD-focused VIctory port, commit 9a4306b) was run by another tester on an RX 9070 XT with a Ryzen 7 5800X3D under Linux (GE-Proton 11): Series S prologue 14.1 FPS, open world 13.2 FPS; Series X 11.3 and 10.3 FPS. No crashes or freezes, but 2493 of 2703 frames took over 50 ms (median 86.9 ms). Hair and edges look grainy (dithered). Scored from that run as measured; not benched on our PC (an NVIDIA laptop) and not directly comparable with builds we benched.",
+      "metrics": {
+        "story": "N/A",
+        "stability": "80%",
+        "graphics": "70%",
+        "fps": "13.2"
+      },
+      "pros": [
+        "Runs on AMD under Linux (Proton)",
+        "No crashes or freezes on Series S or Series X"
+      ],
+      "cons": [
+        "Very uneven frame pacing: 92% of frames over 50 ms",
+        "Grainy, dithered hair and edges",
+        "Only tested on one PC, on Linux"
+      ],
+      "images": [],
+      "benchmark": {
+        "title": "ReVIve - another tester's run on Linux (Proton), 9 Dec 2026 (Series S, open world)",
+        "verdict": "Runs on AMD under Linux, but frame pacing is very uneven",
+        "specs": {
+          "consoleProfile": "Xbox Series S",
+          "gpu": "AMD Radeon RX 9070 XT 16 GB",
+          "cpu": "AMD Ryzen 7 5800X3D",
+          "ram": "31 GB",
+          "resolution": "1920 × 1080 output, 1280 × 720 render",
+          "upscaling": "FSR",
+          "frameGen": "Off",
+          "rayTracing": "As the build ships (no switch known)",
+          "source": "tester"
+        },
+        "performance": {
+          "targetFps": 30,
+          "avgFps": 13.2,
+          "bars": [
+            {
+              "label": "Average",
+              "value": 13.2
+            },
+            {
+              "label": "Median",
+              "value": 11.5
+            },
+            {
+              "label": "1% low",
+              "value": 5.7
+            },
+            {
+              "label": "Lowest sample",
+              "value": 1.3
+            }
+          ],
+          "footerLeft": "Open world, ray tracing as the build ships",
+          "duration": "300 s"
+        },
+        "frameTime": {
+          "totalFrames": 2703,
+          "medianMs": 86.9,
+          "p90Ms": 98.9,
+          "p95Ms": 102.8,
+          "p99Ms": 121.4,
+          "over50Ms": 2493,
+          "over100Ms": 225,
+          "longestMs": 778.7,
+          "subtitle": "Frame times logged by MangoHud on the tester's Linux PC."
+        },
+        "memory": {
+          "peakVramMb": 11309,
+          "avgVramMb": 9633,
+          "budgetVramMb": 16304,
+          "peakRamMb": 10880,
+          "avgRamMb": 9717,
+          "privateRamMb": 4085,
+          "commitPeakMb": 24452,
+          "minFreeRamMb": 12630,
+          "note": "Game memory is the game process's working set."
+        },
+        "note": "Run by another tester on Linux (GE-Proton 11) with their own bench kit (same passes, ray tracing as the build ships), commit 9a4306b. Prologue 14.1 FPS; Series X: prologue 11.3, open world 10.3 FPS. No crashes or freezes. Measured on an RX 9070 XT, not our PC: the FPS is not directly comparable with builds we benched. The run has no run code."
+      },
+      "scoreHistory": [],
+      "consoleFps": [
+        {
+          "console": "series-s",
+          "fps": 13.2,
+          "ours": false,
+          "note": "Another tester's benchmark on their RX 9070 XT (Linux); not directly comparable with our bench."
+        },
+        {
+          "console": "series-x",
+          "fps": 10.3,
+          "ours": false,
+          "note": "Another tester's benchmark on their RX 9070 XT (Linux); not directly comparable with our bench."
         }
       ]
     }

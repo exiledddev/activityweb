@@ -48,7 +48,10 @@
 		return [base, ...others];
 	});
 	let pc = $state('0');
+	/** PC 1 is another tester's run too (a build we have not benched ourselves). */
+	const testerBase = $derived(b.benchmarks[0]?.detail?.specs?.source === 'tester');
 	const bench = $derived(runs[Number(pc)] ?? runs[0] ?? null);
+	const byTester = $derived(bench?.source === 'other-pc' || (pc === '0' && testerBase));
 	let view = $state('overview');
 	let imageOpen = $state(false);
 	let imageIndex = $state(0);
@@ -272,7 +275,7 @@
 									<Tabs.Trigger value={String(i)} title={r.gpu ?? undefined}>{t('detail.pcN', { n: i + 1 })}</Tabs.Trigger>
 								{/each}
 							</Tabs.List>
-							<p class="m-0 text-[12px] text-text-3">{t(pc === '0' ? 'detail.pcOurs' : 'detail.pcOther')}</p>
+							<p class="m-0 text-[12px] text-text-3">{t(pc !== '0' ? 'detail.pcOther' : testerBase ? 'detail.pcTesterBase' : 'detail.pcOurs')}</p>
 						</Tabs.Root>
 					{/if}
 					<Card.Root data-reveal>
@@ -289,7 +292,7 @@
 								: bench.sample === 'small'
 									? t('detail.smallSample', { count: bench.totalFrames ?? 0, frames: num(bench.totalFrames) })
 									: t('detail.noLog')}
-							{t(bench.source === 'other-pc' ? 'detail.pcRecorded' : 'detail.importedRecorded', { date: date(bench.recordedAt) })}
+							{t(byTester ? 'detail.pcRecorded' : 'detail.importedRecorded', { date: date(bench.recordedAt) })}
 						</p>
 					</Card.Root>
 					<div class="grid grid-cols-1 gap-[18px] xl:grid-cols-2">

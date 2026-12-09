@@ -510,6 +510,7 @@
 		"pcN": "PC {n}",
 		"pcRecorded": "Sent in by the tester, run {date}.",
 		"pcOurs": "Our run. This is the one the score uses.",
+		"pcTesterBase": "Another tester's run on their own PC. We have not benched this build ourselves; the score is worked out from this run (see notes).",
 		"pcOther": "Another tester's run on their own PC. Shown for reference, not scored, and not directly comparable with PC 1.",
 		"tabHistory": "History",
 		"tabActivity": "Activity",
