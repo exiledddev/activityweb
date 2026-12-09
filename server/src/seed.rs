@@ -545,7 +545,8 @@ async fn insert_snapshot(tx: &mut sqlx::SqliteConnection, build_id: &str, s: &Sn
 /// Keys come out sorted, so the same benchmark always gives the same text (`sync` compares it).
 fn bench_detail(b: &Value) -> String {
     let mut detail = serde_json::Map::new();
-    for k in ["performance", "vramGrowth", "memory", "memoryTables", "memoryTimeline", "rayTracing"] {
+    // `otherRuns`: the same bench run by other testers on their own PCs, shown beside ours, never scored.
+    for k in ["performance", "vramGrowth", "memory", "memoryTables", "memoryTimeline", "rayTracing", "otherRuns"] {
         if let Some(v) = b.get(k) {
             detail.insert(k.into(), v.clone());
         }

@@ -21,11 +21,33 @@
 	import ActivityIcon from '@lucide/svelte/icons/activity';
 	import GaugeIcon from '@lucide/svelte/icons/gauge';
 	import type { PageProps } from './$types';
+	import type { Benchmark } from '#lib/api.js';
 	import { t, i18n } from '#lib/i18n/index.svelte.js';
 
 	let { data }: PageProps = $props();
 	const b = $derived(data.build);
-	const bench = $derived(b.benchmarks[0] ?? null);
+	// Our run is PC 1; other testers' runs of the same bench (`detail.otherRuns`) are PC 2, PC 3... Only PC 1 is scored.
+	const runs = $derived.by((): Benchmark[] => {
+		const base = b.benchmarks[0];
+		if (!base) return [];
+		const others = (base.detail?.otherRuns ?? []).map((r, i): Benchmark => {
+			const empty = Object.fromEntries(Object.keys(base).map((k) => [k, null])) as unknown as Benchmark;
+			const frames = r.totalFrames ?? null;
+			return {
+				...empty,
+				...r,
+				id: -(i + 1),
+				source: 'other-pc',
+				recordedAt: r.recordedAt ?? base.recordedAt,
+				detail: { ...r.detail },
+				sample: frames === null ? 'none' : frames >= 1000 ? 'full' : 'small',
+				referenceRig: false
+			};
+		});
+		return [base, ...others];
+	});
+	let pc = $state('0');
+	const bench = $derived(runs[Number(pc)] ?? runs[0] ?? null);
 	let view = $state('overview');
 	let imageOpen = $state(false);
 	let imageIndex = $state(0);
@@ -242,6 +264,16 @@
 			<!-- Benchmark -->
 			<Tabs.Content value="benchmark" class="flex flex-col gap-[18px]">
 				{#if bench}
+					{#if runs.length > 1}
+						<Tabs.Root bind:value={pc} class="items-center gap-1.5" data-reveal>
+							<Tabs.List aria-label={t('detail.pcSwitch')}>
+								{#each runs as r, i (r.id)}
+									<Tabs.Trigger value={String(i)} title={r.gpu ?? undefined}>{t('detail.pcN', { n: i + 1 })}</Tabs.Trigger>
+								{/each}
+							</Tabs.List>
+							<p class="m-0 text-[12px] text-text-3">{t(pc === '0' ? 'detail.pcOurs' : 'detail.pcOther')}</p>
+						</Tabs.Root>
+					{/if}
 					<Card.Root data-reveal>
 						<Card.Header>
 							<Card.Title>{bench.title ?? t('detail.benchmark')}</Card.Title>
@@ -256,7 +288,7 @@
 								: bench.sample === 'small'
 									? t('detail.smallSample', { count: bench.totalFrames ?? 0, frames: num(bench.totalFrames) })
 									: t('detail.noLog')}
-							{t('detail.importedRecorded', { date: date(bench.recordedAt) })}
+							{t(bench.source === 'other-pc' ? 'detail.pcRecorded' : 'detail.importedRecorded', { date: date(bench.recordedAt) })}
 						</p>
 					</Card.Root>
 					<div class="grid grid-cols-1 gap-[18px] xl:grid-cols-2">

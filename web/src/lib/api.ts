@@ -209,8 +209,15 @@ export interface Benchmark {
 		memoryTables?: Record<string, unknown>;
 		performance?: { footerLeft?: string; footerRight?: string };
 		frameTimeSubtitle?: string;
+		/** The same bench run by other testers on their own PCs. Shown under "PC 2", "PC 3"...; never scored. */
+		otherRuns?: OtherRun[];
 	} | null;
 }
+
+/** Another tester's run of the bench: the flat `Benchmark` figures it has, plus its own detail. */
+export type OtherRun = Partial<Omit<Benchmark, 'id' | 'detail' | 'sample' | 'referenceRig'>> & {
+	detail?: Pick<NonNullable<Benchmark['detail']>, 'memory' | 'rayTracing' | 'frameTimeSubtitle'>;
+};
 
 export interface RepoStat {
 	observedAt: string;
