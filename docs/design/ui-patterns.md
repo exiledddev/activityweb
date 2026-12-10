@@ -20,7 +20,7 @@ The concrete visual patterns the site uses (mesh hero and sections, cards, page 
 | `web/src/lib/components/app/Facts.svelte` | `<dl>` facts list, "Not measured" for missing values. |
 | `web/src/lib/components/app/Metrics.svelte` | Prose with key figures in bold `text-text`. |
 | `web/src/lib/components/app/LineChart.svelte`, `FpsBars.svelte` | Charts: marks in `--chart-N`, monochrome axes, tooltips styled like NCF tooltips. |
-| `web/src/lib/components/app/OverallProgress.svelte` | Per-vendor progress pie charts, one slice per verified build that raised the best score. |
+| `web/src/lib/components/app/OverallProgress.svelte` | Per-vendor progress bars with build icons as ticks. |
 | `web/src/lib/components/app/IconTip.svelte` | Wraps any trigger in an NCF tooltip ("Name · Shortcut"). |
 | `web/src/lib/components/app/CommandPalette.svelte` | Ctrl/Cmd+K palette (builds, pages, appearance commands). |
 | `web/src/lib/components/app/LogoMark.svelte` | "AV" monogram SVG next to the wordmark. |
@@ -126,7 +126,7 @@ Real use: `routes/builds/[id]/+page.svelte` (vendor, OS, status, verified/estima
 
 - `ScoreBar.svelte` props: `value: number | null`, `label` (default "Score"), `class`. Renders five equal segments (own `.score-bar` styles in the component, 8px pills, 3px gaps); segment i covers (i-1)*20..i*20, full segments are solid in their fixed shade `--score-i`, the partly covered one fills proportionally (`scaleX`, 200 ms ease-out, off under reduced motion), the rest show the `--sunken` track. `role="progressbar"`, `aria-valuemin/max/now`, and `aria-valuetext` = "N of 100" or "Not measured". `null` gives an empty track.
 - `ScoreBreakdown.svelte`: one row per score part: label, "N% of the score" weight in `text-text-3`, value or "Not measured", a bar, then basis ("Measured" / "Tester rating" / "Reported" / "Not measured" from `basisLabel()`) and the note via `Metrics`.
-- `OverallProgress.svelte`: SVG donut per vendor, remaining share as `fill-sunken`, slices separated by a `stroke-panel` hairline, build icons around the ring, best score as `.type-number` in the centre.
+- `OverallProgress.svelte`: 10 to 12px pill tracks on `bg-sunken`, verified builds as ticks and icons, best score as `.type-number`.
 - Big score numbers: `.type-number` with optional `use:countUp` (once, 600 ms, real value in `aria-label`).
 - Always pair a bar with the number in words (knowledge/18).
 
@@ -234,7 +234,7 @@ Before calling a screen done:
 
 ## Gotchas / known inconsistencies
 
-- `ScoreBreakdown.svelte` and `OverallProgress.svelte` (pie slices) replace the mesh gradient with `progressColor(value)` from `web/src/lib/format.ts`, an `oklch()` red-to-green hue by value. `OverallProgress` also colours the big number. `ScoreBar.svelte` instead uses five fixed red-to-green segment shades (`--score-1..5` in `app.css`). This conflicts with R-002/R-010 and knowledge/18 ("Don't colour numbers green/red"). The token grep will flag `format.ts`.
+- `ScoreBreakdown.svelte` and `OverallProgress.svelte` replace the mesh gradient with `progressColor(value)` from `web/src/lib/format.ts`, an `oklch()` red-to-green hue by value. `OverallProgress` also colours the big number. `ScoreBar.svelte` instead uses five fixed red-to-green segment shades (`--score-1..5` in `app.css`). This conflicts with R-002/R-010 and knowledge/18 ("Don't colour numbers green/red"). The token grep will flag `format.ts`.
 - `.mesh-section` and `.race-item` (`web/src/app.css`), `.wordmark-vi` and `LogoMark.svelte` build their own gradients from mesh tokens (R-030/R-077 say apps never build gradients). `.mesh-section` uses radius 20px, off the scale.
 - `DiscordBanner.svelte` uses `#5865F2`, a hand-built radial gradient and `rounded-[12px]`.
 - `CreatorNews.svelte` uses `animate-pulse` placeholders (knowledge/16: avoid shimmer, prefer "Loading…").
@@ -242,6 +242,7 @@ Before calling a screen done:
 - Home page hero (`routes/+page.svelte`): Title Case heading "Track Progress of Translation Layers" and a "Track Progress" Title Case section heading; R-052.
 - Build detail tags: `tag-1` / `tag-2` hues mark verified vs estimated status; R-023 keeps tag hues for assigned categories.
 - Some Lucide icons are used without `strokeWidth={1.8}` (default 2), e.g. the action links in `BuildRow.svelte` and the eyebrow icon in `SinceRelease.svelte`.
+- `OverallProgress.svelte` ticks use `bg-white/80 mix-blend-overlay`, a palette colour outside the tokens.
 - Several components use arbitrary sizes off the type scale (`text-[12.5px]`, `text-[11.5px]`, `text-[10.5px]`). The 12.5px status readout matches NCF's status bar; the others are site choices.
 
 ## Related

@@ -71,7 +71,7 @@ Bugs, doc/code mismatches and design-rule violations found while these docs were
 - `SinceRelease` zero-pads numbers (R-085) and uses off-scale text sizes.
 - Home hero heading uses Title Case (R-052).
 - `/builds/[id]` uses `tag-1`/`tag-2` for verified/estimated status (R-023).
-- Some Lucide icons lack `strokeWidth={1.8}`.
+- Some Lucide icons lack `strokeWidth={1.8}`; `OverallProgress` uses `bg-white/80`.
 
 ## Naming and brand
 

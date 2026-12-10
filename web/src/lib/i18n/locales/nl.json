@@ -211,10 +211,9 @@
 		"sec": "sec"
 	},
 	"progress": {
-		"pieLabel": "Totale voortgang {vendor}: {value}%",
-		"sliceTip": "{name}: {score}% (+{gain})",
-		"matched": "Evenaarden de beste, geen nieuwe winst:",
-		"pieNote": "Elke cirkel vult tot de beste <b>geverifieerde</b> actiVIty-score voor die fabrikant. Elk stuk is een geverifieerde build, zo groot als de stijging van de beste score. Geschatte builds tellen nooit mee."
+		"barLabel": "Totale voortgang {vendor}",
+		"phoneNote": "Beste <b>geverifieerde</b> score per fabrikant. Streepjes zijn geverifieerde builds.",
+		"note": "Elke balk is de beste <b>geverifieerde</b> actiVIty-score voor die fabrikant. Elk streepje is een geverifieerde build. Geschatte builds verschuiven nooit een balk."
 	},
 	"discord": {
 		"title": "Join de {name}-Discord",

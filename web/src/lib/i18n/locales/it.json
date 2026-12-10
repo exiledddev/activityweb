@@ -215,10 +215,9 @@
 		"sec": "sec"
 	},
 	"progress": {
-		"pieLabel": "Progresso complessivo {vendor}: {value}%",
-		"sliceTip": "{name}: {score}% (+{gain})",
-		"matched": "Hanno pareggiato il migliore, nessun guadagno:",
-		"pieNote": "Ogni torta si riempie fino al miglior punteggio actiVIty <b>verificato</b> del produttore. Ogni fetta è una build verificata, grande quanto ha alzato il miglior punteggio. Le build stimate non contano mai."
+		"barLabel": "Progresso complessivo {vendor}",
+		"phoneNote": "Miglior punteggio <b>verificato</b> per produttore. Le tacche sono build verificate.",
+		"note": "Ogni barra è il miglior punteggio actiVIty <b>verificato</b> per quel produttore. Ogni tacca è una build verificata. Le build stimate non spostano mai una barra."
 	},
 	"discord": {
 		"title": "Entra nel Discord di {name}",

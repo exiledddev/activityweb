@@ -207,10 +207,9 @@
 		"sec": "초"
 	},
 	"progress": {
-		"pieLabel": "{vendor} 전체 진행률: {value}%",
-		"sliceTip": "{name}: {score}% (+{gain})",
-		"matched": "최고 점수와 같아 새 증가 없음:",
-		"pieNote": "각 원형 차트는 해당 제조사의 <b>검증된</b> 최고 actiVIty 점수까지 채워집니다. 각 조각은 검증된 빌드이며, 최고 점수를 올린 만큼의 크기입니다. 추정 빌드는 포함되지 않습니다."
+		"barLabel": "{vendor} 전체 진행도",
+		"phoneNote": "제조사별 최고 <b>검증된</b> 점수예요. 눈금은 검증된 빌드예요.",
+		"note": "각 막대는 해당 제조사의 최고 <b>검증된</b> actiVIty 점수예요. 눈금 하나하나가 검증된 빌드예요. 추정 빌드는 막대를 움직이지 않아요."
 	},
 	"discord": {
 		"title": "{name} Discord 참여하기",

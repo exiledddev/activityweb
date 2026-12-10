@@ -215,10 +215,9 @@
 		"sec": "s"
 	},
 	"progress": {
-		"pieLabel": "Progression globale {vendor} : {value} %",
-		"sliceTip": "{name} : {score} % (+{gain})",
-		"matched": "Ont égalé le meilleur, sans gain :",
-		"pieNote": "Chaque camembert se remplit jusqu'au meilleur score actiVIty <b>vérifié</b> du fabricant. Chaque part est une build vérifiée, à la taille de ce qu'elle a ajouté au meilleur score. Les builds estimées ne comptent jamais."
+		"barLabel": "Progression globale {vendor}",
+		"phoneNote": "Meilleur score <b>vérifié</b> par constructeur. Les repères sont des builds vérifiées.",
+		"note": "Chaque barre montre le meilleur score actiVIty <b>vérifié</b> pour ce constructeur. Chaque repère est une build vérifiée. Les builds estimées ne font jamais bouger une barre."
 	},
 	"discord": {
 		"title": "Rejoins le Discord {name}",
