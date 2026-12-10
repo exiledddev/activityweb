@@ -1,0 +1,375 @@
+/*
+  CONCEPT: Liquid Glass (branch concept/lg). An exploration, not the shipping design.
+
+  It deliberately breaks the NCF Mesh rules (flat cards, no shadows, no home-made gradients):
+  - a vivid, slowly drifting colour field behind the whole site, so the glass has something to bend;
+  - every surface (cards, rows, bars, menus) becomes clear glass: light blur, high saturation,
+    a bright specular top edge and a soft drop shadow;
+  - pill-shaped controls, bigger radii, a floating capsule top bar;
+  - the system UI font (SF Pro on Apple, Inter/Segoe elsewhere) instead of Mona Sans.
+
+  Everything lives in this one file plus a few class hooks (lg-*) in AppShell, so the concept can be
+  dropped by removing the import in routes/+layout.svelte.
+*/
+
+/* ---------- Glass recipe, per theme ---------- */
+:root,
+.dark,
+[data-theme='dark'] {
+	--lg-fill: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04) 55%, rgba(255, 255, 255, 0.09));
+	--lg-fill-strong: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.07) 55%, rgba(255, 255, 255, 0.13));
+	--lg-tint: rgba(18, 20, 32, 0.3);
+	--lg-edge: rgba(255, 255, 255, 0.55);
+	--lg-edge-lo: rgba(255, 255, 255, 0.14);
+	--lg-rim: rgba(255, 255, 255, 0.16);
+	--lg-drop: 0 18px 50px rgba(0, 0, 0, 0.38), 0 2px 8px rgba(0, 0, 0, 0.18);
+	--lg-sunk: rgba(0, 0, 0, 0.24);
+	--lg-field-base: #121526;
+	--lg-blob-1: #ff8a3d;
+	--lg-blob-2: #ff4fa3;
+	--lg-blob-3: #3d7bff;
+	--lg-blob-4: #2fd3c8;
+	--lg-blob-5: #9b5cff;
+	--lg-blob-alpha: 0.85;
+}
+@media (prefers-color-scheme: light) {
+	:root:not([data-theme]):not(.dark):not(.light) {
+		--lg-fill: linear-gradient(135deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.16) 55%, rgba(255, 255, 255, 0.36));
+		--lg-fill-strong: linear-gradient(135deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.45) 55%, rgba(255, 255, 255, 0.65));
+		--lg-tint: rgba(255, 255, 255, 0.14);
+		--lg-edge: rgba(255, 255, 255, 0.95);
+		--lg-edge-lo: rgba(255, 255, 255, 0.4);
+		--lg-rim: rgba(20, 24, 40, 0.08);
+		--lg-drop: 0 18px 50px rgba(40, 50, 90, 0.18), 0 2px 8px rgba(40, 50, 90, 0.08);
+		--lg-sunk: rgba(20, 30, 60, 0.07);
+		--lg-field-base: #eef1f8;
+		--lg-blob-alpha: 0.7;
+	}
+}
+.light,
+[data-theme='light'] {
+	--lg-fill: linear-gradient(135deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.16) 55%, rgba(255, 255, 255, 0.36));
+	--lg-fill-strong: linear-gradient(135deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.45) 55%, rgba(255, 255, 255, 0.65));
+	--lg-tint: rgba(255, 255, 255, 0.14);
+	--lg-edge: rgba(255, 255, 255, 0.95);
+	--lg-edge-lo: rgba(255, 255, 255, 0.4);
+	--lg-rim: rgba(20, 24, 40, 0.08);
+	--lg-drop: 0 18px 50px rgba(40, 50, 90, 0.18), 0 2px 8px rgba(40, 50, 90, 0.08);
+	--lg-sunk: rgba(20, 30, 60, 0.07);
+	--lg-field-base: #eef1f8;
+	--lg-blob-alpha: 0.7;
+}
+
+/* ---------- Surface tokens go see-through ---------- */
+:root,
+.dark,
+.light,
+[data-theme='dark'],
+[data-theme='light'] {
+	--panel: transparent;
+	--panel-2: color-mix(in srgb, var(--lg-tint) 60%, transparent);
+	--sunken: var(--lg-sunk);
+	--field: var(--lg-sunk);
+	--hover: color-mix(in srgb, var(--lg-edge) 16%, transparent);
+	--nav-on: color-mix(in srgb, var(--lg-edge) 24%, transparent);
+	--line: var(--lg-rim);
+	--line-strong: color-mix(in srgb, var(--lg-edge) 40%, transparent);
+	--titlebar: transparent;
+	--toolbar-bg: transparent;
+	--stage: transparent;
+	--menu-bg: color-mix(in srgb, var(--lg-field-base) 72%, transparent);
+	--seg-on: color-mix(in srgb, var(--lg-edge) 28%, transparent);
+	--font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
+	--display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
+	--radius-lg: 28px;
+}
+
+html {
+	font-family: var(--font);
+	background: var(--lg-field-base);
+}
+body {
+	font-family: var(--font);
+	background: transparent !important;
+}
+
+/* ---------- The colour field ---------- */
+body::before,
+body::after {
+	content: '';
+	position: fixed;
+	inset: -20vmax;
+	z-index: -1;
+	pointer-events: none;
+}
+body::before {
+	background:
+		radial-gradient(38vmax 34vmax at 12% 18%, var(--lg-blob-1), transparent 68%),
+		radial-gradient(40vmax 36vmax at 88% 14%, var(--lg-blob-3), transparent 68%),
+		radial-gradient(34vmax 34vmax at 78% 70%, var(--lg-blob-2), transparent 68%),
+		radial-gradient(38vmax 34vmax at 18% 82%, var(--lg-blob-4), transparent 68%),
+		radial-gradient(30vmax 26vmax at 50% 46%, var(--lg-blob-5), transparent 70%);
+	opacity: var(--lg-blob-alpha);
+	filter: blur(30px);
+	animation: lg-drift 40s ease-in-out infinite alternate;
+}
+/* Light grain so big flat patches don't band. */
+body::after {
+	inset: 0;
+	opacity: 0.18;
+	mix-blend-mode: overlay;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@keyframes lg-drift {
+	to {
+		transform: translate3d(4vmax, -3vmax, 0) rotate(6deg) scale(1.06);
+	}
+}
+
+/* ---------- The glass material ---------- */
+.lg-glass,
+[data-slot='card'],
+.race-item,
+.mesh-empty,
+.mesh-section,
+[data-slot='dialog-content'],
+[data-slot='dropdown-menu-content'],
+[data-slot='select-content'],
+[data-slot='tooltip-content'],
+[data-slot='command'] {
+	position: relative;
+	background: var(--lg-fill), var(--lg-tint) !important;
+	border: 1px solid var(--lg-rim) !important;
+	-webkit-backdrop-filter: blur(14px) saturate(190%) brightness(1.06);
+	backdrop-filter: blur(14px) saturate(190%) brightness(1.06);
+	box-shadow:
+		inset 0 1px 0 var(--lg-edge),
+		inset 1px 0 0 var(--lg-edge-lo),
+		inset 0 -1px 0 var(--lg-edge-lo),
+		var(--lg-drop);
+}
+[data-slot='card'] {
+	border-radius: 28px;
+}
+/* Specular sheen across the top third of big panels. */
+[data-slot='card']::before,
+.mesh-section::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	pointer-events: none;
+	background: linear-gradient(170deg, color-mix(in srgb, var(--lg-edge) 22%, transparent), transparent 38%);
+}
+[data-slot='card'] > *,
+.mesh-section > * {
+	position: relative;
+}
+
+/* Rows inside cards: thinner glass, no drop shadow, so they read as layered not stacked. */
+.race-item {
+	border-radius: 20px;
+	background: var(--lg-fill) !important;
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+	box-shadow: inset 0 1px 0 var(--lg-edge-lo);
+	transition:
+		transform 200ms ease-out,
+		box-shadow 200ms ease-out;
+}
+.race-item:hover {
+	background: var(--lg-fill-strong) !important;
+	box-shadow:
+		inset 0 1px 0 var(--lg-edge),
+		0 10px 24px rgba(0, 0, 0, 0.16);
+	transform: translateY(-1px);
+}
+
+/* Linked cards lift on hover. */
+a[data-slot='card'] {
+	transition:
+		transform 200ms ease-out,
+		box-shadow 200ms ease-out;
+}
+a[data-slot='card']:hover {
+	transform: translateY(-2px);
+}
+
+/* ---------- Top bar: a floating capsule ---------- */
+.lg-bar {
+	position: sticky;
+	top: 10px;
+	z-index: 40;
+	border: 0 !important;
+	padding-inline: 10px;
+	margin-top: 10px;
+}
+.lg-bar-inner {
+	max-width: 1120px;
+	margin-inline: auto;
+	height: 60px;
+	padding-inline: 14px 8px;
+	border-radius: 999px;
+}
+.lg-nav {
+	padding: 4px;
+	border-radius: 999px;
+	background: var(--lg-sunk);
+	box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+.lg-nav a {
+	border-radius: 999px !important;
+}
+.lg-nav a[aria-current='page'] {
+	background: var(--lg-fill-strong) !important;
+	box-shadow:
+		inset 0 1px 0 var(--lg-edge),
+		0 2px 8px rgba(0, 0, 0, 0.18) !important;
+}
+
+/* Footer: one big glass slab. */
+.lg-footer {
+	margin: 40px 10px 10px;
+	border-radius: 32px;
+}
+
+/* ---------- Controls: pills with a wet top highlight ---------- */
+[data-slot='button'] {
+	border-radius: 999px !important;
+}
+[data-slot='button'].bg-signal,
+.hero-primary {
+	background: linear-gradient(180deg, color-mix(in srgb, var(--signal) 100%, transparent), color-mix(in srgb, var(--signal) 82%, transparent)) !important;
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.7),
+		0 6px 18px rgba(0, 0, 0, 0.22) !important;
+}
+[data-slot='button'].bg-panel,
+.hero-secondary {
+	background: var(--lg-fill-strong) !important;
+	border-color: var(--lg-rim) !important;
+	-webkit-backdrop-filter: blur(8px) saturate(180%);
+	backdrop-filter: blur(8px) saturate(180%);
+	box-shadow:
+		inset 0 1px 0 var(--lg-edge),
+		inset 0 -2px 6px color-mix(in srgb, var(--lg-edge) 12%, transparent),
+		0 6px 16px rgba(0, 0, 0, 0.16) !important;
+}
+.hero-primary,
+.hero-secondary {
+	border-radius: 999px !important;
+}
+
+/* Tabs and segmented controls become sliding-pill tracks. */
+[data-slot='tabs-list'],
+.rounded-md.bg-sunken {
+	border-radius: 999px !important;
+	background: var(--lg-sunk) !important;
+	border-color: transparent !important;
+	box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.14);
+}
+[data-slot='tabs-trigger'],
+.rounded-md.bg-sunken > button {
+	border-radius: 999px !important;
+}
+[data-slot='tabs-trigger'][data-state='active'],
+.rounded-md.bg-sunken > button[aria-pressed='true'] {
+	background: var(--lg-fill-strong) !important;
+	box-shadow:
+		inset 0 1px 0 var(--lg-edge),
+		0 2px 8px rgba(0, 0, 0, 0.18) !important;
+}
+
+[data-slot='input'],
+[data-slot='select-trigger'] {
+	border-radius: 999px !important;
+	background: var(--lg-sunk) !important;
+	box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.14);
+}
+
+/* Progress bars: a sunk glass tube with a glowing liquid fill. */
+.mesh-bar {
+	background: var(--lg-sunk);
+	box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.22);
+}
+.mesh-bar > span {
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.55),
+		0 0 12px color-mix(in srgb, var(--mesh-2) 55%, transparent);
+}
+
+/* ---------- Hero: clear glass over the field instead of the painted mesh ---------- */
+.mesh-hero {
+	background: var(--lg-fill), color-mix(in srgb, var(--lg-tint) 50%, transparent) !important;
+	border: 1px solid var(--lg-rim) !important;
+	border-radius: 36px !important;
+	color: var(--text) !important;
+	-webkit-backdrop-filter: blur(4px) saturate(200%) brightness(1.08);
+	backdrop-filter: blur(4px) saturate(200%) brightness(1.08);
+	box-shadow:
+		inset 0 1.5px 0 var(--lg-edge),
+		inset 1px 0 0 var(--lg-edge-lo),
+		inset 0 -1px 0 var(--lg-edge-lo),
+		var(--lg-drop);
+}
+.mesh-hero::after {
+	opacity: 0.12;
+}
+.mesh-hero .hero-eyebrow {
+	color: var(--text-2);
+}
+.mesh-hero .hero-body {
+	color: var(--text-2);
+}
+.mesh-hero .hero-primary {
+	color: var(--ink);
+}
+.mesh-hero .hero-secondary {
+	color: var(--text);
+}
+.type-hero {
+	letter-spacing: -0.03em;
+	font-weight: 700;
+	text-shadow: 0 1px 24px color-mix(in srgb, var(--lg-field-base) 40%, transparent);
+}
+
+/* Section headings and body copy read a touch stronger on a busy field. */
+.type-section {
+	font-weight: 650;
+	letter-spacing: -0.01em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	body::before {
+		animation: none;
+	}
+	.race-item:hover,
+	a[data-slot='card']:hover {
+		transform: none;
+	}
+}
+
+/* Cheap devices: if the browser can't blur, thicken the tint so text stays readable. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+	:root {
+		--lg-tint: color-mix(in srgb, var(--lg-field-base) 88%, transparent);
+	}
+}
+
+/* Glass edge only, for surfaces that keep their own tint (Discord banner). */
+.lg-edge {
+	-webkit-backdrop-filter: blur(14px) saturate(190%);
+	backdrop-filter: blur(14px) saturate(190%);
+	box-shadow:
+		inset 0 1px 0 var(--lg-edge),
+		var(--lg-drop);
+}
+
+/* Empty states: same glass, quieter grain. */
+.mesh-empty {
+	border-radius: 28px;
+}
+.mesh-empty.grain::after,
+.mesh-empty::after {
+	opacity: 0.08 !important;
+}

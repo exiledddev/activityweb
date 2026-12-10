@@ -53,13 +53,13 @@
 
 <div class="flex min-h-dvh flex-col bg-stage">
 	<!-- Top bar -->
-	<header class="sticky top-0 z-40 border-b border-line bg-titlebar">
-		<div class="site-container flex h-16 items-center gap-4">
+	<header class="lg-bar">
+		<div class="lg-bar-inner lg-glass flex items-center gap-4">
 			<a href="/" class="flex shrink-0 items-center gap-2.5" aria-label={t('shell.home')}>
 				<LogoMark />
 				<span class="wordmark">acti<span class="wordmark-vi">VI</span>ty</span>
 			</a>
-			<nav aria-label={t('nav.main')} class="mx-auto hidden items-center gap-1 phone:flex">
+			<nav aria-label={t('nav.main')} class="lg-nav mx-auto hidden items-center gap-1 phone:flex">
 				{#each nav as n (n.href)}
 					{@const active = isActive(page.url.pathname, n.href)}
 					<a
@@ -108,7 +108,7 @@
 	</main>
 
 	<!-- Footer -->
-	<footer class="border-t border-line bg-toolbar-bg">
+	<footer class="lg-footer lg-glass">
 		<div class="site-container grid grid-cols-2 gap-8 py-12 md:grid-cols-[minmax(0,2fr)_repeat(3,minmax(0,1fr))]">
 			<div class="col-span-2 flex flex-col gap-3 md:col-span-1">
 				<a href="/" class="flex items-center gap-2.5">

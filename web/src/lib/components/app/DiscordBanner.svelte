@@ -27,7 +27,7 @@
 	href={info.inviteUrl}
 	target="_blank"
 	rel="noopener noreferrer"
-	class="group relative mx-auto flex w-full max-w-[1000px] flex-wrap items-center gap-x-3 gap-y-2.5 overflow-hidden rounded-[12px] border border-[#5865F2]/40 px-3 py-2.5 phone:flex-nowrap phone:gap-4 phone:px-4 phone:py-3"
+	class="group relative mx-auto flex w-full max-w-[1000px] flex-wrap items-center gap-x-3 gap-y-2.5 lg-edge overflow-hidden rounded-[22px] border border-[#5865F2]/40 px-3 py-2.5 phone:flex-nowrap phone:gap-4 phone:px-4 phone:py-3"
 	style="background: radial-gradient(70% 160% at 0% 50%, color-mix(in srgb, #5865F2 30%, transparent), transparent 70%), radial-gradient(50% 140% at 100% 0%, color-mix(in srgb, var(--mesh-2) 18%, transparent), transparent 70%), var(--panel-2);"
 	data-reveal
 >

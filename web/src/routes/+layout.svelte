@@ -1,5 +1,7 @@
 <script lang="ts">
 	import '../app.css';
+	// Concept: Liquid Glass skin (branch concept/lg). Remove this line to get the standard look back.
+	import '../concept-lg.css';
 	import fontUrl from '#lib/ncf-mesh/fonts/mona-sans-vf.woff2?url';
 	import { ModeWatcher } from 'mode-watcher';
 	import { invalidate } from '$app/navigation';
