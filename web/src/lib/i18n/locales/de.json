@@ -211,9 +211,10 @@
 		"sec": "Sek."
 	},
 	"progress": {
-		"barLabel": "Gesamtfortschritt {vendor}",
-		"phoneNote": "Bester <b>verifizierter</b> Score pro Hersteller. Striche sind verifizierte Builds.",
-		"note": "Jeder Balken ist der beste <b>verifizierte</b> actiVIty-Score für diesen Hersteller. Jeder Strich ist ein verifizierter Build. Geschätzte Builds bewegen nie einen Balken."
+		"pieLabel": "Gesamtfortschritt {vendor}: {value}%",
+		"sliceTip": "{name}: {score}% (+{gain})",
+		"matched": "Bestwert erreicht, kein neuer Zuwachs:",
+		"pieNote": "Jeder Kreis füllt sich bis zum besten <b>verifizierten</b> actiVIty-Score des Herstellers. Jedes Stück ist ein verifizierter Build, so groß wie sein Zuwachs zum Bestwert. Geschätzte Builds zählen nie."
 	},
 	"discord": {
 		"title": "Tritt dem {name}-Discord bei",

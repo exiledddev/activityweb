@@ -215,9 +215,10 @@
 		"sec": "sec"
 	},
 	"progress": {
-		"barLabel": "Progres general {vendor}",
-		"phoneNote": "Cel mai bun scor <b>verificat</b> pe producător. Marcajele sunt build-uri verificate.",
-		"note": "Fiecare bară este cel mai bun scor actiVIty <b>verificat</b> pentru acel producător. Fiecare marcaj este un build verificat. Build-urile estimate nu mișcă niciodată o bară."
+		"pieLabel": "Progres general {vendor}: {value}%",
+		"sliceTip": "{name}: {score}% (+{gain})",
+		"matched": "Au egalat cel mai bun, fără câștig nou:",
+		"pieNote": "Fiecare grafic se umple până la cel mai bun scor actiVIty <b>verificat</b> al producătorului. Fiecare felie e un build verificat, cât a crescut cel mai bun scor. Build-urile estimate nu contează niciodată."
 	},
 	"discord": {
 		"title": "Intră pe Discordul {name}",

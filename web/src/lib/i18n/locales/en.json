@@ -211,9 +211,10 @@
 		"sec": "sec"
 	},
 	"progress": {
-		"barLabel": "{vendor} overall progress",
-		"phoneNote": "Best <b>verified</b> score per vendor. Ticks are verified builds.",
-		"note": "Each bar is the best <b>verified</b> actiVIty score for that vendor. Every tick is a verified build. Estimated builds never move a bar."
+		"pieLabel": "{vendor} overall progress: {value}%",
+		"sliceTip": "{name}: {score}% (+{gain})",
+		"matched": "Matched the best, no new gain:",
+		"pieNote": "Each pie fills to the best <b>verified</b> actiVIty score for that vendor. Every slice is a verified build, sized by how much it raised the best score. Estimated builds never count."
 	},
 	"discord": {
 		"title": "Join the {name} Discord",

@@ -215,9 +215,10 @@
 		"sec": "s"
 	},
 	"progress": {
-		"barLabel": "Progreso general de {vendor}",
-		"phoneNote": "Mejor puntuación <b>verificada</b> por fabricante. Las marcas son builds verificadas.",
-		"note": "Cada barra es la mejor puntuación de actiVIty <b>verificada</b> de ese fabricante. Cada marca es una build verificada. Las builds estimadas nunca mueven una barra."
+		"pieLabel": "Progreso general de {vendor}: {value}%",
+		"sliceTip": "{name}: {score}% (+{gain})",
+		"matched": "Igualaron el mejor, sin mejora nueva:",
+		"pieNote": "Cada gráfico se llena hasta la mejor puntuación actiVIty <b>verificada</b> de ese fabricante. Cada porción es una build verificada, del tamaño de lo que subió la mejor puntuación. Las builds estimadas nunca cuentan."
 	},
 	"discord": {
 		"title": "Únete al Discord de {name}",

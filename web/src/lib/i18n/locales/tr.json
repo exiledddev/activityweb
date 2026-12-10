@@ -211,9 +211,10 @@
 		"sec": "sn"
 	},
 	"progress": {
-		"barLabel": "{vendor} genel ilerleme",
-		"phoneNote": "Üretici başına en iyi <b>doğrulanmış</b> puan. İşaretler doğrulanmış build'lerdir.",
-		"note": "Her çubuk o üretici için en iyi <b>doğrulanmış</b> actiVIty puanıdır. Her işaret doğrulanmış bir build'dir. Tahmini build'ler çubuğu asla oynatmaz."
+		"pieLabel": "{vendor} genel ilerleme: %{value}",
+		"sliceTip": "{name}: %{score} (+{gain})",
+		"matched": "En iyiyi yakaladı, yeni artış yok:",
+		"pieNote": "Her pasta, o üreticinin en iyi <b>doğrulanmış</b> actiVIty puanına kadar dolar. Her dilim doğrulanmış bir build'dir ve en iyi puanı ne kadar artırdığı kadar büyüktür. Tahmini build'ler asla sayılmaz."
 	},
 	"discord": {
 		"title": "{name} Discord'una katıl",

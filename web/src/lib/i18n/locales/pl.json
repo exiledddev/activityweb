@@ -219,9 +219,10 @@
 		"sec": "sek."
 	},
 	"progress": {
-		"barLabel": "Ogólny postęp: {vendor}",
-		"phoneNote": "Najlepszy <b>zweryfikowany</b> wynik dla każdego producenta. Kreski to zweryfikowane buildy.",
-		"note": "Każdy pasek to najlepszy <b>zweryfikowany</b> wynik actiVIty dla danego producenta. Każda kreska to zweryfikowany build. Szacunkowe buildy nigdy nie przesuwają paska."
+		"pieLabel": "Ogólny postęp {vendor}: {value}%",
+		"sliceTip": "{name}: {score}% (+{gain})",
+		"matched": "Wyrównały najlepszy, bez nowego wzrostu:",
+		"pieNote": "Każdy wykres wypełnia się do najlepszego <b>zweryfikowanego</b> wyniku actiVIty dla producenta. Każdy kawałek to zweryfikowany build, wielkości jego wzrostu najlepszego wyniku. Szacowane buildy nigdy się nie liczą."
 	},
 	"discord": {
 		"title": "Dołącz do Discorda {name}",

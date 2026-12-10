@@ -207,9 +207,10 @@
 		"sec": "秒"
 	},
 	"progress": {
-		"barLabel": "{vendor} 总体进度",
-		"phoneNote": "每个厂商的最佳<b>已验证</b>评分。刻度为已验证的构建版。",
-		"note": "每条进度条是该厂商最佳的<b>已验证</b> actiVIty 评分。每个刻度都是一个已验证的构建版。估算的构建版不会影响进度条。"
+		"pieLabel": "{vendor} 总体进度：{value}%",
+		"sliceTip": "{name}：{score}%（+{gain}）",
+		"matched": "追平最高分，无新增：",
+		"pieNote": "每个饼图填充到该厂商<b>已验证</b>的最高 actiVIty 分数。每一块是一个已验证构建，大小为它提升最高分的幅度。估算构建从不计入。"
 	},
 	"discord": {
 		"title": "加入 {name} 的 Discord",
