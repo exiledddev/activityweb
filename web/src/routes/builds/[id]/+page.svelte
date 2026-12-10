@@ -18,6 +18,7 @@
 	import { reveal, countUp } from '#lib/components/app/motion.js';
 	import { isArchive, renderPenalty, ago, date, num, osLabel, vendorLabel, pct, fps, oldReportsText } from '#lib/format.js';
 	import ExternalIcon from '@lucide/svelte/icons/external-link';
+	import { CHAOS_BUILD, startChaos } from '#lib/chaos.svelte.js';
 	import ImageIcon from '@lucide/svelte/icons/image';
 	import ActivityIcon from '@lucide/svelte/icons/activity';
 	import GaugeIcon from '@lucide/svelte/icons/gauge';
@@ -153,6 +154,9 @@
 					<Button href={sourceUrl} target="_blank" rel="noopener noreferrer" variant="secondary">
 						<ExternalIcon strokeWidth={1.8} />{sourceLabel}
 					</Button>
+				{:else if b.id === CHAOS_BUILD}
+					<!-- Easter egg: Whiplash has no public source; this switches on chaos mode (#lib/chaos.svelte.ts). -->
+					<Button variant="secondary" onclick={startChaos}><ExternalIcon strokeWidth={1.8} />{t('detail.sourceCode')}</Button>
 				{/if}
 				<Button href="/compare?a={b.id}">{t('detail.compareWith')}</Button>
 			{/snippet}

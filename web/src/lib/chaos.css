@@ -1,0 +1,260 @@
+/* Chaos mode (easter egg, see lib/chaos.svelte.ts). Everything is scoped to html.chaos, so it does
+   nothing until Whiplash's Source button is clicked. This file is the one deliberate exception to the
+   design rules: raw neon colours, gradients, glows and long looping motion are the joke. */
+
+html.chaos {
+	--chaos-pink: #f0abfc;
+	--chaos-magenta: #d946ef;
+	--chaos-violet: #8b5cf6;
+	--chaos-cyan: #22d3ee;
+	--chaos-lime: #a3e635;
+	--chaos-night: #0d0420;
+}
+
+/* Page: deep purple night with aurora glows. */
+html.chaos .bg-stage {
+	background:
+		radial-gradient(ellipse 60% 40% at 15% 8%, rgba(163, 230, 53, 0.18), transparent 70%),
+		radial-gradient(ellipse 60% 45% at 85% 12%, rgba(217, 70, 239, 0.35), transparent 70%),
+		radial-gradient(ellipse 80% 50% at 50% 60%, rgba(139, 92, 246, 0.25), transparent 70%),
+		var(--chaos-night);
+	background-attachment: fixed;
+	position: relative;
+}
+
+/* Header: neon underline, rainbow wordmark. */
+html.chaos header {
+	border-bottom: 2px solid var(--chaos-magenta);
+	box-shadow: 0 0 18px var(--chaos-magenta);
+}
+html.chaos .wordmark {
+	background: linear-gradient(90deg, var(--chaos-cyan), var(--chaos-pink), var(--chaos-lime));
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+	font-style: italic;
+	text-transform: uppercase;
+	filter: drop-shadow(0 0 6px var(--chaos-magenta));
+}
+
+/* Hero: thumbnail-style title. */
+html.chaos .mesh-hero {
+	box-shadow:
+		0 0 0 2px var(--chaos-magenta),
+		0 0 40px var(--chaos-violet);
+}
+html.chaos .type-hero {
+	font-style: italic;
+	font-weight: 900;
+	text-transform: uppercase;
+	letter-spacing: -0.03em;
+	background: linear-gradient(180deg, #ffffff 30%, var(--chaos-pink) 65%, var(--chaos-violet));
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+	filter: drop-shadow(0 0 14px var(--chaos-magenta)) drop-shadow(4px 5px 0 #3b0764);
+	transform: rotate(-2deg);
+}
+html.chaos .hero-eyebrow {
+	display: inline-block;
+	padding: 4px 14px;
+	border: 2px solid var(--chaos-magenta);
+	border-radius: 999px;
+	background: rgba(217, 70, 239, 0.25);
+	color: #fff !important;
+	box-shadow: 0 0 14px var(--chaos-magenta);
+}
+html.chaos .hero-primary,
+html.chaos .hero-secondary {
+	border: 2px solid var(--chaos-cyan) !important;
+	border-radius: 14px !important;
+	background: #1e1b4b !important;
+	color: #fff !important;
+	box-shadow:
+		0 0 14px var(--chaos-violet),
+		0 0 28px rgba(34, 211, 238, 0.45),
+		inset 0 0 12px rgba(139, 92, 246, 0.6);
+}
+html.chaos .hero-primary {
+	border-color: var(--chaos-pink) !important;
+}
+
+/* Cards and rows: glowing neon frames that cycle colour. */
+html.chaos [data-slot='card'],
+html.chaos .race-item {
+	border: 2px solid var(--chaos-magenta) !important;
+	border-radius: 18px !important;
+	background-color: rgba(20, 8, 45, 0.88) !important;
+	box-shadow:
+		0 0 14px var(--chaos-magenta),
+		inset 0 0 14px rgba(217, 70, 239, 0.3);
+	animation: chaos-neon 4s linear infinite;
+}
+html.chaos .type-section,
+html.chaos .type-heading,
+html.chaos h2 {
+	text-shadow:
+		0 0 10px var(--chaos-magenta),
+		0 0 22px var(--chaos-violet);
+}
+
+/* Score bars: thicker and glowing. */
+html.chaos .score-bar {
+	height: 10px;
+	filter: saturate(1.8) drop-shadow(0 0 4px var(--chaos-pink));
+}
+
+/* Top 3 builds: crowns on the avatar, a picture behind the row. */
+html.chaos .rank-avatar[data-rank='1']::before,
+html.chaos .rank-avatar[data-rank='2']::before,
+html.chaos .rank-avatar[data-rank='3']::before {
+	content: '';
+	position: absolute;
+	z-index: 2;
+	left: -14px;
+	top: -18px;
+	width: 34px;
+	height: 31px;
+	background: url('/chaos/crown.webp') center / contain no-repeat;
+	rotate: -18deg;
+}
+html.chaos .rank-avatar[data-rank='2']::before {
+	filter: grayscale(1) brightness(1.4);
+}
+html.chaos .rank-avatar[data-rank='3']::before {
+	filter: sepia(1) hue-rotate(-25deg) saturate(2);
+}
+html.chaos .race-item[data-rank='1'],
+html.chaos .race-item[data-rank='2'],
+html.chaos .race-item[data-rank='3'] {
+	background-repeat: no-repeat !important;
+	background-position: right 36% center !important;
+	background-size: auto 100% !important;
+}
+html.chaos .race-item[data-rank='1'] {
+	background-image: url('/chaos/car.webp') !important;
+}
+html.chaos .race-item[data-rank='2'] {
+	background-image: url('/chaos/anime.webp') !important;
+}
+html.chaos .race-item[data-rank='3'] {
+	background-image: url('/chaos/soldier.webp') !important;
+}
+
+/* Footer: rainbow neon edge with paint drips. */
+html.chaos footer {
+	position: relative;
+	border-top: 0 !important;
+	margin-top: 48px;
+}
+html.chaos footer::before {
+	content: '';
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 0;
+	height: 46px;
+	background: linear-gradient(90deg, var(--chaos-cyan), var(--chaos-lime), var(--chaos-pink), var(--chaos-violet), var(--chaos-cyan));
+	-webkit-mask:
+		linear-gradient(#000 0 0) top / 100% 5px no-repeat,
+		linear-gradient(90deg, transparent 20px, #000 20px 27px, transparent 27px) 0 0 / 61px 70% repeat-x,
+		linear-gradient(90deg, transparent 44px, #000 44px 49px, transparent 49px) 0 0 / 97px 100% repeat-x,
+		linear-gradient(90deg, transparent 8px, #000 8px 12px, transparent 12px) 0 0 / 43px 45% repeat-x;
+	mask:
+		linear-gradient(#000 0 0) top / 100% 5px no-repeat,
+		linear-gradient(90deg, transparent 20px, #000 20px 27px, transparent 27px) 0 0 / 61px 70% repeat-x,
+		linear-gradient(90deg, transparent 44px, #000 44px 49px, transparent 49px) 0 0 / 97px 100% repeat-x,
+		linear-gradient(90deg, transparent 8px, #000 8px 12px, transparent 12px) 0 0 / 43px 45% repeat-x;
+	filter: drop-shadow(0 0 6px var(--chaos-magenta));
+	pointer-events: none;
+}
+
+/* Sticker layer (ChaosLayer.svelte). */
+.chaos-layer {
+	position: absolute;
+	inset: 0;
+	z-index: 30;
+	overflow: hidden;
+	pointer-events: none;
+}
+.chaos-sticker {
+	position: absolute;
+	height: auto;
+	filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55));
+	animation:
+		chaos-pop 300ms ease-out both,
+		chaos-wobble 2.6s ease-in-out infinite;
+}
+.chaos-subscribe {
+	position: fixed;
+	right: 12px;
+	bottom: 12px;
+	z-index: 35;
+	width: clamp(150px, 22vw, 280px);
+	height: auto;
+	filter: drop-shadow(0 0 16px rgba(255, 30, 60, 0.7));
+	animation:
+		chaos-pop 300ms 400ms ease-out both,
+		chaos-bounce 1.4s 700ms ease-in-out infinite;
+}
+
+@media (width < 760px) {
+	.chaos-sticker {
+		scale: 0.72;
+	}
+}
+
+@keyframes chaos-pop {
+	from {
+		opacity: 0;
+		transform: scale(0.2);
+	}
+}
+@keyframes chaos-wobble {
+	0%,
+	100% {
+		transform: translateY(0) scale(1);
+	}
+	50% {
+		transform: translateY(-6px) scale(1.04);
+	}
+}
+@keyframes chaos-bounce {
+	0%,
+	100% {
+		transform: translateY(0) rotate(-4deg);
+	}
+	50% {
+		transform: translateY(-10px) rotate(-4deg);
+	}
+}
+@keyframes chaos-neon {
+	0%,
+	100% {
+		border-color: var(--chaos-magenta);
+		box-shadow:
+			0 0 14px var(--chaos-magenta),
+			inset 0 0 14px rgba(217, 70, 239, 0.3);
+	}
+	33% {
+		border-color: var(--chaos-cyan);
+		box-shadow:
+			0 0 14px var(--chaos-cyan),
+			inset 0 0 14px rgba(34, 211, 238, 0.3);
+	}
+	66% {
+		border-color: var(--chaos-lime);
+		box-shadow:
+			0 0 14px var(--chaos-lime),
+			inset 0 0 14px rgba(163, 230, 53, 0.3);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.chaos-sticker,
+	.chaos-subscribe,
+	html.chaos [data-slot='card'],
+	html.chaos .race-item {
+		animation: none !important;
+	}
+}

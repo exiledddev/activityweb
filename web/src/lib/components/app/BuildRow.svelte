@@ -12,6 +12,7 @@
 	import UsersIcon from '@lucide/svelte/icons/users';
 	import InfoIcon from '@lucide/svelte/icons/info';
 	import ScaleIcon from '@lucide/svelte/icons/scale';
+	import { CHAOS_BUILD, startChaos } from '#lib/chaos.svelte.js';
 
 	let { build, showRank = true, actions = false }: { build: BuildSummary; showRank?: boolean; actions?: boolean } = $props();
 	const s = $derived(build.score?.value ?? null);
@@ -38,7 +39,7 @@
 {#snippet avatar(coverClass: string, large: boolean)}
 	{@const rank = showRank && build.rank ? build.rank : null}
 	{@const ranked = rank != null}
-	<span class="rank-avatar pointer-events-none relative inline-flex self-start {large ? 'rank-avatar-lg' : ''}">
+	<span class="rank-avatar pointer-events-none relative inline-flex self-start {large ? 'rank-avatar-lg' : ''}" data-rank={rank}>
 		<Cover id={build.id} name={build.name} icons={buildIcons(build)} class={coverClass} cutout={ranked} />
 		{#if rank != null}
 			<span class="rank-dot" aria-label={t('build.rank', { rank })}>{rank}</span>
@@ -83,7 +84,7 @@
 
 {#if actions}
 	<!-- Expanded: identity and score on top, the build's links in their own row underneath. -->
-	<div data-reveal class="race-item group relative flex flex-col gap-2 p-2.5 phone:gap-2.5 phone:px-4 phone:py-3">
+	<div data-reveal data-rank={showRank ? build.rank : null} class="race-item group relative flex flex-col gap-2 p-2.5 phone:gap-2.5 phone:px-4 phone:py-3">
 		<a href="/builds/{build.id}" class="absolute inset-0 rounded-[12px]" aria-label={t('build.details', { name: build.name })}></a>
 		<div class="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 phone:grid-cols-[auto_minmax(0,1fr)_220px] phone:gap-4">
 			{@render avatar('!h-10 !w-10 !rounded-[9px] phone:!h-[60px] phone:!w-[60px] phone:!rounded-[12px]', true)}
@@ -112,6 +113,10 @@
 					<Icon aria-hidden="true" />{l.label}
 				</a>
 			{/each}
+			{#if build.id === CHAOS_BUILD && !links.length}
+				<!-- Easter egg: Whiplash has no public source; this switches on chaos mode (#lib/chaos.svelte.ts). -->
+				<button type="button" class="{primary} inline-flex" onclick={startChaos}><CodeIcon aria-hidden="true" />{t('format.link.source')}</button>
+			{/if}
 			<span class="-mr-[7px] ml-auto hidden gap-1 phone:flex">
 				<IconTip text={t('build.detailsButton')}>
 					{#snippet children(tipProps)}
@@ -130,6 +135,7 @@
 	<a
 		href="/builds/{build.id}"
 		data-reveal
+		data-rank={showRank ? build.rank : null}
 		class="race-item grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 p-2.5 phone:grid-cols-[auto_minmax(0,1fr)_200px]"
 	>
 		{@render avatar('', false)}
