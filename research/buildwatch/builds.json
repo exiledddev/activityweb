@@ -14445,7 +14445,7 @@
       "id": "mythical",
       "name": "mythical - larp",
       "author": "mythical",
-      "score": 70,
+      "score": 67,
       "status": "Playable",
       "vendor": [
         "nvidia"
@@ -14455,11 +14455,11 @@
       "url": "https://iris.radicle.network/z2tadPKSM3uTodtWFW6Fxwco7aksS",
       "updated": "2026-12-10T06:11:00Z",
       "desc": "mythical - larp (bcfc8bf): 18.6 FPS in the open world on Series S with ray tracing at its lowest; no crashes, but frame pacing is uneven.",
-      "details": "mythical - larp (bcfc8bf, a larp fork hosted on Radicle) benched on 10 Dec on a RTX 5050 Laptop GPU 8 GB, Ryzen 7 260, 31 GB RAM, on Series S and Series X. The score uses the Series S open world with ray tracing at its lowest (18.6 FPS; Series X 16.9). With ray tracing on high: prologue 20.8 FPS, open world 17.9 (Series X 18 and 15.6). No crashes or freezes. It writes an NVIDIA driver profile at every start; that was switched off for our run. It defaults to a 0.5 render scale.",
+      "details": "mythical - larp (bcfc8bf, a larp fork hosted on Radicle) benched on 10 Dec on a RTX 5050 Laptop GPU 8 GB, Ryzen 7 260, 31 GB RAM, on Series S and Series X. The score uses the Series S open world with ray tracing at its lowest (18.6 FPS; Series X 16.9). With ray tracing on high: prologue 20.8 FPS, open world 17.9 (Series X 18 and 15.6). No crashes or freezes. It writes an NVIDIA driver profile at every start; that was switched off for our run. It renders at 960 × 544 by default (0.5 scale), so its graphics are rated 71, as CNF.",
       "metrics": {
         "story": "N/A",
         "stability": "92%",
-        "graphics": "85%",
+        "graphics": "71%",
         "fps": "18.6"
       },
       "pros": [
@@ -14469,7 +14469,7 @@
       "cons": [
         "Uneven frame pacing: many seconds under 20 FPS in the open world",
         "Writes an NVIDIA driver profile at every start",
-        "Defaults to a 0.5 render scale (540p class)",
+        "Renders at 960 × 544 by default (0.5 scale, 540p class): graphics rated lower, as CNF",
         "Hosted on Radicle, not GitHub"
       ],
       "images": [],
@@ -14850,6 +14850,7 @@
         "note": "Scored on the open-world pass with ray tracing at its lowest, as Luna. Our bench on 10 Dec 2026: Series S and Series X, 1080p output with DLSS Quality (1280 × 720 render), frame generation off, built from the official source. Each console: 180 s warm-up on each save, then 300 s measured in the prologue and 300 s in the open world with ray tracing on high, and 300 s more in the open world with ray tracing at its lowest. FPS and memory are measured on our PC; frame times are estimated from the per-second samples (no per-frame log on these runs)."
       },
       "scoreHistory": [],
+      "renderRes": "540p",
       "consoleFps": [
         {
           "console": "series-s",
@@ -14870,7 +14871,7 @@
       "name": "LarpCeption",
       "author": "larpalpatin",
       "avatar": "https://github.com/larpalpatin.png?size=88",
-      "score": 68,
+      "score": 65,
       "status": "Playable",
       "vendor": [
         "nvidia"
@@ -14881,11 +14882,11 @@
       "releasesUrl": "https://github.com/larpalpatin/LarpCeption/releases",
       "updated": "2026-12-10T06:11:00Z",
       "desc": "LarpCeption v1.2.0-rea-super2: 17.8 FPS in the open world on Series S with ray tracing at its lowest and the fastest prologue of the 10 Dec builds (27.2 FPS); no crashes.",
-      "details": "LarpCeption v1.2.0-rea-super2 (larp base) benched on 10 Dec on a RTX 5050 Laptop GPU 8 GB, Ryzen 7 260, 31 GB RAM, on Series S and Series X. The score uses the Series S open world with ray tracing at its lowest (17.8 FPS; Series X 15.4). With ray tracing on high: prologue 27.2 FPS, open world 16.3 (Series X 24.7 and 14.5). No crashes or freezes. Lowest video memory of the batch. It defaults to a 0.5 render scale.",
+      "details": "LarpCeption v1.2.0-rea-super2 (larp base) benched on 10 Dec on a RTX 5050 Laptop GPU 8 GB, Ryzen 7 260, 31 GB RAM, on Series S and Series X. The score uses the Series S open world with ray tracing at its lowest (17.8 FPS; Series X 15.4). With ray tracing on high: prologue 27.2 FPS, open world 16.3 (Series X 24.7 and 14.5). No crashes or freezes. Lowest video memory of the batch. It renders at 960 × 544 by default (0.5 scale), so its graphics are rated 71, as CNF.",
       "metrics": {
         "story": "N/A",
         "stability": "92%",
-        "graphics": "85%",
+        "graphics": "71%",
         "fps": "17.8"
       },
       "pros": [
@@ -14895,7 +14896,7 @@
       ],
       "cons": [
         "Most uneven open-world frame pacing of the 10 Dec builds",
-        "Defaults to a 0.5 render scale (540p class)",
+        "Renders at 960 × 544 by default (0.5 scale, 540p class): graphics rated lower, as CNF",
         "Ships an optional Defender-exclusion .bat (not run automatically)"
       ],
       "images": [],
@@ -15276,6 +15277,7 @@
         "note": "Scored on the open-world pass with ray tracing at its lowest, as Luna. Our bench on 10 Dec 2026: Series S and Series X, 1080p output with DLSS Quality (1280 × 720 render), frame generation off, built from the official source. Each console: 180 s warm-up on each save, then 300 s measured in the prologue and 300 s in the open world with ray tracing on high, and 300 s more in the open world with ray tracing at its lowest. FPS and memory are measured on our PC; frame times are estimated from the per-second samples (no per-frame log on these runs)."
       },
       "scoreHistory": [],
+      "renderRes": "540p",
       "consoleFps": [
         {
           "console": "series-s",
