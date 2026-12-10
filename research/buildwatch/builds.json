@@ -10083,7 +10083,7 @@
       "url": "https://github.com/skuza-oss/vodka",
       "updated": "2026-12-08T01:10:00Z",
       "desc": "vodka v0.2.2 (CNF fork) on the 7 Dec bench: 27 FPS at 1280x720 inside, the fastest run at that size, no crashes.",
-      "details": "vodka v0.2.2 by skuza-oss benched on 7 Dec on a RTX 5050 Laptop GPU 8 GB, Ryzen 7 260, 31 GB RAM: Series S, 1920x1080 output, DLSS Quality forced to 1280x720 inside (the author's 8 GB setup), DLSS preset K. Prologue 31.4 FPS (1% low 7.3), open world 25.3 FPS (1% low 20.3), no crashes or freezes. It holds input for about 5.5 minutes on first start while it finishes pipelines. Graphics is a provisional rating. Fresh save copies, 180 s warm-up, then 300 s measured on a prologue save and 300 s on an open-world save, frame generation off; only seconds with 1,000+ draws count. FPS shown is our average of both saves x 0.95, the factor that matches our numbers to this site's for builds benched in both places.",
+      "details": "vodka v0.2.2 by skuza-oss benched on 7 Dec on a RTX 5050 Laptop GPU 8 GB, Ryzen 7 260, 31 GB RAM: Series S, 1920x1080 output, DLSS Quality forced to 1280x720 inside (the author's 8 GB setup), DLSS preset K. Prologue 31.4 FPS (1% low 7.3), open world 25.3 FPS (1% low 20.3), no crashes or freezes. It holds input for about 5.5 minutes on first start while it finishes pipelines. Graphics is a provisional rating. Fresh save copies, 180 s warm-up, then 300 s measured on a prologue save and 300 s on an open-world save, frame generation off; only seconds with 1,000+ draws count. FPS shown is our average of both saves x 0.95, the factor that matches our numbers to this site's for builds benched in both places. Tested by 2 testers: the other testers' results are under PC 2 in the Benchmark tab, for reference only (not scored).",
       "metrics": {
         "story": "N/A",
         "stability": "72%",
@@ -10505,7 +10505,48 @@
             }
           ]
         },
-        "note": "Our bench on 7 Dec 2026: 180 s warm-up, then 300 s measured on the prologue save and 300 s on the open-world save. Series S, 1080p output with DLSS Quality, frame generation off, ray tracing as the author sets it. FPS and memory are measured on our PC; frame times are estimated from the per-second samples (no per-frame log that night)."
+        "note": "Our bench on 7 Dec 2026: 180 s warm-up, then 300 s measured on the prologue save and 300 s on the open-world save. Series S, 1080p output with DLSS Quality, frame generation off, ray tracing as the author sets it. FPS and memory are measured on our PC; frame times are estimated from the per-second samples (no per-frame log that night).",
+        "otherRuns": [
+          {
+            "title": "Vodka - another tester's run of the actiVIty bench kit, 9 Dec 2026 (Series S, ray tracing lowest)",
+            "gpu": "NVIDIA RTX 5070 Ti 16 GB (desktop)",
+            "cpu": "AMD Ryzen 7 7800X3D",
+            "ram": "31 GB",
+            "consoleProfile": "Xbox Series S",
+            "resolution": "1920 × 1080 output, 1280 × 720 render",
+            "upscaling": "DLSS Quality",
+            "frameGen": "Off",
+            "rayTracing": "Lowest (no off switch); high in the comparison",
+            "targetFps": 30,
+            "avgFps": 54.9,
+            "medianFps": 54,
+            "low1Fps": 46,
+            "minFps": 43,
+            "maxFps": 60,
+            "duration": "300 s",
+            "note": "Run by another tester with the actiVIty bench kit, same passes as ours. Series S: prologue 55.1 FPS with ray tracing on high, open world 50.4 on high. Series X: prologue 54.3, open world 54.1 FPS with ray tracing at its lowest (41.3 FPS 1% low), 51.6 on high. No crashes or freezes in the measured passes. The build version is not recorded in this run. No run code and no per-frame log, so frame times are not measured. Not part of the score.",
+            "detail": {
+              "rayTracing": {
+                "mode": "On: on (high); off: lowest (this build has no off switch)",
+                "onFps": 50.4,
+                "offFps": 54.9,
+                "onVramMb": 10088,
+                "offVramMb": 9904
+              },
+              "memory": {
+                "peakVramMb": 9904,
+                "avgVramMb": 9816,
+                "budgetVramMb": 16303,
+                "peakRamMb": 10891,
+                "avgRamMb": 10294,
+                "privateRamMb": 19595,
+                "commitPeakMb": 37044,
+                "minFreeRamMb": 11070,
+                "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+              }
+            }
+          }
+        ]
       },
       "scoreHistory": [],
       "consoleFps": [
@@ -11015,7 +11056,7 @@
       "releasesUrl": "https://github.com/shadder6/SHADDER/releases",
       "updated": "2026-12-09T12:17:00Z",
       "desc": "SHADDER v9.0: 21.6 FPS in the open world on Series S with ray tracing at its lowest, the fastest larp-based build in our 9 Dec runs; no crashes on either console.",
-      "details": "SHADDER v9.0 (larp-dilih 1.2.4.2 and larpcity base) benched on 9 Dec on a RTX 5050 Laptop GPU 8 GB, Ryzen 7 260, 31 GB RAM, on Series S and Series X. The score uses the Series S open world with ray tracing at its lowest (21.6 FPS, peaks of 38; Series X 15.5 FPS). With ray tracing on high: prologue 14.7 FPS, open world 7.3 FPS (Series X 10.9 and 6.7). No crashes or freezes in any pass. Built from source without its 154 replacement shaders, which ship only in the release zip, and with its NVIDIA driver profile write switched off. Tested by 2 testers: the other tester's results are under PC 2 in the Benchmark tab, for reference only (not scored).",
+      "details": "SHADDER v9.0 (larp-dilih 1.2.4.2 and larpcity base) benched on 9 Dec on a RTX 5050 Laptop GPU 8 GB, Ryzen 7 260, 31 GB RAM, on Series S and Series X. The score uses the Series S open world with ray tracing at its lowest (21.6 FPS, peaks of 38; Series X 15.5 FPS). With ray tracing on high: prologue 14.7 FPS, open world 7.3 FPS (Series X 10.9 and 6.7). No crashes or freezes in any pass. Built from source without its 154 replacement shaders, which ship only in the release zip, and with its NVIDIA driver profile write switched off. Tested by 3 testers: the other testers' results are under PC 2 and PC 3 in the Benchmark tab, for reference only (not scored).",
       "metrics": {
         "story": "N/A",
         "stability": "92%",
@@ -11132,6 +11173,45 @@
                 "privateRamMb": 17406,
                 "commitPeakMb": 33770,
                 "minFreeRamMb": 11855,
+                "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+              }
+            }
+          },
+          {
+            "title": "SHADDER - another tester's run of the actiVIty bench kit, 9 Dec 2026 (Series S, ray tracing lowest)",
+            "gpu": "NVIDIA RTX 5070 Ti 16 GB (desktop)",
+            "cpu": "AMD Ryzen 7 7800X3D",
+            "ram": "31 GB",
+            "consoleProfile": "Xbox Series S",
+            "resolution": "1920 × 1080 output, 1280 × 720 render",
+            "upscaling": "DLSS Quality",
+            "frameGen": "Off",
+            "rayTracing": "Lowest (no off switch); high in the comparison",
+            "targetFps": 30,
+            "avgFps": 44,
+            "medianFps": 43,
+            "low1Fps": 38,
+            "minFps": 38,
+            "maxFps": 53,
+            "duration": "300 s",
+            "note": "Run by another tester with the actiVIty bench kit, same passes as ours. Series S: prologue 27.8 FPS with ray tracing on high, open world 8.7 on high. Series X: prologue 18.9, open world 36.8 FPS with ray tracing at its lowest (33 FPS 1% low), 8.1 on high. No crashes or freezes in the measured passes. The build version is not recorded in this run. No run code and no per-frame log, so frame times are not measured. Not part of the score.",
+            "detail": {
+              "rayTracing": {
+                "mode": "On: on (high); off: lowest (this build has no off switch)",
+                "onFps": 8.7,
+                "offFps": 44,
+                "onVramMb": 9773,
+                "offVramMb": 9273
+              },
+              "memory": {
+                "peakVramMb": 9273,
+                "avgVramMb": 9227,
+                "budgetVramMb": 16303,
+                "peakRamMb": 11801,
+                "avgRamMb": 9468,
+                "privateRamMb": 18180,
+                "commitPeakMb": 32199,
+                "minFreeRamMb": 11128,
                 "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
               }
             }
@@ -12640,7 +12720,7 @@
       "releasesUrl": "https://github.com/dasidk/bandaid/releases",
       "updated": "2026-12-09T23:53:00Z",
       "desc": "bandaid 1.0.7 (larp base): 15.9 FPS in the open world on Series S with ray tracing at its lowest, and 15.1 FPS with it on high, about twice the other larp builds; no crashes. Provisional score, Series S only.",
-      "details": "bandaid 1.0.7 (dasidk/bandaid, efa018b; larp base) benched on 9 Dec on a RTX 5050 Laptop GPU 8 GB, Ryzen 7 260, 31 GB RAM, on Series S only so far, built from source and started with the build's own launch switches. The score uses the Series S open world with ray tracing at its lowest (15.9 FPS), the slowest of the larp builds there. With ray tracing on high it is the fastest build we have run: prologue 21.5 FPS, open world 15.1 FPS, where SHADDER, MiniXS and DropItLikeItsHot drop to 7.3-7.7 FPS. Video memory peaked at 7.8 GB in the prologue, over the 6.6 GB budget the build sets on an 8 GB card. No crashes or freezes in any pass. The prologue cutscene shows blocky, stair-stepped shadows on clothing; the open world looked clean. Provisional score until more data comes: no Series X run yet, and no frame-time log, so frame pacing is not measured (the other larp builds have a pacing estimate in their score; scored that way bandaid would be about 62).",
+      "details": "bandaid 1.0.7 (dasidk/bandaid, efa018b; larp base) benched on 9 Dec on a RTX 5050 Laptop GPU 8 GB, Ryzen 7 260, 31 GB RAM, on Series S only so far, built from source and started with the build's own launch switches. The score uses the Series S open world with ray tracing at its lowest (15.9 FPS), the slowest of the larp builds there. With ray tracing on high it is the fastest build we have run: prologue 21.5 FPS, open world 15.1 FPS, where SHADDER, MiniXS and DropItLikeItsHot drop to 7.3-7.7 FPS. Video memory peaked at 7.8 GB in the prologue, over the 6.6 GB budget the build sets on an 8 GB card. No crashes or freezes in any pass. The prologue cutscene shows blocky, stair-stepped shadows on clothing; the open world looked clean. Provisional score until more data comes: no Series X run yet, and no frame-time log, so frame pacing is not measured (the other larp builds have a pacing estimate in their score; scored that way bandaid would be about 62). Tested by 2 testers: the other testers' results are under PC 2 in the Benchmark tab, for reference only (not scored).",
       "metrics": {
         "story": "N/A",
         "stability": "92%",
@@ -13022,7 +13102,48 @@
           "onVramMb": 7371,
           "offVramMb": 7277
         },
-        "note": "No per-frame log (the bench was not run as administrator), so frame times and pacing are not measured. Series S only; Series X still to run."
+        "note": "No per-frame log (the bench was not run as administrator), so frame times and pacing are not measured. Series S only; Series X still to run.",
+        "otherRuns": [
+          {
+            "title": "bandaid - another tester's run of the actiVIty bench kit, 9 Dec 2026 (Series S, ray tracing lowest)",
+            "gpu": "NVIDIA RTX 5070 Ti 16 GB (desktop)",
+            "cpu": "AMD Ryzen 7 7800X3D",
+            "ram": "31 GB",
+            "consoleProfile": "Xbox Series S",
+            "resolution": "1920 × 1080 output, 1280 × 720 render",
+            "upscaling": "DLSS Quality",
+            "frameGen": "Off",
+            "rayTracing": "Lowest (no off switch); high in the comparison",
+            "targetFps": 30,
+            "avgFps": 49.3,
+            "medianFps": 50,
+            "low1Fps": 20,
+            "minFps": 18,
+            "maxFps": 60,
+            "duration": "300 s",
+            "note": "Run by another tester with the actiVIty bench kit, same passes as ours. Series S: prologue 48.2 FPS with ray tracing on high, open world 45.7 on high. Series X: prologue 46.1, open world 43.4 FPS with ray tracing at its lowest (1.7 FPS 1% low), 50.7 on high. No crashes or freezes in the measured passes. The build version is not recorded in this run. Series X is the first Series X result for bandaid; it stutters there (1% low under 2 FPS). No run code and no per-frame log, so frame times are not measured. Not part of the score.",
+            "detail": {
+              "rayTracing": {
+                "mode": "On: on (high); off: lowest (this build has no off switch)",
+                "onFps": 45.7,
+                "offFps": 49.3,
+                "onVramMb": 10050,
+                "offVramMb": 9494
+              },
+              "memory": {
+                "peakVramMb": 9494,
+                "avgVramMb": 9357,
+                "budgetVramMb": 16303,
+                "peakRamMb": 9733,
+                "avgRamMb": 9219,
+                "privateRamMb": 17976,
+                "commitPeakMb": 33485,
+                "minFreeRamMb": 12616,
+                "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+              }
+            }
+          }
+        ]
       },
       "scoreHistory": [],
       "consoleFps": [
@@ -13402,7 +13523,7 @@
       "releasesUrl": "https://github.com/funkyraptorzz/funk-larp/releases",
       "updated": "2026-12-10T06:11:00Z",
       "desc": "funk-larp v1.4.1: 20.2 FPS in the open world on Series S with ray tracing at its lowest, the fastest of the 10 Dec builds; no crashes on either console.",
-      "details": "funk-larp v1.4.1 (4cb7d48, larp base) benched on 10 Dec on a RTX 5050 Laptop GPU 8 GB, Ryzen 7 260, 31 GB RAM, on Series S and Series X. The score uses the Series S open world with ray tracing at its lowest (20.2 FPS; Series X 18). With ray tracing on high: prologue 23.9 FPS, open world 19.7 FPS (Series X 23.3 and 15.6). No crashes or freezes in any pass. It is the only one of the 10 Dec builds that defaults to a 0.667 render scale; the others default to 0.5.",
+      "details": "funk-larp v1.4.1 (4cb7d48, larp base) benched on 10 Dec on a RTX 5050 Laptop GPU 8 GB, Ryzen 7 260, 31 GB RAM, on Series S and Series X. The score uses the Series S open world with ray tracing at its lowest (20.2 FPS; Series X 18). With ray tracing on high: prologue 23.9 FPS, open world 19.7 FPS (Series X 23.3 and 15.6). No crashes or freezes in any pass. It is the only one of the 10 Dec builds that defaults to a 0.667 render scale; the others default to 0.5. Tested by 3 testers: the other testers' results are under PC 2 and PC 3 in the Benchmark tab, for reference only (not scored).",
       "metrics": {
         "story": "N/A",
         "stability": "92%",
@@ -13795,7 +13916,95 @@
           "onVramMb": 7322,
           "offVramMb": 6978
         },
-        "note": "Scored on the open-world pass with ray tracing at its lowest, as Luna. Our bench on 10 Dec 2026: Series S and Series X, 1080p output with DLSS Quality (1280 × 720 render), frame generation off, built from the official source. Each console: 180 s warm-up on each save, then 300 s measured in the prologue and 300 s in the open world with ray tracing on high, and 300 s more in the open world with ray tracing at its lowest. FPS and memory are measured on our PC; frame times are estimated from the per-second samples (no per-frame log on these runs)."
+        "note": "Scored on the open-world pass with ray tracing at its lowest, as Luna. Our bench on 10 Dec 2026: Series S and Series X, 1080p output with DLSS Quality (1280 × 720 render), frame generation off, built from the official source. Each console: 180 s warm-up on each save, then 300 s measured in the prologue and 300 s in the open world with ray tracing on high, and 300 s more in the open world with ray tracing at its lowest. FPS and memory are measured on our PC; frame times are estimated from the per-second samples (no per-frame log on these runs).",
+        "otherRuns": [
+          {
+            "title": "funk-larp v1.4.1 - the author's own run of the actiVIty bench kit, 9 Dec 2026 (Series S, ray tracing lowest)",
+            "gpu": "NVIDIA RTX 5070 Ti 16 GB (desktop)",
+            "cpu": "Intel Core Ultra 7 265KF",
+            "ram": "32 GB",
+            "consoleProfile": "Xbox Series S",
+            "resolution": "1920 × 1080 output, 1280 × 720 render",
+            "upscaling": "DLSS Quality",
+            "frameGen": "Off",
+            "rayTracing": "Lowest (no off switch); high in the comparison",
+            "targetFps": 30,
+            "avgFps": 50.1,
+            "medianFps": 49,
+            "low1Fps": 39.3,
+            "minFps": 39,
+            "maxFps": 61,
+            "duration": "300 s",
+            "totalFrames": 15039,
+            "medianMs": 20,
+            "p90Ms": 22.8,
+            "p95Ms": 24.1,
+            "p99Ms": 25.9,
+            "over50Ms": 3,
+            "over100Ms": 1,
+            "longestMs": 228.1,
+            "note": "Run by funk-larp's author with the actiVIty bench kit, same passes as ours. Series S: prologue 57.2 FPS with ray tracing on high, open world 49.4 on high. Series X: prologue 56, open world 44.9 FPS with ray tracing at its lowest (37 FPS 1% low), 43.5 on high. No crashes or freezes in the measured passes. This is a self-test by the build's author. Frame times are from the kit's per-frame log (3 of 15039 frames over 50 ms). Not part of the score.",
+            "detail": {
+              "rayTracing": {
+                "mode": "On: on (high); off: lowest (this build has no off switch)",
+                "onFps": 49.4,
+                "offFps": 50.1,
+                "onVramMb": 7538,
+                "offVramMb": 7671
+              },
+              "memory": {
+                "peakVramMb": 7671,
+                "avgVramMb": 7591,
+                "budgetVramMb": 16303,
+                "peakRamMb": 14110,
+                "avgRamMb": 13594,
+                "privateRamMb": 22523,
+                "commitPeakMb": 35100,
+                "minFreeRamMb": 9824,
+                "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+              }
+            }
+          },
+          {
+            "title": "funk-larp - another tester's run of the actiVIty bench kit, 9 Dec 2026 (Series S, ray tracing lowest)",
+            "gpu": "NVIDIA RTX 5070 Ti 16 GB (desktop)",
+            "cpu": "AMD Ryzen 7 7800X3D",
+            "ram": "31 GB",
+            "consoleProfile": "Xbox Series S",
+            "resolution": "1920 × 1080 output, 1280 × 720 render",
+            "upscaling": "DLSS Quality",
+            "frameGen": "Off",
+            "rayTracing": "Lowest (no off switch); high in the comparison",
+            "targetFps": 30,
+            "avgFps": 51.4,
+            "medianFps": 51,
+            "low1Fps": 43.7,
+            "minFps": 43,
+            "maxFps": 60,
+            "duration": "300 s",
+            "note": "Run by another tester with the actiVIty bench kit, same passes as ours. Series S: prologue 54 FPS with ray tracing on high, open world 44.7 on high. Series X: prologue 50.7, open world 47.3 FPS with ray tracing at its lowest (40 FPS 1% low), 41.6 on high. No crashes or freezes in the measured passes. The build version is not recorded in this run. No run code and no per-frame log, so frame times are not measured. Not part of the score.",
+            "detail": {
+              "rayTracing": {
+                "mode": "On: on (high); off: lowest (this build has no off switch)",
+                "onFps": 44.7,
+                "offFps": 51.4,
+                "onVramMb": 9955,
+                "offVramMb": 9710
+              },
+              "memory": {
+                "peakVramMb": 9710,
+                "avgVramMb": 9623,
+                "budgetVramMb": 16303,
+                "peakRamMb": 17905,
+                "avgRamMb": 17587,
+                "privateRamMb": 22209,
+                "commitPeakMb": 39755,
+                "minFreeRamMb": 3982,
+                "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+              }
+            }
+          }
+        ]
       },
       "scoreHistory": [],
       "consoleFps": [
