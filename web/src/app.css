@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "./lib/ncf-mesh/tailwind.css";
+/* Concept branch only: the nativecompute.net website look (src/concept-ncf.css). */
+@import "./concept-ncf.css";
 
 /* Website layout (after nativecompute.net's page structure; look stays ncf-mesh). */
 @utility site-container {

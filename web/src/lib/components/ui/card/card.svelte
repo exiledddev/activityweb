@@ -2,7 +2,7 @@
 	import type { HTMLAttributes } from 'svelte/elements';
 	import { cn, type WithElementRef } from '#lib/utils.js';
 
-	// Card = NCF tile: panel fill, hairline, radius 18, padding 22, never a shadow (R-003, R-041).
+	// Concept/ncf: the site's gray tile (.bx.gray): radius 30, no border, no shadow, padding 34.
 	let {
 		ref = $bindable(null),
 		href,
@@ -18,8 +18,8 @@
 	{href}
 	data-slot="card"
 	class={cn(
-		'flex min-w-0 flex-col gap-2.5 rounded-lg border border-line bg-panel p-[22px] text-text',
-		href && 'transition-colors duration-150 hover:border-line-strong',
+		'flex min-w-0 flex-col gap-2.5 rounded-[30px] bg-panel p-[22px] text-text phone:p-[34px]',
+		href && 'transition-colors duration-300 hover:bg-[var(--panel-hover)]',
 		className
 	)}
 	{...restProps}

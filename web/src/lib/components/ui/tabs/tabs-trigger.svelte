@@ -9,7 +9,7 @@
 	bind:ref
 	data-slot="tabs-trigger"
 	class={cn(
-		'inline-flex h-8 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-[9px] px-3.5 text-[13px] font-semibold text-text-2 transition-colors duration-150 hover:text-text disabled:opacity-45 data-[state=active]:bg-seg-on data-[state=active]:text-text data-[state=active]:shadow-[0_0_0_1px_var(--line-strong)] [&_svg]:size-4',
+		'inline-flex h-9 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-4 text-[14px] font-semibold text-text-2 transition-colors duration-200 hover:text-text disabled:opacity-45 data-[state=active]:bg-nav-on data-[state=active]:text-nav-on-text data-[state=active]:[&_.text-text-3]:text-nav-on-text/60 [&_svg]:size-4',
 		className
 	)}
 	{...restProps}

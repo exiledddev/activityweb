@@ -15,7 +15,7 @@
 		{#snippet child({ props: menuProps })}
 			<IconTip text={t('language.current', { name: current })}>
 				{#snippet children(tipProps)}
-					<Button {...mergeProps(menuProps, tipProps)} variant="ghost" size="icon" aria-label={t('language.change')}>
+					<Button {...mergeProps(menuProps, tipProps)} variant="ghost" size="icon" class="size-9 phone:size-[42px]" aria-label={t('language.change')}>
 						<LanguagesIcon strokeWidth={1.8} />
 					</Button>
 				{/snippet}
