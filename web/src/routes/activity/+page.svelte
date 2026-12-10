@@ -18,12 +18,14 @@
 	let { data }: PageProps = $props();
 
 	let extra = $state<ActivityEvent[]>([]);
-	let next = $state<string | null>(null);
+	let next = $state<{ before: string; beforeId: string } | null>(null);
 	let loading = $state(false);
 	$effect(() => {
 		// reset paging when filters change
 		extra = [];
-		next = data.page?.nextBefore ?? null;
+		next = data.page?.nextBefore && data.page.nextBeforeId
+			? { before: data.page.nextBefore, beforeId: data.page.nextBeforeId }
+			: null;
 	});
 	const events = $derived([...(data.page?.events ?? []), ...extra]);
 
@@ -42,12 +44,15 @@
 		if (!next) return;
 		loading = true;
 		const p = new URLSearchParams(page.url.search);
-		p.set('before', next);
+		p.set('before', next.before);
+		p.set('beforeId', next.beforeId);
 		p.set('limit', '50');
 		try {
 			const res = await api<ActivityPage>(fetch, `/activity?${p}`);
 			extra = [...extra, ...res.events];
-			next = res.nextBefore;
+			next = res.nextBefore && res.nextBeforeId
+				? { before: res.nextBefore, beforeId: res.nextBeforeId }
+				: null;
 		} finally {
 			loading = false;
 		}

@@ -243,6 +243,7 @@ export interface BuildDetail extends BuildSummary {
 export interface ActivityPage {
 	events: ActivityEvent[];
 	nextBefore: string | null;
+	nextBeforeId: string | null;
 	repos: { key: string; buildId: string | null; buildName?: string; retired?: boolean; kind: string; host: string; webUrl: string; untrackedReason: string | null; lastOkAt: string | null; lastError: string | null }[];
 	sync: SyncState;
 }
@@ -299,12 +300,18 @@ async function previewActivity<T>(fetcher: typeof fetch, path: string): Promise<
 	const res = await fetcher('./data/activity.json');
 	const all = await res.json();
 	const q = new URLSearchParams(path.split('?')[1] ?? '');
-	let ev = all.events as { buildId: string | null; kind: string; createdAt: string }[];
+	let ev = all.events as { id: string; buildId: string | null; kind: string; createdAt: string }[];
 	if (q.get('build')) ev = ev.filter((e) => e.buildId === q.get('build'));
 	if (q.get('kind')) ev = ev.filter((e) => e.kind === q.get('kind'));
-	if (q.get('before')) ev = ev.filter((e) => e.createdAt < q.get('before')!);
+	if (q.get('before')) {
+		const before = q.get('before')!;
+		const beforeId = q.get('beforeId');
+		ev = ev.filter((e) => e.createdAt < before || (beforeId !== null && e.createdAt === before && e.id < beforeId));
+	}
 	const limit = Number(q.get('limit') ?? 50);
-	return { ...all, events: ev.slice(0, limit), nextBefore: ev.length > limit ? ev[limit - 1].createdAt : null } as T;
+	const events = ev.slice(0, limit);
+	const last = ev.length > limit ? events[events.length - 1] : null;
+	return { ...all, events, nextBefore: last?.createdAt ?? null, nextBeforeId: last?.id ?? null } as T;
 }
 
 export async function api<T>(fetcher: typeof fetch, path: string): Promise<T> {

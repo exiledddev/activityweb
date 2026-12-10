@@ -37,7 +37,7 @@ export async function api<T>(fetcher: typeof fetch, path: string): Promise<T>
 ### Preview build (`__PREVIEW__ === true`)
 
 - `previewFile(path)` maps paths to snapshot files under `./data/`: `/builds?removed...` → `builds-all.json`, `/builds/{id}` → `builds/{id}.json`, otherwise `{path}.json` (`overview.json`, `method.json`, `estimator.json`, `news.json`, `discord.json`).
-- `/activity...` goes through `previewActivity()`: loads `./data/activity.json` (a 200-event snapshot) and applies `build`, `kind`, `before`, `limit` (default 50) client-side, computing `nextBefore` like the server.
+- `/activity...` goes through `previewActivity()`: loads `./data/activity.json` (a 200-event snapshot) and applies `build`, `kind`, the `(before, beforeId)` cursor, and `limit` (default 50) client-side, computing both next cursor fields like the server.
 - The snapshot is produced by `web/scripts/build-preview.sh`; see [../ops/preview-build.md](../ops/preview-build.md).
 
 ### Endpoints used by the front end
@@ -73,7 +73,7 @@ Not used by the front end: `/api/health` (used by the preview script), `GET /api
 | `Benchmark` | Rig (`gpu`, `cpu`, `ram`, `resolution`, `upscaling`, `frameGen`, `rayTracing`, `consoleProfile`), FPS (`targetFps`, `avgFps`, `medianFps`, `low1Fps`, `low01Fps`, `minFps`, `maxFps`), frame times (`totalFrames`, `medianMs`, `p90Ms`, `p95Ms`, `p99Ms`, `over50Ms`, `over100Ms`, `longestMs`), `duration`, `note`, `sample` (`full`/`small`/`none`), `referenceRig`, free-form `detail` (`specs`, `vramGrowth`, `memory`, `memoryTables`, `memoryTimeline`, `performance`, `frameTimeSubtitle`, `rayTracing`) |
 | `RepoStat` | `observedAt`, `stars`, `forks`, `openIssues`, `watchers`, `pushedAt` |
 | `BuildDetail` | `BuildSummary` + `details`, `pros[]`, `cons[]`, `history: Snapshot[]` (oldest first; the page reverses it for the table), `benchmarks[]` (the UI uses `[0]`), `images[]`, `repoDetail` (repo + `owner`, `name`, `lastOkAt`, `lastError`), `repoStats[]`, `events[]` |
-| `ActivityPage` | `events[]`, `nextBefore`, `repos[]` (`key`, `buildId`, `buildName?`, `retired?`, `kind`, `host`, `webUrl`, `untrackedReason`, `lastOkAt`, `lastError`), `sync` |
+| `ActivityPage` | `events[]`, `nextBefore`, `nextBeforeId`, `repos[]` (`key`, `buildId`, `buildName?`, `retired?`, `kind`, `host`, `webUrl`, `untrackedReason`, `lastOkAt`, `lastError`), `sync` |
 | `Method` | `weights[] { key, label, weight, how }`, `targetFps`, `minFramesForPacing`, `referenceGpu`, `confidence: Record<Confidence, string>`, `minimumCoverage`, `testRigs { primary, lowEnd }`, `importedFrom { repo, commit, liveSite }`, `sync` |
 
 `BuildDetail.repoStats` is typed and returned but not rendered anywhere. What the fields mean (scores, history, events): [../tracking/scoring.md](../tracking/scoring.md), [../tracking/history-and-events.md](../tracking/history-and-events.md).

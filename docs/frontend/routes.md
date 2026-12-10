@@ -29,7 +29,7 @@ Every route in `web/src/routes/`: its URL, what it loads, which components it us
 | `/` | `+page.ts` (`/api/review`, null on failure) | overview; `/api/news`, `/api/discord` from components | `OverallProgress`, `SinceRelease`, `BuildRow`, `DiscordBanner`, `CreatorNews`, `EventRow`, `ScoreBar`, `Confidence` |
 | `/builds` | none (layout data) | overview; `/api/builds?removed=true` on demand | `PageHeader`, `Cover`, `Confidence`, ui `Table`, `Tabs`, `Input` |
 | `/builds/:id` | `builds/[id]/+page.ts` | `/api/builds/{id}` | `ScoreBreakdown`, `Facts`, `FpsBars`, `LineChart`, `EventRow`, `Badge`, `Dialog` |
-| `/activity` | `activity/+page.ts` | `/api/activity?build=&kind=&limit=50`, then `&before=` | `EventRow`, `EmptyState`, ui `Tabs`, `Select` |
+| `/activity` | `activity/+page.ts` | `/api/activity?build=&kind=&limit=50`, then `&before=&beforeId=` | `EventRow`, `EmptyState`, ui `Tabs`, `Select` |
 | `/compare` | `compare/+page.ts` | `/api/builds/{a}`, `/api/builds/{b}` | `Cover`, `Confidence`, ui `Select`, `Card` |
 | `/estimate` | `estimate/+page.ts` | `/api/estimator` | `estimate()` from `estimator.ts`, ui `Select`, `Tabs` |
 | `/method` | `method/+page.ts` | `/api/method` | `Facts`, ui `Card` |
@@ -107,7 +107,7 @@ Facts conventions: in `Facts`, `null` prints "Not measured" and `undefined` hide
 Loader: copies `build` and `kind` from the URL query, sets `limit=50`, calls `api<ActivityPage>(fetch, '/activity?' + params)`. Returns `{ page, error }`.
 
 - Filters live in the URL: kind `Tabs` (`all`, `commit`, `release`, `tag`, `fork`) and a build `Select` (only builds whose `repo.kind` is not `untracked`). `setFilter()` edits `page.url` and calls `navigate(path, { reset: false })`, which re-runs the loader.
-- Paging: `next` starts at `data.page.nextBefore`; "Load older activity" calls `api('/activity?...&before={next}&limit=50')` and appends to `extra`. An `$effect` resets `extra` and `next` whenever `data.page` changes. The button shows the `.spin` spinner while loading.
+- Paging: `next` starts from `data.page.nextBefore` and `nextBeforeId`; "Load older activity" passes both cursor fields to `/activity` and appends to `extra`. An `$effect` resets `extra` and `next` whenever `data.page` changes. The button shows the `.spin` spinner while loading.
 - "What we follow": one card per `data.page.repos` entry linking to `/builds/{buildId}`, showing kind (GitHub / Gitea / Not trackable) and last read / error / untracked reason. Interval text uses `sync.intervalSeconds`.
 
 ## `/compare` Compare (`compare/+page.{ts,svelte}`)

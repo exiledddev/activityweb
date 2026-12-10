@@ -481,6 +481,8 @@ struct ActivityQuery {
     build: Option<String>,
     kind: Option<String>,
     before: Option<String>,
+    #[serde(rename = "beforeId")]
+    before_id: Option<String>,
     limit: Option<i64>,
 }
 
@@ -489,12 +491,22 @@ async fn activity(State(st): State<AppState>, Query(q): Query<ActivityQuery>) ->
     let mut sql = format!("{EVENT_SELECT} WHERE e.baseline=0");
     if q.build.is_some() { sql.push_str(" AND r.build_id = ?"); }
     if q.kind.is_some() { sql.push_str(" AND e.kind = ?"); }
-    if q.before.is_some() { sql.push_str(" AND e.created_at < ?"); }
-    sql.push_str(" ORDER BY e.created_at DESC LIMIT ?");
+    if q.before.is_some() && q.before_id.is_some() {
+        sql.push_str(" AND (e.created_at < ? OR (e.created_at = ? AND e.id < ?))");
+    } else if q.before.is_some() {
+        sql.push_str(" AND e.created_at < ?");
+    }
+    sql.push_str(" ORDER BY e.created_at DESC, e.id DESC LIMIT ?");
     let mut query = sqlx::query_as::<_, EventRow>(AssertSqlSafe(sql));
     if let Some(b) = &q.build { query = query.bind(b); }
     if let Some(k) = &q.kind { query = query.bind(k); }
-    if let Some(b) = &q.before { query = query.bind(b); }
+    if let Some(b) = &q.before {
+        if let Some(id) = &q.before_id {
+            query = query.bind(b).bind(b).bind(id);
+        } else {
+            query = query.bind(b);
+        }
+    }
     let events = query.bind(limit + 1).fetch_all(&st.pool).await?;
     let more = events.len() as i64 > limit;
     let events: Vec<EventRow> = events.into_iter().take(limit as usize).collect();
@@ -511,6 +523,7 @@ async fn activity(State(st): State<AppState>, Query(q): Query<ActivityQuery>) ->
     Ok(Json(json!({
         "events": events,
         "nextBefore": if more { events.last().map(|e| e.created_at.clone()) } else { None },
+        "nextBeforeId": if more { events.last().map(|e| e.id.clone()) } else { None },
         "repos": repos,
         "sync": sync_state(&st.pool, &st).await?,
     })))

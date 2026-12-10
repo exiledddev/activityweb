@@ -92,7 +92,7 @@ All feed queries filter `baseline = 0` and join `repos` (for `build_id`) and `bu
 
 | Consumer | Query |
 |---|---|
-| `GET /api/activity?build=&kind=&before=&limit=` | `baseline=0`, optional `r.build_id = ?`, `e.kind = ?`, `e.created_at < ?`; `ORDER BY e.created_at DESC`; `limit` default 50, clamped 1-200; fetches `limit+1` to set `nextBefore` (the last returned `created_at`). Also returns all repos (with `buildName`, `retired`) and `sync`. |
+| `GET /api/activity?build=&kind=&before=&beforeId=&limit=` | `baseline=0`, optional `r.build_id = ?`, `e.kind = ?`, cursor on `(created_at, id)` descending; `limit` default 50, clamped 1-200; fetches `limit+1` to set `nextBefore` and `nextBeforeId` from the last returned event. Also returns all repos (with `buildName`, `retired`) and `sync`. |
 | `GET /api/overview` `recentActivity` | Newest 8 non-baseline events. Plus `counts.eventsLast7d` and `counts.reposActiveLast7d` (by `created_at` within 7 days). |
 | `GET /api/builds/{id}` `events` | Newest 100 non-baseline events for the build's repo. |
 | Build summaries `repo.lastEventAt`, `repo.eventsLast7d` | `MAX(created_at)` and 7-day count per repo, non-baseline. |
@@ -116,7 +116,6 @@ Activity never affects scores.
 - `derivedScore` for old history rows uses today's newest benchmark, so historical scores are not what the score would have been at the time.
 - `scoreDelta` (build summaries) is computed the same way, so it can be non-zero only because inputs in the snapshot changed, never because a benchmark changed.
 - Rename inheritance matches `renamedTo` against the project `name`, not `id`. If a target name changes in `builds.json`, the old history silently drops.
-- `/api/activity` pages by `created_at < before`. Events that share the exact boundary timestamp with the last item of a page are skipped on the next page.
 - Only tags are ever `baseline`; a new repo's older commits/releases/forks appear in the feed (at their real dates).
 - The schema comment on `snapshots.source` lists `benchmark`, which is never written.
 

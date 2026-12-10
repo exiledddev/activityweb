@@ -195,7 +195,8 @@ Response: BuildSummary (with `rank` if any) plus:
 |---|---|---|---|
 | `build` | string | none | Only events whose repo belongs to this build id (`r.build_id = ?`). |
 | `kind` | string | none | `commit`, `release`, `tag` or `fork` (`e.kind = ?`, not validated). |
-| `before` | string | none | Cursor: only events with `created_at < before`. |
+| `before` | string | none | Cursor timestamp. Pair with `beforeId` to page safely across events with the same timestamp. |
+| `beforeId` | string | none | Cursor event ID; when paired with `before`, selects rows where `created_at < before` or where timestamps match and `id < beforeId`. |
 | `limit` | int | 50 | Clamped to 1..200. |
 
 Response:
@@ -203,6 +204,7 @@ Response:
 ```ts
 { events: Event[],              // newest first, baseline=0
   nextBefore: string | null,    // createdAt of the last returned event when more exist (fetches limit+1 to know)
+  nextBeforeId: string | null, // id of the last returned event when more exist
   repos: (RepoRow & { buildName: string, retired: boolean })[],  // every repo with a build, active builds first, then by LOWER(name)
   sync: SyncState }
 ```
