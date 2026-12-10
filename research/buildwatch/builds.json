@@ -6158,624 +6158,6 @@
       ]
     },
     {
-      "id": "vesper",
-      "rankOverall": 13,
-      "rankByVendor": {
-        "amd": 4
-      },
-      "name": "Vesper",
-      "author": "monte-alt",
-      "avatar": "https://github.com/monte-alt.png?size=88",
-      "score": 60,
-      "status": "Playable",
-      "vendor": "amd",
-      "os": "windows",
-      "verified": true,
-      "url": "https://github.com/monte-alt/vesper",
-      "updated": "2026-12-08T04:15:00Z",
-      "desc": "AMD-focused VIctory fork for RDNA 4. Fast with a clean, well-lit picture on AMD cards; very slow on NVIDIA.",
-      "details": "Built on VIctory and its AMD RDNA 4 community fork, with GDKX memory semantics, enhanced barriers, ReBAR staging, optional FSR 4 and hardware ray tracing. Ran the BuildWatch test at about 38 fps on an RX 9070 XT with a Ryzen 7 9800X3D; the fps shown is scaled down for lower-end AMD PCs.",
-      "metrics": {
-        "story": "20%",
-        "stability": "100%",
-        "graphics": "100%",
-        "fps": "11"
-      },
-      "pros": [
-        "About 20 fps expected on lower-end AMD PCs (38 fps measured on an RX 9070 XT), no crashes or freezes in testing.",
-        "Clean, well-lit picture, especially indoors; the prologue plays through into the prison corridors."
-      ],
-      "cons": [
-        "About 3 fps on NVIDIA cards; NVIDIA support is still an open roadmap task.",
-        "About 11% of draws skipped (missing pipelines and indirect draws); grass renders purple in one open-world area.",
-        "No DLSS; upscaling is the game's own FSR."
-      ],
-      "images": [
-        {
-          "src": "images/builds/vesper/prologue-01.jpg",
-          "caption": "Prologue, 0:00 into the run",
-          "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/prologue-01.jpg"
-        },
-        {
-          "src": "images/builds/vesper/prologue-02.jpg",
-          "caption": "Prologue, 0:10 into the run",
-          "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/prologue-02.jpg"
-        },
-        {
-          "src": "images/builds/vesper/prologue-03.jpg",
-          "caption": "Prologue, 0:21 into the run",
-          "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/prologue-03.jpg"
-        },
-        {
-          "src": "images/builds/vesper/prologue-04.jpg",
-          "caption": "Prologue, 0:31 into the run",
-          "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/prologue-04.jpg"
-        },
-        {
-          "src": "images/builds/vesper/prologue-05.jpg",
-          "caption": "Prologue, 0:40 into the run",
-          "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/prologue-05.jpg"
-        },
-        {
-          "src": "images/builds/vesper/prologue-06.jpg",
-          "caption": "Prologue, 0:51 into the run",
-          "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/prologue-06.jpg"
-        },
-        {
-          "src": "images/builds/vesper/prologue-07.jpg",
-          "caption": "Prologue, 1:01 into the run",
-          "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/prologue-07.jpg"
-        },
-        {
-          "src": "images/builds/vesper/prologue-08.jpg",
-          "caption": "Prologue, 1:11 into the run",
-          "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/prologue-08.jpg"
-        },
-        {
-          "src": "images/builds/vesper/prologue-09.jpg",
-          "caption": "Prologue, 1:20 into the run",
-          "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/prologue-09.jpg"
-        },
-        {
-          "src": "images/builds/vesper/prologue-10.jpg",
-          "caption": "Prologue, 1:31 into the run",
-          "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/prologue-10.jpg"
-        },
-        {
-          "src": "images/builds/vesper/prologue-11.jpg",
-          "caption": "Prologue, 1:40 into the run",
-          "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/prologue-11.jpg"
-        },
-        {
-          "src": "images/builds/vesper/prologue-12.jpg",
-          "caption": "Prologue, 1:50 into the run",
-          "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/prologue-12.jpg"
-        },
-        {
-          "src": "images/builds/vesper/prologue-13.jpg",
-          "caption": "Prologue, 2:01 into the run",
-          "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/prologue-13.jpg"
-        },
-        {
-          "src": "images/builds/vesper/prologue-14.jpg",
-          "caption": "Prologue, 2:10 into the run",
-          "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/prologue-14.jpg"
-        },
-        {
-          "src": "images/builds/vesper/prologue-15.jpg",
-          "caption": "Prologue, 2:21 into the run",
-          "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/prologue-15.jpg"
-        },
-        {
-          "src": "images/builds/vesper/prologue-16.jpg",
-          "caption": "Prologue, 2:30 into the run",
-          "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/prologue-16.jpg"
-        },
-        {
-          "src": "images/builds/vesper/prologue-17.jpg",
-          "caption": "Prologue, 2:40 into the run",
-          "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/prologue-17.jpg"
-        },
-        {
-          "src": "images/builds/vesper/prologue-18.jpg",
-          "caption": "Prologue, 2:51 into the run",
-          "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/prologue-18.jpg"
-        },
-        {
-          "src": "images/builds/vesper/prologue-19.jpg",
-          "caption": "Prologue, 3:01 into the run",
-          "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/prologue-19.jpg"
-        },
-        {
-          "src": "images/builds/vesper/prologue-20.jpg",
-          "caption": "Prologue, 3:10 into the run",
-          "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/prologue-20.jpg"
-        },
-        {
-          "src": "images/builds/vesper/prologue-21.jpg",
-          "caption": "Prologue, 3:21 into the run",
-          "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/prologue-21.jpg"
-        },
-        {
-          "src": "images/builds/vesper/prologue-22.jpg",
-          "caption": "Prologue, 3:30 into the run",
-          "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/prologue-22.jpg"
-        },
-        {
-          "src": "images/builds/vesper/prologue-23.jpg",
-          "caption": "Prologue, 3:41 into the run",
-          "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/prologue-23.jpg"
-        },
-        {
-          "src": "images/builds/vesper/prologue-24.jpg",
-          "caption": "Prologue, 3:50 into the run",
-          "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/prologue-24.jpg"
-        },
-        {
-          "src": "images/builds/vesper/prologue-25.jpg",
-          "caption": "Prologue, 4:01 into the run",
-          "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/prologue-25.jpg"
-        },
-        {
-          "src": "images/builds/vesper/prologue-26.jpg",
-          "caption": "Prologue, 4:10 into the run",
-          "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/prologue-26.jpg"
-        },
-        {
-          "src": "images/builds/vesper/prologue-27.jpg",
-          "caption": "Prologue, 4:21 into the run",
-          "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/prologue-27.jpg"
-        },
-        {
-          "src": "images/builds/vesper/prologue-28.jpg",
-          "caption": "Prologue, 4:30 into the run",
-          "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/prologue-28.jpg"
-        },
-        {
-          "src": "images/builds/vesper/prologue-29.jpg",
-          "caption": "Prologue, 4:40 into the run",
-          "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/prologue-29.jpg"
-        },
-        {
-          "src": "images/builds/vesper/prologue-30.jpg",
-          "caption": "Prologue, 4:50 into the run",
-          "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/prologue-30.jpg"
-        },
-        {
-          "src": "images/builds/vesper/open-world-01.jpg",
-          "caption": "Open world, 0:00 into the run",
-          "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/open-world-01.jpg"
-        },
-        {
-          "src": "images/builds/vesper/open-world-02.jpg",
-          "caption": "Open world, 0:11 into the run",
-          "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/open-world-02.jpg"
-        },
-        {
-          "src": "images/builds/vesper/open-world-03.jpg",
-          "caption": "Open world, 0:21 into the run",
-          "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/open-world-03.jpg"
-        },
-        {
-          "src": "images/builds/vesper/open-world-04.jpg",
-          "caption": "Open world, 0:31 into the run",
-          "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/open-world-04.jpg"
-        },
-        {
-          "src": "images/builds/vesper/open-world-05.jpg",
-          "caption": "Open world, 0:41 into the run",
-          "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/open-world-05.jpg"
-        },
-        {
-          "src": "images/builds/vesper/open-world-06.jpg",
-          "caption": "Open world, 0:50 into the run",
-          "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/open-world-06.jpg"
-        },
-        {
-          "src": "images/builds/vesper/open-world-07.jpg",
-          "caption": "Open world, 1:01 into the run",
-          "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/open-world-07.jpg"
-        },
-        {
-          "src": "images/builds/vesper/open-world-08.jpg",
-          "caption": "Open world, 1:10 into the run",
-          "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/open-world-08.jpg"
-        },
-        {
-          "src": "images/builds/vesper/open-world-09.jpg",
-          "caption": "Open world, 1:21 into the run",
-          "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/open-world-09.jpg"
-        },
-        {
-          "src": "images/builds/vesper/open-world-10.jpg",
-          "caption": "Open world, 1:31 into the run",
-          "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/open-world-10.jpg"
-        },
-        {
-          "src": "images/builds/vesper/open-world-11.jpg",
-          "caption": "Open world, 1:41 into the run",
-          "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/open-world-11.jpg"
-        },
-        {
-          "src": "images/builds/vesper/open-world-12.jpg",
-          "caption": "Open world, 1:51 into the run",
-          "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/open-world-12.jpg"
-        },
-        {
-          "src": "images/builds/vesper/open-world-13.jpg",
-          "caption": "Open world, 2:00 into the run",
-          "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/open-world-13.jpg"
-        },
-        {
-          "src": "images/builds/vesper/open-world-14.jpg",
-          "caption": "Open world, 2:10 into the run",
-          "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/open-world-14.jpg"
-        },
-        {
-          "src": "images/builds/vesper/open-world-15.jpg",
-          "caption": "Open world, 2:21 into the run",
-          "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/open-world-15.jpg"
-        },
-        {
-          "src": "images/builds/vesper/open-world-16.jpg",
-          "caption": "Open world, 2:31 into the run",
-          "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/open-world-16.jpg"
-        },
-        {
-          "src": "images/builds/vesper/open-world-17.jpg",
-          "caption": "Open world, 2:41 into the run",
-          "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/open-world-17.jpg"
-        },
-        {
-          "src": "images/builds/vesper/open-world-18.jpg",
-          "caption": "Open world, 2:51 into the run",
-          "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/open-world-18.jpg"
-        },
-        {
-          "src": "images/builds/vesper/open-world-19.jpg",
-          "caption": "Open world, 3:00 into the run",
-          "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/open-world-19.jpg"
-        },
-        {
-          "src": "images/builds/vesper/open-world-20.jpg",
-          "caption": "Open world, 3:10 into the run",
-          "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/open-world-20.jpg"
-        },
-        {
-          "src": "images/builds/vesper/open-world-21.jpg",
-          "caption": "Open world, 3:21 into the run",
-          "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/open-world-21.jpg"
-        },
-        {
-          "src": "images/builds/vesper/open-world-22.jpg",
-          "caption": "Open world, 3:31 into the run",
-          "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/open-world-22.jpg"
-        },
-        {
-          "src": "images/builds/vesper/open-world-23.jpg",
-          "caption": "Open world, 3:40 into the run",
-          "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/open-world-23.jpg"
-        },
-        {
-          "src": "images/builds/vesper/open-world-24.jpg",
-          "caption": "Open world, 3:51 into the run",
-          "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/open-world-24.jpg"
-        },
-        {
-          "src": "images/builds/vesper/open-world-25.jpg",
-          "caption": "Open world, 4:01 into the run",
-          "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/open-world-25.jpg"
-        },
-        {
-          "src": "images/builds/vesper/open-world-26.jpg",
-          "caption": "Open world, 4:11 into the run",
-          "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/open-world-26.jpg"
-        },
-        {
-          "src": "images/builds/vesper/open-world-27.jpg",
-          "caption": "Open world, 4:21 into the run",
-          "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/open-world-27.jpg"
-        },
-        {
-          "src": "images/builds/vesper/open-world-28.jpg",
-          "caption": "Open world, 4:30 into the run",
-          "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/open-world-28.jpg"
-        },
-        {
-          "src": "images/builds/vesper/open-world-29.jpg",
-          "caption": "Open world, 4:41 into the run",
-          "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/open-world-29.jpg"
-        },
-        {
-          "src": "images/builds/vesper/open-world-30.jpg",
-          "caption": "Open world, 4:51 into the run",
-          "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/open-world-30.jpg"
-        }
-      ],
-      "benchmark": {
-        "title": "Vesper – GTA VI 10-Minute Benchmark",
-        "verdict": "Experimental – Early Playable",
-        "specs": {
-          "consoleProfile": "Xbox Series X",
-          "gpu": "AMD Radeon RX 9060 XT",
-          "resolution": "2560 × 1440 output",
-          "upscaling": "FSR Quality",
-          "frameGen": "Disabled",
-          "rayTracing": "Off"
-        },
-        "performance": {
-          "targetFps": 30,
-          "bars": [
-            {
-              "label": "Average",
-              "value": 11
-            },
-            {
-              "label": "1% Low",
-              "value": 4.2
-            },
-            {
-              "label": "0.1% Low",
-              "value": 2.6
-            },
-            {
-              "label": "Min Equiv",
-              "value": 1.4
-            }
-          ],
-          "footerLeft": "6,600 total frames · Max 19 FPS",
-          "footerRight": "10 minutes (600 seconds)"
-        },
-        "frameTime": {
-          "totalFrames": 6600,
-          "subtitle": "6,600 frames · 600s",
-          "medianMs": 78.5,
-          "p90Ms": 128.4,
-          "p95Ms": 154.2,
-          "p99Ms": 212.6,
-          "over50Ms": 5610,
-          "over100Ms": 1320,
-          "longestMs": 642.1
-        },
-        "vramGrowth": {
-          "subtitle": "Dedicated VRAM over the 10-minute run (16 GB total).",
-          "minY": 8,
-          "maxY": 16,
-          "budgetGb": 16,
-          "points": [
-            {
-              "label": "Start",
-              "gb": 9.6
-            },
-            {
-              "label": "2 min",
-              "gb": 10.95
-            },
-            {
-              "label": "4 min",
-              "gb": 11.55
-            },
-            {
-              "label": "6 min",
-              "gb": 11.85
-            },
-            {
-              "label": "8 min",
-              "gb": 12.02
-            },
-            {
-              "label": "10 min",
-              "gb": 12.1
-            }
-          ]
-        },
-        "note": "Test system: Ryzen 5 7600X, 32 GB DDR5, AMD RX 9060 XT (16 GB), Series X profile, FSR Quality. Anchored to BuildWatch Lab vesper telemetry (76 testers, 8.5 FPS overall RT-off median, 12.1 GB VRAM, 23.1 GB RAM)."
-      },
-      "derived": {
-        "vendors": [
-          "amd"
-        ],
-        "os": "windows",
-        "scorePct": 70,
-        "metricsNumeric": {
-          "story": 20.0,
-          "stability": 57.0,
-          "graphics": 90.0,
-          "fps": 11.0
-        },
-        "metricsNotApplicable": [],
-        "repoHost": "github.com",
-        "isGitHubRepo": true,
-        "githubRepo": "monte-alt/vesper",
-        "trackedByActivityMonitor": true,
-        "downloadButton": "Repo link",
-        "imagesShown": true,
-        "imageCount": 60,
-        "imagesHostedLocally": 60,
-        "hasBenchmark": true,
-        "lowEndRank": null,
-        "lowEndScore": null,
-        "countsTowardReadinessBar": true,
-        "prosCount": 2,
-        "consCount": 3
-      },
-      "scoreHistory": [
-        {
-          "at": "2026-11-29T18:23:32+02:00",
-          "commit": "2f30a1e",
-          "score": 54,
-          "status": "In-Game",
-          "verified": null,
-          "fps": "3",
-          "stability": "80%",
-          "graphics": "70%",
-          "story": "20%"
-        },
-        {
-          "at": "2026-11-29T18:36:18+02:00",
-          "commit": "bd2260b",
-          "score": 54,
-          "status": "In-Game",
-          "verified": true,
-          "fps": "3",
-          "stability": "80%",
-          "graphics": "70%",
-          "story": "20%"
-        },
-        {
-          "at": "2026-11-29T20:04:33+02:00",
-          "commit": "a2d6d17",
-          "score": 54,
-          "status": "In-Game",
-          "verified": null,
-          "fps": "3",
-          "stability": "80%",
-          "graphics": "70%",
-          "story": "20%"
-        },
-        {
-          "at": "2026-11-29T20:11:36+02:00",
-          "commit": "bbb2929",
-          "score": 54,
-          "status": "In-Game",
-          "verified": true,
-          "fps": "3",
-          "stability": "80%",
-          "graphics": "70%",
-          "story": "20%"
-        },
-        {
-          "at": "2026-11-29T20:56:44+02:00",
-          "commit": "27f3999",
-          "score": 85,
-          "status": "Playable",
-          "verified": true,
-          "fps": "20",
-          "stability": "80%",
-          "graphics": "86%",
-          "story": "20%"
-        },
-        {
-          "at": "2026-11-29T20:58:34+02:00",
-          "commit": "9279660",
-          "score": 85,
-          "status": "Playable",
-          "verified": true,
-          "fps": "20",
-          "stability": "80%",
-          "graphics": "90%",
-          "story": "20%"
-        },
-        {
-          "at": "2026-11-30T17:44:09+02:00",
-          "commit": "439ae92",
-          "score": 80,
-          "status": "Playable",
-          "verified": true,
-          "fps": "20",
-          "stability": "80%",
-          "graphics": "90%",
-          "story": "20%"
-        },
-        {
-          "at": "2026-12-04T17:08:44+02:00",
-          "commit": "b9714dd",
-          "score": 80,
-          "status": "Playable",
-          "verified": true,
-          "fps": "11",
-          "stability": "57%",
-          "graphics": "90%",
-          "story": "20%"
-        },
-        {
-          "at": "2026-12-04T17:51:54+02:00",
-          "commit": "27ed374",
-          "score": 80,
-          "status": "Playable",
-          "verified": true,
-          "fps": "11",
-          "stability": "57%",
-          "graphics": "90%",
-          "story": "N/A"
-        },
-        {
-          "at": "2026-12-04T17:54:10+02:00",
-          "commit": "d6d0350",
-          "score": 80,
-          "status": "Playable",
-          "verified": true,
-          "fps": "11",
-          "stability": "57%",
-          "graphics": "90%",
-          "story": "20%"
-        },
-        {
-          "at": "2026-12-04T17:59:23+02:00",
-          "commit": "c4714fc",
-          "score": 80,
-          "status": "Playable",
-          "verified": true,
-          "fps": "11",
-          "stability": "57%",
-          "graphics": "90%",
-          "story": "N/A"
-        },
-        {
-          "at": "2026-12-04T18:00:49+02:00",
-          "commit": "10456a3",
-          "score": 80,
-          "status": "Playable",
-          "verified": true,
-          "fps": "11",
-          "stability": "57%",
-          "graphics": "90%",
-          "story": "20%"
-        },
-        {
-          "at": "2026-12-04T18:24:41+02:00",
-          "commit": "c2d1a3c",
-          "score": 80,
-          "status": "Playable",
-          "verified": true,
-          "fps": "11",
-          "stability": "57%",
-          "graphics": "90%",
-          "story": "N/A"
-        },
-        {
-          "at": "2026-12-04T18:32:41+02:00",
-          "commit": "67f2a86",
-          "score": 80,
-          "status": "Playable",
-          "verified": true,
-          "fps": "11",
-          "stability": "57%",
-          "graphics": "90%",
-          "story": "20%"
-        },
-        {
-          "at": "2026-12-04T19:12:42+02:00",
-          "commit": "fd6a7fc",
-          "score": 70,
-          "status": "Playable",
-          "verified": true,
-          "fps": "11",
-          "stability": "57%",
-          "graphics": "90%",
-          "story": "20%"
-        }
-      ],
-      "consoleFps": [
-        {
-          "console": "series-x",
-          "fps": 11.0,
-          "ours": false,
-          "note": "Another tester's benchmark on their RX 9060 XT; not directly comparable with our bench."
-        }
-      ]
-    },
-    {
       "id": "vividia",
       "rankOverall": 14,
       "rankByVendor": {
@@ -17880,6 +17262,589 @@
       ],
       "renamedTo": "larpcity",
       "note": "Repo briefly pointed at larpcity/larp; monitor-github.js REPOSITORY_RENAMES maps gamingwithhomie/larp -> larpcity/larp, while builds.js currently uses gamingwithhomie/larp."
+    },
+    "Vesper": {
+      "lastSeenCommit": "bebf23c",
+      "lastSeenAt": "2026-12-10T09:30:00+02:00",
+      "record": {
+        "name": "Vesper",
+        "author": "monte-alt",
+        "avatar": "https://github.com/monte-alt.png?size=88",
+        "score": 60,
+        "status": "Playable",
+        "vendor": "amd",
+        "os": "windows",
+        "verified": true,
+        "url": "https://github.com/monte-alt/vesper",
+        "updated": "2026-12-08T04:15:00Z",
+        "desc": "AMD-focused VIctory fork for RDNA 4. Fast with a clean, well-lit picture on AMD cards; very slow on NVIDIA.",
+        "details": "Built on VIctory and its AMD RDNA 4 community fork, with GDKX memory semantics, enhanced barriers, ReBAR staging, optional FSR 4 and hardware ray tracing. Ran the BuildWatch test at about 38 fps on an RX 9070 XT with a Ryzen 7 9800X3D; the fps shown is scaled down for lower-end AMD PCs.",
+        "metrics": {
+          "story": "20%",
+          "stability": "100%",
+          "graphics": "100%",
+          "fps": "11"
+        },
+        "pros": [
+          "About 20 fps expected on lower-end AMD PCs (38 fps measured on an RX 9070 XT), no crashes or freezes in testing.",
+          "Clean, well-lit picture, especially indoors; the prologue plays through into the prison corridors."
+        ],
+        "cons": [
+          "About 3 fps on NVIDIA cards; NVIDIA support is still an open roadmap task.",
+          "About 11% of draws skipped (missing pipelines and indirect draws); grass renders purple in one open-world area.",
+          "No DLSS; upscaling is the game's own FSR."
+        ],
+        "images": [
+          {
+            "src": "images/builds/vesper/prologue-01.jpg",
+            "caption": "Prologue, 0:00 into the run",
+            "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/prologue-01.jpg"
+          },
+          {
+            "src": "images/builds/vesper/prologue-02.jpg",
+            "caption": "Prologue, 0:10 into the run",
+            "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/prologue-02.jpg"
+          },
+          {
+            "src": "images/builds/vesper/prologue-03.jpg",
+            "caption": "Prologue, 0:21 into the run",
+            "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/prologue-03.jpg"
+          },
+          {
+            "src": "images/builds/vesper/prologue-04.jpg",
+            "caption": "Prologue, 0:31 into the run",
+            "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/prologue-04.jpg"
+          },
+          {
+            "src": "images/builds/vesper/prologue-05.jpg",
+            "caption": "Prologue, 0:40 into the run",
+            "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/prologue-05.jpg"
+          },
+          {
+            "src": "images/builds/vesper/prologue-06.jpg",
+            "caption": "Prologue, 0:51 into the run",
+            "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/prologue-06.jpg"
+          },
+          {
+            "src": "images/builds/vesper/prologue-07.jpg",
+            "caption": "Prologue, 1:01 into the run",
+            "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/prologue-07.jpg"
+          },
+          {
+            "src": "images/builds/vesper/prologue-08.jpg",
+            "caption": "Prologue, 1:11 into the run",
+            "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/prologue-08.jpg"
+          },
+          {
+            "src": "images/builds/vesper/prologue-09.jpg",
+            "caption": "Prologue, 1:20 into the run",
+            "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/prologue-09.jpg"
+          },
+          {
+            "src": "images/builds/vesper/prologue-10.jpg",
+            "caption": "Prologue, 1:31 into the run",
+            "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/prologue-10.jpg"
+          },
+          {
+            "src": "images/builds/vesper/prologue-11.jpg",
+            "caption": "Prologue, 1:40 into the run",
+            "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/prologue-11.jpg"
+          },
+          {
+            "src": "images/builds/vesper/prologue-12.jpg",
+            "caption": "Prologue, 1:50 into the run",
+            "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/prologue-12.jpg"
+          },
+          {
+            "src": "images/builds/vesper/prologue-13.jpg",
+            "caption": "Prologue, 2:01 into the run",
+            "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/prologue-13.jpg"
+          },
+          {
+            "src": "images/builds/vesper/prologue-14.jpg",
+            "caption": "Prologue, 2:10 into the run",
+            "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/prologue-14.jpg"
+          },
+          {
+            "src": "images/builds/vesper/prologue-15.jpg",
+            "caption": "Prologue, 2:21 into the run",
+            "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/prologue-15.jpg"
+          },
+          {
+            "src": "images/builds/vesper/prologue-16.jpg",
+            "caption": "Prologue, 2:30 into the run",
+            "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/prologue-16.jpg"
+          },
+          {
+            "src": "images/builds/vesper/prologue-17.jpg",
+            "caption": "Prologue, 2:40 into the run",
+            "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/prologue-17.jpg"
+          },
+          {
+            "src": "images/builds/vesper/prologue-18.jpg",
+            "caption": "Prologue, 2:51 into the run",
+            "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/prologue-18.jpg"
+          },
+          {
+            "src": "images/builds/vesper/prologue-19.jpg",
+            "caption": "Prologue, 3:01 into the run",
+            "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/prologue-19.jpg"
+          },
+          {
+            "src": "images/builds/vesper/prologue-20.jpg",
+            "caption": "Prologue, 3:10 into the run",
+            "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/prologue-20.jpg"
+          },
+          {
+            "src": "images/builds/vesper/prologue-21.jpg",
+            "caption": "Prologue, 3:21 into the run",
+            "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/prologue-21.jpg"
+          },
+          {
+            "src": "images/builds/vesper/prologue-22.jpg",
+            "caption": "Prologue, 3:30 into the run",
+            "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/prologue-22.jpg"
+          },
+          {
+            "src": "images/builds/vesper/prologue-23.jpg",
+            "caption": "Prologue, 3:41 into the run",
+            "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/prologue-23.jpg"
+          },
+          {
+            "src": "images/builds/vesper/prologue-24.jpg",
+            "caption": "Prologue, 3:50 into the run",
+            "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/prologue-24.jpg"
+          },
+          {
+            "src": "images/builds/vesper/prologue-25.jpg",
+            "caption": "Prologue, 4:01 into the run",
+            "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/prologue-25.jpg"
+          },
+          {
+            "src": "images/builds/vesper/prologue-26.jpg",
+            "caption": "Prologue, 4:10 into the run",
+            "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/prologue-26.jpg"
+          },
+          {
+            "src": "images/builds/vesper/prologue-27.jpg",
+            "caption": "Prologue, 4:21 into the run",
+            "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/prologue-27.jpg"
+          },
+          {
+            "src": "images/builds/vesper/prologue-28.jpg",
+            "caption": "Prologue, 4:30 into the run",
+            "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/prologue-28.jpg"
+          },
+          {
+            "src": "images/builds/vesper/prologue-29.jpg",
+            "caption": "Prologue, 4:40 into the run",
+            "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/prologue-29.jpg"
+          },
+          {
+            "src": "images/builds/vesper/prologue-30.jpg",
+            "caption": "Prologue, 4:50 into the run",
+            "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/prologue-30.jpg"
+          },
+          {
+            "src": "images/builds/vesper/open-world-01.jpg",
+            "caption": "Open world, 0:00 into the run",
+            "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/open-world-01.jpg"
+          },
+          {
+            "src": "images/builds/vesper/open-world-02.jpg",
+            "caption": "Open world, 0:11 into the run",
+            "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/open-world-02.jpg"
+          },
+          {
+            "src": "images/builds/vesper/open-world-03.jpg",
+            "caption": "Open world, 0:21 into the run",
+            "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/open-world-03.jpg"
+          },
+          {
+            "src": "images/builds/vesper/open-world-04.jpg",
+            "caption": "Open world, 0:31 into the run",
+            "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/open-world-04.jpg"
+          },
+          {
+            "src": "images/builds/vesper/open-world-05.jpg",
+            "caption": "Open world, 0:41 into the run",
+            "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/open-world-05.jpg"
+          },
+          {
+            "src": "images/builds/vesper/open-world-06.jpg",
+            "caption": "Open world, 0:50 into the run",
+            "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/open-world-06.jpg"
+          },
+          {
+            "src": "images/builds/vesper/open-world-07.jpg",
+            "caption": "Open world, 1:01 into the run",
+            "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/open-world-07.jpg"
+          },
+          {
+            "src": "images/builds/vesper/open-world-08.jpg",
+            "caption": "Open world, 1:10 into the run",
+            "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/open-world-08.jpg"
+          },
+          {
+            "src": "images/builds/vesper/open-world-09.jpg",
+            "caption": "Open world, 1:21 into the run",
+            "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/open-world-09.jpg"
+          },
+          {
+            "src": "images/builds/vesper/open-world-10.jpg",
+            "caption": "Open world, 1:31 into the run",
+            "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/open-world-10.jpg"
+          },
+          {
+            "src": "images/builds/vesper/open-world-11.jpg",
+            "caption": "Open world, 1:41 into the run",
+            "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/open-world-11.jpg"
+          },
+          {
+            "src": "images/builds/vesper/open-world-12.jpg",
+            "caption": "Open world, 1:51 into the run",
+            "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/open-world-12.jpg"
+          },
+          {
+            "src": "images/builds/vesper/open-world-13.jpg",
+            "caption": "Open world, 2:00 into the run",
+            "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/open-world-13.jpg"
+          },
+          {
+            "src": "images/builds/vesper/open-world-14.jpg",
+            "caption": "Open world, 2:10 into the run",
+            "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/open-world-14.jpg"
+          },
+          {
+            "src": "images/builds/vesper/open-world-15.jpg",
+            "caption": "Open world, 2:21 into the run",
+            "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/open-world-15.jpg"
+          },
+          {
+            "src": "images/builds/vesper/open-world-16.jpg",
+            "caption": "Open world, 2:31 into the run",
+            "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/open-world-16.jpg"
+          },
+          {
+            "src": "images/builds/vesper/open-world-17.jpg",
+            "caption": "Open world, 2:41 into the run",
+            "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/open-world-17.jpg"
+          },
+          {
+            "src": "images/builds/vesper/open-world-18.jpg",
+            "caption": "Open world, 2:51 into the run",
+            "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/open-world-18.jpg"
+          },
+          {
+            "src": "images/builds/vesper/open-world-19.jpg",
+            "caption": "Open world, 3:00 into the run",
+            "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/open-world-19.jpg"
+          },
+          {
+            "src": "images/builds/vesper/open-world-20.jpg",
+            "caption": "Open world, 3:10 into the run",
+            "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/open-world-20.jpg"
+          },
+          {
+            "src": "images/builds/vesper/open-world-21.jpg",
+            "caption": "Open world, 3:21 into the run",
+            "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/open-world-21.jpg"
+          },
+          {
+            "src": "images/builds/vesper/open-world-22.jpg",
+            "caption": "Open world, 3:31 into the run",
+            "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/open-world-22.jpg"
+          },
+          {
+            "src": "images/builds/vesper/open-world-23.jpg",
+            "caption": "Open world, 3:40 into the run",
+            "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/open-world-23.jpg"
+          },
+          {
+            "src": "images/builds/vesper/open-world-24.jpg",
+            "caption": "Open world, 3:51 into the run",
+            "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/open-world-24.jpg"
+          },
+          {
+            "src": "images/builds/vesper/open-world-25.jpg",
+            "caption": "Open world, 4:01 into the run",
+            "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/open-world-25.jpg"
+          },
+          {
+            "src": "images/builds/vesper/open-world-26.jpg",
+            "caption": "Open world, 4:11 into the run",
+            "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/open-world-26.jpg"
+          },
+          {
+            "src": "images/builds/vesper/open-world-27.jpg",
+            "caption": "Open world, 4:21 into the run",
+            "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/open-world-27.jpg"
+          },
+          {
+            "src": "images/builds/vesper/open-world-28.jpg",
+            "caption": "Open world, 4:30 into the run",
+            "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/open-world-28.jpg"
+          },
+          {
+            "src": "images/builds/vesper/open-world-29.jpg",
+            "caption": "Open world, 4:41 into the run",
+            "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/open-world-29.jpg"
+          },
+          {
+            "src": "images/builds/vesper/open-world-30.jpg",
+            "caption": "Open world, 4:51 into the run",
+            "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/vesper/open-world-30.jpg"
+          }
+        ],
+        "benchmark": {
+          "title": "Vesper – GTA VI 10-Minute Benchmark",
+          "verdict": "Experimental – Early Playable",
+          "specs": {
+            "consoleProfile": "Xbox Series X",
+            "gpu": "AMD Radeon RX 9060 XT",
+            "resolution": "2560 × 1440 output",
+            "upscaling": "FSR Quality",
+            "frameGen": "Disabled",
+            "rayTracing": "Off"
+          },
+          "performance": {
+            "targetFps": 30,
+            "bars": [
+              {
+                "label": "Average",
+                "value": 11
+              },
+              {
+                "label": "1% Low",
+                "value": 4.2
+              },
+              {
+                "label": "0.1% Low",
+                "value": 2.6
+              },
+              {
+                "label": "Min Equiv",
+                "value": 1.4
+              }
+            ],
+            "footerLeft": "6,600 total frames · Max 19 FPS",
+            "footerRight": "10 minutes (600 seconds)"
+          },
+          "frameTime": {
+            "totalFrames": 6600,
+            "subtitle": "6,600 frames · 600s",
+            "medianMs": 78.5,
+            "p90Ms": 128.4,
+            "p95Ms": 154.2,
+            "p99Ms": 212.6,
+            "over50Ms": 5610,
+            "over100Ms": 1320,
+            "longestMs": 642.1
+          },
+          "vramGrowth": {
+            "subtitle": "Dedicated VRAM over the 10-minute run (16 GB total).",
+            "minY": 8,
+            "maxY": 16,
+            "budgetGb": 16,
+            "points": [
+              {
+                "label": "Start",
+                "gb": 9.6
+              },
+              {
+                "label": "2 min",
+                "gb": 10.95
+              },
+              {
+                "label": "4 min",
+                "gb": 11.55
+              },
+              {
+                "label": "6 min",
+                "gb": 11.85
+              },
+              {
+                "label": "8 min",
+                "gb": 12.02
+              },
+              {
+                "label": "10 min",
+                "gb": 12.1
+              }
+            ]
+          },
+          "note": "Test system: Ryzen 5 7600X, 32 GB DDR5, AMD RX 9060 XT (16 GB), Series X profile, FSR Quality. Anchored to BuildWatch Lab vesper telemetry (76 testers, 8.5 FPS overall RT-off median, 12.1 GB VRAM, 23.1 GB RAM)."
+        }
+      },
+      "scoreHistory": [
+        {
+          "at": "2026-11-29T18:23:32+02:00",
+          "commit": "2f30a1e",
+          "score": 54,
+          "status": "In-Game",
+          "verified": null,
+          "fps": "3",
+          "stability": "80%",
+          "graphics": "70%",
+          "story": "20%"
+        },
+        {
+          "at": "2026-11-29T18:36:18+02:00",
+          "commit": "bd2260b",
+          "score": 54,
+          "status": "In-Game",
+          "verified": true,
+          "fps": "3",
+          "stability": "80%",
+          "graphics": "70%",
+          "story": "20%"
+        },
+        {
+          "at": "2026-11-29T20:04:33+02:00",
+          "commit": "a2d6d17",
+          "score": 54,
+          "status": "In-Game",
+          "verified": null,
+          "fps": "3",
+          "stability": "80%",
+          "graphics": "70%",
+          "story": "20%"
+        },
+        {
+          "at": "2026-11-29T20:11:36+02:00",
+          "commit": "bbb2929",
+          "score": 54,
+          "status": "In-Game",
+          "verified": true,
+          "fps": "3",
+          "stability": "80%",
+          "graphics": "70%",
+          "story": "20%"
+        },
+        {
+          "at": "2026-11-29T20:56:44+02:00",
+          "commit": "27f3999",
+          "score": 85,
+          "status": "Playable",
+          "verified": true,
+          "fps": "20",
+          "stability": "80%",
+          "graphics": "86%",
+          "story": "20%"
+        },
+        {
+          "at": "2026-11-29T20:58:34+02:00",
+          "commit": "9279660",
+          "score": 85,
+          "status": "Playable",
+          "verified": true,
+          "fps": "20",
+          "stability": "80%",
+          "graphics": "90%",
+          "story": "20%"
+        },
+        {
+          "at": "2026-11-30T17:44:09+02:00",
+          "commit": "439ae92",
+          "score": 80,
+          "status": "Playable",
+          "verified": true,
+          "fps": "20",
+          "stability": "80%",
+          "graphics": "90%",
+          "story": "20%"
+        },
+        {
+          "at": "2026-12-04T17:08:44+02:00",
+          "commit": "b9714dd",
+          "score": 80,
+          "status": "Playable",
+          "verified": true,
+          "fps": "11",
+          "stability": "57%",
+          "graphics": "90%",
+          "story": "20%"
+        },
+        {
+          "at": "2026-12-04T17:51:54+02:00",
+          "commit": "27ed374",
+          "score": 80,
+          "status": "Playable",
+          "verified": true,
+          "fps": "11",
+          "stability": "57%",
+          "graphics": "90%",
+          "story": "N/A"
+        },
+        {
+          "at": "2026-12-04T17:54:10+02:00",
+          "commit": "d6d0350",
+          "score": 80,
+          "status": "Playable",
+          "verified": true,
+          "fps": "11",
+          "stability": "57%",
+          "graphics": "90%",
+          "story": "20%"
+        },
+        {
+          "at": "2026-12-04T17:59:23+02:00",
+          "commit": "c4714fc",
+          "score": 80,
+          "status": "Playable",
+          "verified": true,
+          "fps": "11",
+          "stability": "57%",
+          "graphics": "90%",
+          "story": "N/A"
+        },
+        {
+          "at": "2026-12-04T18:00:49+02:00",
+          "commit": "10456a3",
+          "score": 80,
+          "status": "Playable",
+          "verified": true,
+          "fps": "11",
+          "stability": "57%",
+          "graphics": "90%",
+          "story": "20%"
+        },
+        {
+          "at": "2026-12-04T18:24:41+02:00",
+          "commit": "c2d1a3c",
+          "score": 80,
+          "status": "Playable",
+          "verified": true,
+          "fps": "11",
+          "stability": "57%",
+          "graphics": "90%",
+          "story": "N/A"
+        },
+        {
+          "at": "2026-12-04T18:32:41+02:00",
+          "commit": "67f2a86",
+          "score": 80,
+          "status": "Playable",
+          "verified": true,
+          "fps": "11",
+          "stability": "57%",
+          "graphics": "90%",
+          "story": "20%"
+        },
+        {
+          "at": "2026-12-04T19:12:42+02:00",
+          "commit": "fd6a7fc",
+          "score": 70,
+          "status": "Playable",
+          "verified": true,
+          "fps": "11",
+          "stability": "57%",
+          "graphics": "90%",
+          "story": "20%"
+        }
+      ],
+      "renamedTo": null,
+      "note": "Removed 10 Dec 2026: the project went closed source."
     }
   }
 }

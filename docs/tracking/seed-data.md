@@ -32,7 +32,7 @@ Extracted read-only from `Traizeryt/websiteport` `builds.js` at commit `ac74f71.
 | `projects[].consoleFps` | array, optional: `{console: "series-s"\|"series-x", fps, ours, note}` | yes -> `builds.console_fps` (JSON text; unknown consoles and non-numbers dropped), synced like the other descriptive fields |
 | `lowEndRanking` | `[{rank, url, score, name}]` (5) | yes, matched to projects by `url` -> `builds.low_end_rank/low_end_score` |
 | `projects` | array (23) | yes |
-| `removedBuilds` | object keyed by old name (10) | yes |
+| `removedBuilds` | object keyed by old name (11) | yes; `sync` retires the ones still active |
 
 ### `projects[]`
 
@@ -139,7 +139,9 @@ For each `projects[]` entry:
 
 `updated_at` becomes `MAX(updated_at, project.updated)` for builds that changed. Then `meta.seed_hash` and `meta.synced_at` are written.
 
-Not synced: `removedBuilds` (retire builds by hand, see below), `scoreHistory` of existing builds, `lowEndRanking` entries whose URL matches no project, and builds that disappear from `projects` (left as they are).
+A `removedBuilds` entry with `renamedTo` null whose build (`slug(name)`) is still active and no longer in `projects` is retired: `removed_at` = its `lastSeenAt`, `removed_note` = its `note` (default "Removed from the old bench reports."). Its rows stay; it leaves `/api/builds`. Log field `retired_builds`. To take a build off the site, move its entry from `projects` to `removedBuilds` (Vesper, 10 Dec 2026).
+
+Not synced: renames in `removedBuilds` (`renamedTo` set), `scoreHistory` of existing builds, `lowEndRanking` entries whose URL matches no project, and builds that disappear from `projects` (left as they are).
 
 Tests: `sync_appends_and_retires_without_touching_editor_rows` and `sync_after_a_fresh_seed_is_a_no_op`. Checked by hand on 7 Dec 2026: a DB seeded by the pre-sync binary (`d2d0f7e`), then started with the new one, gave the same overview (counts, scores, vendors, benchmarks, order) as a fresh seed of the same file.
 
@@ -182,7 +184,6 @@ Edit `server/src/seed.rs`, add a test next to `parses_metrics` / `classifies_hos
 
 ## Gotchas / known inconsistencies
 
-- Nothing in `sync` handles `removedBuilds`: a build moved there after the first seed stays active until retired by hand.
 - `benchmarks.source` is written as `'buildwatch'`, but the schema comment lists `lab | developer | community`.
 - `benchmarks.recorded_at` is the project's `updated` time, not when the benchmark was run.
 - Whiplash's URL is `#`, so it gets `repo_url` NULL and no `repos` row (not even `untracked`).

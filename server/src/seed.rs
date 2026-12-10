@@ -233,7 +233,7 @@ pub async fn seed(pool: &SqlitePool, json: &str) -> Result<()> {
             .bind(rec.get("pros").cloned().unwrap_or(Value::Array(vec![])).to_string())
             .bind(rec.get("cons").cloned().unwrap_or(Value::Array(vec![])).to_string())
             .bind(&first_at).bind(&last).bind(&last)
-            .bind("Removed from the old bench reports.")
+            .bind(r["note"].as_str().unwrap_or("Removed from the old bench reports."))
             .execute(&mut *tx).await?;
             let current = snap_from_record(rec, &last);
             let needs_current = history.last().map(|l| !same(l, &current)).unwrap_or(true);
@@ -276,6 +276,8 @@ pub struct SyncReport {
     pub added: Vec<String>,
     pub updated: Vec<String>,
     pub retired_benchmarks: u64,
+    /// Builds retired because they moved from `projects` to `removedBuilds`.
+    pub retired_builds: Vec<String>,
 }
 
 /// Run `sync` when the embedded builds.json differs from the one recorded in `meta.seed_hash`.
@@ -294,9 +296,9 @@ pub async fn sync_if_changed(pool: &SqlitePool) -> Result<Option<SyncReport>> {
 ///   compared with the last *imported* snapshot only, so editor snapshots are never overridden
 ///   by an unchanged record;
 /// - a changed benchmark is appended; a benchmark dropped from the file is retired
-///   (`benchmark_retirements`), never deleted.
-///
-/// `removedBuilds` is not synced: retire builds by hand (see docs/tracking/seed-data.md).
+///   (`benchmark_retirements`), never deleted;
+/// - a `removedBuilds` entry (not a rename) whose build is still active and no longer in
+///   `projects` is retired: `removed_at` and `removed_note` are set, nothing is deleted.
 pub async fn sync(pool: &SqlitePool, json: &str) -> Result<SyncReport> {
     let data: Value = serde_json::from_str(json).context("builds.json is not valid JSON")?;
     let ctx = Ctx::new(&data);
@@ -422,6 +424,29 @@ pub async fn sync(pool: &SqlitePool, json: &str) -> Result<SyncReport> {
         if changed {
             sqlx::query("UPDATE builds SET updated_at = MAX(updated_at, ?) WHERE id=?").bind(&updated).bind(&id).execute(&mut *tx).await?;
             report.updated.push(id);
+        }
+    }
+
+    // Builds moved to `removedBuilds` leave the site: retired, with their history kept.
+    let listed: std::collections::HashSet<&str> =
+        data["projects"].as_array().into_iter().flatten().filter_map(|p| p["id"].as_str()).collect();
+    if let Some(removed) = data["removedBuilds"].as_object() {
+        for (name, r) in removed {
+            if r["renamedTo"].is_string() {
+                continue;
+            }
+            let id = slug(name);
+            if listed.contains(id.as_str()) {
+                continue;
+            }
+            let at = to_utc(r["lastSeenAt"].as_str().unwrap_or(&ctx.now));
+            let note = r["note"].as_str().unwrap_or("Removed from the old bench reports.");
+            let done = sqlx::query("UPDATE builds SET removed_at=?, removed_note=? WHERE id=? AND removed_at IS NULL")
+                .bind(&at).bind(note).bind(&id)
+                .execute(&mut *tx).await?;
+            if done.rows_affected() > 0 {
+                report.retired_builds.push(id);
+            }
         }
     }
 
@@ -714,6 +739,31 @@ mod tests {
         let again = sync(&pool, &next).await.unwrap();
         assert!(again.added.is_empty() && again.updated.is_empty() && again.retired_benchmarks == 0, "{again:?}");
         assert_eq!(count(&pool, "SELECT COUNT(*) FROM snapshots").await, 5);
+    }
+
+    #[tokio::test]
+    async fn sync_retires_a_build_moved_to_removed_builds() {
+        let pool = sqlx::sqlite::SqlitePoolOptions::new().max_connections(1).connect("sqlite::memory:").await.unwrap();
+        sqlx::migrate!("./migrations").run(&pool).await.unwrap();
+        seed(&pool, &file(vec![project("alpha", "nvidia".into(), "28", None), project("beta", "nvidia".into(), "20", None)]))
+            .await.unwrap();
+
+        // beta leaves `projects` for `removedBuilds`.
+        let mut next: Value = serde_json::from_str(&file(vec![project("alpha", "nvidia".into(), "28", None)])).unwrap();
+        next["removedBuilds"]["beta"] = serde_json::json!({
+            "lastSeenCommit": "abc", "lastSeenAt": "2026-12-10T08:00:00+02:00", "renamedTo": null,
+            "note": "Closed source.", "record": project("beta", "nvidia".into(), "20", None), "scoreHistory": []
+        });
+        let next = next.to_string();
+        let r = sync(&pool, &next).await.unwrap();
+        assert_eq!(r.retired_builds, vec!["beta"]);
+        assert_eq!(count(&pool, "SELECT COUNT(*) FROM builds WHERE id='beta' AND removed_at='2026-12-10T06:00:00Z' AND removed_note='Closed source.'").await, 1);
+        assert_eq!(count(&pool, "SELECT COUNT(*) FROM builds WHERE removed_at IS NULL").await, 1);
+        assert_eq!(count(&pool, "SELECT COUNT(*) FROM snapshots WHERE build_id='beta'").await, 1, "history stays");
+
+        // Running it again changes nothing.
+        let again = sync(&pool, &next).await.unwrap();
+        assert!(again.retired_builds.is_empty(), "{again:?}");
     }
 
     #[tokio::test]
