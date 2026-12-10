@@ -51,7 +51,9 @@
 	];
 </script>
 
-<div class="flex min-h-dvh flex-col bg-stage">
+<!-- Concept (gmorph): colour blobs behind the glass. -->
+<div class="glass-backdrop" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span><span class="b4"></span></div>
+<div class="glass-root flex min-h-dvh flex-col bg-stage">
 	<!-- Top bar -->
 	<header class="sticky top-0 z-40 border-b border-line bg-titlebar">
 		<div class="site-container flex h-16 items-center gap-4">

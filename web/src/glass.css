@@ -1,0 +1,223 @@
+/* CONCEPT (branch concept/gmorph): glassmorphism skin.
+   Frosted, see-through surfaces with a thin bright edge, floating over large blurred colour blobs
+   (the mesh colours, pushed up). Breaks the flat-card rule on purpose; this is an exploration only.
+   Loaded after the token files, so these overrides win at equal specificity. */
+
+/* ---- Tokens: surfaces become translucent ---- */
+:root,
+[data-theme="dark"],
+.dark {
+	--glass-tint: rgba(255, 255, 255, 0.07);
+	--glass-tint-2: rgba(255, 255, 255, 0.11);
+	--glass-edge: rgba(255, 255, 255, 0.16);
+	--glass-edge-hi: rgba(255, 255, 255, 0.32);
+	--glass-shine: rgba(255, 255, 255, 0.22);
+	--glass-shadow: 0 10px 40px rgba(3, 2, 12, 0.35);
+	--glass-blur: blur(22px) saturate(150%);
+	--glass-base: #0b0818;
+	--blob-a: #ff5f3d;
+	--blob-b: #2f6bff;
+	--blob-c: #b23cff;
+	--blob-d: #ff3d8b;
+	--blob-opacity: 0.55;
+
+	--panel: var(--glass-tint);
+	--panel-2: var(--glass-tint-2);
+	--deep: var(--glass-tint);
+	--sunken: rgba(0, 0, 0, 0.22);
+	--field: rgba(0, 0, 0, 0.22);
+	--hover: rgba(255, 255, 255, 0.08);
+	--line: var(--glass-edge);
+	--line-strong: var(--glass-edge-hi);
+	--text-2: rgba(250, 250, 250, 0.78);
+	--text-3: rgba(250, 250, 250, 0.62);
+	--nav-on: rgba(255, 255, 255, 0.14);
+	--seg-on: rgba(255, 255, 255, 0.16);
+	--menu-bg: rgba(22, 18, 40, 0.72);
+	--stage: transparent;
+	--titlebar: rgba(11, 8, 24, 0.35);
+	--toolbar-bg: rgba(11, 8, 24, 0.3);
+}
+@media (prefers-color-scheme: light) {
+	:root:not([data-theme]):not(.dark):not(.light) {
+		--glass-tint: rgba(255, 255, 255, 0.5);
+		--glass-tint-2: rgba(255, 255, 255, 0.62);
+		--glass-edge: rgba(255, 255, 255, 0.75);
+		--glass-edge-hi: rgba(255, 255, 255, 0.95);
+		--glass-shine: rgba(255, 255, 255, 0.9);
+		--glass-shadow: 0 10px 40px rgba(60, 40, 120, 0.14);
+		--glass-base: #eef0fb;
+		--blob-a: #ff9a7a;
+		--blob-b: #7aa4ff;
+		--blob-c: #c99bff;
+		--blob-d: #ff8cbc;
+		--blob-opacity: 0.7;
+		--sunken: rgba(255, 255, 255, 0.4);
+		--field: rgba(255, 255, 255, 0.55);
+		--hover: rgba(255, 255, 255, 0.45);
+		--text-2: rgba(9, 9, 11, 0.74);
+		--text-3: rgba(9, 9, 11, 0.6);
+		--nav-on: rgba(255, 255, 255, 0.7);
+		--seg-on: rgba(255, 255, 255, 0.8);
+		--menu-bg: rgba(255, 255, 255, 0.72);
+		--titlebar: rgba(255, 255, 255, 0.4);
+		--toolbar-bg: rgba(255, 255, 255, 0.35);
+	}
+}
+[data-theme="light"],
+.light {
+	--glass-tint: rgba(255, 255, 255, 0.5);
+	--glass-tint-2: rgba(255, 255, 255, 0.62);
+	--glass-edge: rgba(255, 255, 255, 0.75);
+	--glass-edge-hi: rgba(255, 255, 255, 0.95);
+	--glass-shine: rgba(255, 255, 255, 0.9);
+	--glass-shadow: 0 10px 40px rgba(60, 40, 120, 0.14);
+	--glass-base: #eef0fb;
+	--blob-a: #ff9a7a;
+	--blob-b: #7aa4ff;
+	--blob-c: #c99bff;
+	--blob-d: #ff8cbc;
+	--blob-opacity: 0.7;
+	--sunken: rgba(255, 255, 255, 0.4);
+	--field: rgba(255, 255, 255, 0.55);
+	--hover: rgba(255, 255, 255, 0.45);
+	--text-2: rgba(9, 9, 11, 0.74);
+	--text-3: rgba(9, 9, 11, 0.6);
+	--nav-on: rgba(255, 255, 255, 0.7);
+	--seg-on: rgba(255, 255, 255, 0.8);
+	--menu-bg: rgba(255, 255, 255, 0.72);
+	--titlebar: rgba(255, 255, 255, 0.4);
+	--toolbar-bg: rgba(255, 255, 255, 0.35);
+}
+
+/* ---- Backdrop: big blurred blobs behind everything ---- */
+html,
+body {
+	background: var(--glass-base);
+}
+.glass-backdrop {
+	position: fixed;
+	inset: 0;
+	z-index: 0;
+	pointer-events: none;
+	overflow: hidden;
+	background: var(--glass-base);
+}
+.glass-backdrop span {
+	position: absolute;
+	border-radius: 50%;
+	filter: blur(70px);
+	opacity: var(--blob-opacity);
+	will-change: transform;
+}
+.glass-backdrop .b1 { width: 46vmax; height: 46vmax; left: -10vmax; top: -12vmax; background: var(--blob-a); animation: glass-drift-1 26s ease-in-out infinite alternate; }
+.glass-backdrop .b2 { width: 52vmax; height: 52vmax; right: -16vmax; bottom: -20vmax; background: var(--blob-b); animation: glass-drift-2 32s ease-in-out infinite alternate; }
+.glass-backdrop .b3 { width: 34vmax; height: 34vmax; right: 6vmax; top: -6vmax; background: var(--blob-c); animation: glass-drift-3 28s ease-in-out infinite alternate; }
+.glass-backdrop .b4 { width: 30vmax; height: 30vmax; left: 12vmax; bottom: -10vmax; background: var(--blob-d); animation: glass-drift-1 36s ease-in-out infinite alternate-reverse; }
+/* Grain over the blobs so the colour reads as printed, not as a flat gradient. */
+.glass-backdrop::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	opacity: 0.18;
+	mix-blend-mode: overlay;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@keyframes glass-drift-1 { to { transform: translate(8vw, 6vh) scale(1.08); } }
+@keyframes glass-drift-2 { to { transform: translate(-6vw, -8vh) scale(0.94); } }
+@keyframes glass-drift-3 { to { transform: translate(-10vw, 10vh) scale(1.1); } }
+@media (prefers-reduced-motion: reduce) {
+	.glass-backdrop span { animation: none; }
+}
+.glass-root { position: relative; z-index: 1; }
+
+/* ---- Glass surfaces ---- */
+[data-slot="card"],
+.glass-surface,
+.race-item,
+.bg-panel,
+.bg-panel-2,
+.bg-menu-bg,
+[data-slot="dialog-content"],
+[data-slot="dropdown-menu-content"],
+[data-slot="select-content"],
+[data-slot="table-container"] {
+	-webkit-backdrop-filter: var(--glass-blur);
+	backdrop-filter: var(--glass-blur);
+	box-shadow: inset 0 1px 0 var(--glass-shine), var(--glass-shadow);
+}
+/* A nested glass panel inside a card: no second shadow or blur, just the tint and edge. */
+[data-slot="card"] .bg-panel,
+[data-slot="card"] .bg-panel-2,
+[data-slot="card"] .race-item,
+.mesh-section .race-item,
+.mesh-section [data-slot="card"] {
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+	box-shadow: inset 0 1px 0 var(--glass-shine);
+}
+[data-slot="card"] {
+	border-radius: 22px;
+	background: linear-gradient(160deg, var(--glass-tint-2), var(--glass-tint) 55%);
+}
+[data-slot="card"][href]:hover,
+a.race-item:hover,
+.race-item:hover {
+	border-color: var(--glass-edge-hi);
+	background: var(--glass-tint-2);
+}
+.race-item {
+	border-radius: 16px;
+	background: var(--glass-tint);
+	border-color: var(--glass-edge);
+}
+
+/* Top bar and footer: frosted strips. */
+header.sticky,
+footer {
+	-webkit-backdrop-filter: var(--glass-blur);
+	backdrop-filter: var(--glass-blur);
+}
+header.sticky { box-shadow: inset 0 -1px 0 var(--glass-edge); border-color: transparent; }
+
+/* Hero and feature sections: one large pane of glass instead of the solid mesh. */
+.mesh-hero,
+.mesh-section,
+.mesh-empty {
+	background: linear-gradient(150deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04) 60%, rgba(255, 255, 255, 0.1)) !important;
+	border: 1px solid var(--glass-edge-hi) !important;
+	border-radius: 28px;
+	-webkit-backdrop-filter: blur(16px) saturate(160%);
+	backdrop-filter: blur(16px) saturate(160%);
+	box-shadow: inset 0 1px 0 var(--glass-shine), var(--glass-shadow);
+}
+.mesh-hero { color: var(--text); }
+.mesh-hero .hero-eyebrow { color: var(--text-2); }
+.mesh-hero .hero-body { color: var(--text-2); }
+.mesh-hero .hero-primary { background: var(--text); color: var(--glass-base); }
+.mesh-hero .hero-secondary {
+	background: var(--glass-tint-2);
+	border: 1px solid var(--glass-edge-hi);
+	color: var(--text);
+	box-shadow: inset 0 1px 0 var(--glass-shine);
+}
+.mesh-hero::after,
+.mesh-section.grain::after,
+.mesh-empty.grain::after { opacity: 0.1; }
+
+/* Buttons and inputs pick up a frosted pill look. */
+[data-slot="button"] { border-radius: 999px; }
+[data-slot="input"],
+[data-slot="select-trigger"] {
+	border-radius: 12px;
+	-webkit-backdrop-filter: blur(10px);
+	backdrop-filter: blur(10px);
+}
+[data-slot="badge"] {
+	-webkit-backdrop-filter: blur(8px);
+	backdrop-filter: blur(8px);
+}
+
+/* Tables sit on the glass; header row a touch more frosted. */
+[data-slot="table-container"] { border-radius: 18px; }
+[data-slot="table-header"] { background: var(--glass-tint); }

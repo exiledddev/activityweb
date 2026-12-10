@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "./lib/ncf-mesh/tailwind.css";
+@import "./glass.css";
 
 /* Website layout (after nativecompute.net's page structure; look stays ncf-mesh). */
 @utility site-container {
