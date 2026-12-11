@@ -126,7 +126,7 @@ Loader: `api<Model>(fetch, '/estimator')` → `{ model, error }`.
 - Only builds with `model.buildBaselines[id]` are selectable. Defaults: first such build, GPU `rtx5050m`, CPU `7600x` (or the middle of the list), RAM `32`, Series S, ray tracing `off`.
 - Inputs: build, GPU, CPU (grouped by `cpu.group`) `Select`s; RAM `Tabs` 8/16/32/64; RT `Tabs` off/on. VRAM is always the GPU's `defaultVram` (changing GPU resets `vram` to null; there is no control to set it).
 - Calls `estimate(m, buildId, gpu, cpu, Number(ram), vramGb, rt === 'on')` reactively (`$derived`).
-- Result card: measured FPS (when `measuredFairFpsByGpu` has this build+GPU, Series S and RT off) with the formula's range for contrast, or the projected `low–high` range and 1% low. A bar shows the value against 30 FPS. Second card lists `factors` (label, `×value`, why).
+- Result card: measured FPS (when `measuredFairFps` has this build, console profile and GPU, RT off) with the formula's range for contrast, or the projected `low–high` range and 1% low. A bar shows the value against 30 FPS. Second card lists `factors` (label, `×value`, why).
 - Formula: see [data-and-state.md](data-and-state.md#estimatorts) and [../tracking/estimator.md](../tracking/estimator.md).
 
 ## `/method` How scoring works (`method/+page.{ts,svelte}`)

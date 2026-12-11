@@ -8,7 +8,7 @@ The `/estimate` page ("Will it run on my PC?") projects a build's FPS on the vis
 
 | Path | What it does |
 |---|---|
-| `research/buildwatch/estimator-model.json` | The model: `gpus`, `cpus`, `buildBaselines`, `consoleProfile`, `measuredFairFpsByGpu`, plus documentation-only keys. |
+| `research/buildwatch/estimator-model.json` | The model: `gpus`, `cpus`, `buildBaselines`, `consoleProfile`, `measuredFairFps`, plus documentation-only keys. |
 | `server/src/api.rs` `estimator()` | `GET /api/estimator`: returns the model file verbatim (`include_str!`, `Content-Type: application/json`). |
 | `web/src/lib/estimator.ts` | Types (`Gpu`, `Cpu`, `Baseline`, `Model`, `Factor`, `Estimate`) and `estimate()`. |
 | `web/src/routes/estimate/+page.ts` | Loads the model from `/api/estimator`. |
@@ -33,7 +33,7 @@ Every baseline is the build's fair-test FPS on our RTX 5050 Laptop (`gpuPerf 0.5
 
 `avg` is clamped to 1..60 (the fair test's cap); there is no soft cap any more. The range is ±25%.
 
-`measured = !rt && profile === 'series-s' ? m.measuredFairFpsByGpu[buildId]?.[gpu.id] ?? null : null`: a fair run on that exact card (our RTX 5050 Laptop, or a tester's RTX 5070 Ti, 5080, 5090 or RX 9070 XT) is shown as measured.
+`measured = !rt ? m.measuredFairFps[buildId]?.[profile]?.[gpu.id] ?? null : null`: a fair run on that exact card and console profile (our RTX 5050 Laptop, or a tester's RTX 5070 Ti, 5080, 5090 or RX 9070 XT, Series S or X) is shown as measured. Starting the projection from the nearest measured card instead of the baseline was tried (11 Dec 2026) and dropped: leave-one-out over the 23 measured runs gave a median miss of 15% against 10% for the baseline path.
 
 ### Accuracy (11 Dec 2026)
 
@@ -53,7 +53,7 @@ See [seed-data.md](seed-data.md) for the full schema. In short:
 | `cpus` | 57 x `{id, name, group, perf}` | yes |
 | `buildBaselines` | 15 x `{avg, low, peak, gpuPerf, cpuPerf, cpuW, gpuW, vramNeed, ramNeed, amdPenalty, nvPenalty, baseStab}` keyed by build id | yes (`peak`, `cpuW`, `baseStab` are not used) |
 | `consoleProfile` | `{baseline: 'series-s', seriesXOverS: 0.78, smallVramGb: 10, seriesXOverSSmallVram: 0.29, _basis}` | yes |
-| `measuredFairFpsByGpu` | `{buildId: {gpuId: fps}}`: fair runs (Series S, RT lowest) on an exact card, 9 builds | yes, exact GPU match only |
+| `measuredFairFps` | `{buildId: {'series-s'/'series-x': {gpuId: fps}}}`: fair runs (RT lowest) on an exact card, 10 builds; runs on older versions, broken-looking runs and passes on the build's own settings are left out (see gen notes) | yes, exact GPU and profile match only |
 | `_about`, `_vodkaBasis`, `_dec9Basis`, `fallbackBaseline`, `formula` | strings / object of strings describing BuildWatch's original estimator | no (documentation) |
 
 ## Differences from BuildWatch's original estimator (`formula` in the model)
@@ -69,7 +69,7 @@ actiVIty kept the core multiplication but dropped or simplified parts:
 
 ## How to update the model
 
-1. Edit `research/buildwatch/estimator-model.json` (add a GPU/CPU, a baseline keyed by the build's `builds.id`, or a fair-run FPS in `measuredFairFpsByGpu` keyed by build id then GPU id). After a rescore, baselines should match the FPS the build's score uses.
+1. Edit `research/buildwatch/estimator-model.json` (add a GPU/CPU, a baseline keyed by the build's `builds.id`, or a fair-run FPS in `measuredFairFps` keyed by build id, console profile, then GPU id). After a rescore, baselines should match the FPS the build's score uses.
 2. Keep `gpu.vendor` to `nvidia` or `amd` (the TS type also allows `intel`; RT then uses the 0.74 multiplier).
 3. Rebuild and restart the server: the file is compiled in with `include_str!`, so a running server keeps the old model.
 4. If you change the shape, update the interfaces in `web/src/lib/estimator.ts`.

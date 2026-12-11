@@ -1136,42 +1136,95 @@
     "seriesXOverSSmallVram": 0.29,
     "_basis": "Fair test, open world, ray tracing lowest. seriesXOverS = Series X FPS / Series S FPS on the same PC, mean of the testers' 9 pairs (RTX 5070 Ti: funk 0.65 and 0.67, shadder 0.68, vicious 0.61, vodka v0.4.15 0.63; RTX 5090: larpcity 0.83, oceandrive 0.94, vodka 0.91; RTX 5080: oceandrive 0.90). On our 8 GB RTX 5050 Laptop Series X runs out of video memory: vodka 0.27, funk 0.29, larpcity 0.52, oceandrive 0.14, bogdy 0.37 (median 0.29), used for cards under 10 GB."
   },
-  "measuredFairFpsByGpu": {
+  "_fairFit": "gpuW 0.42 fitted (least squares on log FPS) to the 4 same-build, same-version pairs of our fair runs and testers': funk RTX 5070 Ti 45.2/19.4, larpcity RTX 5090 53.8/19.5, oceandrive RTX 5090 52.4/20.9 and RTX 5080 39.4/20.9; misses -16%, -6%, +4%, +8%. The entry-level-card factor is taken relative to the baseline card (the RTX 5050 Laptop is one).",
+  "measuredFairFps": {
     "vodka": {
-      "rtx5050m": 22.7
+      "series-s": {
+        "rtx5050m": 22.7
+      },
+      "series-x": {
+        "rtx5050m": 6.1
+      }
     },
     "funk": {
-      "rtx5050m": 19.4,
-      "rtx5070ti": 45.2
+      "series-s": {
+        "rtx5050m": 19.4,
+        "rtx5070ti": 45.2
+      },
+      "series-x": {
+        "rtx5050m": 5.7,
+        "rtx5070ti": 29.9
+      }
     },
     "larpcity": {
-      "rtx5050m": 19.5,
-      "rtx5090": 53.8
+      "series-s": {
+        "rtx5050m": 19.5,
+        "rtx5090": 53.8
+      },
+      "series-x": {
+        "rtx5050m": 10.2,
+        "rtx5090": 44.8
+      }
     },
     "oceandrive": {
-      "rtx5050m": 20.9,
-      "rtx5090": 52.4,
-      "rtx5080": 39.4
+      "series-s": {
+        "rtx5050m": 20.9,
+        "rtx5090": 52.4,
+        "rtx5080": 39.4
+      },
+      "series-x": {
+        "rtx5050m": 3.0,
+        "rtx5090": 49.4,
+        "rtx5080": 35.6
+      }
     },
     "victory-bogdy": {
-      "rtx5050m": 21.4
+      "series-s": {
+        "rtx5050m": 21.4
+      },
+      "series-x": {
+        "rtx5050m": 8.0
+      }
     },
     "shadder": {
-      "rtx5070ti": 45.8
+      "series-s": {
+        "rtx5070ti": 45.8
+      },
+      "series-x": {
+        "rtx5070ti": 31.3,
+        "rtx5090": 49.2
+      }
     },
     "vicious": {
-      "rtx5070ti": 25.3
+      "series-s": {
+        "rtx5070ti": 25.3
+      },
+      "series-x": {
+        "rtx5070ti": 15.5
+      }
     },
     "foxhound": {
-      "rtx5090": 18.0
+      "series-s": {
+        "rtx5090": 18.0
+      },
+      "series-x": {
+        "rtx5090": 12.5
+      }
     },
     "jaxe": {
-      "rx9070xt": 35.2
+      "series-s": {
+        "rx9070xt": 35.2
+      }
+    },
+    "minixs": {
+      "series-x": {
+        "rx9070xt": 35.4,
+        "rtx5070ti": 30.1
+      }
     }
   },
-  "_fairFit": "gpuW 0.42 fitted (least squares on log FPS) to the 4 same-build, same-version pairs of our fair runs and testers': funk RTX 5070 Ti 45.2/19.4, larpcity RTX 5090 53.8/19.5, oceandrive RTX 5090 52.4/20.9 and RTX 5080 39.4/20.9; misses -16%, -6%, +4%, +8%. The entry-level-card factor is taken relative to the baseline card (the RTX 5050 Laptop is one).",
   "formula": {
     "modelPath": "avg = base.avg * (gpu.perf/0.5)^0.42 * entry(gpu)/entry(0.5) * cpuAdj * ram * vram * vendor * console * rt, clamped 1..60 (the fair test caps at 60)",
-    "measuredPath": "Series S, ray tracing off: a fair run on that exact card is shown as measured"
+    "measuredPath": "Ray tracing off: a fair run on that exact card and console profile is shown as measured"
   }
 }

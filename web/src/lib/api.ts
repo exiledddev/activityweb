@@ -219,6 +219,8 @@ export interface Benchmark {
 
 /** Another tester's run of the bench: the flat `Benchmark` figures it has, plus its own detail. */
 export type OtherRun = Partial<Omit<Benchmark, 'id' | 'detail' | 'sample' | 'referenceRig'>> & {
+	/** A run from the old test (the build's own settings, before 11 Dec 2026), ours or a tester's. */
+	oldTest?: boolean;
 	detail?: Pick<NonNullable<Benchmark['detail']>, 'memory' | 'rayTracing' | 'frameTimeSubtitle'>;
 };
 

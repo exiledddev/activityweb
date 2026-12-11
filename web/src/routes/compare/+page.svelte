@@ -33,7 +33,8 @@
 
 	// Group titles and row labels are i18n keys.
 	type Row = { label: string; get: (b: BuildDetail) => number | null; unit?: string; digits?: number; lowerIsBetter?: boolean; hint?: string };
-	const bench = (b: BuildDetail) => b.benchmarks[0] ?? null;
+	// Only a benchmark the score uses: a tester's run on their own PC or an old-test run is shown on the build page only.
+	const bench = (b: BuildDetail) => b.benchmarks.find((x) => (x.detail?.specs as { scored?: boolean } | undefined)?.scored !== false) ?? null;
 	const groups: { title: string; rows: Row[] }[] = [
 		{
 			title: 'compare.groupScore',

@@ -51,8 +51,11 @@
 	let pc = $state('0');
 	/** PC 1 is another tester's run too (a build we have not benched ourselves). */
 	const testerBase = $derived(b.benchmarks[0]?.detail?.specs?.source === 'tester');
+	/** PC 1 is shown for reference only: a tester's run or one from the old test. The score uses the build's FPS figure. */
+	const notScored = $derived((b.benchmarks[0]?.detail?.specs as { scored?: boolean } | undefined)?.scored === false);
 	const bench = $derived(runs[Number(pc)] ?? runs[0] ?? null);
 	const byTester = $derived(bench?.source === 'other-pc' || (pc === '0' && testerBase));
+	const oldTestRun = $derived(pc !== '0' && !!(runs[Number(pc)] as { oldTest?: boolean } | undefined)?.oldTest);
 	let view = $state('overview');
 	let imageOpen = $state(false);
 	let imageIndex = $state(0);
@@ -308,9 +311,10 @@
 									<Tabs.Trigger value={String(i)} title={r.gpu ?? undefined}>{t('detail.pcN', { n: i + 1 })}</Tabs.Trigger>
 								{/each}
 							</Tabs.List>
-							<p class="m-0 text-[12px] text-text-3">{t(pc !== '0' ? 'detail.pcOther' : testerBase ? 'detail.pcTesterBase' : 'detail.pcOurs')}</p>
+							<p class="m-0 text-[12px] text-text-3">{t(oldTestRun ? 'detail.pcOldTest' : pc !== '0' ? 'detail.pcOther' : notScored ? 'detail.pcNotScored' : testerBase ? 'detail.pcTesterBase' : 'detail.pcOurs')}</p>
 						</Tabs.Root>
 					{/if}
+					{#if runs.length === 1 && notScored}<p class="m-0 text-center text-[12px] text-text-3" data-reveal>{t('detail.pcNotScored')}</p>{/if}
 					<Card.Root data-reveal>
 						<Card.Header>
 							<Card.Title>{bench.title ?? t('detail.benchmark')}</Card.Title>

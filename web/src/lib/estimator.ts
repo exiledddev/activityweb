@@ -1,6 +1,6 @@
 // The actiVIty hardware estimator (research/buildwatch/estimator-model.json): a range, not one number, scaled from
 // each build's fair-test FPS on the reference RTX 5050 Laptop (Series S, the console's own settings, ray tracing at
-// its lowest), the same FPS its site score uses. A fair run on the exact card is shown as measured instead. Factor texts are i18n keys
+// its lowest), the same FPS its site score uses. A fair run (ours or a tester's) on the exact card and console profile is shown as measured instead. Factor texts are i18n keys
 // (estimate.factor.*), read when estimate() runs inside a $derived, so they follow the language.
 
 import { t } from '#lib/i18n/index.svelte.js';
@@ -17,8 +17,9 @@ export interface Model {
 	gpus: Gpu[];
 	cpus: Cpu[];
 	buildBaselines: Record<string, Baseline>;
-	/** Fair-test FPS (Series S, ray tracing lowest) on an exact card. */
-	measuredFairFpsByGpu: Record<string, Record<string, number>>;
+	/** Fair-test FPS (open world, ray tracing lowest) by build, console profile and exact card: our runs on the
+	 * RTX 5050 Laptop and our testers' on their own PCs. */
+	measuredFairFps: Record<string, Partial<Record<Console, Record<string, number>>>>;
 	/** Baselines are Series S runs; seriesXOverS is Series X FPS / Series S FPS on the same PC, and
 	 * seriesXOverSSmallVram the same on cards with less than smallVramGb of video memory. */
 	consoleProfile: { baseline: Console; seriesXOverS: number; smallVramGb: number; seriesXOverSSmallVram: number };
@@ -87,8 +88,8 @@ export function estimate(m: Model, buildId: string, gpu: Gpu, cpu: Cpu, ramGb: n
 	// The fair test caps every build at 60 FPS.
 	const avg = clamp(base.avg * gpuF * sub * cpuF * ramF * vramF * vendorF * consoleF * rtF, 1, 60);
 
-	// Fair runs on this exact card: Series S, ray tracing at its lowest.
-	const measured = !rt && profile === 'series-s' ? (m.measuredFairFpsByGpu[buildId]?.[gpu.id] ?? null) : null;
+	// A fair run (ours or a tester's) on this exact card and console profile, ray tracing at its lowest.
+	const measured = !rt ? (m.measuredFairFps[buildId]?.[profile]?.[gpu.id] ?? null) : null;
 	const onePercent = Math.max(0.4, Math.min(avg * 0.72, avg * (base.low / base.avg) * ramF));
 	return {
 		kind: measured !== null ? 'measured' : 'projected',

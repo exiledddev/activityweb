@@ -265,7 +265,14 @@ pub(crate) const EVENT_SELECT: &str = "SELECT e.id, e.repo_key, e.kind, e.actor,
 
 // ---------------------------------------------------------------- shaping
 
+/// A benchmark marked `"scored": false` in its specs (a tester's run on their own PC, or a run from the old test) is
+/// shown on the site but left out of the score, which then uses the snapshot's FPS.
+pub(crate) fn scored(b: &BenchRow) -> bool {
+    serde_json::from_str::<Value>(&b.detail).ok().and_then(|d| d["specs"]["scored"].as_bool()) != Some(false)
+}
+
 pub(crate) fn inputs(s: &SnapRow, b: Option<&BenchRow>) -> Inputs {
+    let b = b.filter(|b| scored(b));
     Inputs {
         fps: s.fps,
         stability: s.stability,
@@ -348,7 +355,7 @@ fn summary(w: &World, b: &BuildRow) -> Value {
         "reportedScore": cur.and_then(|s| s.reported_score),
         "metrics": cur.map(|s| json!({"fps": s.fps, "stability": s.stability, "graphics": s.graphics, "story": s.story})),
         "score": sc, "scoreDelta": delta,
-        "benchmark": bench.map(|b| json!({"gpu": b.gpu, "avgFps": b.avg_fps, "totalFrames": b.total_frames, "referenceRig": b.gpu.as_deref().map(|g| g.contains(score::REFERENCE_GPU)).unwrap_or(false)})),
+        "benchmark": bench.filter(|b| scored(b)).map(|b| json!({"gpu": b.gpu, "avgFps": b.avg_fps, "totalFrames": b.total_frames, "referenceRig": b.gpu.as_deref().map(|g| g.contains(score::REFERENCE_GPU)).unwrap_or(false)})),
         "lowEnd": b.low_end_rank.map(|r| json!({"rank": r, "score": b.low_end_score})),
         "renderRes": b.render_res,
         "consoleFps": b.console_fps.as_deref().and_then(|s| serde_json::from_str::<Value>(s).ok()),

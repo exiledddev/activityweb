@@ -82,7 +82,7 @@ Not used by the front end: `/api/health` (used by the preview script), `GET /api
 
 Client-side only: `/estimate` fetches the model once from `/api/estimator`, and every input change re-runs `estimate()` in the browser. No server call per estimate.
 
-Types: `Gpu { id, name, vendor: 'nvidia'|'amd'|'intel', perf, defaultVram }`, `Cpu { id, name, group, perf }`, `Baseline { avg, low, peak, gpuPerf, cpuPerf, cpuW, gpuW, vramNeed, ramNeed, amdPenalty, nvPenalty, baseStab }`, `Model { gpus, cpus, buildBaselines: Record<buildId, Baseline>, measuredFairFpsByGpu: Record<buildId, Record<gpuId, number>>, consoleProfile } (Baseline also has basis: 'ours'|'tester'|'old')`, `Factor { label, value, why }`, `Estimate { kind: 'measured'|'projected', avg, low, high, onePercent, factors, measuredFps, vramShortGb }`.
+Types: `Gpu { id, name, vendor: 'nvidia'|'amd'|'intel', perf, defaultVram }`, `Cpu { id, name, group, perf }`, `Baseline { avg, low, peak, gpuPerf, cpuPerf, cpuW, gpuW, vramNeed, ramNeed, amdPenalty, nvPenalty, baseStab }`, `Model { gpus, cpus, buildBaselines: Record<buildId, Baseline>, measuredFairFps: Record<buildId, {'series-s'?, 'series-x'?: Record<gpuId, number>}>, consoleProfile } (Baseline also has basis: 'ours'|'tester'|'old')`, `Factor { label, value, why }`, `Estimate { kind: 'measured'|'projected', avg, low, high, onePercent, factors, measuredFps, vramShortGb }`.
 
 ```ts
 estimate(m: Model, buildId, gpu: Gpu, cpu: Cpu, ramGb: number, vramGb: number, rt: boolean): Estimate | null
@@ -93,7 +93,7 @@ Summary of the formula (full description and the model's origin: [../tracking/es
 - `avg = base.avg × gpuF × entry-level penalty × cpuF × ramF × vramF × vendorF × rtF`, where `gpuF = (gpu.perf / base.gpuPerf) ^ base.gpuW`; extra penalty for `gpu.perf < 0.66`; CPU, RAM and VRAM shortfall factors with floors; `amdPenalty`/`nvPenalty` from the baseline; ray tracing ×0.66 (AMD) / ×0.74 (NVIDIA).
 - Soft cap: above 26 FPS, `avg = 26 + 9 × (1 − e^(−(avg−26)/9))`; then clamped to 1–35.
 - Range is `avg × 0.75` to `avg × 1.25`; `onePercent` from the baseline's low/avg ratio. All rounded to 0.1.
-- `kind = 'measured'` when RT is off, the profile is Series S and `measuredFairFpsByGpu[buildId][gpu.id]` exists; the page then shows that number instead of the range.
+- `kind = 'measured'` when RT is off and `measuredFairFps[buildId][profile][gpu.id]` exists (either console profile); the page then shows that number instead of the range.
 - Factors equal to 1 are not listed (except GPU and CPU, which are always listed).
 
 ## format.ts

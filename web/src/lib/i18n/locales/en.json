@@ -397,7 +397,7 @@
 		"title": "Estimate",
 		"eyebrow": "actiVIty / estimate",
 		"heading": "Will it run on my PC?",
-		"intro": "A rough projection from each build's fair-test FPS (Series S, the console's own settings, ray tracing at its lowest, on an RTX 5050 Laptop), scaled by your hardware. It is a formula, not a test, so it gives a range. Where a fair run was made on your exact card, that number is shown instead.",
+		"intro": "A rough projection from each build's fair-test FPS (Series S, the console's own settings, ray tracing at its lowest, on an RTX 5050 Laptop), scaled by your hardware. It is a formula, not a test, so it gives a range. Where we or one of our testers made a fair run on your exact card and console profile, that number is shown instead.",
 		"loadError": "Could not load the estimator.",
 		"setup": "Your setup",
 		"build": "Build",
@@ -413,7 +413,7 @@
 		"vram": "Video memory: {value} GB, the usual amount for this card.",
 		"measured": "Measured in the fair test on this card",
 		"projection": "Rough projection",
-		"measuredBody": "Fair-test frame rate for {build} on a {gpu}: Series S open world, the console's own settings, ray tracing at its lowest. From our own and testers' fair runs.",
+		"measuredBody": "Fair-test frame rate for {build} on a {gpu}: open world on this console profile, the console's own settings, ray tracing at its lowest. From our own and our testers' fair runs.",
 		"wouldGuess": "The formula below would have guessed {low}–{high} FPS.",
 		"projectedBody": "Likely average for {build}, with 1% lows near {low} FPS. Nobody has tested this exact setup, so treat it as a guide.",
 		"barLabel": "Against a 30 FPS target",
@@ -784,7 +784,9 @@
 		"fairBasis": "Score basis: {basis}",
 		"fairNone": "Nothing taken off.",
 		"fairPointsTitle": "Fidelity points taken off",
-		"fairAdjustTitle": "Set by hand"
+		"fairAdjustTitle": "Set by hand",
+		"pcNotScored": "Shown for reference, not part of the score: we have no fair run of our own for this build, so its score uses an estimate (see Fair test on the Overview tab).",
+		"pcOldTest": "A run from the old test, on the build's own settings, before the fair test of 11 Dec 2026. Shown for reference, not scored."
 	},
 	"announcement": {
 		"from": "Statement from Nathan Reed",
