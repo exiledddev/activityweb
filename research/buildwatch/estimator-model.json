@@ -1149,11 +1149,11 @@
     "funk": {
       "series-s": {
         "rtx5050m": 19.4,
-        "rtx5070ti": 45.2
+        "rtx5070ti": 46.9
       },
       "series-x": {
         "rtx5050m": 5.7,
-        "rtx5070ti": 29.9
+        "rtx5070ti": 30.8
       }
     },
     "larpcity": {
@@ -1220,6 +1220,14 @@
       "series-x": {
         "rx9070xt": 35.4,
         "rtx5070ti": 30.1
+      }
+    },
+    "victory-lowmem": {
+      "series-s": {
+        "rtx5070ti": 10.5
+      },
+      "series-x": {
+        "rtx5070ti": 7.1
       }
     }
   },

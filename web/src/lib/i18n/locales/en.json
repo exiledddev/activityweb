@@ -185,7 +185,7 @@
 			"series-x": "Series X",
 			"ours": "Our fair run",
 			"theirs": "Another tester's benchmark on their PC",
-			"estimated": "Estimate for our PC: no fair run of ours yet"
+			"estimated": "≈ RTX 4070: the average of the build's fair runs, each converted to a mid-range card. The ranking uses our test PC."
 		}
 	},
 	"event": {
@@ -321,8 +321,8 @@
 		"colLastChange": "Last change",
 		"otherRig": "A tester's fair run on their {gpu}, as they sent it; not our PC",
 		"noneSeen": "None seen",
-		"otherRigNote": "* A tester's fair run on their own PC, with the FPS they sent; not directly comparable with our RTX 5050 Laptop. ≈ An estimate: no fair run of the build yet.",
-		"estimatedFps": "Estimate: no fair run of this build yet (the old test's FPS x 0.86)."
+		"otherRigNote": "≈ FPS on an RTX 4070: every fair run of the build (ours and our testers') converted to that card and averaged; an estimate where the build has no fair run yet. The ranking uses our test PC (RTX 5050 Laptop); each run, as measured, is on the build's Benchmark tab.",
+		"estimatedFps": "≈ RTX 4070: the average of the build's fair runs converted to a mid-range card (an estimate where there is no fair run yet)."
 	},
 	"review": {
 		"title": "Under review",
@@ -535,7 +535,8 @@
 				"1": "A tester's fair run from our Discord is shown as they sent it. For the score only, its frame rate is converted to our RTX 5050 Laptop: × 0.43 from an RTX 5070 Ti and × 0.38 from an RTX 5090, measured on builds both of us ran; × 0.45 from an RX 9070 XT, a guess, as no build has run on both.",
 				"2": "With no fair run at all, the old frame rate × 0.86, the usual drop from old runs to fair runs on our PC.",
 				"3": "Estimates are not verified, so their confidence is always low, and their frame pacing is not measured.",
-				"4": "Their default-config list is filled in where we have read the build's source or launcher."
+				"4": "Their default-config list is filled in where we have read the build's source or launcher.",
+				"5": "The FPS tags and the builds list show an RTX 4070, a mid-range card: every fair run of the build, ours and our testers', converted with the estimator's curve and averaged (× 1.69 from our laptop). They do not change the ranking, which stays on our test PC."
 			}
 		},
 		"why": {

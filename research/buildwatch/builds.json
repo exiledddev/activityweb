@@ -677,15 +677,17 @@
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 19.5,
-          "ours": true,
-          "note": "Our fair run, 11 Dec 2026, RTX 5050 Laptop 8 GB: open world, the console's own settings, ray tracing at its lowest."
+          "fps": 34.3,
+          "ours": false,
+          "estimated": true,
+          "note": "≈ RTX 4070. Average of 2 fair runs converted to an RTX 4070 (RTX 5050 Laptop 19.5, RTX 5090 53.8). Open world, the console's own settings, ray tracing at its lowest. The build's ranking uses our test PC; each run is on its Benchmark tab."
         },
         {
           "console": "series-x",
-          "fps": 10.2,
-          "ours": true,
-          "note": "Our fair run, 11 Dec 2026, RTX 5050 Laptop 8 GB: open world, the console's own settings, ray tracing at its lowest. Series X runs out of video memory on this 8 GB card."
+          "fps": 29.8,
+          "ours": false,
+          "estimated": true,
+          "note": "≈ RTX 4070. Average of 1 fair run converted to an RTX 4070 (RTX 5090 44.8). Open world, the console's own settings, ray tracing at its lowest. The build's ranking uses our test PC; each run is on its Benchmark tab."
         }
       ],
       "renderRes": "540p",
@@ -935,10 +937,10 @@
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 20.5,
+          "fps": 34.6,
           "ours": false,
           "estimated": true,
-          "note": "Estimate for our RTX 5050 Laptop: no fair run yet, so this is the old test's FPS (the build's own settings) x 0.86."
+          "note": "≈ RTX 4070 estimate: no fair run yet, so this is the old test's FPS x 0.86 for our RTX 5050 Laptop (20.5), converted to an RTX 4070 (x 1.689)."
         }
       ],
       "fair": {
@@ -1555,15 +1557,17 @@
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 20.9,
-          "ours": true,
-          "note": "Our fair run, 11 Dec 2026, RTX 5050 Laptop 8 GB: open world, the console's own settings, ray tracing at its lowest."
+          "fps": 33.9,
+          "ours": false,
+          "estimated": true,
+          "note": "≈ RTX 4070. Average of 3 fair runs converted to an RTX 4070 (RTX 5050 Laptop 20.9, RTX 5090 52.4, RTX 5080 39.4). Open world, the console's own settings, ray tracing at its lowest. The build's ranking uses our test PC; each run is on its Benchmark tab."
         },
         {
           "console": "series-x",
-          "fps": 3.0,
-          "ours": true,
-          "note": "Our fair run, 11 Dec 2026, RTX 5050 Laptop 8 GB: open world, the console's own settings, ray tracing at its lowest. Series X runs out of video memory on this 8 GB card."
+          "fps": 30.7,
+          "ours": false,
+          "estimated": true,
+          "note": "≈ RTX 4070. Average of 2 fair runs converted to an RTX 4070 (RTX 5090 49.4, RTX 5080 35.6). Open world, the console's own settings, ray tracing at its lowest. The build's ranking uses our test PC; each run is on its Benchmark tab."
         }
       ],
       "fair": {
@@ -1682,10 +1686,10 @@
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 18.1,
+          "fps": 30.6,
           "ours": false,
           "estimated": true,
-          "note": "Estimate for our RTX 5050 Laptop: no fair run yet, so this is the old test's FPS (the build's own settings) x 0.86."
+          "note": "≈ RTX 4070 estimate: no fair run yet, so this is the old test's FPS x 0.86 for our RTX 5050 Laptop (18.1), converted to an RTX 4070 (x 1.689)."
         }
       ],
       "fair": {
@@ -1898,10 +1902,10 @@
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 18.9,
+          "fps": 31.9,
           "ours": false,
           "estimated": true,
-          "note": "Estimate for our RTX 5050 Laptop: no fair run yet, so this is the old test's FPS (the build's own settings) x 0.86."
+          "note": "≈ RTX 4070 estimate: no fair run yet, so this is the old test's FPS x 0.86 for our RTX 5050 Laptop (18.9), converted to an RTX 4070 (x 1.689)."
         }
       ],
       "fair": {
@@ -2154,10 +2158,10 @@
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 14.6,
+          "fps": 24.7,
           "ours": false,
           "estimated": true,
-          "note": "Estimate for our RTX 5050 Laptop: no fair run yet, so this is the old test's FPS (the build's own settings) x 0.86."
+          "note": "≈ RTX 4070 estimate: no fair run yet, so this is the old test's FPS x 0.86 for our RTX 5050 Laptop (14.6), converted to an RTX 4070 (x 1.689)."
         }
       ],
       "fair": {
@@ -2725,10 +2729,10 @@
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 13.8,
+          "fps": 23.3,
           "ours": false,
           "estimated": true,
-          "note": "Estimate for our RTX 5050 Laptop: no fair run yet, so this is the old test's FPS (the build's own settings) x 0.86."
+          "note": "≈ RTX 4070 estimate: no fair run yet, so this is the old test's FPS x 0.86 for our RTX 5050 Laptop (13.8), converted to an RTX 4070 (x 1.689)."
         }
       ],
       "fair": {
@@ -3027,10 +3031,10 @@
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 12.9,
+          "fps": 21.8,
           "ours": false,
           "estimated": true,
-          "note": "Estimate for our RTX 5050 Laptop: no fair run yet, so this is the old test's FPS (the build's own settings) x 0.86."
+          "note": "≈ RTX 4070 estimate: no fair run yet, so this is the old test's FPS x 0.86 for our RTX 5050 Laptop (12.9), converted to an RTX 4070 (x 1.689)."
         }
       ],
       "fair": {
@@ -3352,15 +3356,17 @@
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 18.0,
+          "fps": 12.0,
           "ours": false,
-          "note": "A tester's fair run on their NVIDIA RTX 5090 32 GB + AMD Ryzen 7 9800X3D, 11 Dec 2026: open world, the console's own settings, ray tracing at its lowest. Their PC, not ours."
+          "estimated": true,
+          "note": "≈ RTX 4070. Average of 1 fair run converted to an RTX 4070 (RTX 5090 18). Open world, the console's own settings, ray tracing at its lowest. The build's ranking uses our test PC; each run is on its Benchmark tab."
         },
         {
           "console": "series-x",
-          "fps": 12.5,
+          "fps": 8.3,
           "ours": false,
-          "note": "A tester's fair run on their NVIDIA RTX 5090 32 GB + AMD Ryzen 7 9800X3D, 11 Dec 2026: open world, the console's own settings, ray tracing at its lowest. Their PC, not ours."
+          "estimated": true,
+          "note": "≈ RTX 4070. Average of 1 fair run converted to an RTX 4070 (RTX 5090 12.5). Open world, the console's own settings, ray tracing at its lowest. The build's ranking uses our test PC; each run is on its Benchmark tab."
         }
       ],
       "fair": {
@@ -4288,10 +4294,10 @@
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 12.9,
+          "fps": 21.8,
           "ours": false,
           "estimated": true,
-          "note": "Estimate for our RTX 5050 Laptop: no fair run yet, so this is the old test's FPS (the build's own settings) x 0.86."
+          "note": "≈ RTX 4070 estimate: no fair run yet, so this is the old test's FPS x 0.86 for our RTX 5050 Laptop (12.9), converted to an RTX 4070 (x 1.689)."
         }
       ],
       "fair": {
@@ -4854,10 +4860,10 @@
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 12.0,
+          "fps": 20.3,
           "ours": false,
           "estimated": true,
-          "note": "Estimate for our RTX 5050 Laptop: no fair run yet, so this is the old test's FPS (the build's own settings) x 0.86."
+          "note": "≈ RTX 4070 estimate: no fair run yet, so this is the old test's FPS x 0.86 for our RTX 5050 Laptop (12), converted to an RTX 4070 (x 1.689)."
         }
       ],
       "fair": {
@@ -5407,9 +5413,17 @@
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 35.2,
+          "fps": 29.5,
           "ours": false,
-          "note": "A tester's fair run on their AMD Radeon RX 9070 XT + AMD Ryzen 7 5800X3D, 11 Dec 2026: open world, the console's own settings, ray tracing at its lowest. Their PC, not ours."
+          "estimated": true,
+          "note": "≈ RTX 4070. Average of 1 fair run converted to an RTX 4070 (RX 9070 XT 35.2). Open world, the console's own settings, ray tracing at its lowest. The build's ranking uses our test PC; each run is on its Benchmark tab."
+        },
+        {
+          "console": "series-x",
+          "fps": 23.0,
+          "ours": false,
+          "estimated": true,
+          "note": "≈ RTX 4070. No usable Series X run: worked out from Series X x 0.78. Open world, the console's own settings, ray tracing at its lowest. The build's ranking uses our test PC; each run is on its Benchmark tab."
         }
       ],
       "fair": {
@@ -6367,10 +6381,10 @@
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 12.0,
+          "fps": 20.3,
           "ours": false,
           "estimated": true,
-          "note": "Estimate for our RTX 5050 Laptop: no fair run yet, so this is the old test's FPS (the build's own settings) x 0.86."
+          "note": "≈ RTX 4070 estimate: no fair run yet, so this is the old test's FPS x 0.86 for our RTX 5050 Laptop (12), converted to an RTX 4070 (x 1.689)."
         }
       ]
     },
@@ -6872,10 +6886,17 @@
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 13.8,
+          "fps": 9.0,
           "ours": false,
           "estimated": true,
-          "note": "Estimate for our RTX 5050 Laptop: no fair run yet, so this is the old test's FPS (the build's own settings) x 0.86."
+          "note": "≈ RTX 4070. Average of 1 fair run converted to an RTX 4070 (RTX 5070 Ti 10.5). Open world, the console's own settings, ray tracing at its lowest. The build's ranking uses our test PC; each run is on its Benchmark tab."
+        },
+        {
+          "console": "series-x",
+          "fps": 6.1,
+          "ours": false,
+          "estimated": true,
+          "note": "≈ RTX 4070. Average of 1 fair run converted to an RTX 4070 (RTX 5070 Ti 7.1). Open world, the console's own settings, ray tracing at its lowest. The build's ranking uses our test PC; each run is on its Benchmark tab."
         }
       ],
       "fair": {
@@ -6885,6 +6906,387 @@
         "points": [],
         "adjustments": [],
         "basis": "old FPS x 0.86 (no fair run yet); an estimate, so its confidence is low; no fair run: old graphics rating kept"
+      },
+      "benchmark": {
+        "title": "victory-lowmem · a tester's fair run, 11 Dec 2026 (Series S)",
+        "specs": {
+          "consoleProfile": "Xbox Series S",
+          "gpu": "NVIDIA RTX 5070 Ti 16 GB",
+          "resolution": "1920 × 1080 output, 1280 × 720 render",
+          "upscaling": "The game's own",
+          "frameGen": "Off",
+          "rayTracing": "Lowest (fair test)",
+          "cpu": "AMD Ryzen 7 7800X3D",
+          "ram": "31 GB",
+          "source": "tester",
+          "scored": false,
+          "fair": true
+        },
+        "performance": {
+          "targetFps": 30,
+          "avgFps": 10.5,
+          "bars": [
+            {
+              "label": "Average",
+              "value": 10.5
+            },
+            {
+              "label": "Median",
+              "value": 11.0
+            },
+            {
+              "label": "1% low",
+              "value": 2.0
+            },
+            {
+              "label": "Lowest sample",
+              "value": 2.0
+            },
+            {
+              "label": "Highest sample",
+              "value": 13.0
+            }
+          ],
+          "footerLeft": "278 seconds in the open world, ray tracing at its lowest",
+          "duration": "300 s"
+        },
+        "frameTime": {
+          "totalFrames": 2921,
+          "medianMs": 90.9,
+          "p90Ms": 111.1,
+          "p95Ms": 125.0,
+          "p99Ms": 500.0,
+          "over50Ms": 2921,
+          "over100Ms": 310,
+          "longestMs": 500.0,
+          "subtitle": "Estimated from 278 per-second FPS samples (open world, ray tracing at its lowest, 300 s); this run has no per-frame log. Frames in seconds averaging under 20 FPS count as over 50 ms."
+        },
+        "memory": {
+          "peakVramMb": 13813,
+          "avgVramMb": 12837,
+          "budgetVramMb": 16303,
+          "peakRamMb": 15616,
+          "avgRamMb": 14990,
+          "privateRamMb": 21972,
+          "commitPeakMb": 48228,
+          "minFreeRamMb": 6112,
+          "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+        },
+        "memoryTimeline": {
+          "subtitle": "Video memory and the game's RAM (working set) every 5 s of the open-world run, ray tracing at its lowest.",
+          "budgetGb": 15.9,
+          "points": [
+            {
+              "label": "0:01",
+              "vramGb": 10.98,
+              "ramGb": 12.77
+            },
+            {
+              "label": "0:05",
+              "vramGb": 11.2,
+              "ramGb": 13.0
+            },
+            {
+              "label": "0:11",
+              "vramGb": 11.28,
+              "ramGb": 13.04
+            },
+            {
+              "label": "0:16",
+              "vramGb": 11.34,
+              "ramGb": 13.11
+            },
+            {
+              "label": "0:20",
+              "vramGb": 11.61,
+              "ramGb": 13.75
+            },
+            {
+              "label": "0:26",
+              "vramGb": 11.61,
+              "ramGb": 14.18
+            },
+            {
+              "label": "0:31",
+              "vramGb": 11.64,
+              "ramGb": 14.01
+            },
+            {
+              "label": "0:36",
+              "vramGb": 11.72,
+              "ramGb": 13.95
+            },
+            {
+              "label": "0:40",
+              "vramGb": 11.72,
+              "ramGb": 13.99
+            },
+            {
+              "label": "0:46",
+              "vramGb": 11.8,
+              "ramGb": 14.38
+            },
+            {
+              "label": "0:51",
+              "vramGb": 11.82,
+              "ramGb": 14.51
+            },
+            {
+              "label": "0:56",
+              "vramGb": 11.91,
+              "ramGb": 14.59
+            },
+            {
+              "label": "1:00",
+              "vramGb": 11.99,
+              "ramGb": 14.65
+            },
+            {
+              "label": "1:06",
+              "vramGb": 12.01,
+              "ramGb": 14.5
+            },
+            {
+              "label": "1:11",
+              "vramGb": 12.13,
+              "ramGb": 14.71
+            },
+            {
+              "label": "1:15",
+              "vramGb": 12.21,
+              "ramGb": 14.68
+            },
+            {
+              "label": "1:20",
+              "vramGb": 12.28,
+              "ramGb": 14.63
+            },
+            {
+              "label": "1:26",
+              "vramGb": 12.28,
+              "ramGb": 14.72
+            },
+            {
+              "label": "1:30",
+              "vramGb": 12.29,
+              "ramGb": 14.62
+            },
+            {
+              "label": "1:36",
+              "vramGb": 12.38,
+              "ramGb": 14.67
+            },
+            {
+              "label": "1:41",
+              "vramGb": 12.36,
+              "ramGb": 14.78
+            },
+            {
+              "label": "1:45",
+              "vramGb": 12.42,
+              "ramGb": 14.84
+            },
+            {
+              "label": "1:50",
+              "vramGb": 12.51,
+              "ramGb": 15.04
+            },
+            {
+              "label": "1:56",
+              "vramGb": 12.57,
+              "ramGb": 14.99
+            },
+            {
+              "label": "2:00",
+              "vramGb": 12.56,
+              "ramGb": 14.99
+            },
+            {
+              "label": "2:05",
+              "vramGb": 12.56,
+              "ramGb": 15.04
+            },
+            {
+              "label": "2:10",
+              "vramGb": 12.59,
+              "ramGb": 15.15
+            },
+            {
+              "label": "2:15",
+              "vramGb": 12.63,
+              "ramGb": 15.17
+            },
+            {
+              "label": "2:21",
+              "vramGb": 12.64,
+              "ramGb": 15.1
+            },
+            {
+              "label": "2:25",
+              "vramGb": 12.61,
+              "ramGb": 15.11
+            },
+            {
+              "label": "2:30",
+              "vramGb": 12.65,
+              "ramGb": 15.12
+            },
+            {
+              "label": "2:36",
+              "vramGb": 12.65,
+              "ramGb": 15.12
+            },
+            {
+              "label": "2:40",
+              "vramGb": 12.65,
+              "ramGb": 15.05
+            },
+            {
+              "label": "2:46",
+              "vramGb": 12.82,
+              "ramGb": 15.13
+            },
+            {
+              "label": "2:51",
+              "vramGb": 12.81,
+              "ramGb": 15.25
+            },
+            {
+              "label": "2:55",
+              "vramGb": 12.78,
+              "ramGb": 15.24
+            },
+            {
+              "label": "3:00",
+              "vramGb": 12.76,
+              "ramGb": 15.21
+            },
+            {
+              "label": "3:06",
+              "vramGb": 12.82,
+              "ramGb": 15.19
+            },
+            {
+              "label": "3:10",
+              "vramGb": 12.82,
+              "ramGb": 15.15
+            },
+            {
+              "label": "3:16",
+              "vramGb": 12.88,
+              "ramGb": 15.12
+            },
+            {
+              "label": "3:21",
+              "vramGb": 12.89,
+              "ramGb": 15.14
+            },
+            {
+              "label": "3:26",
+              "vramGb": 12.91,
+              "ramGb": 15.0
+            },
+            {
+              "label": "3:30",
+              "vramGb": 12.92,
+              "ramGb": 14.96
+            },
+            {
+              "label": "3:36",
+              "vramGb": 13.0,
+              "ramGb": 14.9
+            },
+            {
+              "label": "3:41",
+              "vramGb": 13.04,
+              "ramGb": 14.79
+            },
+            {
+              "label": "3:46",
+              "vramGb": 13.05,
+              "ramGb": 14.73
+            },
+            {
+              "label": "3:50",
+              "vramGb": 13.11,
+              "ramGb": 14.73
+            },
+            {
+              "label": "3:56",
+              "vramGb": 13.1,
+              "ramGb": 14.6
+            },
+            {
+              "label": "4:01",
+              "vramGb": 13.06,
+              "ramGb": 14.55
+            },
+            {
+              "label": "4:06",
+              "vramGb": 13.06,
+              "ramGb": 14.58
+            },
+            {
+              "label": "4:10",
+              "vramGb": 13.06,
+              "ramGb": 14.52
+            },
+            {
+              "label": "4:16",
+              "vramGb": 13.14,
+              "ramGb": 14.48
+            },
+            {
+              "label": "4:21",
+              "vramGb": 13.17,
+              "ramGb": 14.55
+            },
+            {
+              "label": "4:25",
+              "vramGb": 13.16,
+              "ramGb": 14.47
+            },
+            {
+              "label": "4:30",
+              "vramGb": 13.26,
+              "ramGb": 14.44
+            },
+            {
+              "label": "4:36",
+              "vramGb": 13.3,
+              "ramGb": 14.58
+            },
+            {
+              "label": "4:40",
+              "vramGb": 13.29,
+              "ramGb": 14.55
+            },
+            {
+              "label": "4:46",
+              "vramGb": 13.41,
+              "ramGb": 14.72
+            },
+            {
+              "label": "4:51",
+              "vramGb": 13.49,
+              "ramGb": 14.91
+            },
+            {
+              "label": "4:56",
+              "vramGb": 13.49,
+              "ramGb": 14.89
+            }
+          ]
+        },
+        "rayTracing": {
+          "mode": "On: series-s console settings; off: lowest (this build has no off switch)",
+          "onFps": 10.8,
+          "offFps": 10.5,
+          "onVramMb": 13510,
+          "offVramMb": 13813
+        },
+        "note": "Series X: 7.1 FPS. Run by another tester with the fair-test kit on their own PC. Shown for reference, not part of the score. Shortcuts were active in this run (shaders or draws left out).",
+        "otherRuns": []
       }
     },
     {
@@ -7175,10 +7577,10 @@
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 14.6,
+          "fps": 24.7,
           "ours": false,
           "estimated": true,
-          "note": "Estimate for our RTX 5050 Laptop: no fair run yet, so this is the old test's FPS (the build's own settings) x 0.86."
+          "note": "≈ RTX 4070 estimate: no fair run yet, so this is the old test's FPS x 0.86 for our RTX 5050 Laptop (14.6), converted to an RTX 4070 (x 1.689)."
         }
       ]
     },
@@ -7681,10 +8083,10 @@
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 12.9,
+          "fps": 21.8,
           "ours": false,
           "estimated": true,
-          "note": "Estimate for our RTX 5050 Laptop: no fair run yet, so this is the old test's FPS (the build's own settings) x 0.86."
+          "note": "≈ RTX 4070 estimate: no fair run yet, so this is the old test's FPS x 0.86 for our RTX 5050 Laptop (12.9), converted to an RTX 4070 (x 1.689)."
         }
       ],
       "fair": {
@@ -8309,15 +8711,17 @@
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 21.4,
-          "ours": true,
-          "note": "Our fair run, 11 Dec 2026, RTX 5050 Laptop 8 GB: open world, the console's own settings, ray tracing at its lowest."
+          "fps": 36.1,
+          "ours": false,
+          "estimated": true,
+          "note": "≈ RTX 4070. Average of 1 fair run converted to an RTX 4070 (RTX 5050 Laptop 21.4). Open world, the console's own settings, ray tracing at its lowest. The build's ranking uses our test PC; each run is on its Benchmark tab."
         },
         {
           "console": "series-x",
-          "fps": 8.0,
-          "ours": true,
-          "note": "Our fair run, 11 Dec 2026, RTX 5050 Laptop 8 GB: open world, the console's own settings, ray tracing at its lowest. Series X runs out of video memory on this 8 GB card."
+          "fps": 28.2,
+          "ours": false,
+          "estimated": true,
+          "note": "≈ RTX 4070. No usable Series X run: worked out from Series X x 0.78. Open world, the console's own settings, ray tracing at its lowest. The build's ranking uses our test PC; each run is on its Benchmark tab."
         }
       ]
     },
@@ -8875,10 +9279,10 @@
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 16.3,
+          "fps": 27.5,
           "ours": false,
           "estimated": true,
-          "note": "Estimate for our RTX 5050 Laptop: no fair run yet, so this is the old test's FPS (the build's own settings) x 0.86."
+          "note": "≈ RTX 4070 estimate: no fair run yet, so this is the old test's FPS x 0.86 for our RTX 5050 Laptop (16.3), converted to an RTX 4070 (x 1.689)."
         }
       ]
     },
@@ -9100,10 +9504,10 @@
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 10.3,
+          "fps": 17.4,
           "ours": false,
           "estimated": true,
-          "note": "Estimate for our RTX 5050 Laptop: no fair run yet, so this is the old test's FPS (the build's own settings) x 0.86."
+          "note": "≈ RTX 4070 estimate: no fair run yet, so this is the old test's FPS x 0.86 for our RTX 5050 Laptop (10.3), converted to an RTX 4070 (x 1.689)."
         }
       ]
     },
@@ -9613,10 +10017,10 @@
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 4.3,
+          "fps": 7.3,
           "ours": false,
           "estimated": true,
-          "note": "Estimate for our RTX 5050 Laptop: no fair run yet, so this is the old test's FPS (the build's own settings) x 0.86."
+          "note": "≈ RTX 4070 estimate: no fair run yet, so this is the old test's FPS x 0.86 for our RTX 5050 Laptop (4.3), converted to an RTX 4070 (x 1.689)."
         }
       ]
     },
@@ -10171,15 +10575,17 @@
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 22.7,
-          "ours": true,
-          "note": "Our fair run, 11 Dec 2026, RTX 5050 Laptop 8 GB: open world, the console's own settings, ray tracing at its lowest."
+          "fps": 38.3,
+          "ours": false,
+          "estimated": true,
+          "note": "≈ RTX 4070. Average of 1 fair run converted to an RTX 4070 (RTX 5050 Laptop 22.7). Open world, the console's own settings, ray tracing at its lowest. The build's ranking uses our test PC; each run is on its Benchmark tab."
         },
         {
           "console": "series-x",
-          "fps": 6.1,
-          "ours": true,
-          "note": "Our fair run, 11 Dec 2026, RTX 5050 Laptop 8 GB: open world, the console's own settings, ray tracing at its lowest. Series X runs out of video memory on this 8 GB card."
+          "fps": 29.9,
+          "ours": false,
+          "estimated": true,
+          "note": "≈ RTX 4070. No usable Series X run: worked out from Series X x 0.78. Open world, the console's own settings, ray tracing at its lowest. The build's ranking uses our test PC; each run is on its Benchmark tab."
         }
       ],
       "renderRes": "540p",
@@ -10296,10 +10702,10 @@
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 14.8,
+          "fps": 25.0,
           "ours": false,
           "estimated": true,
-          "note": "Estimate for our RTX 5050 Laptop: no fair run yet, so this is the old test's FPS (the build's own settings) x 0.86."
+          "note": "≈ RTX 4070 estimate: no fair run yet, so this is the old test's FPS x 0.86 for our RTX 5050 Laptop (14.8), converted to an RTX 4070 (x 1.689)."
         }
       ],
       "fair": {
@@ -10417,15 +10823,17 @@
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 45.8,
+          "fps": 39.3,
           "ours": false,
-          "note": "A tester's fair run on their NVIDIA RTX 5070 Ti 16 GB + AMD Ryzen 7 7800X3D, 11 Dec 2026: open world, the console's own settings, ray tracing at its lowest. Their PC, not ours."
+          "estimated": true,
+          "note": "≈ RTX 4070. Average of 1 fair run converted to an RTX 4070 (RTX 5070 Ti 45.8). Open world, the console's own settings, ray tracing at its lowest. The build's ranking uses our test PC; each run is on its Benchmark tab."
         },
         {
           "console": "series-x",
-          "fps": 31.3,
+          "fps": 29.8,
           "ours": false,
-          "note": "A tester's fair run on their NVIDIA RTX 5070 Ti 16 GB + AMD Ryzen 7 7800X3D, 11 Dec 2026: open world, the console's own settings, ray tracing at its lowest. Their PC, not ours."
+          "estimated": true,
+          "note": "≈ RTX 4070. Average of 2 fair runs converted to an RTX 4070 (RTX 5070 Ti 31.3, RTX 5090 49.2). Open world, the console's own settings, ray tracing at its lowest. The build's ranking uses our test PC; each run is on its Benchmark tab."
         }
       ],
       "renderRes": "540p",
@@ -10985,10 +11393,18 @@
       "scoreHistory": [],
       "consoleFps": [
         {
-          "console": "series-x",
-          "fps": 35.4,
+          "console": "series-s",
+          "fps": 35.6,
           "ours": false,
-          "note": "A tester's fair run on their AMD Radeon RX 9070 XT + AMD Ryzen 7 5800X3D, 11 Dec 2026: open world, the console's own settings, ray tracing at its lowest. Their PC, not ours."
+          "estimated": true,
+          "note": "≈ RTX 4070. No usable Series S run: worked out from Series X / 0.78. Open world, the console's own settings, ray tracing at its lowest. The build's ranking uses our test PC; each run is on its Benchmark tab."
+        },
+        {
+          "console": "series-x",
+          "fps": 27.8,
+          "ours": false,
+          "estimated": true,
+          "note": "≈ RTX 4070. Average of 2 fair runs converted to an RTX 4070 (RX 9070 XT 35.4, RTX 5070 Ti 30.1). Open world, the console's own settings, ray tracing at its lowest. The build's ranking uses our test PC; each run is on its Benchmark tab."
         }
       ],
       "renderRes": "540p",
@@ -11548,10 +11964,10 @@
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 14.3,
+          "fps": 24.2,
           "ours": false,
           "estimated": true,
-          "note": "Estimate for our RTX 5050 Laptop: no fair run yet, so this is the old test's FPS (the build's own settings) x 0.86."
+          "note": "≈ RTX 4070 estimate: no fair run yet, so this is the old test's FPS x 0.86 for our RTX 5050 Laptop (14.3), converted to an RTX 4070 (x 1.689)."
         }
       ],
       "renderRes": "540p",
@@ -11606,10 +12022,10 @@
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 13.7,
+          "fps": 23.1,
           "ours": false,
           "estimated": true,
-          "note": "Estimate for our RTX 5050 Laptop: no fair run yet, so this is the old test's FPS (the build's own settings) x 0.86."
+          "note": "≈ RTX 4070 estimate: no fair run yet, so this is the old test's FPS x 0.86 for our RTX 5050 Laptop (13.7), converted to an RTX 4070 (x 1.689)."
         }
       ],
       "renderRes": "540p",
@@ -11723,15 +12139,17 @@
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 25.3,
+          "fps": 21.7,
           "ours": false,
-          "note": "A tester's fair run on their NVIDIA RTX 5070 Ti 16 GB + AMD Ryzen 7 7800X3D, 11 Dec 2026: open world, the console's own settings, ray tracing at its lowest. Their PC, not ours."
+          "estimated": true,
+          "note": "≈ RTX 4070. Average of 1 fair run converted to an RTX 4070 (RTX 5070 Ti 25.3). Open world, the console's own settings, ray tracing at its lowest. The build's ranking uses our test PC; each run is on its Benchmark tab."
         },
         {
           "console": "series-x",
-          "fps": 15.5,
+          "fps": 13.3,
           "ours": false,
-          "note": "A tester's fair run on their NVIDIA RTX 5070 Ti 16 GB + AMD Ryzen 7 7800X3D, 11 Dec 2026: open world, the console's own settings, ray tracing at its lowest. Their PC, not ours."
+          "estimated": true,
+          "note": "≈ RTX 4070. Average of 1 fair run converted to an RTX 4070 (RTX 5070 Ti 15.5). Open world, the console's own settings, ray tracing at its lowest. The build's ranking uses our test PC; each run is on its Benchmark tab."
         }
       ],
       "fair": {
@@ -12125,7 +12543,61 @@
           "offVramMb": 12413
         },
         "note": "Series X: 15.5 FPS. Run by another tester with the fair-test kit on their own PC. Not scored as it is: the score uses it scaled to our RTX 5050 Laptop (x 0.43).",
-        "otherRuns": []
+        "otherRuns": [
+          {
+            "title": "VIcious Cycle v1.0 · a tester's fair run, 11 Dec 2026 (Series S)",
+            "gpu": "AMD Radeon(TM) 890M Graphics",
+            "cpu": "AMD Ryzen AI 9 HX PRO 370 w/ Radeon 890M",
+            "ram": "28 GB",
+            "consoleProfile": "Xbox Series S",
+            "resolution": "1920 × 1080 output, 1280 × 720 render",
+            "upscaling": "The game's own",
+            "frameGen": "Off",
+            "rayTracing": "Lowest (fair test)",
+            "targetFps": 30,
+            "avgFps": 10.4,
+            "medianFps": 10.4,
+            "low1Fps": 6.7,
+            "minFps": 4.9,
+            "maxFps": 20.3,
+            "duration": "300 s",
+            "totalFrames": 3197,
+            "medianMs": 90.8,
+            "p90Ms": 129.9,
+            "p95Ms": 136.5,
+            "p99Ms": 153.7,
+            "over50Ms": 3081,
+            "over100Ms": 1206,
+            "longestMs": 244.8,
+            "note": "Run by another tester with the fair-test kit on their own PC. Shown for reference, not part of the score. On a Radeon 890M laptop chip. The kit gave its own frame-rate cap back; its Series X pass ran on its own settings, so it is not shown.",
+            "recordedAt": "2026-12-11T16:37:00Z",
+            "detail": {
+              "memory": {
+                "peakVramMb": 3915,
+                "avgVramMb": 3853,
+                "budgetVramMb": -1,
+                "peakRamMb": 17400,
+                "avgRamMb": 16631,
+                "privateRamMb": 18223,
+                "commitPeakMb": 38972,
+                "minFreeRamMb": 2980,
+                "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+              },
+              "rayTracing": {
+                "mode": "On: series-s console settings; off: off",
+                "onFps": 6.7,
+                "offFps": 10.4,
+                "onMedianMs": 142.8,
+                "offMedianMs": 90.8,
+                "onP99Ms": 229.3,
+                "offP99Ms": 153.7,
+                "onVramMb": 3915,
+                "offVramMb": 3915
+              },
+              "frameTimeSubtitle": "Every frame of the open-world run, recorded with PresentMon."
+            }
+          }
+        ]
       }
     },
     {
@@ -12204,10 +12676,10 @@
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 11.4,
+          "fps": 19.3,
           "ours": false,
           "estimated": true,
-          "note": "Estimate for our RTX 5050 Laptop: no fair run yet, so this is the old test's FPS (the build's own settings) x 0.86."
+          "note": "≈ RTX 4070 estimate: no fair run yet, so this is the old test's FPS x 0.86 for our RTX 5050 Laptop (11.4), converted to an RTX 4070 (x 1.689)."
         }
       ],
       "fair": {
@@ -12726,6 +13198,55 @@
               },
               "frameTimeSubtitle": "Estimated from 277 per-second FPS samples (open world, ray tracing at its lowest, 300 s); this run has no per-frame log. Frames in seconds averaging under 20 FPS count as over 50 ms."
             }
+          },
+          {
+            "title": "funk-larp v1.4.2 · a tester's fair run, 11 Dec 2026 (Series S)",
+            "gpu": "NVIDIA RTX 5070 Ti 16 GB",
+            "cpu": "AMD Ryzen 7 7800X3D",
+            "ram": "31 GB",
+            "consoleProfile": "Xbox Series S",
+            "resolution": "1920 × 1080 output, 1280 × 720 render",
+            "upscaling": "The game's own",
+            "frameGen": "Off",
+            "rayTracing": "Lowest (fair test)",
+            "targetFps": 30,
+            "avgFps": 50.4,
+            "medianFps": 50.0,
+            "low1Fps": 43.7,
+            "minFps": 43.0,
+            "maxFps": 60.0,
+            "duration": "300 s",
+            "totalFrames": 14011,
+            "medianMs": 20.0,
+            "p90Ms": 21.7,
+            "p95Ms": 22.2,
+            "p99Ms": 22.7,
+            "over50Ms": 0,
+            "over100Ms": 0,
+            "longestMs": 23.3,
+            "note": "Series X: 32.7 FPS. Run by another tester with the fair-test kit on their own PC. Shown for reference, not part of the score.",
+            "recordedAt": "2026-12-11T17:24:00Z",
+            "detail": {
+              "memory": {
+                "peakVramMb": 9384,
+                "avgVramMb": 9268,
+                "budgetVramMb": 16303,
+                "peakRamMb": 13201,
+                "avgRamMb": 12886,
+                "privateRamMb": 22663,
+                "commitPeakMb": 43584,
+                "minFreeRamMb": 7430,
+                "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+              },
+              "rayTracing": {
+                "mode": "On: series-s console settings; off: lowest (this build has no off switch)",
+                "onFps": 49.8,
+                "offFps": 50.4,
+                "onVramMb": 9712,
+                "offVramMb": 9384
+              },
+              "frameTimeSubtitle": "Estimated from 278 per-second FPS samples (open world, ray tracing at its lowest, 300 s); this run has no per-frame log. Frames in seconds averaging under 20 FPS count as over 50 ms."
+            }
           }
         ]
       },
@@ -12733,15 +13254,17 @@
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 19.4,
-          "ours": true,
-          "note": "Our fair run, 11 Dec 2026, RTX 5050 Laptop 8 GB: open world, the console's own settings, ray tracing at its lowest."
+          "fps": 38.4,
+          "ours": false,
+          "estimated": true,
+          "note": "≈ RTX 4070. Average of 4 fair runs converted to an RTX 4070 (RTX 5050 Laptop 19.4, RTX 5070 Ti 46.2, RTX 5070 Ti 44.2, RTX 5070 Ti 50.4). Open world, the console's own settings, ray tracing at its lowest. The build's ranking uses our test PC; each run is on its Benchmark tab."
         },
         {
           "console": "series-x",
-          "fps": 5.7,
-          "ours": true,
-          "note": "Our fair run, 11 Dec 2026, RTX 5050 Laptop 8 GB: open world, the console's own settings, ray tracing at its lowest. Series X runs out of video memory on this 8 GB card."
+          "fps": 26.4,
+          "ours": false,
+          "estimated": true,
+          "note": "≈ RTX 4070. Average of 3 fair runs converted to an RTX 4070 (RTX 5070 Ti 30.1, RTX 5070 Ti 29.6, RTX 5070 Ti 32.7). Open world, the console's own settings, ray tracing at its lowest. The build's ranking uses our test PC; each run is on its Benchmark tab."
         }
       ],
       "fair": {
@@ -12800,10 +13323,10 @@
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 16.5,
+          "fps": 27.9,
           "ours": false,
           "estimated": true,
-          "note": "Estimate for our RTX 5050 Laptop: no fair run yet, so this is the old test's FPS (the build's own settings) x 0.86."
+          "note": "≈ RTX 4070 estimate: no fair run yet, so this is the old test's FPS x 0.86 for our RTX 5050 Laptop (16.5), converted to an RTX 4070 (x 1.689)."
         }
       ],
       "fair": {
@@ -12858,10 +13381,10 @@
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 16.0,
+          "fps": 27.0,
           "ours": false,
           "estimated": true,
-          "note": "Estimate for our RTX 5050 Laptop: no fair run yet, so this is the old test's FPS (the build's own settings) x 0.86."
+          "note": "≈ RTX 4070 estimate: no fair run yet, so this is the old test's FPS x 0.86 for our RTX 5050 Laptop (16), converted to an RTX 4070 (x 1.689)."
         }
       ],
       "fair": {
@@ -12913,10 +13436,10 @@
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 15.3,
+          "fps": 25.8,
           "ours": false,
           "estimated": true,
-          "note": "Estimate for our RTX 5050 Laptop: no fair run yet, so this is the old test's FPS (the build's own settings) x 0.86."
+          "note": "≈ RTX 4070 estimate: no fair run yet, so this is the old test's FPS x 0.86 for our RTX 5050 Laptop (15.3), converted to an RTX 4070 (x 1.689)."
         }
       ],
       "fair": {

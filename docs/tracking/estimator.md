@@ -84,7 +84,7 @@ actiVIty kept the core multiplication but dropped or simplified parts:
 - `cpuW` exists in every baseline but the CPU factor ignores it; `gpuW` is used.
 - The "Vendor support" text says "tuned for AMD" or "tuned for NVIDIA" based only on whether `nvPenalty < 1`.
 - Baselines with `basis: 'old'` are old FPS x 0.86 on mixed rigs, not fair runs; the page says so under the result.
-- The tester scaling in the site scores (x 0.43 RTX 5070 Ti, x 0.38 RTX 5090, x 0.45 RX 9070 XT) is measured per card, while the estimator uses the fitted `gpuW 0.42`; they differ by up to about 15%.
+- The tester scaling in the site scores (x 0.43 RTX 5070 Ti, x 0.38 RTX 5090, x 0.45 RX 9070 XT) is measured per card, while the estimator uses the fitted `gpuW 0.42`; they differ by up to about 15%. Since 12 Dec 2026 the FPS tags (not scored) convert every fair run to an RTX 4070 with the estimator's curve (x 1.689 from our laptop).
 - `_about` says "Purely client-side heuristic; no server." That still holds for computation; the server only serves the file.
 
 ## Related

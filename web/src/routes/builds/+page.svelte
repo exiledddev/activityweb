@@ -36,7 +36,7 @@
 		switch (k) {
 			case 'score': return b.score?.value ?? -1;
 			case 'reported': return b.reportedScore ?? -1;
-			case 'fps': return b.benchmark?.avgFps ?? b.metrics?.fps ?? -1;
+			case 'fps': return b.consoleFps?.find((c) => c.console === 'series-s')?.fps ?? -1;
 			case 'stability': return b.metrics?.stability ?? -1;
 			case 'graphics': return b.metrics?.graphics ?? -1;
 			case 'activity': return b.repo?.lastEventAt ?? '';
@@ -127,7 +127,7 @@
 							</span>
 						</td>
 						<td class="hidden phone:table-cell num text-text-2">{b.reportedScore ?? '–'}</td>
-						<td class="hidden phone:table-cell num">{#if !b.benchmark && b.metrics?.fps != null}<span class="text-text-3" title={t('builds.estimatedFps')}>≈</span>{/if}{num(b.benchmark?.avgFps ?? b.metrics?.fps, 1)}{#if b.benchmark && !b.benchmark.referenceRig}<span class="text-text-3" title={t('builds.otherRig', { gpu: b.benchmark.gpu ?? '' })}>*</span>{/if}</td>
+						<td class="hidden phone:table-cell num">{#if b.consoleFps?.find((c) => c.console === 'series-s')}<span class="text-text-3" title={t('builds.estimatedFps')}>≈</span>{/if}{num(b.consoleFps?.find((c) => c.console === 'series-s')?.fps, 1)}</td>
 						<td class="hidden phone:table-cell num">{b.metrics?.stability ?? '–'}</td>
 						<td class="hidden phone:table-cell num">{b.metrics?.graphics ?? '–'}</td>
 						<td class="hidden phone:table-cell num whitespace-nowrap text-text-2">
