@@ -1934,10 +1934,9 @@
           "note": "Our fair run, 11 Dec 2026, RTX 5050 Laptop 8 GB: open world, the console's own settings, ray tracing at its lowest. Series X runs out of video memory on this 8 GB card."
         }
       ],
-      "renderRes": "540p",
       "fair": {
         "defaultConfig": [
-          "Renders at half the output size (960x540 at 1080p) and upscales.",
+          "Picks its render size by the card's memory: its launcher sets DLSS Performance (50%, 960x540 at 1080p) under 10 GB, Balanced (58%) at 10 to 19 GB and Quality (67%) at 20 GB and more; without the launcher it renders at 50%.",
           "Leaves out 2 of the game's shaders (VICTORY_LEAVE_OUT 02384a60fda6f2d0, 731a39171b568298).",
           "Replaces the game's ambient light probes with its own estimate at 0.8 strength, caps the light the air scatters at 1.5x, and turns ambient specular off. Still on in the fair run (the kit has no switch for it).",
           "Draws textures before they finish loading (VICTORY_TEXTURE_NO_WAIT). Still on in the fair run.",
@@ -1948,7 +1947,7 @@
           "Fair run: -1 dropped draws (0.31 a frame at most)",
           "Fair run: -2 111 replacement shaders",
           "Fair run: -6 its own ambient-light and texture switches stayed on",
-          "Default config: -10 renders 540p by default (the console renders 720p)",
+          "Default config: -10 renders 540p on cards under 10 GB like ours (its launcher picks DLSS Performance there; the console renders 720p)",
           "Default config: -3 leaves out 2 of the game's shaders",
           "Default config: -3 its own ambient light",
           "Default config: -3 draws textures before they finish loading",
