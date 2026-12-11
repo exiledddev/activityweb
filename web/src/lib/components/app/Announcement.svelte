@@ -4,7 +4,7 @@
 	import { t } from '#lib/i18n/index.svelte.js';
 
 	const KEY = 'activity:announcement:memorial-nightmare-eclipse';
-	const AVATAR = '/announcement/nathan-reed.jpg';
+	const AVATAR = 'https://unavatar.io/x/nathanRdev?fallback=false';
 
 	function seen() {
 		try {
