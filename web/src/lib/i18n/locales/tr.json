@@ -122,7 +122,6 @@
 			"rated": "Test eden puanı",
 			"reported": "Bildirildi"
 		},
-		"renderPenalty": "Grafik cezası: \"yerel\" çözünürlük aslında {res} üzerinden yükseltiliyor",
 		"link": {
 			"download": "İndir",
 			"source": "Kaynak",
@@ -140,21 +139,16 @@
 	"score": {
 		"parts": {
 			"performance": {
-				"label": "Performans",
-				"how": "{target} FPS hedefine göre ortalama FPS, en fazla 100. Varsa benchmark kaydından, yoksa test edenin bildirdiği FPS'ten alınır."
+				"label": "Performans"
 			},
 			"pacing": {
 				"label": "Kare akışı",
 				"how": "50 ms'nin altında gelen karelerin oranı. En az {minFrames} karelik bir kare süresi kaydı gerekir."
 			},
 			"stability": {
-				"label": "Kararlılık",
-				"how": "Test boyunca çökme, donma ve takılmalara göre test eden puanı."
+				"label": "Kararlılık"
 			},
-			"graphics": {
-				"label": "Grafik",
-				"how": "Konsol sürümüyle görsel benzerliğe göre test eden puanı."
-			},
+			"graphics": {},
 			"story": {
 				"label": "Hikâye ilerlemesi",
 				"how": "Bildirildiğine göre hikâyenin ne kadarı oynanabiliyor."
@@ -316,11 +310,9 @@
 		"colBuild": "Build",
 		"colFps": "FPS",
 		"colStability": "Kararlılık",
-		"colGraphics": "Grafik",
 		"colLastChange": "Son değişiklik",
 		"otherRig": "Referans sistemde değil, {gpu} üzerinde ölçüldü",
-		"noneSeen": "Görülmedi",
-		"otherRigNote": "* FPS, referans RTX 5060 Ti sisteminden farklı bir ekran kartında ölçüldü, bu yüzden doğrudan karşılaştırılamaz."
+		"noneSeen": "Görülmedi"
 	},
 	"review": {
 		"title": "İncelemede",
@@ -397,11 +389,9 @@
 		"title": "Tahmin",
 		"eyebrow": "actiVIty / tahmin",
 		"heading": "Benim PC'mde çalışır mı?",
-		"intro": "Her build'in benchmark'ından, donanımına göre ölçeklenmiş kaba bir tahmin. Bu bir test değil formül olduğu için bir aralık verir. Test edenler build'i tam senin kartında çalıştırdıysa onun yerine o rakam gösterilir.",
 		"loadError": "Tahmin aracı yüklenemedi.",
 		"setup": "Senin sistemin",
 		"build": "Build",
-		"buildHint": "Sadece benchmark referansı olan build'ler tahmin edilebilir.",
 		"gpu": "Ekran kartı",
 		"cpu": "İşlemci",
 		"ram": "Sistem belleği",
@@ -409,22 +399,17 @@
 		"off": "Kapalı",
 		"on": "Açık",
 		"console": "Konsol profili",
-		"consoleHint": "Series S daha hafiftir ve Series X'ten daha hızlı çalışır.",
 		"vram": "Video belleği: {value} GB, bu kart için olağan miktar.",
-		"measured": "Test edenler tarafından bu kartta ölçüldü",
 		"projection": "Kaba tahmin",
-		"measuredBody": "{gpu} üzerinde {build} için bildirilen medyan kare hızı, Series X profili, ışın izleme kapalı. Eski test raporlarından aktarıldı.",
 		"wouldGuess": "Aşağıdaki formül {low}–{high} FPS tahmin ederdi.",
 		"projectedBody": "{build} için olası ortalama; %1 düşükler {low} FPS civarında. Bu sistemi tam olarak kimse test etmedi, o yüzden bunu bir rehber olarak gör.",
 		"barLabel": "30 FPS hedefine göre",
 		"barNote": "Çubuk, orta değeri 30 FPS hedefine göre gösterir.",
 		"factorsTitle": "Rakamı neler etkiliyor",
-		"factorsNote": "Build'in benchmark ortalamasından başlar ve her faktörle çarpar. Hiçbir build yaklaşık 35 FPS'in üstünde kalamadığı için 26 FPS'in üstündeki değerler aşağı çekilir. Aralık ±%25'tir.",
 		"factor": {
 			"gpu": "Ekran kartı",
 			"gpuWhy": "{gpu}, test kartının hızının %{pct}'i kadar.",
 			"entry": "Giriş seviyesi kart",
-			"entryWhy": "RTX 4060'tan yavaş kartlar bu build'lerde fazladan kare kaybeder.",
 			"cpu": "İşlemci",
 			"cpuWhy": "Çeviri işi CPU'ya yüklenir; {cpu} için değer {rating}.",
 			"ram": "Sistem belleği",
@@ -434,7 +419,6 @@
 			"vendor": "Üretici desteği",
 			"vendorWhy": "Bu build {vendor} kartlar için ayarlandı.",
 			"console": "Konsol profili",
-			"consoleWhy": "Aynı PC'de Series X, testlerimizde Series S'in kare hızının yaklaşık %{pct} oranına ulaştı.",
 			"rt": "Işın izleme",
 			"rtWhy": "Işın izlemeyi açmak kare hızının yaklaşık dörtte biri ile üçte biri arasını götürür."
 		}
@@ -444,7 +428,6 @@
 		"eyebrow": "actiVIty / yöntem",
 		"intro": "Eski test raporları her build'e elle yazılmış tek bir puan veriyordu. actiVIty artık puanı parçalardan hesaplıyor, her parçanın nereden geldiğini söylüyor ve kimsenin ölçmediği şeyi tahmin etmek yerine dışarıda bırakıyor.",
 		"partsTitle": "Beş parça",
-		"partsIntro": "Her build beş şeye göre puanlanır. Her birinin puandaki payı sabittir ve yayınlanmıştır.",
 		"weightLabel": "{label} ağırlığı",
 		"togetherTitle": "Hepsini bir araya getirmek",
 		"togetherIntro": "Ölçülenlerin ağırlıklı ortalaması, başka hiçbir şey değil.",
@@ -472,9 +455,7 @@
 				"text": "Tahmini ya da güvenilecek kadar ölçüm yok."
 			}
 		},
-		"pacingNote": "Kare akışı en az {minFrames} kaydedilmiş kare gerektirir. {gpu} referans sistemi dışındaki herhangi bir karttan gelen FPS işaretlenir, çünkü daha hızlı bir kart build'i olduğundan daha iyi gösterir.",
 		"disagreeTitle": "Eski test raporlarıyla en çok ayrıştığımız yerler",
-		"disagreeIntro": "Aynı girdiler, elle değil yayınlanmış ağırlıklarla puanlandı.",
 		"disagreeRow": "Burada {here} · eski raporlarda {old} · {diff}",
 		"sourcesTitle": "Veriler nereden geliyor",
 		"sourcesIntro": "Önce aktarılan geçmiş, sonra canlı kaynaklar.",
@@ -529,7 +510,6 @@
 			"system": "Sistem",
 			"avgFps": "Ortalama FPS",
 			"stability": "Kararlılık",
-			"graphics": "Grafik",
 			"story": "Hikâye",
 			"firstRecorded": "İlk kayıt",
 			"lastChanged": "Son değişiklik",
@@ -633,7 +613,6 @@
 			"status": "Durum",
 			"fps": "FPS",
 			"stability": "Kararlılık",
-			"graphics": "Grafik",
 			"story": "Hikâye",
 			"source": "Kaynak"
 		},

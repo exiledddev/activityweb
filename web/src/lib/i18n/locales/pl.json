@@ -130,7 +130,6 @@
 			"rated": "Ocena testera",
 			"reported": "Zgłoszone"
 		},
-		"renderPenalty": "Kara za grafikę: „natywna” rozdzielczość to upscalowane {res}, a nie natywna",
 		"link": {
 			"download": "Pobierz",
 			"source": "Źródło",
@@ -148,21 +147,16 @@
 	"score": {
 		"parts": {
 			"performance": {
-				"label": "Wydajność",
-				"how": "Średni FPS względem celu {target} FPS, maksymalnie 100. Z logu benchmarku, jeśli jest, w przeciwnym razie FPS zgłoszony przez testera."
+				"label": "Wydajność"
 			},
 			"pacing": {
 				"label": "Płynność klatek",
 				"how": "Odsetek klatek dostarczonych w mniej niż 50 ms. Wymaga logu czasów klatek z co najmniej {minFrames} klatkami."
 			},
 			"stability": {
-				"label": "Stabilność",
-				"how": "Ocena testera dotycząca crashy, zawieszeń i przycięć podczas testu."
+				"label": "Stabilność"
 			},
-			"graphics": {
-				"label": "Grafika",
-				"how": "Ocena testera, jak bardzo grafika dorównuje wersji konsolowej."
-			},
+			"graphics": {},
 			"story": {
 				"label": "Postęp fabuły",
 				"how": "Jak dużą część fabuły da się przejść, według zgłoszeń."
@@ -334,11 +328,9 @@
 		"colBuild": "Build",
 		"colFps": "FPS",
 		"colStability": "Stabilność",
-		"colGraphics": "Grafika",
 		"colLastChange": "Ostatnia zmiana",
 		"otherRig": "Zmierzone na {gpu}, nie na zestawie referencyjnym",
-		"noneSeen": "Brak",
-		"otherRigNote": "* FPS zmierzony na innej karcie graficznej niż referencyjny zestaw z RTX 5060 Ti, więc nie da się go bezpośrednio porównać."
+		"noneSeen": "Brak"
 	},
 	"review": {
 		"title": "W weryfikacji",
@@ -421,11 +413,9 @@
 		"title": "Kalkulator",
 		"eyebrow": "actiVIty / kalkulator",
 		"heading": "Czy pójdzie na moim PC?",
-		"intro": "Przybliżona prognoza na podstawie benchmarku każdego buildu, przeskalowana do twojego sprzętu. To wzór, a nie test, więc podaje zakres. Jeśli testerzy uruchomili build na dokładnie twojej karcie, pokazujemy ten wynik.",
 		"loadError": "Nie udało się załadować kalkulatora.",
 		"setup": "Twój sprzęt",
 		"build": "Build",
-		"buildHint": "Prognozować można tylko buildy z bazowym benchmarkiem.",
 		"gpu": "Karta graficzna",
 		"cpu": "Procesor",
 		"ram": "Pamięć RAM",
@@ -433,22 +423,17 @@
 		"off": "Wył.",
 		"on": "Wł.",
 		"console": "Profil konsoli",
-		"consoleHint": "Profil Series S jest lżejszy i działa szybciej niż Series X.",
 		"vram": "Pamięć wideo: {value} GB, typowa ilość dla tej karty.",
-		"measured": "Zmierzone przez testerów na tej karcie",
 		"projection": "Przybliżona prognoza",
-		"measuredBody": "Mediana liczby klatek zgłoszona dla {build} na {gpu}, profil Series X, ray tracing wyłączony. Zaimportowano ze starych raportów z testów.",
 		"wouldGuess": "Poniższy wzór dałby {low}–{high} FPS.",
 		"projectedBody": "Prawdopodobna średnia dla {build}, z 1% low w okolicach {low} FPS. Nikt nie testował dokładnie takiego zestawu, więc traktuj to orientacyjnie.",
 		"barLabel": "Względem celu 30 FPS",
 		"barNote": "Pasek pokazuje środkową wartość względem celu 30 FPS.",
 		"factorsTitle": "Co wpływa na wynik",
-		"factorsNote": "Zaczyna od średniej z benchmarku buildu i mnoży ją przez każdy czynnik. Wartości powyżej 26 FPS są obniżane, bo żaden build nie utrzymał więcej niż około 35 FPS. Zakres to ±25%.",
 		"factor": {
 			"gpu": "Karta graficzna",
 			"gpuWhy": "{gpu} ma {pct}% szybkości karty testowej.",
 			"entry": "Karta podstawowa",
-			"entryWhy": "Karty wolniejsze niż RTX 4060 tracą w tych buildach dodatkowe klatki.",
 			"cpu": "Procesor",
 			"cpuWhy": "Translacja mocno obciąża CPU; {cpu} ma ocenę {rating}.",
 			"ram": "Pamięć RAM",
@@ -458,7 +443,6 @@
 			"vendor": "Wsparcie producenta",
 			"vendorWhy": "Ten build jest dostrojony pod karty {vendor}.",
 			"console": "Profil konsoli",
-			"consoleWhy": "Na tym samym PC profil Series X osiągał w naszych testach około {pct}% liczby klatek Series S.",
 			"rt": "Ray tracing",
 			"rtWhy": "Włączenie ray tracingu zabiera mniej więcej od jednej czwartej do jednej trzeciej klatek."
 		}
@@ -468,7 +452,6 @@
 		"eyebrow": "actiVIty / metoda",
 		"intro": "Stare raporty z testów dawały każdemu buildowi jeden ręcznie wpisany wynik. actiVIty wylicza go teraz z części, podaje, skąd pochodzi każda z nich, i pomija to, czego nikt nie zmierzył, zamiast zgadywać.",
 		"partsTitle": "Pięć części",
-		"partsIntro": "Każdy build jest oceniany w pięciu kategoriach. Udział każdej z nich w wyniku jest stały i jawny.",
 		"weightLabel": "Waga: {label}",
 		"togetherTitle": "Jak to się sumuje",
 		"togetherIntro": "Średnia ważona tego, co zmierzono, i niczego więcej.",
@@ -496,9 +479,7 @@
 				"text": "Szacunkowy albo zmierzono za mało, żeby na tym polegać."
 			}
 		},
-		"pacingNote": "Płynność klatek wymaga co najmniej {minFrames} zapisanych klatek. FPS z każdej karty innej niż referencyjny zestaw z {gpu} jest oznaczony, bo szybsza karta sprawia, że build wygląda lepiej, niż jest.",
 		"disagreeTitle": "Gdzie najbardziej nie zgadzamy się ze starymi raportami z testów",
-		"disagreeIntro": "Te same dane wejściowe, ocenione według jawnych wag zamiast ręcznie.",
 		"disagreeRow": "{here} tutaj · {old} w starych raportach · {diff}",
 		"sourcesTitle": "Skąd pochodzą dane",
 		"sourcesIntro": "Zaimportowana historia, a potem źródła na żywo.",
@@ -553,7 +534,6 @@
 			"system": "System",
 			"avgFps": "Średni FPS",
 			"stability": "Stabilność",
-			"graphics": "Grafika",
 			"story": "Fabuła",
 			"firstRecorded": "Pierwszy zapis",
 			"lastChanged": "Ostatnia zmiana",
@@ -663,7 +643,6 @@
 			"status": "Status",
 			"fps": "FPS",
 			"stability": "Stabilność",
-			"graphics": "Grafika",
 			"story": "Fabuła",
 			"source": "Źródło"
 		},

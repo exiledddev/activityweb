@@ -13,11 +13,11 @@
 	const builds = $derived((data.overview?.builds ?? []).filter((b) => m?.buildBaselines[b.id]));
 
 	let buildId = $state('');
-	let gpuId = $state('rtx4060');
+	let gpuId = $state('rtx5050m');
 	let cpuId = $state('');
 	let ram = $state('32');
 	let rt = $state('off');
-	let consoleProfile = $state<Console>('series-x');
+	let consoleProfile = $state<Console>('series-s');
 	let vram = $state<number | null>(null);
 
 	$effect(() => {
@@ -120,6 +120,7 @@
 								{t('estimate.projectedBody', { build: build.name, low: est.onePercent })}
 							</p>
 						{/if}
+						<p class="m-0 text-[13px] text-text-3">{t(`estimate.basis.${est.basis}`)}</p>
 						<div class="mesh-bar mt-2" role="progressbar" aria-label={t('estimate.barLabel')} aria-valuemin={0} aria-valuemax={30} aria-valuenow={Math.min(30, est.measuredFps ?? est.avg)}>
 							<span style:width="{Math.min(100, ((est.measuredFps ?? est.avg) / 30) * 100)}%"></span>
 						</div>

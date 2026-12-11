@@ -6,12 +6,15 @@
 
 use serde::Serialize;
 
-/// Frames per second a build must average to count as fully playable.
+/// Frames per second a build must average for full performance marks: the console's own 30 FPS
+/// (the fair test still asks every build for 60 so faster builds are not held back by the cap).
 pub const TARGET_FPS: f64 = 30.0;
 /// Below this many logged frames a frame-time log is too small to judge pacing.
 pub const MIN_FRAMES_FOR_PACING: i64 = 1000;
-/// The rig most BuildWatch runs used. FPS from other rigs is flagged as not comparable.
-pub const REFERENCE_GPU: &str = "5060 Ti";
+/// The fair test's reference PC. FPS from other rigs is flagged as not comparable.
+pub const REFERENCE_GPU: &str = "5050";
+/// No build scores above this, however its parts add up (site rule, 8 Dec 2026).
+pub const MAX_SCORE: i64 = 84;
 
 #[derive(Serialize, Clone, Copy)]
 pub struct Weight {
@@ -23,13 +26,14 @@ pub struct Weight {
 
 pub const WEIGHTS: [Weight; 5] = [
     Weight { key: "performance", label: "Performance", weight: 0.30,
-        how: "Average FPS against a 30 FPS target, capped at 100. From the benchmark log when there is one, otherwise the tester's reported FPS." },
-    Weight { key: "pacing", label: "Frame pacing", weight: 0.15,
+        how: "Average FPS in the fair test (Series S open world, the console's own settings, ray tracing at its lowest) against a 30 FPS target (the console's), capped at 100. From the benchmark log when there is one, otherwise an estimate." },
+    Weight { key: "pacing", label: "Frame pacing", weight: 0.10,
         how: "Share of frames delivered in under 50 ms. Needs a frame-time log with at least 1,000 frames." },
     Weight { key: "stability", label: "Stability", weight: 0.25,
-        how: "Tester rating of crashes, freezes and hitches over the test run." },
-    Weight { key: "graphics", label: "Graphics", weight: 0.20,
-        how: "Tester rating of visual parity with the console version." },
+        how: "Tester rating of crashes, freezes and hitches over longer play. A crash or freeze in the fair test's runs lowers it." },
+    // Key kept as "graphics" (the database column and API field); what it holds is now fidelity.
+    Weight { key: "graphics", label: "Fidelity", weight: 0.25,
+        how: "How faithfully the build draws what the console's settings ask for: 100, less points for every shortcut. Its default config costs points even where the fair test switches it off (-10 for rendering below the console's 720p, -3 for each other unfair default), and so does what the fair test found (settings not held, switches given back, dropped draws, replacement shaders, its own picture changes left on)." },
     Weight { key: "story", label: "Story progress", weight: 0.10,
         how: "How much of the story can be played through, as reported." },
 ];
@@ -88,14 +92,14 @@ pub fn compute(i: &Inputs) -> Score {
             let note = if rig.is_empty() || rig.contains(REFERENCE_GPU) {
                 format!("{fps:.1} FPS average in the benchmark log.")
             } else {
-                format!("{fps:.1} FPS average, measured on {rig}, not the reference RTX 5060 Ti rig, so it is not directly comparable.")
+                format!("{fps:.1} FPS average, measured on {rig}, not the fair test's reference RTX 5050 Laptop, so it is not directly comparable.")
             };
             (Some(clamp100(fps / TARGET_FPS * 100.0)), Some("measured"), note)
         }
         (_, Some(fps)) => (
             Some(clamp100(fps / TARGET_FPS * 100.0)),
             Some("reported"),
-            format!("{fps} FPS as reported by the tester. No benchmark log."),
+            format!("{fps} FPS, reported or estimated. No benchmark log."),
         ),
         _ => (None, None, "Not measured.".to_string()),
     };
@@ -122,7 +126,7 @@ pub fn compute(i: &Inputs) -> Score {
         None => (None, None, "Not measured.".to_string()),
     };
     parts.push(rated(i.stability, "stability rating from the tester"));
-    parts.push(rated(i.graphics, "visual parity rating from the tester"));
+    parts.push(rated(i.graphics, "fidelity in the fair test"));
     parts.push(match i.story {
         Some(v) => (Some(clamp100(v)), Some("reported"), format!("{v}% of the story reported playable.")),
         None => (None, None, "Not measured: story progress was not reported.".to_string()),
@@ -143,7 +147,7 @@ pub fn compute(i: &Inputs) -> Score {
         .collect();
 
     let coverage = (wsum * 100.0).round() / 100.0;
-    let value = if wsum >= 0.5 { Some((sum / wsum).round() as i64) } else { None };
+    let value = if wsum >= 0.5 { Some(((sum / wsum).round() as i64).min(MAX_SCORE)) } else { None };
     let pacing_measured = parts[1].value.is_some();
     let confidence = if i.verified && pacing_measured && coverage >= 0.9 {
         "high"
@@ -174,10 +178,16 @@ mod tests {
     #[test]
     fn leaves_out_unmeasured_parts() {
         let s = compute(&Inputs { fps: Some(15.0), stability: Some(80.0), graphics: Some(90.0), story: None, verified: true, bench: None });
-        // perf 50*.3 + stab 80*.25 + gfx 90*.2 = 15 + 20 + 18 = 53 over .75
-        assert_eq!(s.value, Some(71));
-        assert_eq!(s.coverage, 0.75);
+        // perf 50*.3 + stab 80*.25 + fidelity 90*.25 = 15 + 20 + 22.5 = 57.5 over .8
+        assert_eq!(s.value, Some(72));
+        assert_eq!(s.coverage, 0.8);
         assert_eq!(s.confidence, "medium");
+    }
+
+    #[test]
+    fn caps_at_84() {
+        let s = compute(&Inputs { fps: Some(30.0), stability: Some(95.0), graphics: Some(100.0), story: None, verified: true, bench: None });
+        assert_eq!(s.value, Some(MAX_SCORE));
     }
 
     #[test]

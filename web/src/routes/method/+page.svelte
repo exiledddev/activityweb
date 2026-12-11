@@ -1,5 +1,6 @@
 <script lang="ts">
 	import * as Card from '#lib/components/ui/card/index.js';
+	import * as Dialog from '#lib/components/ui/dialog/index.js';
 	import PageHeader from '#lib/components/app/PageHeader.svelte';
 	import Facts from '#lib/components/app/Facts.svelte';
 	import { Button } from '#lib/components/ui/button/index.js';
@@ -9,6 +10,9 @@
 	import { t } from '#lib/i18n/index.svelte.js';
 
 	let { data }: PageProps = $props();
+	let whyOpen = $state(false);
+	const kitRows = ['settings', 'render', 'shortcuts', 'cap', 'run', 'pc', 'fidelity', 'stability', 'score'];
+	const whyItems = [1, 2, 3, 4, 5, 6];
 	const m = $derived(data.method);
 	const o = $derived(data.overview);
 	const disagreements = $derived(
@@ -26,6 +30,9 @@
 	<div class="mx-auto flex w-full max-w-[880px] flex-col gap-[18px]">
 		<PageHeader eyebrow={t('method.eyebrow')} title={t('method.title')}>
 			{t('method.intro')}
+			{#snippet actions()}
+				<Button variant="secondary" onclick={() => (whyOpen = true)}>{t('method.why.button')}</Button>
+			{/snippet}
 		</PageHeader>
 	</div>
 
@@ -60,6 +67,7 @@
 					<p class="m-0 text-text-2">
 						{t('method.minCoverage', { pct: Math.round(m.minimumCoverage * 100) })}
 					</p>
+					<p class="m-0 text-text-2">{t('method.maxScore', { max: m.maxScore })}</p>
 				</Card.Root>
 				<Card.Root data-reveal>
 					<Card.Title>{t('method.labelled')}</Card.Title>
@@ -72,6 +80,20 @@
 						]}
 					/>
 				</Card.Root>
+			</div>
+		</section>
+
+		<section class="mx-auto mt-10 flex w-full max-w-[880px] flex-col gap-[18px]" aria-labelledby="fair-heading">
+			{@render sectionHead('fair-heading', t('method.fair.title'), t('method.fair.intro'))}
+			<div class="grid grid-cols-1 gap-[18px] md:grid-cols-2">
+				{#each [['run', 6], ['penalties', 8], ['stability', 3], ['estimates', 4]] as [key, n] (key)}
+					<Card.Root data-reveal>
+						<Card.Title>{t(`method.fair.${key}.title`)}</Card.Title>
+						<ul class="m-0 flex list-disc flex-col gap-1.5 pl-5 text-text-2">
+							{#each Array.from({ length: Number(n) }, (_, i) => i + 1) as i (i)}<li>{t(`method.fair.${key}.${i}`)}</li>{/each}
+						</ul>
+					</Card.Root>
+				{/each}
 			</div>
 		</section>
 
@@ -141,6 +163,38 @@
 		</section>
 	{/if}
 </div>
+
+<Dialog.Root bind:open={whyOpen}>
+	<Dialog.Content size="wide">
+		<Dialog.Header>
+			<Dialog.Title>{t('method.why.title')}</Dialog.Title>
+		</Dialog.Header>
+		<div class="flex max-h-[70vh] flex-col gap-4 overflow-auto p-5 text-text-2">
+			<p class="m-0">{t('method.why.intro')}</p>
+			<h3 class="type-tile-title m-0 text-text">{t('method.why.whyTitle')}</h3>
+			<ul class="m-0 flex list-disc flex-col gap-1.5 pl-5">
+				{#each whyItems as i (i)}<li>{t(`method.why.why.${i}`)}</li>{/each}
+			</ul>
+			<p class="m-0 text-[14px]">{t('method.why.example')}</p>
+			<h3 class="type-tile-title m-0 text-text">{t('method.why.kitTitle')}</h3>
+			<div class="grid grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)_minmax(0,1fr)] text-[13px]">
+				<span class="border-b border-line py-2 pr-3 font-semibold text-text"></span>
+				<span class="border-b border-line py-2 pr-3 font-semibold text-text">{t('method.why.oldKit')}</span>
+				<span class="border-b border-line py-2 font-semibold text-text">{t('method.why.newKit')}</span>
+				{#each kitRows as r (r)}
+					<span class="border-b border-line py-2 pr-3 font-semibold text-text">{t(`method.why.rows.${r}.label`)}</span>
+					<span class="border-b border-line py-2 pr-3">{t(`method.why.rows.${r}.old`)}</span>
+					<span class="border-b border-line py-2">{t(`method.why.rows.${r}.new`)}</span>
+				{/each}
+			</div>
+			<p class="m-0 text-[13px] text-text-3">{t('method.why.outro')}</p>
+		</div>
+		<Dialog.Footer>
+			<Button variant="ghost" href="#fair-heading" onclick={() => (whyOpen = false)}>{t('method.why.more')}</Button>
+			<Button variant="secondary" onclick={() => (whyOpen = false)}>{t('common.close')}</Button>
+		</Dialog.Footer>
+	</Dialog.Content>
+</Dialog.Root>
 
 {#snippet sectionHead(id: string, title: string, intro: string)}
 	<div class="mx-auto flex w-full max-w-[640px] flex-col items-center [overflow-wrap:anywhere] gap-2 text-center" data-reveal>

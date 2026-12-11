@@ -122,7 +122,6 @@
 			"rated": "Testerscore",
 			"reported": "Opgegeven"
 		},
-		"renderPenalty": "Graphics-aftrek: “native” is opgeschaald {res} in plaats van native",
 		"link": {
 			"download": "Download",
 			"source": "Broncode",
@@ -140,21 +139,16 @@
 	"score": {
 		"parts": {
 			"performance": {
-				"label": "Prestaties",
-				"how": "Gemiddelde FPS tegenover een doel van {target} FPS, gemaximeerd op 100. Uit de benchmarklog als die er is, anders de door de tester opgegeven FPS."
+				"label": "Prestaties"
 			},
 			"pacing": {
 				"label": "Frame pacing",
 				"how": "Aandeel frames dat binnen 50 ms wordt geleverd. Vereist een frametime-log met minstens {minFrames} frames."
 			},
 			"stability": {
-				"label": "Stabiliteit",
-				"how": "Testerscore voor crashes, freezes en haperingen tijdens de testrun."
+				"label": "Stabiliteit"
 			},
-			"graphics": {
-				"label": "Graphics",
-				"how": "Testerscore voor hoe dicht de beelden bij de consoleversie zitten."
-			},
+			"graphics": {},
 			"story": {
 				"label": "Verhaalvoortgang",
 				"how": "Hoeveel van het verhaal je kunt uitspelen, volgens opgave."
@@ -316,11 +310,9 @@
 		"colBuild": "Build",
 		"colFps": "FPS",
 		"colStability": "Stabiliteit",
-		"colGraphics": "Graphics",
 		"colLastChange": "Laatste wijziging",
 		"otherRig": "Gemeten op {gpu}, niet op het referentiesysteem",
-		"noneSeen": "Niets gezien",
-		"otherRigNote": "* FPS gemeten op een andere videokaart dan het referentiesysteem met RTX 5060 Ti, dus niet direct vergelijkbaar."
+		"noneSeen": "Niets gezien"
 	},
 	"review": {
 		"title": "In review",
@@ -397,11 +389,9 @@
 		"title": "Schatten",
 		"eyebrow": "actiVIty / schatten",
 		"heading": "Draait het op mijn pc?",
-		"intro": "Een ruwe projectie op basis van de benchmark van elke build, geschaald naar jouw hardware. Het is een formule, geen test, dus je krijgt een bereik. Als testers de build op precies jouw kaart hebben gedraaid, zie je dat cijfer in plaats daarvan.",
 		"loadError": "Kon de schatting niet laden.",
 		"setup": "Jouw setup",
 		"build": "Build",
-		"buildHint": "Alleen builds met een benchmarkbasis kunnen worden geprojecteerd.",
 		"gpu": "Videokaart",
 		"cpu": "Processor",
 		"ram": "Werkgeheugen",
@@ -409,22 +399,17 @@
 		"off": "Uit",
 		"on": "Aan",
 		"console": "Consoleprofiel",
-		"consoleHint": "Series S is lichter en draait sneller dan Series X.",
 		"vram": "Videogeheugen: {value} GB, de gebruikelijke hoeveelheid voor deze kaart.",
-		"measured": "Gemeten door testers op deze kaart",
 		"projection": "Ruwe projectie",
-		"measuredBody": "Mediane framerate opgegeven voor {build} op een {gpu}, Series X-profiel, raytracing uit. Geïmporteerd uit oude benchmarkrapporten.",
 		"wouldGuess": "De formule hieronder zou {low}–{high} FPS hebben geschat.",
 		"projectedBody": "Waarschijnlijk gemiddelde voor {build}, met 1% lows rond {low} FPS. Niemand heeft deze exacte setup getest, dus zie het als richtlijn.",
 		"barLabel": "Tegenover een doel van 30 FPS",
 		"barNote": "De balk toont het middelste cijfer tegenover een doel van 30 FPS.",
 		"factorsTitle": "Wat het cijfer beïnvloedt",
-		"factorsNote": "Begint bij het benchmarkgemiddelde van de build en vermenigvuldigt met elke factor. Cijfers boven 26 FPS worden omlaag gehaald omdat geen enkele build meer dan ongeveer 35 FPS heeft vastgehouden. Het bereik is ±25%.",
 		"factor": {
 			"gpu": "Videokaart",
 			"gpuWhy": "{gpu} haalt {pct}% van de snelheid van de testkaart.",
 			"entry": "Instapkaart",
-			"entryWhy": "Kaarten die trager zijn dan een RTX 4060 verliezen extra frames in deze builds.",
 			"cpu": "Processor",
 			"cpuWhy": "Het vertaalwerk leunt op de CPU; {cpu} krijgt een {rating}.",
 			"ram": "Werkgeheugen",
@@ -434,7 +419,6 @@
 			"vendor": "Fabrikantondersteuning",
 			"vendorWhy": "Deze build is afgestemd op {vendor}-kaarten.",
 			"console": "Consoleprofiel",
-			"consoleWhy": "Op dezelfde pc haalde Series X in onze benchmarks ongeveer {pct}% van de framerate van Series S.",
 			"rt": "Raytracing",
 			"rtWhy": "Raytracing aanzetten kost ongeveer een kwart tot een derde van de framerate."
 		}
@@ -444,7 +428,6 @@
 		"eyebrow": "actiVIty / methode",
 		"intro": "De oude benchmarkrapporten gaven elke build één handmatig ingetypte score. actiVIty berekent die nu uit onderdelen, vertelt waar elk onderdeel vandaan komt en laat weg wat niemand heeft gemeten in plaats van te gokken.",
 		"partsTitle": "De vijf onderdelen",
-		"partsIntro": "Elke build wordt op vijf dingen beoordeeld. Het aandeel dat elk onderdeel in de score heeft, staat vast en is openbaar.",
 		"weightLabel": "Gewicht {label}",
 		"togetherTitle": "Alles bij elkaar",
 		"togetherIntro": "Een gewogen gemiddelde van wat gemeten is, en verder niets.",
@@ -472,9 +455,7 @@
 				"text": "Geschat, of te weinig gemeten om op te bouwen."
 			}
 		},
-		"pacingNote": "Frame pacing vereist minstens {minFrames} gelogde frames. FPS van een andere kaart dan het {gpu}-referentiesysteem wordt gemarkeerd, omdat een snellere kaart een build beter laat lijken dan hij is.",
 		"disagreeTitle": "Waar we het het meest oneens zijn met de oude benchmarkrapporten",
-		"disagreeIntro": "Dezelfde invoer, gescoord met de gepubliceerde wegingen in plaats van met de hand.",
 		"disagreeRow": "{here} hier · {old} in de oude rapporten · {diff}",
 		"sourcesTitle": "Waar de data vandaan komt",
 		"sourcesIntro": "Geïmporteerde geschiedenis, daarna live bronnen.",
@@ -529,7 +510,6 @@
 			"system": "Systeem",
 			"avgFps": "Gemiddelde FPS",
 			"stability": "Stabiliteit",
-			"graphics": "Graphics",
 			"story": "Verhaal",
 			"firstRecorded": "Eerst geregistreerd",
 			"lastChanged": "Laatst gewijzigd",
@@ -633,7 +613,6 @@
 			"status": "Status",
 			"fps": "FPS",
 			"stability": "Stabiliteit",
-			"graphics": "Graphics",
 			"story": "Verhaal",
 			"source": "Bron"
 		},

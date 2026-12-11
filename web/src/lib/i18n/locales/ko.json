@@ -118,7 +118,6 @@
 			"rated": "테스터 평가",
 			"reported": "보고됨"
 		},
-		"renderPenalty": "그래픽 감점: “네이티브”가 실제로는 {res}에서 업스케일된 화면이에요",
 		"link": {
 			"download": "다운로드",
 			"source": "소스",
@@ -136,21 +135,16 @@
 	"score": {
 		"parts": {
 			"performance": {
-				"label": "성능",
-				"how": "{target} FPS 목표 대비 평균 FPS로, 최대 100이에요. 벤치마크 로그가 있으면 로그에서, 없으면 테스터가 보고한 FPS를 써요."
+				"label": "성능"
 			},
 			"pacing": {
 				"label": "프레임 페이싱",
 				"how": "50 ms 안에 출력된 프레임의 비율이에요. 최소 {minFrames}프레임짜리 프레임 타임 로그가 필요해요."
 			},
 			"stability": {
-				"label": "안정성",
-				"how": "테스트 중 크래시, 멈춤, 끊김에 대한 테스터 평가예요."
+				"label": "안정성"
 			},
-			"graphics": {
-				"label": "그래픽",
-				"how": "콘솔 버전과 얼마나 비슷하게 보이는지에 대한 테스터 평가예요."
-			},
+			"graphics": {},
 			"story": {
 				"label": "스토리 진행",
 				"how": "보고된 기준으로 스토리를 얼마나 진행할 수 있는지예요."
@@ -307,11 +301,9 @@
 		"colBuild": "빌드",
 		"colFps": "FPS",
 		"colStability": "안정성",
-		"colGraphics": "그래픽",
 		"colLastChange": "마지막 변경",
 		"otherRig": "기준 시스템이 아닌 {gpu}에서 측정됨",
-		"noneSeen": "없음",
-		"otherRigNote": "* 기준 시스템인 RTX 5060 Ti가 아닌 다른 그래픽카드에서 측정한 FPS라서 직접 비교할 수 없어요."
+		"noneSeen": "없음"
 	},
 	"review": {
 		"title": "검토 중",
@@ -385,11 +377,9 @@
 		"title": "예측",
 		"eyebrow": "actiVIty / 예측",
 		"heading": "내 PC에서 돌아갈까?",
-		"intro": "각 빌드의 벤치마크를 내 하드웨어에 맞게 환산한 대략적인 예측이에요. 테스트가 아니라 공식이라서 범위로 보여줘요. 테스터가 내 그래픽카드와 똑같은 카드로 빌드를 돌려 봤다면 그 수치를 대신 보여줘요.",
 		"loadError": "예측기를 불러올 수 없어요.",
 		"setup": "내 사양",
 		"build": "빌드",
-		"buildHint": "벤치마크 기준값이 있는 빌드만 예측할 수 있어요.",
 		"gpu": "그래픽카드",
 		"cpu": "프로세서",
 		"ram": "시스템 메모리",
@@ -397,22 +387,17 @@
 		"off": "끔",
 		"on": "켬",
 		"console": "콘솔 프로필",
-		"consoleHint": "Series S는 더 가볍고 Series X보다 빠르게 돌아가요.",
 		"vram": "비디오 메모리: {value} GB, 이 카드의 일반적인 용량이에요.",
-		"measured": "테스터가 이 카드에서 측정",
 		"projection": "대략적인 예측",
-		"measuredBody": "{gpu}에서 {build}의 보고된 중앙값 프레임 레이트예요. Series X 프로필, 레이 트레이싱 꺼짐. 이전 벤치 보고서에서 가져왔어요.",
 		"wouldGuess": "아래 공식으로는 {low}–{high} FPS로 예측했을 거예요.",
 		"projectedBody": "{build}의 예상 평균이에요. 1% 최저는 {low} FPS 정도예요. 이 사양으로 테스트한 사람은 아직 없으니 참고용으로만 봐 주세요.",
 		"barLabel": "30 FPS 목표 대비",
 		"barNote": "막대는 중간값을 30 FPS 목표와 비교해 보여줘요.",
 		"factorsTitle": "수치에 영향을 주는 요소",
-		"factorsNote": "빌드의 벤치마크 평균에서 시작해 각 요소를 곱해요. 아직 약 35 FPS 이상을 유지한 빌드가 없어서 26 FPS를 넘는 수치는 낮춰서 계산해요. 범위는 ±25%예요.",
 		"factor": {
 			"gpu": "그래픽카드",
 			"gpuWhy": "{gpu}는 테스트 카드 속도의 {pct}%예요.",
 			"entry": "보급형 카드",
-			"entryWhy": "RTX 4060보다 느린 카드는 이 빌드들에서 프레임이 더 떨어져요.",
 			"cpu": "프로세서",
 			"cpuWhy": "변환 작업은 CPU 부담이 커요. {cpu}의 등급은 {rating}이에요.",
 			"ram": "시스템 메모리",
@@ -422,7 +407,6 @@
 			"vendor": "제조사 지원",
 			"vendorWhy": "이 빌드는 {vendor} 카드에 맞춰 최적화돼 있어요.",
 			"console": "콘솔 프로필",
-			"consoleWhy": "같은 PC에서 Series X는 저희 벤치에서 Series S 프레임 레이트의 약 {pct}% 수준이었어요.",
 			"rt": "레이 트레이싱",
 			"rtWhy": "레이 트레이싱을 켜면 프레임 레이트가 약 4분의 1에서 3분의 1 정도 줄어요."
 		}
@@ -432,7 +416,6 @@
 		"eyebrow": "actiVIty / 방법",
 		"intro": "이전 벤치 보고서는 빌드마다 직접 입력한 점수 하나를 줬어요. actiVIty는 이제 항목별로 계산하고, 각 항목의 출처를 밝히고, 아무도 측정하지 않은 건 추측하지 않고 빼요.",
 		"partsTitle": "다섯 가지 항목",
-		"partsIntro": "각 빌드는 다섯 가지 항목으로 점수가 매겨져요. 각 항목이 점수에서 차지하는 비중은 고정돼 있고 공개돼요.",
 		"weightLabel": "{label} 가중치",
 		"togetherTitle": "합쳐서 계산하기",
 		"togetherIntro": "측정된 항목만으로 낸 가중 평균이에요.",
@@ -460,9 +443,7 @@
 				"text": "추정이거나, 측정된 게 너무 적어서 믿기 어려움."
 			}
 		},
-		"pacingNote": "프레임 페이싱에는 최소 {minFrames}개의 기록된 프레임이 필요해요. {gpu} 기준 시스템이 아닌 다른 카드에서 측정한 FPS는 표시돼요. 더 빠른 카드에서는 빌드가 실제보다 좋아 보이기 때문이에요.",
 		"disagreeTitle": "이전 벤치 보고서와 가장 크게 다른 부분",
-		"disagreeIntro": "같은 입력값을 직접 입력 대신 공개된 가중치로 점수 매겼어요.",
 		"disagreeRow": "여기서 {here} · 이전 보고서에서 {old} · {diff}",
 		"sourcesTitle": "데이터 출처",
 		"sourcesIntro": "가져온 기록에 실시간 소스를 더했어요.",
@@ -517,7 +498,6 @@
 			"system": "시스템",
 			"avgFps": "평균 FPS",
 			"stability": "안정성",
-			"graphics": "그래픽",
 			"story": "스토리",
 			"firstRecorded": "처음 기록",
 			"lastChanged": "마지막 변경",
@@ -618,7 +598,6 @@
 			"status": "상태",
 			"fps": "FPS",
 			"stability": "안정성",
-			"graphics": "그래픽",
 			"story": "스토리",
 			"source": "출처"
 		},

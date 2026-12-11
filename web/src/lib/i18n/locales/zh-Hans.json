@@ -118,7 +118,6 @@
 			"rated": "测试员评分",
 			"reported": "自报"
 		},
-		"renderPenalty": "画面扣分：所谓“原生”其实是从 {res} 放大，并非原生",
 		"link": {
 			"download": "下载",
 			"source": "源码",
@@ -136,21 +135,16 @@
 	"score": {
 		"parts": {
 			"performance": {
-				"label": "性能",
-				"how": "平均 FPS 与 {target} FPS 目标相比，上限 100。有基准测试日志时取日志数据，否则取测试员自报的 FPS。"
+				"label": "性能"
 			},
 			"pacing": {
 				"label": "帧生成节奏",
 				"how": "在 50 ms 内完成的帧所占比例。需要至少 {minFrames} 帧的帧时间日志。"
 			},
 			"stability": {
-				"label": "稳定性",
-				"how": "测试员对测试过程中崩溃、卡死和卡顿情况的评分。"
+				"label": "稳定性"
 			},
-			"graphics": {
-				"label": "画面",
-				"how": "测试员对画面与主机版一致程度的评分。"
-			},
+			"graphics": {},
 			"story": {
 				"label": "剧情进度",
 				"how": "按报告，剧情能玩通多少。"
@@ -307,11 +301,9 @@
 		"colBuild": "构建版",
 		"colFps": "FPS",
 		"colStability": "稳定性",
-		"colGraphics": "画面",
 		"colLastChange": "最近变动",
 		"otherRig": "在 {gpu} 上测得，并非参考平台",
-		"noneSeen": "暂无",
-		"otherRigNote": "* FPS 是在与 RTX 5060 Ti 参考平台不同的显卡上测得的，无法直接比较。"
+		"noneSeen": "暂无"
 	},
 	"review": {
 		"title": "审核中",
@@ -385,11 +377,9 @@
 		"title": "估算",
 		"eyebrow": "actiVIty / 估算",
 		"heading": "我的电脑能跑吗？",
-		"intro": "根据每个构建版的基准测试，按你的硬件粗略推算。这是公式而不是实测，所以给出的是一个范围。如果有测试员在和你完全相同的显卡上跑过这个构建版，就会显示那个数字。",
 		"loadError": "无法加载估算器。",
 		"setup": "你的配置",
 		"build": "构建版",
-		"buildHint": "只有带基准测试基线的构建版才能推算。",
 		"gpu": "显卡",
 		"cpu": "处理器",
 		"ram": "系统内存",
@@ -397,22 +387,17 @@
 		"off": "关",
 		"on": "开",
 		"console": "主机配置",
-		"consoleHint": "Series S 负载更轻，运行比 Series X 更快。",
 		"vram": "显存：{value} GB，这张显卡的常见容量。",
-		"measured": "测试员在这张显卡上的实测",
 		"projection": "粗略推算",
-		"measuredBody": "{build} 在 {gpu} 上报告的中位帧率，Series X 配置，光线追踪关闭。导入自旧测试报告。",
 		"wouldGuess": "下面的公式原本会估算为 {low}–{high} FPS。",
 		"projectedBody": "{build} 的大致平均帧率，1% 低帧约 {low} FPS。还没人测过这套配置，仅供参考。",
 		"barLabel": "对比 30 FPS 目标",
 		"barNote": "进度条以中间值对比 30 FPS 目标。",
 		"factorsTitle": "影响数字的因素",
-		"factorsNote": "从构建版的基准测试平均值出发，再乘以每个因素。高于 26 FPS 的数值会被下调，因为还没有构建版能稳定超过约 35 FPS。范围为 ±25%。",
 		"factor": {
 			"gpu": "显卡",
 			"gpuWhy": "{gpu} 的速度是测试显卡的 {pct}%。",
 			"entry": "入门级显卡",
-			"entryWhy": "比 RTX 4060 慢的显卡在这些构建版中会额外掉帧。",
 			"cpu": "处理器",
 			"cpuWhy": "转译工作很吃 CPU；{cpu} 的评级为 {rating}。",
 			"ram": "系统内存",
@@ -422,7 +407,6 @@
 			"vendor": "厂商支持",
 			"vendorWhy": "这个构建版针对 {vendor} 显卡做了优化。",
 			"console": "主机配置",
-			"consoleWhy": "在我们的测试中，同一台电脑上 Series X 的帧率约为 Series S 的 {pct}%。",
 			"rt": "光线追踪",
 			"rtWhy": "开启光线追踪会让帧率下降约四分之一到三分之一。"
 		}
@@ -432,7 +416,6 @@
 		"eyebrow": "actiVIty / 方法",
 		"intro": "旧测试报告给每个构建版一个手填的评分。actiVIty 现在由各部分计算得出，标明每部分的来源，并把没人测过的部分排除，而不是去猜。",
 		"partsTitle": "五个部分",
-		"partsIntro": "每个构建版按五项评分。每项在评分中的占比是固定且公开的。",
 		"weightLabel": "{label}权重",
 		"togetherTitle": "合在一起",
 		"togetherIntro": "只对实测部分做加权平均，别的一概不算。",
@@ -460,9 +443,7 @@
 				"text": "估算，或实测内容太少，不足为据。"
 			}
 		},
-		"pacingNote": "帧生成节奏需要至少 {minFrames} 个记录帧。在 {gpu} 参考平台以外的显卡上测得的 FPS 会被标注，因为更快的显卡会让构建版看起来比实际更好。",
 		"disagreeTitle": "我们与旧测试报告分歧最大的地方",
-		"disagreeIntro": "相同的输入，按公开权重评分，而不是手填。",
 		"disagreeRow": "本站 {here} · 旧测试报告 {old} · {diff}",
 		"sourcesTitle": "数据来源",
 		"sourcesIntro": "先导入历史，再接入实时来源。",
@@ -517,7 +498,6 @@
 			"system": "系统",
 			"avgFps": "平均 FPS",
 			"stability": "稳定性",
-			"graphics": "画面",
 			"story": "剧情",
 			"firstRecorded": "首次记录",
 			"lastChanged": "最近变动",
@@ -618,7 +598,6 @@
 			"status": "状态",
 			"fps": "FPS",
 			"stability": "稳定性",
-			"graphics": "画面",
 			"story": "剧情",
 			"source": "来源"
 		},

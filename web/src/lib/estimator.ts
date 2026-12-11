@@ -1,6 +1,6 @@
-// The actiVIty hardware estimator (research/buildwatch/estimator-model.json), kept but made honest:
-// no fake "AI analysis" steps, a range instead of a single number, only for builds with a measured
-// baseline, and community-measured numbers shown as such when they exist. Factor texts are i18n keys
+// The actiVIty hardware estimator (research/buildwatch/estimator-model.json): a range, not one number, scaled from
+// each build's fair-test FPS on the reference RTX 5050 Laptop (Series S, the console's own settings, ray tracing at
+// its lowest), the same FPS its site score uses. A fair run on the exact card is shown as measured instead. Factor texts are i18n keys
 // (estimate.factor.*), read when estimate() runs inside a $derived, so they follow the language.
 
 import { t } from '#lib/i18n/index.svelte.js';
@@ -10,14 +10,18 @@ export interface Cpu { id: string; name: string; group: string; perf: number }
 export interface Baseline {
 	avg: number; low: number; peak: number; gpuPerf: number; cpuPerf: number; cpuW: number; gpuW: number;
 	vramNeed: number; ramNeed: number; amdPenalty: number; nvPenalty: number; baseStab: number;
+	/** Where `avg` comes from: our fair run, a tester's fair run scaled to the reference PC, or old FPS x 0.86. */
+	basis?: 'ours' | 'tester' | 'old';
 }
 export interface Model {
 	gpus: Gpu[];
 	cpus: Cpu[];
 	buildBaselines: Record<string, Baseline>;
-	measuredRtOffMedianFpsByGpu: Record<string, Record<string, number>>;
-	/** Baselines are Series X runs; seriesXOverS is Series X FPS / Series S FPS on the same PC. */
-	consoleProfile?: { baseline: Console; seriesXOverS: number };
+	/** Fair-test FPS (Series S, ray tracing lowest) on an exact card. */
+	measuredFairFpsByGpu: Record<string, Record<string, number>>;
+	/** Baselines are Series S runs; seriesXOverS is Series X FPS / Series S FPS on the same PC, and
+	 * seriesXOverSSmallVram the same on cards with less than smallVramGb of video memory. */
+	consoleProfile: { baseline: Console; seriesXOverS: number; smallVramGb: number; seriesXOverSSmallVram: number };
 }
 
 export type Console = 'series-s' | 'series-x';
@@ -32,6 +36,7 @@ export interface Estimate {
 	factors: Factor[];
 	measuredFps: number | null;
 	vramShortGb: number;
+	basis: 'ours' | 'tester' | 'old';
 }
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
@@ -45,7 +50,9 @@ export function estimate(m: Model, buildId: string, gpu: Gpu, cpu: Cpu, ramGb: n
 	const gpuF = Math.pow(gpuRatio, base.gpuW);
 	factors.push({ label: t('estimate.factor.gpu'), value: gpuF, why: t('estimate.factor.gpuWhy', { gpu: gpu.name, pct: Math.round(gpuRatio * 100) }) });
 
-	const sub = gpu.perf < 0.66 ? Math.max(0.54, Math.pow(gpu.perf / 0.66, 0.78)) : 1;
+	// Entry-level cards lose extra frames; taken relative to the baseline card, which is one itself.
+	const entry = (perf: number) => (perf < 0.66 ? Math.max(0.54, Math.pow(perf / 0.66, 0.78)) : 1);
+	const sub = entry(gpu.perf) / entry(base.gpuPerf);
 	if (sub < 1) factors.push({ label: t('estimate.factor.entry'), value: sub, why: t('estimate.factor.entryWhy') });
 
 	const cpuF = cpu.perf < 0.85 ? Math.max(0.56, Math.pow(cpu.perf / 0.85, 0.72)) : Math.min(1.08, Math.pow(cpu.perf / base.cpuPerf, 0.22));
@@ -61,19 +68,27 @@ export function estimate(m: Model, buildId: string, gpu: Gpu, cpu: Cpu, ramGb: n
 	const vendorF = gpu.vendor === 'amd' ? base.amdPenalty : base.nvPenalty;
 	if (vendorF !== 1) factors.push({ label: t('estimate.factor.vendor'), value: vendorF, why: t('estimate.factor.vendorWhy', { vendor: base.nvPenalty < 1 ? 'AMD' : 'NVIDIA' }) });
 
-	const cp = m.consoleProfile ?? { baseline: 'series-x', seriesXOverS: 1 };
-	const consoleF = profile === cp.baseline ? 1 : profile === 'series-s' ? 1 / cp.seriesXOverS : cp.seriesXOverS;
-	if (consoleF !== 1) factors.push({ label: t('estimate.factor.console'), value: consoleF, why: t('estimate.factor.consoleWhy', { pct: Math.round(cp.seriesXOverS * 100) }) });
+	const cp = m.consoleProfile;
+	const smallVram = vramGb < cp.smallVramGb;
+	const xOverS = smallVram ? cp.seriesXOverSSmallVram : cp.seriesXOverS;
+	const consoleF = profile === cp.baseline ? 1 : profile === 'series-s' ? 1 / xOverS : xOverS;
+	if (consoleF !== 1)
+		factors.push({
+			label: t('estimate.factor.console'),
+			value: consoleF,
+			why: smallVram
+				? t('estimate.factor.consoleSmallVramWhy', { pct: Math.round(xOverS * 100), gb: cp.smallVramGb })
+				: t('estimate.factor.consoleWhy', { pct: Math.round(xOverS * 100) })
+		});
 
 	const rtF = rt ? (gpu.vendor === 'amd' ? 0.66 : 0.74) : 1;
 	if (rt) factors.push({ label: t('estimate.factor.rt'), value: rtF, why: t('estimate.factor.rtWhy') });
 
-	let avg = base.avg * gpuF * sub * cpuF * ramF * vramF * vendorF * consoleF * rtF;
-	if (avg > 26) avg = 26 + 9 * (1 - Math.exp(-(avg - 26) / 9));
-	avg = clamp(avg, 1, 35);
+	// The fair test caps every build at 60 FPS.
+	const avg = clamp(base.avg * gpuF * sub * cpuF * ramF * vramF * vendorF * consoleF * rtF, 1, 60);
 
-	// Measured medians are old Series X bench reports with ray tracing off.
-	const measured = !rt && profile === 'series-x' ? (m.measuredRtOffMedianFpsByGpu[buildId]?.[gpu.id] ?? null) : null;
+	// Fair runs on this exact card: Series S, ray tracing at its lowest.
+	const measured = !rt && profile === 'series-s' ? (m.measuredFairFpsByGpu[buildId]?.[gpu.id] ?? null) : null;
 	const onePercent = Math.max(0.4, Math.min(avg * 0.72, avg * (base.low / base.avg) * ramF));
 	return {
 		kind: measured !== null ? 'measured' : 'projected',
@@ -83,6 +98,7 @@ export function estimate(m: Model, buildId: string, gpu: Gpu, cpu: Cpu, ramGb: n
 		onePercent: Math.round(onePercent * 10) / 10,
 		factors,
 		measuredFps: measured,
-		vramShortGb: Math.round(short * 10) / 10
+		vramShortGb: Math.round(short * 10) / 10,
+		basis: base.basis ?? 'old'
 	};
 }

@@ -122,7 +122,7 @@
 			"rated": "Tester rating",
 			"reported": "Reported"
 		},
-		"renderPenalty": "Graphics penalty: \"native\" is upscaled {res} instead of native",
+		"renderPenalty": "By default it renders {res} and upscales it; the console renders 720p",
 		"link": {
 			"download": "Download",
 			"source": "Source",
@@ -141,7 +141,7 @@
 		"parts": {
 			"performance": {
 				"label": "Performance",
-				"how": "Average FPS against a {target} FPS target, capped at 100. From the benchmark log when there is one, otherwise the tester's reported FPS."
+				"how": "Average FPS in the fair test (Series S open world, the console's own settings, ray tracing at its lowest) against the console's {target} FPS, capped at 100. From the benchmark log when there is one, otherwise an estimate."
 			},
 			"pacing": {
 				"label": "Frame pacing",
@@ -149,11 +149,11 @@
 			},
 			"stability": {
 				"label": "Stability",
-				"how": "Tester rating of crashes, freezes and hitches over the test run."
+				"how": "Tester rating of crashes, freezes and hitches over longer play. A crash or freeze in the fair test's runs lowers it."
 			},
 			"graphics": {
-				"label": "Graphics",
-				"how": "Tester rating of visual parity with the console version."
+				"label": "Fidelity",
+				"how": "How faithfully the build draws what the console's settings ask for: 100, less points for every shortcut. Its default config costs points even where the fair test switches it off (-10 for rendering below the console's 720p, -3 for each other unfair default), and so does what the fair test found (settings not held, switches given back, dropped draws, replacement shaders, its own picture changes left on)."
 			},
 			"story": {
 				"label": "Story progress",
@@ -316,11 +316,11 @@
 		"colBuild": "Build",
 		"colFps": "FPS",
 		"colStability": "Stability",
-		"colGraphics": "Graphics",
+		"colGraphics": "Fidelity",
 		"colLastChange": "Last change",
 		"otherRig": "Measured on {gpu}, not the reference rig",
 		"noneSeen": "None seen",
-		"otherRigNote": "* FPS measured on a different graphics card than the reference RTX 5060 Ti rig, so it is not directly comparable."
+		"otherRigNote": "* FPS measured on a different graphics card than the fair test's reference RTX 5050 Laptop, so it is not directly comparable."
 	},
 	"review": {
 		"title": "Under review",
@@ -397,11 +397,11 @@
 		"title": "Estimate",
 		"eyebrow": "actiVIty / estimate",
 		"heading": "Will it run on my PC?",
-		"intro": "A rough projection from each build's benchmark, scaled by your hardware. It is a formula, not a test, so it gives a range. Where testers have run the build on your exact card, that number is shown instead.",
+		"intro": "A rough projection from each build's fair-test FPS (Series S, the console's own settings, ray tracing at its lowest, on an RTX 5050 Laptop), scaled by your hardware. It is a formula, not a test, so it gives a range. Where a fair run was made on your exact card, that number is shown instead.",
 		"loadError": "Could not load the estimator.",
 		"setup": "Your setup",
 		"build": "Build",
-		"buildHint": "Only builds with a benchmark baseline can be projected.",
+		"buildHint": "Every build on the site. Builds without a fair run start from an estimate, so their range is rougher.",
 		"gpu": "Graphics card",
 		"cpu": "Processor",
 		"ram": "System memory",
@@ -409,22 +409,22 @@
 		"off": "Off",
 		"on": "On",
 		"console": "Console profile",
-		"consoleHint": "Series S is lighter and runs faster than Series X.",
+		"consoleHint": "Series S is the fair test's profile. Series X is heavier, and on cards with less than 10 GB of video memory it runs out of memory.",
 		"vram": "Video memory: {value} GB, the usual amount for this card.",
-		"measured": "Measured by testers on this card",
+		"measured": "Measured in the fair test on this card",
 		"projection": "Rough projection",
-		"measuredBody": "Median frame rate reported for {build} on a {gpu}, Series X profile, ray tracing off (or at its lowest where the build has no off switch). From testers' and our own bench runs.",
+		"measuredBody": "Fair-test frame rate for {build} on a {gpu}: Series S open world, the console's own settings, ray tracing at its lowest. From our own and testers' fair runs.",
 		"wouldGuess": "The formula below would have guessed {low}–{high} FPS.",
 		"projectedBody": "Likely average for {build}, with 1% lows near {low} FPS. Nobody has tested this exact setup, so treat it as a guide.",
 		"barLabel": "Against a 30 FPS target",
 		"barNote": "Bar shows the middle figure against a 30 FPS target.",
 		"factorsTitle": "What moves the number",
-		"factorsNote": "Starts from the build's benchmark average and multiplies by each factor. Figures above 26 FPS are pulled down because no build has held more than about 35 FPS. The range is ±25%.",
+		"factorsNote": "Starts from the build's fair-test FPS on the RTX 5050 Laptop and multiplies by each factor, capped at the fair test's 60 FPS. The graphics-card scaling is fitted to the testers' fair runs, which it matches within about 16%. The range is ±25%.",
 		"factor": {
 			"gpu": "Graphics card",
 			"gpuWhy": "{gpu} is {pct}% of the test card's speed.",
 			"entry": "Entry-level card",
-			"entryWhy": "Cards slower than an RTX 4060 lose extra frames in these builds.",
+			"entryWhy": "Cards slower than an RTX 4060 lose extra frames in these builds; counted against the RTX 5050 Laptop, which is one too.",
 			"cpu": "Processor",
 			"cpuWhy": "Translation work leans on the CPU; {cpu} is rated {rating}.",
 			"ram": "System memory",
@@ -434,9 +434,15 @@
 			"vendor": "Vendor support",
 			"vendorWhy": "This build is tuned for {vendor} cards.",
 			"console": "Console profile",
-			"consoleWhy": "On the same PC, Series X ran at about {pct}% of the Series S frame rate in our benches.",
+			"consoleWhy": "On the same PC, Series X ran at about {pct}% of the Series S frame rate in testers' fair runs.",
 			"rt": "Ray tracing",
-			"rtWhy": "Turning ray tracing on costs about a quarter to a third of the frame rate."
+			"rtWhy": "Turning ray tracing on costs about a quarter to a third of the frame rate.",
+			"consoleSmallVramWhy": "With less than {gb} GB of video memory, Series X ran at about {pct}% of the Series S frame rate in our fair runs: it runs out of video memory."
+		},
+		"basis": {
+			"ours": "Starts from our own fair run of this build.",
+			"tester": "Starts from a tester's fair run, scaled to the RTX 5050 Laptop.",
+			"old": "No fair run yet: starts from the old frame rate x 0.86, so treat it as rougher."
 		}
 	},
 	"method": {
@@ -444,7 +450,7 @@
 		"eyebrow": "actiVIty / method",
 		"intro": "The old bench reports gave each build one hand-typed score. actiVIty now works it out from parts, says where each part came from, and leaves out what nobody measured instead of guessing.",
 		"partsTitle": "The five parts",
-		"partsIntro": "Each build is scored on five things. The share of the score each one carries is fixed and published.",
+		"partsIntro": "Each build is scored on five things in the fair test: it runs with the console's own settings, with its frame-rate cap raised to 60 and its shortcuts switched off. Performance is measured against the console's 30 FPS. The share of the score each one carries is fixed and published.",
 		"weightLabel": "{label} weight",
 		"togetherTitle": "Putting it together",
 		"togetherIntro": "A weighted average of what was measured, and nothing else.",
@@ -472,9 +478,9 @@
 				"text": "Estimated, or too little measured to lean on."
 			}
 		},
-		"pacingNote": "Frame pacing needs at least {minFrames} logged frames. FPS from any card other than the {gpu} reference rig is marked, because a faster card makes a build look better than it is.",
+		"pacingNote": "Frame pacing needs at least {minFrames} logged frames. FPS from any card other than the fair test's RTX {gpu} Laptop is marked, because a faster card makes a build look better than it is.",
 		"disagreeTitle": "Where we disagree with the old bench reports most",
-		"disagreeIntro": "The same inputs, scored by the published weights instead of by hand.",
+		"disagreeIntro": "Fair-test scores against the hand-typed scores of the old reports, which mostly came from default-config runs on faster PCs.",
 		"disagreeRow": "{here} here · {old} in the old reports · {diff}",
 		"sourcesTitle": "Where the data comes from",
 		"sourcesIntro": "Imported history, then live sources.",
@@ -492,7 +498,112 @@
 		"dropped3": "Silent score edits. Every change is kept and shown in each build's history.",
 		"ctaTitle": "See every score, worked out.",
 		"ctaBody": "Open any build to see its parts, its benchmark and every change since it was first recorded.",
-		"ctaButton": "See every build"
+		"ctaButton": "See every build",
+		"maxScore": "No build scores above {max}, however its parts add up.",
+		"fair": {
+			"title": "The fair test",
+			"intro": "Since 11 Dec 2026 every score comes from one test that runs each build the same way, so a build cannot score well by quietly drawing less than the console does.",
+			"run": {
+				"title": "How a build is run",
+				"1": "The Series S profile with the console's own settings: 1920 × 1080 output from a 1280 × 720 render, the game's own upscaler, all 90 graphics values the console uses.",
+				"2": "Its frame-rate cap is raised from 30 to 60, so faster builds are not held back. Performance is still measured against the console's 30 FPS.",
+				"3": "About 40 of the build's own shortcuts are switched off: other upscalers and their scale, frame generation, lower detail and level-of-detail tweaks, leaving out shaders or pipelines, 16-bit or fast shader math, turning off vignette or depth of field.",
+				"4": "Five minutes in the open world with ray tracing at its lowest, on our RTX 5050 Laptop, every frame logged.",
+				"5": "The build's own read-back of its settings is checked against the console's. A switch it cannot run without is given back and costs points.",
+				"6": "A run that draws a black picture does not count."
+			},
+			"penalties": {
+				"title": "Fidelity: points taken off",
+				"1": "Default config, -10: renders below the console's 720p (most render 540p) when left on its own settings.",
+				"2": "Default config, -3 each: every other unfair default, such as another upscaler, frame generation, lower shadows or detail, replacement shaders, sharpening or turning effects off. Each build page lists them.",
+				"3": "These count even though the fair test switches them off: they are what players get by default.",
+				"4": "Fair run, -5: each console setting the build does not hold.",
+				"5": "Fair run, -10: each shortcut it had to be given back to run or to draw a picture.",
+				"6": "Fair run, -1 to -10: draws left out while pipelines are made (-2 per average draw a frame).",
+				"7": "Fair run, -2: replacement shaders still on; -2 each: its own picture switches the kit cannot turn off.",
+				"8": "Builds without a fair run start from their old graphics rating instead of 100."
+			},
+			"stability": {
+				"title": "Stability",
+				"1": "The testers' rating from longer play. A five-minute run proves too little to rate a build higher.",
+				"2": "A crash or freeze in a fair run lowers it.",
+				"3": "Where we set a part by hand, the build page says so and why, under \"Set by hand\"."
+			},
+			"estimates": {
+				"title": "Builds without our own fair run",
+				"1": "A tester's fair run from our Discord is scaled to our RTX 5050 Laptop: × 0.43 from an RTX 5070 Ti and × 0.38 from an RTX 5090, measured on builds both of us ran; × 0.45 from an RX 9070 XT, a guess, as no build has run on both.",
+				"2": "With no fair run at all, the old frame rate × 0.86, the usual drop from old runs to fair runs on our PC.",
+				"3": "Estimates are not verified, so their confidence is always low, and their frame pacing is not measured.",
+				"4": "Their default-config list is filled in where we have read the build's source or launcher."
+			}
+		},
+		"why": {
+			"button": "Why did the scores go down?",
+			"title": "Why the scores went down, and what changed in the test",
+			"intro": "On 11 Dec 2026 every build was scored again with the fair test. Most scores dropped, many by 10 to 25 points, and a few rose. The builds did not get worse: the old test let each build run its own way, and the new one makes them all draw what the console draws.",
+			"whyTitle": "Why the scores are lower",
+			"why": {
+				"1": "More pixels. Most builds render 540p by default; the fair test makes them render the console's 720p, about 1.8 times as many pixels. On our PC that alone cost about 14% of the frame rate.",
+				"2": "No shortcuts. Other upscalers, frame generation, lower detail, skipped shaders and fast shader math are switched off, so frame rates are what the full picture costs.",
+				"3": "One PC. Old scores came from whatever card each tester had, often much faster ones; now every frame rate is measured on, or scaled to, our RTX 5050 Laptop.",
+				"4": "Fidelity is counted, not eyeballed. Every unfair default costs points, even though the fair test turns it off, because that is what players get out of the box.",
+				"5": "Stability is the testers' rating from longer play, not a short run without crashes.",
+				"6": "No score above 84. Builds without a fair run are estimates and are marked low confidence."
+			},
+			"example": "Example: vodka ran at 28.2 FPS on its own settings in the old test and 22.7 FPS in the fair test, and loses 22 fidelity points for its defaults (540p, sharpening, replacement shaders, dropped draws). It went from 84 to 77. GIMZZY went from 90 to 73: its old number came from a faster card at 540p.",
+			"kitTitle": "The old test and the fair test",
+			"oldKit": "Old test (bench reports, to 10 Dec)",
+			"newKit": "Fair test (from 11 Dec)",
+			"rows": {
+				"settings": {
+					"label": "Settings",
+					"old": "The build's own defaults, chosen by its author",
+					"new": "The console's own 90 graphics values, checked against the build's read-back"
+				},
+				"render": {
+					"label": "Render size",
+					"old": "Whatever the build picks: often 540p with DLSS or FSR",
+					"new": "720p with the game's own upscaler, like Series S"
+				},
+				"shortcuts": {
+					"label": "Shortcuts",
+					"old": "Left on: frame generation, lower detail, skipped shaders, effects turned off",
+					"new": "About 40 switched off; any it cannot run without is given back and costs points"
+				},
+				"cap": {
+					"label": "Frame-rate cap",
+					"old": "The build's own",
+					"new": "Raised to 60; performance is still measured against 30 FPS"
+				},
+				"run": {
+					"label": "Scene",
+					"old": "Prologue and open world, ray tracing as the author set it, mostly Series X",
+					"new": "Five minutes in the Series S open world, ray tracing at its lowest, every frame logged"
+				},
+				"pc": {
+					"label": "PC",
+					"old": "Each tester's own, from mid-range cards to an RTX 5090",
+					"new": "Our RTX 5050 Laptop; testers' fair runs scaled to it"
+				},
+				"fidelity": {
+					"label": "Graphics",
+					"old": "A tester's 0-100 rating by eye",
+					"new": "100 less a listed penalty for each shortcut, in the build's default config and in the fair run"
+				},
+				"stability": {
+					"label": "Stability",
+					"old": "A tester's rating",
+					"new": "The testers' rating; a crash or freeze in a fair run lowers it"
+				},
+				"score": {
+					"label": "Score",
+					"old": "Typed by hand, as high as 90",
+					"new": "Worked out from the five parts, at most 84"
+				}
+			},
+			"outro": "Scores from the old test stay in each build's history. A build without a fair run yet keeps an estimate until we test it.",
+			"more": "Read the fair test rules"
+		}
 	},
 	"detail": {
 		"eyebrow": "Builds / {author}",
@@ -535,7 +646,7 @@
 			"system": "System",
 			"avgFps": "Average FPS",
 			"stability": "Stability",
-			"graphics": "Graphics",
+			"graphics": "Fidelity",
 			"story": "Story",
 			"firstRecorded": "First recorded",
 			"lastChanged": "Last changed",
@@ -639,7 +750,7 @@
 			"status": "Status",
 			"fps": "FPS",
 			"stability": "Stability",
-			"graphics": "Graphics",
+			"graphics": "Graphics / fidelity",
 			"story": "Story",
 			"source": "Source"
 		},
@@ -666,7 +777,14 @@
 		"noScreenshots": "No screenshots",
 		"noScreenshotsBody": "actiVIty had no screenshots for this build.",
 		"imageTitle": "{name} · {n} of {total}",
-		"openSourceWeb": "Open source on the web"
+		"openSourceWeb": "Open source on the web",
+		"defaultConfigTitle": "Default config: what it does that the console does not",
+		"defaultConfigIntro": "With its own settings. Each of these costs fidelity points, even where the fair test switches it off; the list says which stayed on in the fair run.",
+		"fairTitle": "Fair test",
+		"fairBasis": "Score basis: {basis}",
+		"fairNone": "Nothing taken off.",
+		"fairPointsTitle": "Fidelity points taken off",
+		"fairAdjustTitle": "Set by hand"
 	},
 	"announcement": {
 		"from": "Statement from Nathan Reed",

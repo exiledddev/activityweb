@@ -122,7 +122,6 @@
 			"rated": "Testerwertung",
 			"reported": "Angegeben"
 		},
-		"renderPenalty": "Grafikabzug: „nativ“ ist hochskaliertes {res} statt nativ",
 		"link": {
 			"download": "Download",
 			"source": "Quellcode",
@@ -140,21 +139,16 @@
 	"score": {
 		"parts": {
 			"performance": {
-				"label": "Leistung",
-				"how": "Durchschnitts-FPS gegenüber einem Ziel von {target} FPS, gedeckelt bei 100. Aus dem Benchmark-Log, falls vorhanden, sonst die vom Tester angegebenen FPS."
+				"label": "Leistung"
 			},
 			"pacing": {
 				"label": "Frame-Pacing",
 				"how": "Anteil der Frames, die in unter 50 ms ausgegeben werden. Braucht ein Frametime-Log mit mindestens {minFrames} Frames."
 			},
 			"stability": {
-				"label": "Stabilität",
-				"how": "Testerwertung zu Abstürzen, Freezes und Rucklern während des Testlaufs."
+				"label": "Stabilität"
 			},
-			"graphics": {
-				"label": "Grafik",
-				"how": "Testerwertung, wie nah die Optik an der Konsolenversion ist."
-			},
+			"graphics": {},
 			"story": {
 				"label": "Story-Fortschritt",
 				"how": "Wie viel der Story sich laut Angabe durchspielen lässt."
@@ -316,11 +310,9 @@
 		"colBuild": "Build",
 		"colFps": "FPS",
 		"colStability": "Stabilität",
-		"colGraphics": "Grafik",
 		"colLastChange": "Letzte Änderung",
 		"otherRig": "Gemessen auf {gpu}, nicht auf dem Referenzsystem",
-		"noneSeen": "Keine gesehen",
-		"otherRigNote": "* FPS auf einer anderen Grafikkarte gemessen als dem Referenzsystem mit RTX 5060 Ti, daher nicht direkt vergleichbar."
+		"noneSeen": "Keine gesehen"
 	},
 	"review": {
 		"title": "In Prüfung",
@@ -397,11 +389,9 @@
 		"title": "Schätzen",
 		"eyebrow": "actiVIty / schätzen",
 		"heading": "Läuft es auf meinem PC?",
-		"intro": "Eine grobe Hochrechnung aus dem Benchmark jedes Builds, skaliert auf deine Hardware. Es ist eine Formel, kein Test, deshalb gibt es eine Spanne. Wenn Tester den Build auf genau deiner Karte laufen lassen haben, wird stattdessen dieser Wert gezeigt.",
 		"loadError": "Der Schätzer konnte nicht geladen werden.",
 		"setup": "Dein Setup",
 		"build": "Build",
-		"buildHint": "Nur Builds mit Benchmark-Basiswert können hochgerechnet werden.",
 		"gpu": "Grafikkarte",
 		"cpu": "Prozessor",
 		"ram": "Arbeitsspeicher",
@@ -409,22 +399,17 @@
 		"off": "Aus",
 		"on": "An",
 		"console": "Konsolenprofil",
-		"consoleHint": "Series S ist leichter und läuft schneller als Series X.",
 		"vram": "Grafikspeicher: {value} GB, die übliche Menge für diese Karte.",
-		"measured": "Von Testern auf dieser Karte gemessen",
 		"projection": "Grobe Hochrechnung",
-		"measuredBody": "Median-Bildrate, die für {build} auf einer {gpu} angegeben wurde, Series-X-Profil, Raytracing aus. Aus alten Benchmark-Berichten importiert.",
 		"wouldGuess": "Die Formel unten hätte {low}–{high} FPS geschätzt.",
 		"projectedBody": "Wahrscheinlicher Durchschnitt für {build}, mit 1 % Lows um {low} FPS. Niemand hat genau dieses Setup getestet, nimm es also als Richtwert.",
 		"barLabel": "Gegenüber einem Ziel von 30 FPS",
 		"barNote": "Der Balken zeigt den mittleren Wert gegenüber einem Ziel von 30 FPS.",
 		"factorsTitle": "Was die Zahl beeinflusst",
-		"factorsNote": "Startet beim Benchmark-Durchschnitt des Builds und multipliziert mit jedem Faktor. Werte über 26 FPS werden gedämpft, weil kein Build mehr als etwa 35 FPS gehalten hat. Die Spanne beträgt ±25 %.",
 		"factor": {
 			"gpu": "Grafikkarte",
 			"gpuWhy": "Die {gpu} hat {pct} % der Leistung der Testkarte.",
 			"entry": "Einsteigerkarte",
-			"entryWhy": "Karten, die langsamer als eine RTX 4060 sind, verlieren in diesen Builds zusätzlich Frames.",
 			"cpu": "Prozessor",
 			"cpuWhy": "Die Übersetzung belastet die CPU; {cpu} ist mit {rating} bewertet.",
 			"ram": "Arbeitsspeicher",
@@ -434,7 +419,6 @@
 			"vendor": "Herstellersupport",
 			"vendorWhy": "Dieser Build ist auf {vendor}-Karten abgestimmt.",
 			"console": "Konsolenprofil",
-			"consoleWhy": "Auf demselben PC lief Series X in unseren Benchmarks mit etwa {pct} % der Bildrate von Series S.",
 			"rt": "Raytracing",
 			"rtWhy": "Raytracing kostet etwa ein Viertel bis ein Drittel der Bildrate."
 		}
@@ -444,7 +428,6 @@
 		"eyebrow": "actiVIty / Methode",
 		"intro": "Die alten Benchmark-Berichte gaben jedem Build einen von Hand eingetippten Score. actiVIty berechnet ihn jetzt aus Teilen, sagt, woher jeder Teil stammt, und lässt weg, was niemand gemessen hat, statt zu raten.",
 		"partsTitle": "Die fünf Teile",
-		"partsIntro": "Jeder Build wird in fünf Bereichen bewertet. Welchen Anteil am Score jeder trägt, ist festgelegt und veröffentlicht.",
 		"weightLabel": "Gewichtung {label}",
 		"togetherTitle": "Alles zusammen",
 		"togetherIntro": "Ein gewichteter Durchschnitt dessen, was gemessen wurde, und sonst nichts.",
@@ -472,9 +455,7 @@
 				"text": "Geschätzt oder zu wenig gemessen, um sich darauf zu verlassen."
 			}
 		},
-		"pacingNote": "Frame-Pacing braucht mindestens {minFrames} erfasste Frames. FPS von einer anderen Karte als dem Referenzsystem mit {gpu} werden markiert, weil eine schnellere Karte einen Build besser aussehen lässt, als er ist.",
 		"disagreeTitle": "Wo wir den alten Benchmark-Berichten am stärksten widersprechen",
-		"disagreeIntro": "Dieselben Eingaben, nach den veröffentlichten Gewichtungen bewertet statt von Hand.",
 		"disagreeRow": "{here} hier · {old} in den alten Berichten · {diff}",
 		"sourcesTitle": "Woher die Daten kommen",
 		"sourcesIntro": "Importierte Historie, dann Live-Quellen.",
@@ -529,7 +510,6 @@
 			"system": "System",
 			"avgFps": "Durchschnitts-FPS",
 			"stability": "Stabilität",
-			"graphics": "Grafik",
 			"story": "Story",
 			"firstRecorded": "Zuerst erfasst",
 			"lastChanged": "Zuletzt geändert",
@@ -633,7 +613,6 @@
 			"status": "Status",
 			"fps": "FPS",
 			"stability": "Stabilität",
-			"graphics": "Grafik",
 			"story": "Story",
 			"source": "Quelle"
 		},

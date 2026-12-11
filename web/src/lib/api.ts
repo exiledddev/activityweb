@@ -69,6 +69,9 @@ export interface BuildSummary {
 	renderRes: string | null;
 	/** Average FPS per console profile: our own bench (`ours`) or another tester's benchmark on their PC. */
 	consoleFps: ConsoleFps[] | null;
+	/** The fair test's notes: what the build's own default config does that the console does not, the score's basis,
+	 * and the fidelity points taken off. Null when there are none. */
+	fair: FairNotes | null;
 	repo: RepoSummary | null;
 	repoUrl: string | null;
 	releasesUrl: string | null;
@@ -266,11 +269,22 @@ export interface ReviewList {
 	syncedAt: string | null;
 }
 
+export interface FairNotes {
+	defaultConfig?: string[];
+	/** Each fidelity penalty and why. */
+	points?: string[];
+	/** Parts of the score we set by hand, and why. */
+	adjustments?: string[];
+	basis?: string;
+}
+
 export interface Method {
 	weights: { key: string; label: string; weight: number; how: string }[];
 	targetFps: number;
 	minFramesForPacing: number;
 	referenceGpu: string;
+	/** No build scores above this. */
+	maxScore: number;
 	confidence: Record<Confidence, string>;
 	minimumCoverage: number;
 	testRigs: { primary: string; lowEnd: string };

@@ -126,7 +126,6 @@
 			"rated": "Valoración del tester",
 			"reported": "Declarado"
 		},
-		"renderPenalty": "Penalización de gráficos: lo “nativo” es {res} reescalado, no nativo",
 		"link": {
 			"download": "Descargar",
 			"source": "Código",
@@ -144,21 +143,16 @@
 	"score": {
 		"parts": {
 			"performance": {
-				"label": "Rendimiento",
-				"how": "FPS medios frente a un objetivo de {target} FPS, con un máximo de 100. Sale del log del benchmark si lo hay; si no, de los FPS que declaró el tester."
+				"label": "Rendimiento"
 			},
 			"pacing": {
 				"label": "Ritmo de fotogramas",
 				"how": "Porcentaje de fotogramas entregados en menos de 50 ms. Necesita un registro de tiempos de fotograma con al menos {minFrames} fotogramas."
 			},
 			"stability": {
-				"label": "Estabilidad",
-				"how": "Valoración del tester sobre cierres, congelaciones y tirones durante la prueba."
+				"label": "Estabilidad"
 			},
-			"graphics": {
-				"label": "Gráficos",
-				"how": "Valoración del tester de lo fiel que es el apartado visual a la versión de consola."
-			},
+			"graphics": {},
 			"story": {
 				"label": "Progreso de la historia",
 				"how": "Cuánta parte de la historia se puede jugar, según lo declarado."
@@ -325,11 +319,9 @@
 		"colBuild": "Build",
 		"colFps": "FPS",
 		"colStability": "Estabilidad",
-		"colGraphics": "Gráficos",
 		"colLastChange": "Último cambio",
 		"otherRig": "Medido en {gpu}, no en el equipo de referencia",
-		"noneSeen": "Nada visto",
-		"otherRigNote": "* FPS medidos con una tarjeta gráfica distinta a la del equipo de referencia con RTX 5060 Ti, así que no son directamente comparables."
+		"noneSeen": "Nada visto"
 	},
 	"review": {
 		"title": "En revisión",
@@ -407,11 +399,9 @@
 		"title": "Estimar",
 		"eyebrow": "actiVIty / estimar",
 		"heading": "¿Funcionará en mi PC?",
-		"intro": "Una proyección aproximada a partir del benchmark de cada build, ajustada a tu hardware. Es una fórmula, no una prueba, así que da un rango. Si hay testers que han probado la build con tu tarjeta exacta, se muestra esa cifra en su lugar.",
 		"loadError": "No se pudo cargar el estimador.",
 		"setup": "Tu equipo",
 		"build": "Build",
-		"buildHint": "Solo se pueden proyectar las builds con un benchmark base.",
 		"gpu": "Tarjeta gráfica",
 		"cpu": "Procesador",
 		"ram": "Memoria del sistema",
@@ -419,22 +409,17 @@
 		"off": "No",
 		"on": "Sí",
 		"console": "Perfil de consola",
-		"consoleHint": "Series S es más ligero y va más rápido que Series X.",
 		"vram": "Memoria de vídeo: {value} GB, lo habitual en esta tarjeta.",
-		"measured": "Medido por testers con esta tarjeta",
 		"projection": "Proyección aproximada",
-		"measuredBody": "FPS medianos declarados para {build} con una {gpu}, perfil Series X, sin trazado de rayos. Importado de los antiguos informes de benchmark.",
 		"wouldGuess": "La fórmula de abajo habría estimado {low}–{high} FPS.",
 		"projectedBody": "Media probable para {build}, con mínimos del 1 % cerca de {low} FPS. Nadie ha probado esta configuración exacta, así que tómalo como orientación.",
 		"barLabel": "Frente a un objetivo de 30 FPS",
 		"barNote": "La barra muestra la cifra central frente a un objetivo de 30 FPS.",
 		"factorsTitle": "Qué cambia la cifra",
-		"factorsNote": "Parte de la media del benchmark de la build y la multiplica por cada factor. Las cifras por encima de 26 FPS se rebajan porque ninguna build ha mantenido más de unos 35 FPS. El rango es de ±25 %.",
 		"factor": {
 			"gpu": "Tarjeta gráfica",
 			"gpuWhy": "La {gpu} tiene el {pct} % de la velocidad de la tarjeta de prueba.",
 			"entry": "Tarjeta de gama de entrada",
-			"entryWhy": "Las tarjetas más lentas que una RTX 4060 pierden aún más fotogramas en estas builds.",
 			"cpu": "Procesador",
 			"cpuWhy": "La traducción carga mucho la CPU; {cpu} tiene una valoración de {rating}.",
 			"ram": "Memoria del sistema",
@@ -444,7 +429,6 @@
 			"vendor": "Soporte del fabricante",
 			"vendorWhy": "Esta build está optimizada para tarjetas {vendor}.",
 			"console": "Perfil de consola",
-			"consoleWhy": "En el mismo PC, Series X rindió a cerca del {pct} % de los FPS de Series S en nuestros benchmarks.",
 			"rt": "Trazado de rayos",
 			"rtWhy": "Activar el trazado de rayos cuesta entre un cuarto y un tercio de los FPS."
 		}
@@ -454,7 +438,6 @@
 		"eyebrow": "actiVIty / método",
 		"intro": "Los antiguos informes de benchmark daban a cada build una única puntuación tecleada a mano. actiVIty ahora la calcula por partes, indica de dónde sale cada una y deja fuera lo que nadie midió en vez de adivinarlo.",
 		"partsTitle": "Las cinco partes",
-		"partsIntro": "Cada build se puntúa en cinco aspectos. El peso de cada uno en la puntuación es fijo y público.",
 		"weightLabel": "Peso de {label}",
 		"togetherTitle": "Cómo se junta todo",
 		"togetherIntro": "Una media ponderada de lo que se midió, y nada más.",
@@ -482,9 +465,7 @@
 				"text": "Estimada, o con muy poco medido como para fiarse."
 			}
 		},
-		"pacingNote": "El ritmo de fotogramas necesita al menos {minFrames} fotogramas registrados. Los FPS de cualquier tarjeta que no sea la {gpu} del equipo de referencia se marcan, porque una tarjeta más rápida hace que una build parezca mejor de lo que es.",
 		"disagreeTitle": "Donde más discrepamos de los antiguos informes de benchmark",
-		"disagreeIntro": "Los mismos datos, puntuados con los pesos públicos en vez de a mano.",
 		"disagreeRow": "{here} aquí · {old} en los informes antiguos · {diff}",
 		"sourcesTitle": "De dónde salen los datos",
 		"sourcesIntro": "Historial importado y, después, fuentes en vivo.",
@@ -539,7 +520,6 @@
 			"system": "Sistema",
 			"avgFps": "FPS medios",
 			"stability": "Estabilidad",
-			"graphics": "Gráficos",
 			"story": "Historia",
 			"firstRecorded": "Primer registro",
 			"lastChanged": "Último cambio",
@@ -646,7 +626,6 @@
 			"status": "Estado",
 			"fps": "FPS",
 			"stability": "Estabilidad",
-			"graphics": "Gráficos",
 			"story": "Historia",
 			"source": "Fuente"
 		},

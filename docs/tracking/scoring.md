@@ -32,17 +32,20 @@ The score is computed on every API request and never stored.
 ```rust
 pub const TARGET_FPS: f64 = 30.0;
 pub const MIN_FRAMES_FOR_PACING: i64 = 1000;
-pub const REFERENCE_GPU: &str = "5060 Ti";
+pub const REFERENCE_GPU: &str = "5050";
+pub const MAX_SCORE: i64 = 84;
 ```
+
+Since 11 Dec 2026 the inputs come from the fair test: every build runs with the console's own settings (Series S, 1080p output from a 720p render), has its frame-rate cap raised to 60 and its shortcuts switched off; performance is measured against the console's 30 FPS (the user's choice, 11 Dec 2026). Builds the fair test has not run yet are estimated (old FPS x 0.86, or a tester's fair FPS scaled to the reference card), are marked not verified and so get low confidence, and have their old default-config benchmark taken off so the estimate is what is scored. `MAX_SCORE` caps the final value (site rule: no build above 84).
 
 ## The five parts
 
 | # | `key` | Label | Weight | Value (0-100, clamped) | `basis` | When `None` (not measured) |
 |---|---|---|---|---|---|---|
 | 1 | `performance` | Performance | 0.30 | `bench.avg_fps / 30 * 100` if a benchmark with `avg_fps` exists; else `fps / 30 * 100` | `measured` (benchmark) or `reported` (snapshot fps) | no benchmark `avg_fps` and no snapshot `fps` |
-| 2 | `pacing` | Frame pacing | 0.15 | `(1 - over50_ms / total_frames) * 100` | `measured` | no benchmark, `total_frames` or `over50_ms` missing, or `total_frames < 1000` |
-| 3 | `stability` | Stability | 0.25 | `stability` | `rated` | `stability` is NULL |
-| 4 | `graphics` | Graphics | 0.20 | `graphics` | `rated` | `graphics` is NULL |
+| 2 | `pacing` | Frame pacing | 0.10 | `(1 - over50_ms / total_frames) * 100` | `measured` | no benchmark, `total_frames` or `over50_ms` missing, or `total_frames < 1000` |
+| 3 | `stability` | Stability | 0.25 | `stability`: the testers' rating; a crash or freeze in the fair runs lowers it | `rated` | `stability` is NULL |
+| 4 | `graphics` | Fidelity | 0.25 | `graphics`: 100 less the build's default-config penalties (-10 for rendering 540p where the console renders 720p, -3 for each other unfair default) and the fair test's (settings not held -5 each, switches given back -10 each, dropped draws up to -10, replacement shaders still on -2, the build's own picture switches left on -2 each). Estimated builds start from their old graphics rating. | `rated` | `graphics` is NULL |
 | 5 | `story` | Story progress | 0.10 | `story` | `reported` | `story` is NULL (BuildWatch "N/A") |
 
 Details:
@@ -98,19 +101,21 @@ else                                             { "low" }
 | `medium` | `verified`, coverage >= 0.65 |
 | `low` | everything else (estimated builds always land here) |
 
-Coverage is compared after rounding to 2 decimals. This matters: the float sum of 0.30 + 0.15 + 0.25 + 0.20 is `0.8999999999999999`, which rounds to `0.9` and passes. If you compare unrounded `wsum`, all-but-story builds would drop to medium.
+Coverage is compared after rounding to 2 decimals. This matters: the float sum of 0.30 + 0.10 + 0.25 + 0.25 can land just under `0.9`, which rounds to `0.9` and passes. If you compare unrounded `wsum`, all-but-story builds would drop to medium.
 
 Confidence is independent of `value`: a build can be `medium` or `low` with a score, and `low` with no score.
 
 ## Benchmark comparability and the reference GPU
 
-- `REFERENCE_GPU = "5060 Ti"`. The reference rig is "NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, 32 GB RAM, Xbox Series X profile" (`builds.json` `siteConstants.testRigPrimary`, published by `/api/method` as `testRigs.primary`).
-- In `compute()`: if `bench.gpu` is empty/NULL **or** contains `"5060 Ti"`, the performance note is `"{fps} FPS average in the benchmark log."`; otherwise the note says it was measured on another card and "is not directly comparable". This only changes the note. The score still uses the FPS.
-- In `api.rs` (`bench_json`, `summary`): `referenceRig = gpu.contains("5060 Ti")`, and `false` when `gpu` is NULL. The build page uses this flag.
+- `REFERENCE_GPU = "5050"`: the fair test's PC, an NVIDIA RTX 5050 Laptop 8 GB. (Before 11 Dec 2026 it was the BuildWatch 5060 Ti rig, still named in `builds.json` `siteConstants.testRigPrimary`.)
+- In `compute()`: if `bench.gpu` is empty/NULL **or** contains `"5050"`, the performance note is `"{fps} FPS average in the benchmark log."`; otherwise the note says it was measured on another card and "is not directly comparable". This only changes the note. The score still uses the FPS.
+- In `api.rs` (`bench_json`, `summary`): `referenceRig = gpu.contains("5050")`, and `false` when `gpu` is NULL. The build page uses this flag.
 - `bench_json` also adds `sample`: `"full"` if `total_frames >= 1000`, `"small"` if > 0, else `"none"`.
 - The match is a case-sensitive substring test.
 
-## Worked example: larpcity (seed data)
+## Worked example: larpcity (seed data, old formula before 11 Dec 2026)
+
+With today's formula the fair-test larpcity run (19.5 FPS, 2,862 of 5,160 frames over 50 ms, stability 92, fidelity 98) gives 0.30 x 65 + 0.10 x 44.5 + 0.25 x 85 + 0.25 x 85 = 66.45 over 0.9 = **74**. The old example below is kept for the arithmetic.
 
 Inputs (newest snapshot + benchmark from `builds.json`): `fps 28`, `stability 85`, `graphics 90`, `story NULL` ("N/A"), `verified true`; benchmark `avg_fps 28.0`, `total_frames 13499`, `over50_ms 640`, `gpu "NVIDIA RTX 5060 Ti 16GB"`.
 
@@ -139,7 +144,8 @@ Run with `cargo test` in `server/`.
 
 | Test | Checks |
 |---|---|
-| `leaves_out_unmeasured_parts` | fps 15, stability 80, graphics 90, no story, verified, no bench -> value 71, coverage 0.75, confidence medium. |
+| `leaves_out_unmeasured_parts` | fps 15, stability 80, fidelity 90, no story, verified, no bench -> value 72, coverage 0.8, confidence medium. |
+| `caps_at_84` | fps 30, stability 95, fidelity 100 -> value capped at `MAX_SCORE`. |
 | `small_logs_do_not_count_for_pacing` | benchmark with 8 frames -> pacing part `value` is `None`. |
 | `too_little_data_gives_no_score` | only stability + story (0.35 weight), not verified -> value `None`, confidence low. |
 | `formats_thousands` | `fmt_int(13499) == "13,499"`, `fmt_int(999) == "999"`. |
@@ -165,7 +171,7 @@ Checked `web/src/routes/method/+page.svelte` (and the texts `api.rs` `method()` 
 | High: "Verified by a tester, frame-time log with at least 1,000 frames, and 90% or more of the weight measured." | Same, using coverage rounded to 2 decimals | Matches |
 | Medium: "Verified by a tester and at least 65% of the weight measured." | Same | Matches |
 | Low: "Estimated, or too little measured to lean on." | Same | Matches |
-| "FPS from any card other than the 5060 Ti reference rig is marked" | `compute()` treats a benchmark with no GPU recorded as comparable (no mark in the note), while `api.rs` `referenceRig` is `false` for it | Inconsistent between score.rs and api.rs for NULL GPU |
+| "FPS from any card other than the RTX 5050 Laptop reference rig is marked" | `compute()` treats a benchmark with no GPU recorded as comparable (no mark in the note), while `api.rs` `referenceRig` is `false` for it | Inconsistent between score.rs and api.rs for NULL GPU |
 | Labels Measured / Tester rating / Reported / Not measured | `basis` values `measured` / `rated` / `reported` / `null` | Matches |
 | "Commits, releases, tags and forks come straight from the GitHub and Gitea APIs. They are shown, never scored." | Never scored: true. Tags are only fetched from GitHub, not Gitea. | Minor mismatch (tracker, not score) |
 | "What we dropped: the release-date countdown and the 'playable by' prediction" | The home page shows no ETA countdown; `SinceRelease.svelte` only counts up from the EXE release | Matches |

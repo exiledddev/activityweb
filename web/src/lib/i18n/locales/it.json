@@ -126,7 +126,6 @@
 			"rated": "Voto del tester",
 			"reported": "Dichiarato"
 		},
-		"renderPenalty": "Penalità grafica: il “nativo” è upscalato da {res} invece di essere nativo",
 		"link": {
 			"download": "Download",
 			"source": "Sorgente",
@@ -144,21 +143,16 @@
 	"score": {
 		"parts": {
 			"performance": {
-				"label": "Prestazioni",
-				"how": "FPS medi rispetto a un obiettivo di {target} FPS, con un massimo di 100. Dal log del benchmark se c'è, altrimenti dagli FPS dichiarati dal tester."
+				"label": "Prestazioni"
 			},
 			"pacing": {
 				"label": "Frame pacing",
 				"how": "Percentuale di frame consegnati in meno di 50 ms. Serve un log dei frametime con almeno {minFrames} frame."
 			},
 			"stability": {
-				"label": "Stabilità",
-				"how": "Voto del tester su crash, freeze e scatti durante la prova."
+				"label": "Stabilità"
 			},
-			"graphics": {
-				"label": "Grafica",
-				"how": "Voto del tester sulla fedeltà visiva rispetto alla versione console."
-			},
+			"graphics": {},
 			"story": {
 				"label": "Progresso nella storia",
 				"how": "Quanta parte della storia si può giocare, secondo quanto dichiarato."
@@ -325,11 +319,9 @@
 		"colBuild": "Build",
 		"colFps": "FPS",
 		"colStability": "Stabilità",
-		"colGraphics": "Grafica",
 		"colLastChange": "Ultima modifica",
 		"otherRig": "Misurato su {gpu}, non sul rig di riferimento",
-		"noneSeen": "Nessuna vista",
-		"otherRigNote": "* FPS misurati su una scheda video diversa dal rig di riferimento con RTX 5060 Ti, quindi non direttamente confrontabili."
+		"noneSeen": "Nessuna vista"
 	},
 	"review": {
 		"title": "In revisione",
@@ -407,11 +399,9 @@
 		"title": "Stima",
 		"eyebrow": "actiVIty / stima",
 		"heading": "Gira sul mio PC?",
-		"intro": "Una proiezione approssimativa dal benchmark di ogni build, scalata in base al tuo hardware. È una formula, non un test, quindi dà un intervallo. Se dei tester hanno provato la build sulla tua stessa scheda, viene mostrato quel numero.",
 		"loadError": "Impossibile caricare la stima.",
 		"setup": "La tua configurazione",
 		"build": "Build",
-		"buildHint": "Si possono proiettare solo le build con un benchmark di base.",
 		"gpu": "Scheda video",
 		"cpu": "Processore",
 		"ram": "Memoria di sistema",
@@ -419,22 +409,17 @@
 		"off": "Off",
 		"on": "On",
 		"console": "Profilo console",
-		"consoleHint": "Series S è più leggero e gira più veloce di Series X.",
 		"vram": "Memoria video: {value} GB, la quantità tipica per questa scheda.",
-		"measured": "Misurato dai tester su questa scheda",
 		"projection": "Proiezione approssimativa",
-		"measuredBody": "Frame rate mediano dichiarato per {build} su una {gpu}, profilo Series X, ray tracing disattivato. Importato dai vecchi report dei benchmark.",
 		"wouldGuess": "La formula qui sotto avrebbe stimato {low}–{high} FPS.",
 		"projectedBody": "Media probabile per {build}, con 1% low intorno a {low} FPS. Nessuno ha testato questa configurazione esatta, quindi prendila come un'indicazione.",
 		"barLabel": "Rispetto a un obiettivo di 30 FPS",
 		"barNote": "La barra mostra il valore centrale rispetto a un obiettivo di 30 FPS.",
 		"factorsTitle": "Cosa sposta il numero",
-		"factorsNote": "Parte dalla media del benchmark della build e la moltiplica per ogni fattore. I valori sopra i 26 FPS vengono abbassati perché nessuna build ha mai tenuto più di circa 35 FPS. L'intervallo è ±25%.",
 		"factor": {
 			"gpu": "Scheda video",
 			"gpuWhy": "La {gpu} ha il {pct}% della velocità della scheda di test.",
 			"entry": "Scheda entry-level",
-			"entryWhy": "Le schede più lente di una RTX 4060 perdono frame in più in queste build.",
 			"cpu": "Processore",
 			"cpuWhy": "La traduzione pesa sulla CPU; {cpu} ha un rating di {rating}.",
 			"ram": "Memoria di sistema",
@@ -444,7 +429,6 @@
 			"vendor": "Supporto del produttore",
 			"vendorWhy": "Questa build è ottimizzata per le schede {vendor}.",
 			"console": "Profilo console",
-			"consoleWhy": "Sullo stesso PC, Series X girava a circa il {pct}% del frame rate di Series S nei nostri benchmark.",
 			"rt": "Ray tracing",
 			"rtWhy": "Attivare il ray tracing costa da un quarto a un terzo circa del frame rate."
 		}
@@ -454,7 +438,6 @@
 		"eyebrow": "actiVIty / metodo",
 		"intro": "I vecchi report dei benchmark davano a ogni build un unico punteggio scritto a mano. actiVIty ora lo calcola a partire da più parti, dice da dove viene ognuna e lascia fuori quello che nessuno ha misurato invece di tirare a indovinare.",
 		"partsTitle": "Le cinque parti",
-		"partsIntro": "Ogni build viene valutata su cinque aspetti. La quota del punteggio di ciascuno è fissa e pubblica.",
 		"weightLabel": "Peso di {label}",
 		"togetherTitle": "Mettere tutto insieme",
 		"togetherIntro": "Una media pesata di ciò che è stato misurato, e nient'altro.",
@@ -482,9 +465,7 @@
 				"text": "Stimata, o misurata troppo poco per farci affidamento."
 			}
 		},
-		"pacingNote": "Il frame pacing richiede almeno {minFrames} frame registrati. Gli FPS da qualsiasi scheda diversa dal rig di riferimento {gpu} sono segnalati, perché una scheda più veloce fa sembrare una build migliore di quanto sia.",
 		"disagreeTitle": "Dove non siamo d'accordo con i vecchi report dei benchmark",
-		"disagreeIntro": "Gli stessi dati, valutati con i pesi pubblici invece che a mano.",
 		"disagreeRow": "{here} qui · {old} nei vecchi report · {diff}",
 		"sourcesTitle": "Da dove vengono i dati",
 		"sourcesIntro": "Storico importato, poi fonti live.",
@@ -539,7 +520,6 @@
 			"system": "Sistema",
 			"avgFps": "FPS medi",
 			"stability": "Stabilità",
-			"graphics": "Grafica",
 			"story": "Storia",
 			"firstRecorded": "Prima registrazione",
 			"lastChanged": "Ultima modifica",
@@ -646,7 +626,6 @@
 			"status": "Stato",
 			"fps": "FPS",
 			"stability": "Stabilità",
-			"graphics": "Grafica",
 			"story": "Storia",
 			"source": "Fonte"
 		},

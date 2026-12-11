@@ -126,7 +126,6 @@
 			"rated": "Nota testerului",
 			"reported": "Raportat"
 		},
-		"renderPenalty": "Penalizare la grafică: rezoluția „nativă” este {res} upscalat, nu nativ",
 		"link": {
 			"download": "Descarcă",
 			"source": "Sursă",
@@ -144,21 +143,16 @@
 	"score": {
 		"parts": {
 			"performance": {
-				"label": "Performanță",
-				"how": "FPS-ul mediu raportat la o țintă de {target} FPS, plafonat la 100. Din logul de benchmark când există, altfel FPS-ul raportat de tester."
+				"label": "Performanță"
 			},
 			"pacing": {
 				"label": "Ritmul cadrelor",
 				"how": "Procentul de cadre livrate în mai puțin de 50 ms. Necesită un log de frametime cu cel puțin {minFrames} cadre."
 			},
 			"stability": {
-				"label": "Stabilitate",
-				"how": "Nota testerului pentru crash-uri, înghețări și sacadări pe parcursul testului."
+				"label": "Stabilitate"
 			},
-			"graphics": {
-				"label": "Grafică",
-				"how": "Nota testerului pentru cât de aproape e grafica de versiunea de consolă."
-			},
+			"graphics": {},
 			"story": {
 				"label": "Progres poveste",
 				"how": "Cât din poveste poate fi jucat, conform raportărilor."
@@ -325,11 +319,9 @@
 		"colBuild": "Build",
 		"colFps": "FPS",
 		"colStability": "Stabilitate",
-		"colGraphics": "Grafică",
 		"colLastChange": "Ultima schimbare",
 		"otherRig": "Măsurat pe {gpu}, nu pe sistemul de referință",
-		"noneSeen": "Nimic văzut",
-		"otherRigNote": "* FPS măsurat pe o altă placă video decât sistemul de referință cu RTX 5060 Ti, deci nu e direct comparabil."
+		"noneSeen": "Nimic văzut"
 	},
 	"review": {
 		"title": "În verificare",
@@ -409,11 +401,9 @@
 		"title": "Estimator",
 		"eyebrow": "actiVIty / estimator",
 		"heading": "Merge pe PC-ul meu?",
-		"intro": "O proiecție aproximativă pornind de la benchmarkul fiecărui build, ajustată după hardware-ul tău. E o formulă, nu un test, așa că dă un interval. Unde testerii au rulat build-ul exact pe placa ta, îți arătăm acel număr.",
 		"loadError": "Estimatorul nu a putut fi încărcat.",
 		"setup": "Configurația ta",
 		"build": "Build",
-		"buildHint": "Doar build-urile cu un benchmark de bază pot fi proiectate.",
 		"gpu": "Placă video",
 		"cpu": "Procesor",
 		"ram": "Memorie RAM",
@@ -421,22 +411,17 @@
 		"off": "Oprit",
 		"on": "Pornit",
 		"console": "Profil consolă",
-		"consoleHint": "Series S e mai ușor și rulează mai repede decât Series X.",
 		"vram": "Memorie video: {value} GB, cantitatea obișnuită pentru această placă.",
-		"measured": "Măsurat de testeri pe această placă",
 		"projection": "Proiecție aproximativă",
-		"measuredBody": "Frame rate median raportat pentru {build} pe un {gpu}, profil Series X, ray tracing oprit. Importat din rapoartele vechi de benchmark.",
 		"wouldGuess": "Formula de mai jos ar fi estimat {low}–{high} FPS.",
 		"projectedBody": "Media probabilă pentru {build}, cu 1% low în jur de {low} FPS. Nimeni n-a testat exact configurația asta, așa că ia-o ca pe un ghid.",
 		"barLabel": "Față de o țintă de 30 FPS",
 		"barNote": "Bara arată valoarea din mijloc față de o țintă de 30 FPS.",
 		"factorsTitle": "Ce influențează cifra",
-		"factorsNote": "Pornește de la media benchmarkului build-ului și o înmulțește cu fiecare factor. Valorile peste 26 FPS sunt trase în jos, pentru că niciun build n-a ținut mai mult de aproximativ 35 FPS. Intervalul este ±25%.",
 		"factor": {
 			"gpu": "Placă video",
 			"gpuWhy": "{gpu} are {pct}% din viteza plăcii de test.",
 			"entry": "Placă entry-level",
-			"entryWhy": "Plăcile mai lente decât un RTX 4060 pierd cadre în plus în aceste build-uri.",
 			"cpu": "Procesor",
 			"cpuWhy": "Traducerea se sprijină pe CPU; {cpu} are nota {rating}.",
 			"ram": "Memorie RAM",
@@ -446,7 +431,6 @@
 			"vendor": "Suport producător",
 			"vendorWhy": "Acest build este optimizat pentru plăcile {vendor}.",
 			"console": "Profil consolă",
-			"consoleWhy": "Pe același PC, Series X a rulat la aproximativ {pct}% din frame rate-ul Series S în benchmark-urile noastre.",
 			"rt": "Ray tracing",
 			"rtWhy": "Activarea ray tracingului costă între un sfert și o treime din frame rate."
 		}
@@ -456,7 +440,6 @@
 		"eyebrow": "actiVIty / metodă",
 		"intro": "Rapoartele vechi de benchmark dădeau fiecărui build un singur scor tastat manual. actiVIty îl calculează acum din părți, spune de unde vine fiecare parte și lasă deoparte ce n-a măsurat nimeni, în loc să ghicească.",
 		"partsTitle": "Cele cinci părți",
-		"partsIntro": "Fiecare build e punctat la cinci lucruri. Ponderea fiecăruia în scor e fixă și publică.",
 		"weightLabel": "Pondere {label}",
 		"togetherTitle": "Cum se adună",
 		"togetherIntro": "O medie ponderată a ce s-a măsurat și nimic altceva.",
@@ -484,9 +467,7 @@
 				"text": "Estimat sau prea puțin măsurat ca să te poți baza pe el."
 			}
 		},
-		"pacingNote": "Ritmul cadrelor necesită cel puțin {minFrames} cadre înregistrate. FPS-ul de pe orice placă în afară de sistemul de referință cu {gpu} e marcat, pentru că o placă mai rapidă face un build să pară mai bun decât este.",
 		"disagreeTitle": "Unde nu suntem de acord cel mai mult cu rapoartele vechi de benchmark",
-		"disagreeIntro": "Aceleași date de intrare, punctate după ponderile publice în loc de manual.",
 		"disagreeRow": "{here} aici · {old} în rapoartele vechi · {diff}",
 		"sourcesTitle": "De unde vin datele",
 		"sourcesIntro": "Istoric importat, apoi surse live.",
@@ -541,7 +522,6 @@
 			"system": "Sistem",
 			"avgFps": "FPS mediu",
 			"stability": "Stabilitate",
-			"graphics": "Grafică",
 			"story": "Poveste",
 			"firstRecorded": "Prima înregistrare",
 			"lastChanged": "Ultima schimbare",
@@ -648,7 +628,6 @@
 			"status": "Stare",
 			"fps": "FPS",
 			"stability": "Stabilitate",
-			"graphics": "Grafică",
 			"story": "Poveste",
 			"source": "Sursă"
 		},

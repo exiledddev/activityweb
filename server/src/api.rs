@@ -150,6 +150,7 @@ pub(crate) struct BuildRow {
     low_end_rank: Option<i64>,
     render_res: Option<String>,
     console_fps: Option<String>,
+    fair: Option<String>,
     created_at: String,
     updated_at: String,
     removed_at: Option<String>,
@@ -351,6 +352,7 @@ fn summary(w: &World, b: &BuildRow) -> Value {
         "lowEnd": b.low_end_rank.map(|r| json!({"rank": r, "score": b.low_end_score})),
         "renderRes": b.render_res,
         "consoleFps": b.console_fps.as_deref().and_then(|s| serde_json::from_str::<Value>(s).ok()),
+        "fair": b.fair.as_deref().and_then(|s| serde_json::from_str::<Value>(s).ok()),
         "repo": repo.map(|r| json!({
             "key": r.key, "kind": r.kind, "host": r.host, "webUrl": r.web_url, "untrackedReason": r.untracked_reason,
             "unavailableStatus": r.unavailable_status, "lastCheckedAt": r.last_checked_at,
@@ -523,6 +525,7 @@ async fn method(State(st): State<AppState>) -> ApiResult<Value> {
         "targetFps": score::TARGET_FPS,
         "minFramesForPacing": score::MIN_FRAMES_FOR_PACING,
         "referenceGpu": score::REFERENCE_GPU,
+        "maxScore": score::MAX_SCORE,
         "confidence": {
             "high": "Verified by a tester, frame-time log with at least 1,000 frames, and 90% or more of the weight measured.",
             "medium": "Verified by a tester and at least 65% of the weight measured.",
