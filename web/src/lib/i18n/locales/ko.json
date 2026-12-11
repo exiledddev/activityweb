@@ -292,7 +292,6 @@
 			"other": "actiVIty / 빌드 {count}개"
 		},
 		"heading": "모든 빌드",
-		"intro": "actiVIty 점수 순위예요. 이전 점수 열은 이전 벤치 보고서에 직접 입력된 숫자로, 두 점수가 어디서 갈리는지 볼 수 있게 남겨 뒀어요.",
 		"filter": "이름 또는 제작자로 필터",
 		"filterLabel": "빌드 필터",
 		"hideRetired": "은퇴한 빌드 숨기기",
@@ -301,7 +300,6 @@
 		"colFps": "FPS",
 		"colStability": "안정성",
 		"colLastChange": "마지막 변경",
-		"otherRig": "기준 시스템이 아닌 {gpu}에서 측정됨",
 		"noneSeen": "없음"
 	},
 	"review": {
@@ -413,7 +411,6 @@
 	"method": {
 		"title": "점수 산정 방식",
 		"eyebrow": "actiVIty / 방법",
-		"intro": "이전 벤치 보고서는 빌드마다 직접 입력한 점수 하나를 줬어요. actiVIty는 이제 항목별로 계산하고, 각 항목의 출처를 밝히고, 아무도 측정하지 않은 건 추측하지 않고 빼요.",
 		"partsTitle": "다섯 가지 항목",
 		"weightLabel": "{label} 가중치",
 		"togetherTitle": "합쳐서 계산하기",
@@ -586,7 +583,6 @@
 		"historyCount": {
 			"other": "{date} 이후 기록된 변경 {count}건"
 		},
-		"oldScoreSeries": "이전 점수(직접 입력)",
 		"historyAria": "{name}의 actiVIty 점수와 이전 점수 추이",
 		"oneRecord": "아직 기록이 하나뿐이에요. 첫 변경 후에 차트가 나타나요.",
 		"everyChangeKept": "모든 변경이 보존돼요. 덮어쓰는 건 없어요.",

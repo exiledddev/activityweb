@@ -301,7 +301,6 @@
 			"other": "actiVIty / {count} Builds"
 		},
 		"heading": "Alle Builds",
-		"intro": "Nach actiVIty-Score sortiert. Die Spalte „Alter Score“ ist die von Hand eingetippte Zahl aus den alten Benchmark-Berichten – so siehst du, wo die beiden auseinandergehen.",
 		"filter": "Nach Name oder Autor filtern",
 		"filterLabel": "Builds filtern",
 		"hideRetired": "Eingestellte Builds ausblenden",
@@ -310,7 +309,6 @@
 		"colFps": "FPS",
 		"colStability": "Stabilität",
 		"colLastChange": "Letzte Änderung",
-		"otherRig": "Gemessen auf {gpu}, nicht auf dem Referenzsystem",
 		"noneSeen": "Keine gesehen"
 	},
 	"review": {
@@ -425,7 +423,6 @@
 	"method": {
 		"title": "So funktioniert der Score",
 		"eyebrow": "actiVIty / Methode",
-		"intro": "Die alten Benchmark-Berichte gaben jedem Build einen von Hand eingetippten Score. actiVIty berechnet ihn jetzt aus Teilen, sagt, woher jeder Teil stammt, und lässt weg, was niemand gemessen hat, statt zu raten.",
 		"partsTitle": "Die fünf Teile",
 		"weightLabel": "Gewichtung {label}",
 		"togetherTitle": "Alles zusammen",
@@ -601,7 +598,6 @@
 			"one": "{count} erfasste Änderung seit {date}",
 			"other": "{count} erfasste Änderungen seit {date}"
 		},
-		"oldScoreSeries": "Alter Score (von Hand eingetippt)",
 		"historyAria": "actiVIty-Score und alter Score für {name} im Zeitverlauf",
 		"oneRecord": "Bisher nur ein Eintrag. Das Diagramm erscheint nach der ersten Änderung.",
 		"everyChangeKept": "Jede Änderung bleibt erhalten. Nichts wird überschrieben.",

@@ -310,7 +310,6 @@
 			"other": "actiVIty / {count} de build-uri"
 		},
 		"heading": "Toate build-urile",
-		"intro": "Clasate după scorul actiVIty. Coloana cu scorul vechi e numărul tastat manual din rapoartele vechi de benchmark, păstrat ca să vezi unde nu se potrivesc cele două.",
 		"filter": "Filtrează după nume sau autor",
 		"filterLabel": "Filtrează build-urile",
 		"hideRetired": "Ascunde build-urile retrase",
@@ -319,7 +318,6 @@
 		"colFps": "FPS",
 		"colStability": "Stabilitate",
 		"colLastChange": "Ultima schimbare",
-		"otherRig": "Măsurat pe {gpu}, nu pe sistemul de referință",
 		"noneSeen": "Nimic văzut"
 	},
 	"review": {
@@ -437,7 +435,6 @@
 	"method": {
 		"title": "Cum calculăm scorul",
 		"eyebrow": "actiVIty / metodă",
-		"intro": "Rapoartele vechi de benchmark dădeau fiecărui build un singur scor tastat manual. actiVIty îl calculează acum din părți, spune de unde vine fiecare parte și lasă deoparte ce n-a măsurat nimeni, în loc să ghicească.",
 		"partsTitle": "Cele cinci părți",
 		"weightLabel": "Pondere {label}",
 		"togetherTitle": "Cum se adună",
@@ -616,7 +613,6 @@
 			"few": "{count} schimbări înregistrate din {date}",
 			"other": "{count} de schimbări înregistrate din {date}"
 		},
-		"oldScoreSeries": "Scor vechi (tastat manual)",
 		"historyAria": "Scorul actiVIty și scorul vechi pentru {name} în timp",
 		"oneRecord": "O singură înregistrare deocamdată. Graficul apare după prima schimbare.",
 		"everyChangeKept": "Fiecare schimbare e păstrată. Nimic nu e suprascris.",

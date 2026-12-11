@@ -288,7 +288,6 @@ export interface Method {
 	minFramesForPacing: number;
 	referenceGpu: string;
 	/** No build scores above this. */
-	maxScore: number;
 	confidence: Record<Confidence, string>;
 	minimumCoverage: number;
 	testRigs: { primary: string; lowEnd: string };

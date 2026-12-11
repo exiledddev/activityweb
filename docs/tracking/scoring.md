@@ -33,10 +33,9 @@ The score is computed on every API request and never stored.
 pub const TARGET_FPS: f64 = 30.0;
 pub const MIN_FRAMES_FOR_PACING: i64 = 1000;
 pub const REFERENCE_GPU: &str = "5050";
-pub const MAX_SCORE: i64 = 84;
 ```
 
-Since 11 Dec 2026 the inputs come from the fair test: every build runs with the console's own settings (Series S, 1080p output from a 720p render), has its frame-rate cap raised to 60 and its shortcuts switched off; performance is measured against the console's 30 FPS (the user's choice, 11 Dec 2026). Builds the fair test has not run yet are estimated (old FPS x 0.86, or a tester's fair FPS scaled to the reference card), are marked not verified and so get low confidence, and have their old default-config benchmark taken off so the estimate is what is scored. `MAX_SCORE` caps the final value (site rule: no build above 84).
+Since 11 Dec 2026 the inputs come from the fair test: every build runs with the console's own settings (Series S, 1080p output from a 720p render), has its frame-rate cap raised to 60 and its shortcuts switched off; performance is measured against the console's 30 FPS (the user's choice, 11 Dec 2026). Builds the fair test has not run yet are estimated (old FPS x 0.86, or a tester's fair FPS scaled to the reference card), are marked not verified and so get low confidence, and have their old default-config benchmark taken off so the estimate is what is scored.
 
 ## The five parts
 
@@ -52,7 +51,8 @@ Details:
 
 - Performance prefers the benchmark. If a benchmark row has `avg_fps`, the snapshot's `fps` is ignored for scoring.
 - A benchmark whose `specs.scored` is `false` (`api::scored`) is left out of the score and of the summary's `benchmark` field: a tester's fair run on their own PC (shown as PC 1 for builds scored from it, scaled, via the snapshot's `fps`) or an old-test run (the build's own settings, before 11 Dec 2026). The build page still shows it, with `detail.pcNotScored`; `otherRuns` entries with `oldTest: true` are labelled `detail.pcOldTest`.
-- `consoleFps` (the FPS tags under a build's name, not scored) holds fair-test figures only: our fair runs on the RTX 5050 Laptop (Series S and X, `ours: true`), or, with `estimated: true` (shown with "≈" and a dotted border), the Series S FPS the score uses for builds we have not fair-tested ourselves.
+- The summary's `benchmark` (builds list FPS column, compare) is the scored benchmark or, failing that, a tester's fair run (`specs.fair`, `api::fair_run`) with the FPS they sent, starred as another PC. With neither, the list shows the snapshot's estimated FPS with "≈". There is no score cap (the 84 cap was removed on 11 Dec 2026).
+- `consoleFps` (the FPS tags under a build's name, not scored) holds fair-test figures only: our fair runs on the RTX 5050 Laptop (Series S and X, `ours: true`), otherwise a tester's fair run as they sent it (`ours: false`, dashed; the lowest-spec card's where several testers ran it). One tag per console, or, with `estimated: true` ("≈", dotted), the estimated Series S FPS for builds with no fair run at all.
 - Performance is capped at 100, so any build averaging 30 FPS or more scores 100 on this part. `benchmarks.target_fps` (often 60 in the data) is not used; the target is always `TARGET_FPS`.
 - Every part value is passed through `clamp100` (0..=100).
 - Each part also carries a human `note` string, e.g. `"640 of 13,499 frames took longer than 50 ms."` or `"Not measured: the log has 8 frames, fewer than 1,000."`. `fmt_int` adds thousands separators.
@@ -147,7 +147,7 @@ Run with `cargo test` in `server/`.
 | Test | Checks |
 |---|---|
 | `leaves_out_unmeasured_parts` | fps 15, stability 80, fidelity 90, no story, verified, no bench -> value 72, coverage 0.8, confidence medium. |
-| `caps_at_84` | fps 30, stability 95, fidelity 100 -> value capped at `MAX_SCORE`. |
+| `no_cap_below_100` | fps 30, stability 95, fidelity 100 -> 98: there is no cap below 100. |
 | `small_logs_do_not_count_for_pacing` | benchmark with 8 frames -> pacing part `value` is `None`. |
 | `too_little_data_gives_no_score` | only stability + story (0.35 weight), not verified -> value `None`, confidence low. |
 | `formats_thousands` | `fmt_int(13499) == "13,499"`, `fmt_int(999) == "999"`. |

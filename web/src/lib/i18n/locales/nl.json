@@ -301,7 +301,6 @@
 			"other": "actiVIty / {count} builds"
 		},
 		"heading": "Alle builds",
-		"intro": "Gerangschikt op actiVIty-score. De kolom oude score is het handmatig ingetypte cijfer uit de oude benchmarkrapporten, bewaard zodat je ziet waar de twee verschillen.",
 		"filter": "Filter op naam of auteur",
 		"filterLabel": "Builds filteren",
 		"hideRetired": "Gestopte builds verbergen",
@@ -310,7 +309,6 @@
 		"colFps": "FPS",
 		"colStability": "Stabiliteit",
 		"colLastChange": "Laatste wijziging",
-		"otherRig": "Gemeten op {gpu}, niet op het referentiesysteem",
 		"noneSeen": "Niets gezien"
 	},
 	"review": {
@@ -425,7 +423,6 @@
 	"method": {
 		"title": "Zo werkt de score",
 		"eyebrow": "actiVIty / methode",
-		"intro": "De oude benchmarkrapporten gaven elke build één handmatig ingetypte score. actiVIty berekent die nu uit onderdelen, vertelt waar elk onderdeel vandaan komt en laat weg wat niemand heeft gemeten in plaats van te gokken.",
 		"partsTitle": "De vijf onderdelen",
 		"weightLabel": "Gewicht {label}",
 		"togetherTitle": "Alles bij elkaar",
@@ -601,7 +598,6 @@
 			"one": "{count} vastgelegde wijziging sinds {date}",
 			"other": "{count} vastgelegde wijzigingen sinds {date}"
 		},
-		"oldScoreSeries": "Oude score (handmatig ingetypt)",
 		"historyAria": "actiVIty-score en oude score voor {name} door de tijd",
 		"oneRecord": "Tot nu toe maar één registratie. De grafiek verschijnt na de eerste wijziging.",
 		"everyChangeKept": "Elke wijziging wordt bewaard. Niets wordt overschreven.",

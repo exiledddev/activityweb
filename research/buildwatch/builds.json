@@ -1974,8 +1974,8 @@
       "verified": false,
       "url": "https://gofile.io/d/xcniqJn7",
       "updated": "2026-12-08T01:10:00Z",
-      "desc": "ITS ALMOST HERE — #4 build at 90% overall: 4.0 improved visuals a lot, looking way sharper with better RT at the cost of performance (21 Avg FPS).",
-      "details": "ITS ALMOST HERE. GIMZZY (4.0 update) is a fork of CNF at 90% overall (80% stability, 92% graphics) tested with RT On and Frame Generation Off (No FG) on an NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, and 32GB RAM at 2560 × 1440. The 4.0 update improved visuals a lot—the game looks way sharper and better and RT looks noticeably better, at the cost of performance (averaging ~21 FPS). Shaders often flicker.",
+      "desc": "GIMZZY 4.0: 4.0 improved visuals a lot, looking way sharper with better RT at the cost of performance (21 Avg FPS).",
+      "details": "GIMZZY (4.0 update) is a fork of CNF tested with RT On and Frame Generation Off (No FG) on an NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, and 32GB RAM at 2560 × 1440. The 4.0 update improved visuals a lot—the game looks way sharper and better and RT looks noticeably better, at the cost of performance (averaging ~21 FPS). Shaders often flicker.",
       "metrics": {
         "story": "N/A",
         "stability": "80%",
@@ -3819,7 +3819,7 @@
       "verified": false,
       "url": "https://github.com/readmet3xt-lab/foxhound",
       "updated": "2026-12-11T08:14:00Z",
-      "desc": "foxhound: not fair-tested on our PC yet. A tester's fair run gave 18 FPS on an NVIDIA RTX 5090 32 GB (Series S open world, the console's own settings); scaled to our RTX 5050 Laptop that is about 6.8 FPS.",
+      "desc": "foxhound: not fair-tested on our PC yet. A tester's fair run: 18 FPS on Series S in the open world on their NVIDIA RTX 5090 32 GB, with the console's own settings and ray tracing at its lowest.",
       "details": "Release v0.8.2, built from source. Tuned for NVIDIA RTX: DLSS replaces the game's own upscaling, with optional DLSS frame generation, a launcher and an F1 settings menu. Tested on the Series X  profile with DLSS Quality and no frame generation. Before the first start it translates shaders and builds about 60,000 pipelines (around 20 minutes).",
       "metrics": {
         "story": "20%",
@@ -4112,10 +4112,15 @@
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 6.8,
+          "fps": 18.0,
           "ours": false,
-          "estimated": true,
-          "note": "Estimate for our RTX 5050 Laptop from a tester's RTX 5090 run (18.0 FPS) x 0.38: fair test, open world, ray tracing at its lowest. Not run on our PC yet."
+          "note": "A tester's fair run on their NVIDIA RTX 5090 32 GB + AMD Ryzen 7 9800X3D, 11 Dec 2026: open world, the console's own settings, ray tracing at its lowest. Their PC, not ours."
+        },
+        {
+          "console": "series-x",
+          "fps": 12.5,
+          "ours": false,
+          "note": "A tester's fair run on their NVIDIA RTX 5090 32 GB + AMD Ryzen 7 9800X3D, 11 Dec 2026: open world, the console's own settings, ray tracing at its lowest. Their PC, not ours."
         }
       ],
       "fair": {
@@ -4138,7 +4143,8 @@
           "cpu": "AMD Ryzen 7 9800X3D",
           "ram": "47 GB",
           "source": "tester",
-          "scored": false
+          "scored": false,
+          "fair": true
         },
         "performance": {
           "targetFps": 30,
@@ -5857,7 +5863,7 @@
       "verified": false,
       "url": "https://git.gtahub.st/MrEikka/jaxe",
       "updated": "2026-12-11T01:57:00Z",
-      "desc": "JAXE: not fair-tested on our PC yet. A tester's fair run gave 35.2 FPS on an AMD Radeon RX 9070 XT (Series S open world, the console's own settings); scaled to our RTX 5050 Laptop that is about 15.8 FPS.",
+      "desc": "JAXE: not fair-tested on our PC yet. A tester's fair run: 35.2 FPS on Series S in the open world on their AMD Radeon RX 9070 XT, with the console's own settings and ray tracing at its lowest.",
       "details": "Benched by us on 3 Dec 2026 (v2026.12.03.1): 23.4 FPS average across prologue and open world at 1080p DLSS Quality, no crashes.",
       "metrics": {
         "story": "N/A",
@@ -6374,10 +6380,9 @@
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 15.8,
+          "fps": 35.2,
           "ours": false,
-          "estimated": true,
-          "note": "Estimate for our RTX 5050 Laptop from a tester's RX 9070 XT run (35.2 FPS) x 0.45: fair test, open world, ray tracing at its lowest. Not run on our PC yet."
+          "note": "A tester's fair run on their AMD Radeon RX 9070 XT + AMD Ryzen 7 5800X3D, 11 Dec 2026: open world, the console's own settings, ray tracing at its lowest. Their PC, not ours."
         }
       ],
       "fair": {
@@ -6407,7 +6412,8 @@
           "cpu": "AMD Ryzen 7 5800X3D",
           "ram": "32 GB",
           "source": "tester",
-          "scored": false
+          "scored": false,
+          "fair": true
         },
         "performance": {
           "targetFps": 30,
@@ -11756,7 +11762,7 @@
       "url": "https://github.com/shadder6/SHADDER",
       "releasesUrl": "https://github.com/shadder6/SHADDER/releases",
       "updated": "2026-12-11T05:54:00Z",
-      "desc": "SHADDER: not fair-tested on our PC yet. A tester's fair run gave 45.8 FPS on an NVIDIA RTX 5070 Ti 16 GB (Series S open world, the console's own settings); scaled to our RTX 5050 Laptop that is about 19.7 FPS.",
+      "desc": "SHADDER: not fair-tested on our PC yet. A tester's fair run: 45.8 FPS on Series S in the open world on their NVIDIA RTX 5070 Ti 16 GB, with the console's own settings and ray tracing at its lowest.",
       "details": "SHADDER v9.0 (larp-dilih 1.2.4.2 and larpcity base) benched on 9 Dec on a RTX 5050 Laptop GPU 8 GB, Ryzen 7 260, 31 GB RAM, on Series S and Series X. The score uses the Series S open world with ray tracing at its lowest (21.6 FPS, peaks of 38; Series X 15.5 FPS). With ray tracing on high: prologue 14.7 FPS, open world 7.3 FPS (Series X 10.9 and 6.7). No crashes or freezes in any pass. Built from source without its 154 replacement shaders, which ship only in the release zip, and with its NVIDIA driver profile write switched off. Tested by 3 testers: the other testers' results are under PC 2 and PC 3 in the Benchmark tab, for reference only (not scored).",
       "metrics": {
         "story": "N/A",
@@ -11841,10 +11847,15 @@
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 19.7,
+          "fps": 45.8,
           "ours": false,
-          "estimated": true,
-          "note": "Estimate for our RTX 5050 Laptop from a tester's RTX 5070 Ti run (45.8 FPS) x 0.43: fair test, open world, ray tracing at its lowest. Not run on our PC yet."
+          "note": "A tester's fair run on their NVIDIA RTX 5070 Ti 16 GB + AMD Ryzen 7 7800X3D, 11 Dec 2026: open world, the console's own settings, ray tracing at its lowest. Their PC, not ours."
+        },
+        {
+          "console": "series-x",
+          "fps": 31.3,
+          "ours": false,
+          "note": "A tester's fair run on their NVIDIA RTX 5070 Ti 16 GB + AMD Ryzen 7 7800X3D, 11 Dec 2026: open world, the console's own settings, ray tracing at its lowest. Their PC, not ours."
         }
       ],
       "renderRes": "540p",
@@ -11881,7 +11892,8 @@
           "cpu": "AMD Ryzen 7 7800X3D",
           "ram": "31 GB",
           "source": "tester",
-          "scored": false
+          "scored": false,
+          "fair": true
         },
         "performance": {
           "targetFps": 30,
@@ -12447,7 +12459,7 @@
       "url": "https://github.com/Androtim/MiniXS",
       "releasesUrl": "https://github.com/Androtim/MiniXS/releases",
       "updated": "2026-12-11T02:00:00Z",
-      "desc": "MiniXS: not fair-tested on our PC yet. A tester's fair run gave 35.4 FPS on an AMD Radeon RX 9070 XT (Series X open world, the console's own settings); scaled to our RTX 5050 Laptop that is about 18.3 FPS.",
+      "desc": "MiniXS: not fair-tested on our PC yet. A tester's fair run: 35.4 FPS on Series X in the open world on their AMD Radeon RX 9070 XT, with the console's own settings and ray tracing at its lowest.",
       "details": "MiniXS v2.1.1-rc.4 (larp base, formerly MiniVI) benched on 9 Dec on a RTX 5050 Laptop GPU 8 GB, Ryzen 7 260, 31 GB RAM, on Series S and Series X. The score uses the Series S open world with ray tracing at its lowest (18.7 FPS; Series X 16.3 FPS). With ray tracing on high: prologue 16.7 FPS, open world 7.7 FPS (Series X 14.6 and 6.5), the best of the three larp builds with ray tracing on. Video memory peaked at 6.0 GB on Series S and 6.5 GB on Series X. No crashes or freezes in any pass. Tested by 4 testers: the other testers' results are under PC 2 to PC 4 in the Benchmark tab, for reference only (not scored). AMD: it also ran on an RX 9070 XT under Linux (Proton), with FSR; no Windows AMD run yet.",
       "metrics": {
         "story": "N/A",
@@ -12530,11 +12542,10 @@
       "scoreHistory": [],
       "consoleFps": [
         {
-          "console": "series-s",
-          "fps": 18.3,
+          "console": "series-x",
+          "fps": 35.4,
           "ours": false,
-          "estimated": true,
-          "note": "Estimate for our RTX 5050 Laptop from a tester's RX 9070 XT Series X run (35.4 FPS) / 0.87 x 0.45: fair test, open world, ray tracing at its lowest. Not run on our PC yet."
+          "note": "A tester's fair run on their AMD Radeon RX 9070 XT + AMD Ryzen 7 5800X3D, 11 Dec 2026: open world, the console's own settings, ray tracing at its lowest. Their PC, not ours."
         }
       ],
       "renderRes": "540p",
@@ -12565,7 +12576,8 @@
           "cpu": "AMD Ryzen 7 5800X3D",
           "ram": "32 GB",
           "source": "tester",
-          "scored": false
+          "scored": false,
+          "fair": true
         },
         "performance": {
           "targetFps": 30,
@@ -14134,7 +14146,7 @@
       "url": "https://github.com/BvtterFvcker/VIcious-Cycle",
       "releasesUrl": "https://github.com/BvtterFvcker/VIcious-Cycle/releases",
       "updated": "2026-12-11T05:53:00Z",
-      "desc": "VIcious Cycle: not fair-tested on our PC yet. A tester's fair run gave 25.3 FPS on an NVIDIA RTX 5070 Ti 16 GB (Series S open world, the console's own settings); scaled to our RTX 5050 Laptop that is about 10.9 FPS.",
+      "desc": "VIcious Cycle: not fair-tested on our PC yet. A tester's fair run: 25.3 FPS on Series S in the open world on their NVIDIA RTX 5070 Ti 16 GB, with the console's own settings and ray tracing at its lowest.",
       "details": "VIcious Cycle v1.0 has not been benched on our PC yet: it is scored from two other testers' runs of the actiVIty bench kit (RTX 5070 and RTX 5070 Ti desktops), anchored to MiniXS on the same PCs. Estimated 13.3 FPS on our RTX 5050 laptop in the Series S open world with ray tracing off. With ray tracing on it was the fastest build on those PCs (Series S open world 20.2 and 17.4 FPS, against about 9 for MiniXS and SHADDER). It uses a lot of memory: up to 21 GB of game RAM, and on Series X the 12 GB card ran out (prologue 2.6 FPS, 2 freezes). No crashes. Tested by 2 testers; both runs are in the Benchmark tab (PC 1 and PC 2). Frame pacing is not measured (no per-frame log).",
       "metrics": {
         "story": "N/A",
@@ -14217,10 +14229,15 @@
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 10.9,
+          "fps": 25.3,
           "ours": false,
-          "estimated": true,
-          "note": "Estimate for our RTX 5050 Laptop from a tester's RTX 5070 Ti run (25.3 FPS) x 0.43: fair test, open world, ray tracing at its lowest. Not run on our PC yet."
+          "note": "A tester's fair run on their NVIDIA RTX 5070 Ti 16 GB + AMD Ryzen 7 7800X3D, 11 Dec 2026: open world, the console's own settings, ray tracing at its lowest. Their PC, not ours."
+        },
+        {
+          "console": "series-x",
+          "fps": 15.5,
+          "ours": false,
+          "note": "A tester's fair run on their NVIDIA RTX 5070 Ti 16 GB + AMD Ryzen 7 7800X3D, 11 Dec 2026: open world, the console's own settings, ray tracing at its lowest. Their PC, not ours."
         }
       ],
       "fair": {
@@ -14243,7 +14260,8 @@
           "cpu": "AMD Ryzen 7 7800X3D",
           "ram": "31 GB",
           "source": "tester",
-          "scored": false
+          "scored": false,
+          "fair": true
         },
         "performance": {
           "targetFps": 30,

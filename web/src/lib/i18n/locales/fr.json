@@ -310,7 +310,6 @@
 			"other": "actiVIty / {count} builds"
 		},
 		"heading": "Toutes les builds",
-		"intro": "Classées par score actiVIty. La colonne ancien score est le chiffre tapé à la main dans les anciens rapports de bench, gardé pour que tu voies où les deux divergent.",
 		"filter": "Filtrer par nom ou auteur",
 		"filterLabel": "Filtrer les builds",
 		"hideRetired": "Masquer les builds retirées",
@@ -319,7 +318,6 @@
 		"colFps": "FPS",
 		"colStability": "Stabilité",
 		"colLastChange": "Dernier changement",
-		"otherRig": "Mesuré sur {gpu}, pas sur la config de référence",
 		"noneSeen": "Rien vu"
 	},
 	"review": {
@@ -435,7 +433,6 @@
 	"method": {
 		"title": "Comment marche le score",
 		"eyebrow": "actiVIty / méthode",
-		"intro": "Les anciens rapports de bench donnaient à chaque build un score unique tapé à la main. actiVIty le calcule maintenant à partir de plusieurs parties, indique d'où vient chacune et laisse de côté ce que personne n'a mesuré au lieu de deviner.",
 		"partsTitle": "Les cinq parties",
 		"weightLabel": "Poids de {label}",
 		"togetherTitle": "Le calcul final",
@@ -614,7 +611,6 @@
 			"many": "{count} changements enregistrés depuis le {date}",
 			"other": "{count} changements enregistrés depuis le {date}"
 		},
-		"oldScoreSeries": "Ancien score (tapé à la main)",
 		"historyAria": "Score actiVIty et ancien score de {name} au fil du temps",
 		"oneRecord": "Un seul enregistrement pour l'instant. Le graphique apparaîtra après le premier changement.",
 		"everyChangeKept": "Chaque changement est conservé. Rien n'est écrasé.",

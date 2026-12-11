@@ -301,7 +301,6 @@
 			"other": "actiVIty / {count} build"
 		},
 		"heading": "Tüm build'ler",
-		"intro": "actiVIty puanına göre sıralı. Eski puan sütunu, eski test raporlarındaki elle yazılmış rakamdır; ikisinin nerede ayrıştığını görebilmen için tutuluyor.",
 		"filter": "İsme veya yapımcıya göre filtrele",
 		"filterLabel": "Build'leri filtrele",
 		"hideRetired": "Emekli build'leri gizle",
@@ -310,7 +309,6 @@
 		"colFps": "FPS",
 		"colStability": "Kararlılık",
 		"colLastChange": "Son değişiklik",
-		"otherRig": "Referans sistemde değil, {gpu} üzerinde ölçüldü",
 		"noneSeen": "Görülmedi"
 	},
 	"review": {
@@ -425,7 +423,6 @@
 	"method": {
 		"title": "Puanlama nasıl çalışır",
 		"eyebrow": "actiVIty / yöntem",
-		"intro": "Eski test raporları her build'e elle yazılmış tek bir puan veriyordu. actiVIty artık puanı parçalardan hesaplıyor, her parçanın nereden geldiğini söylüyor ve kimsenin ölçmediği şeyi tahmin etmek yerine dışarıda bırakıyor.",
 		"partsTitle": "Beş parça",
 		"weightLabel": "{label} ağırlığı",
 		"togetherTitle": "Hepsini bir araya getirmek",
@@ -601,7 +598,6 @@
 			"one": "{date} tarihinden beri {count} kayıtlı değişiklik",
 			"other": "{date} tarihinden beri {count} kayıtlı değişiklik"
 		},
-		"oldScoreSeries": "Eski puan (elle yazılmış)",
 		"historyAria": "{name} için zaman içinde actiVIty puanı ve eski puan",
 		"oneRecord": "Şimdilik tek bir kayıt var. Grafik ilk değişiklikten sonra görünür.",
 		"everyChangeKept": "Her değişiklik saklanır. Hiçbir şeyin üzerine yazılmaz.",

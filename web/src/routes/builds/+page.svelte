@@ -127,7 +127,7 @@
 							</span>
 						</td>
 						<td class="hidden phone:table-cell num text-text-2">{b.reportedScore ?? '–'}</td>
-						<td class="hidden phone:table-cell num">{num(b.benchmark?.avgFps ?? b.metrics?.fps, 1)}{#if b.benchmark && !b.benchmark.referenceRig}<span class="text-text-3" title={t('builds.otherRig', { gpu: b.benchmark.gpu ?? '' })}>*</span>{/if}</td>
+						<td class="hidden phone:table-cell num">{#if !b.benchmark && b.metrics?.fps != null}<span class="text-text-3" title={t('builds.estimatedFps')}>≈</span>{/if}{num(b.benchmark?.avgFps ?? b.metrics?.fps, 1)}{#if b.benchmark && !b.benchmark.referenceRig}<span class="text-text-3" title={t('builds.otherRig', { gpu: b.benchmark.gpu ?? '' })}>*</span>{/if}</td>
 						<td class="hidden phone:table-cell num">{b.metrics?.stability ?? '–'}</td>
 						<td class="hidden phone:table-cell num">{b.metrics?.graphics ?? '–'}</td>
 						<td class="hidden phone:table-cell num whitespace-nowrap text-text-2">

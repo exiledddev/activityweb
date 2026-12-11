@@ -310,7 +310,6 @@
 			"other": "actiVIty / {count} builds"
 		},
 		"heading": "Todas as builds",
-		"intro": "Ordenadas pela pontuação actiVIty. A coluna de pontuação antiga é o número digitado à mão nos relatórios de benchmark antigos, mantido para você ver onde os dois discordam.",
 		"filter": "Filtre por nome ou autor",
 		"filterLabel": "Filtrar builds",
 		"hideRetired": "Ocultar builds aposentadas",
@@ -319,7 +318,6 @@
 		"colFps": "FPS",
 		"colStability": "Estabilidade",
 		"colLastChange": "Última mudança",
-		"otherRig": "Medido em {gpu}, não na máquina de referência",
 		"noneSeen": "Nada visto"
 	},
 	"review": {
@@ -435,7 +433,6 @@
 	"method": {
 		"title": "Como a pontuação funciona",
 		"eyebrow": "actiVIty / método",
-		"intro": "Os relatórios de benchmark antigos davam a cada build uma única pontuação digitada à mão. O actiVIty agora calcula a pontuação por partes, diz de onde veio cada parte e deixa de fora o que ninguém mediu em vez de chutar.",
 		"partsTitle": "As cinco partes",
 		"weightLabel": "Peso de {label}",
 		"togetherTitle": "Juntando tudo",
@@ -614,7 +611,6 @@
 			"many": "{count} mudanças registradas desde {date}",
 			"other": "{count} mudanças registradas desde {date}"
 		},
-		"oldScoreSeries": "Pontuação antiga (digitada à mão)",
 		"historyAria": "Pontuação actiVIty e pontuação antiga de {name} ao longo do tempo",
 		"oneRecord": "Só um registro até agora. O gráfico aparece depois da primeira mudança.",
 		"everyChangeKept": "Cada mudança é guardada. Nada é sobrescrito.",

@@ -319,7 +319,6 @@
 			"other": "actiVIty / {count} buildu"
 		},
 		"heading": "Wszystkie buildy",
-		"intro": "Ranking według wyniku actiVIty. Kolumna starego wyniku to ręcznie wpisana liczba ze starych raportów z testów, zostawiona, żeby było widać, gdzie oba wyniki się różnią.",
 		"filter": "Filtruj po nazwie lub autorze",
 		"filterLabel": "Filtruj buildy",
 		"hideRetired": "Ukryj wycofane buildy",
@@ -328,7 +327,6 @@
 		"colFps": "FPS",
 		"colStability": "Stabilność",
 		"colLastChange": "Ostatnia zmiana",
-		"otherRig": "Zmierzone na {gpu}, nie na zestawie referencyjnym",
 		"noneSeen": "Brak"
 	},
 	"review": {
@@ -449,7 +447,6 @@
 	"method": {
 		"title": "Jak liczymy wynik",
 		"eyebrow": "actiVIty / metoda",
-		"intro": "Stare raporty z testów dawały każdemu buildowi jeden ręcznie wpisany wynik. actiVIty wylicza go teraz z części, podaje, skąd pochodzi każda z nich, i pomija to, czego nikt nie zmierzył, zamiast zgadywać.",
 		"partsTitle": "Pięć części",
 		"weightLabel": "Waga: {label}",
 		"togetherTitle": "Jak to się sumuje",
@@ -631,7 +628,6 @@
 			"many": "{count} zapisanych zmian od {date}",
 			"other": "{count} zapisanej zmiany od {date}"
 		},
-		"oldScoreSeries": "Stary wynik (wpisany ręcznie)",
 		"historyAria": "Wynik actiVIty i stary wynik dla {name} w czasie",
 		"oneRecord": "Na razie tylko jeden zapis. Wykres pojawi się po pierwszej zmianie.",
 		"everyChangeKept": "Każda zmiana jest zapisana. Nic nie jest nadpisywane.",

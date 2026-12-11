@@ -292,7 +292,6 @@
 			"other": "actiVIty / {count} 个构建版"
 		},
 		"heading": "全部构建版",
-		"intro": "按 actiVIty 评分排名。旧评分一栏是旧测试报告里手填的数字，保留下来方便你看出两者哪里不一致。",
 		"filter": "按名称或作者筛选",
 		"filterLabel": "筛选构建版",
 		"hideRetired": "隐藏已下架的构建版",
@@ -301,7 +300,6 @@
 		"colFps": "FPS",
 		"colStability": "稳定性",
 		"colLastChange": "最近变动",
-		"otherRig": "在 {gpu} 上测得，并非参考平台",
 		"noneSeen": "暂无"
 	},
 	"review": {
@@ -413,7 +411,6 @@
 	"method": {
 		"title": "评分方式",
 		"eyebrow": "actiVIty / 方法",
-		"intro": "旧测试报告给每个构建版一个手填的评分。actiVIty 现在由各部分计算得出，标明每部分的来源，并把没人测过的部分排除，而不是去猜。",
 		"partsTitle": "五个部分",
 		"weightLabel": "{label}权重",
 		"togetherTitle": "合在一起",
@@ -586,7 +583,6 @@
 		"historyCount": {
 			"other": "自 {date} 以来记录了 {count} 次变动"
 		},
-		"oldScoreSeries": "旧评分（手填）",
 		"historyAria": "{name} 的 actiVIty 评分与旧评分随时间的变化",
 		"oneRecord": "目前只有一条记录。首次变动后会显示图表。",
 		"everyChangeKept": "每次变动都会保留，不会覆盖任何内容。",

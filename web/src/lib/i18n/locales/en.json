@@ -309,7 +309,7 @@
 			"other": "actiVIty / {count} builds"
 		},
 		"heading": "Every build",
-		"intro": "Ranked by the actiVIty score. The old score column is the hand-typed number from the old bench reports, kept so you can see where the two disagree.",
+		"intro": "Ranked by the actiVIty score. The old score column is the score from the old BuildWatch ranking, before the fair test, kept so you can see where the two disagree.",
 		"filter": "Filter by name or author",
 		"filterLabel": "Filter builds",
 		"hideRetired": "Hide retired builds",
@@ -319,9 +319,10 @@
 		"colStability": "Stability",
 		"colGraphics": "Fidelity",
 		"colLastChange": "Last change",
-		"otherRig": "Measured on {gpu}, not the reference rig",
+		"otherRig": "A tester's fair run on their {gpu}, as they sent it; not our PC",
 		"noneSeen": "None seen",
-		"otherRigNote": "* FPS measured on a different graphics card than the fair test's reference RTX 5050 Laptop, so it is not directly comparable."
+		"otherRigNote": "* A tester's fair run on their own PC, with the FPS they sent; not directly comparable with our RTX 5050 Laptop. ≈ An estimate: no fair run of the build yet.",
+		"estimatedFps": "Estimate: no fair run of this build yet (the old test's FPS x 0.86)."
 	},
 	"review": {
 		"title": "Under review",
@@ -449,7 +450,7 @@
 	"method": {
 		"title": "How scoring works",
 		"eyebrow": "actiVIty / method",
-		"intro": "The old bench reports gave each build one hand-typed score. actiVIty now works it out from parts, says where each part came from, and leaves out what nobody measured instead of guessing.",
+		"intro": "The old BuildWatch ranking gave each build one score from default-config runs. actiVIty now works it out from parts, says where each part came from, and leaves out what nobody measured instead of guessing.",
 		"partsTitle": "The five parts",
 		"partsIntro": "Each build is scored on five things in the fair test: it runs with the console's own settings, with its frame-rate cap raised to 60 and its shortcuts switched off. Performance is measured against the console's 30 FPS. The share of the score each one carries is fixed and published.",
 		"weightLabel": "{label} weight",
@@ -481,7 +482,7 @@
 		},
 		"pacingNote": "Frame pacing needs at least {minFrames} logged frames. FPS from any card other than the fair test's RTX {gpu} Laptop is marked, because a faster card makes a build look better than it is.",
 		"disagreeTitle": "Where we disagree with the old bench reports most",
-		"disagreeIntro": "Fair-test scores against the hand-typed scores of the old reports, which mostly came from default-config runs on faster PCs.",
+		"disagreeIntro": "Fair-test scores against the old BuildWatch scores, which mostly came from default-config runs on faster PCs.",
 		"disagreeRow": "{here} here · {old} in the old reports · {diff}",
 		"sourcesTitle": "Where the data comes from",
 		"sourcesIntro": "Imported history, then live sources.",
@@ -500,7 +501,6 @@
 		"ctaTitle": "See every score, worked out.",
 		"ctaBody": "Open any build to see its parts, its benchmark and every change since it was first recorded.",
 		"ctaButton": "See every build",
-		"maxScore": "No build scores above {max}, however its parts add up.",
 		"fair": {
 			"title": "The fair test",
 			"intro": "Since 11 Dec 2026 every score comes from one test that runs each build the same way, so a build cannot score well by quietly drawing less than the console does.",
@@ -532,7 +532,7 @@
 			},
 			"estimates": {
 				"title": "Builds without our own fair run",
-				"1": "A tester's fair run from our Discord is scaled to our RTX 5050 Laptop: × 0.43 from an RTX 5070 Ti and × 0.38 from an RTX 5090, measured on builds both of us ran; × 0.45 from an RX 9070 XT, a guess, as no build has run on both.",
+				"1": "A tester's fair run from our Discord is shown as they sent it. For the score only, its frame rate is converted to our RTX 5050 Laptop: × 0.43 from an RTX 5070 Ti and × 0.38 from an RTX 5090, measured on builds both of us ran; × 0.45 from an RX 9070 XT, a guess, as no build has run on both.",
 				"2": "With no fair run at all, the old frame rate × 0.86, the usual drop from old runs to fair runs on our PC.",
 				"3": "Estimates are not verified, so their confidence is always low, and their frame pacing is not measured.",
 				"4": "Their default-config list is filled in where we have read the build's source or launcher."
@@ -546,12 +546,12 @@
 			"why": {
 				"1": "More pixels. Most builds render 540p by default; the fair test makes them render the console's 720p, about 1.8 times as many pixels. On our PC that alone cost about 14% of the frame rate.",
 				"2": "No shortcuts. Other upscalers, frame generation, lower detail, skipped shaders and fast shader math are switched off, so frame rates are what the full picture costs.",
-				"3": "One PC. Old scores came from whatever card each tester had, often much faster ones; now every frame rate is measured on, or scaled to, our RTX 5050 Laptop.",
+				"3": "One PC. Old scores came from whatever card each tester had, often much faster ones; now we test on our RTX 5050 Laptop, and testers' fair runs are shown as they sent them.",
 				"4": "Fidelity is counted, not eyeballed. Every unfair default costs points, even though the fair test turns it off, because that is what players get out of the box.",
 				"5": "Stability is the testers' rating from longer play, not a short run without crashes.",
-				"6": "No score above 84. Builds without a fair run are estimates and are marked low confidence."
+				"6": "Builds without a fair run are estimates and are marked low confidence."
 			},
-			"example": "Example: vodka ran at 28.2 FPS on its own settings in the old test and 22.7 FPS in the fair test, and loses 22 fidelity points for its defaults (540p, sharpening, replacement shaders, dropped draws). It went from 84 to 77. GIMZZY went from 90 to 73: its old number came from a faster card at 540p.",
+			"example": "Example: vodka ran at 28.2 FPS on its own settings in the old test and 22.7 FPS in the fair test, and loses 22 fidelity points for its defaults (540p, sharpening, replacement shaders, dropped draws). It went from 84 to 77.",
 			"kitTitle": "The old test and the fair test",
 			"oldKit": "Old test (bench reports, to 10 Dec)",
 			"newKit": "Fair test (from 11 Dec)",
@@ -584,7 +584,7 @@
 				"pc": {
 					"label": "PC",
 					"old": "Each tester's own, from mid-range cards to an RTX 5090",
-					"new": "Our RTX 5050 Laptop; testers' fair runs scaled to it"
+					"new": "Our RTX 5050 Laptop, plus testers' fair runs on their own PCs"
 				},
 				"fidelity": {
 					"label": "Graphics",
@@ -598,8 +598,8 @@
 				},
 				"score": {
 					"label": "Score",
-					"old": "Typed by hand, as high as 90",
-					"new": "Worked out from the five parts, at most 84"
+					"old": "The old BuildWatch ranking, from default-config runs",
+					"new": "Worked out from the five parts"
 				}
 			},
 			"outro": "Scores from the old test stay in each build's history. A build without a fair run yet keeps an estimate until we test it.",
@@ -740,7 +740,7 @@
 			"one": "{count} recorded change since {date}",
 			"other": "{count} recorded changes since {date}"
 		},
-		"oldScoreSeries": "Old score (hand-typed)",
+		"oldScoreSeries": "Old score (BuildWatch)",
 		"historyAria": "actiVIty score and old score for {name} over time",
 		"oneRecord": "Only one record so far. The chart appears after the first change.",
 		"everyChangeKept": "Every change is kept. Nothing is overwritten.",

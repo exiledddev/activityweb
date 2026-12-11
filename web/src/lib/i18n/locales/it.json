@@ -310,7 +310,6 @@
 			"other": "actiVIty / {count} build"
 		},
 		"heading": "Tutte le build",
-		"intro": "In ordine di punteggio actiVIty. La colonna vecchio punteggio è il numero scritto a mano nei vecchi report dei benchmark, tenuto così puoi vedere dove i due non concordano.",
 		"filter": "Filtra per nome o autore",
 		"filterLabel": "Filtra le build",
 		"hideRetired": "Nascondi le build ritirate",
@@ -319,7 +318,6 @@
 		"colFps": "FPS",
 		"colStability": "Stabilità",
 		"colLastChange": "Ultima modifica",
-		"otherRig": "Misurato su {gpu}, non sul rig di riferimento",
 		"noneSeen": "Nessuna vista"
 	},
 	"review": {
@@ -435,7 +433,6 @@
 	"method": {
 		"title": "Come funziona il punteggio",
 		"eyebrow": "actiVIty / metodo",
-		"intro": "I vecchi report dei benchmark davano a ogni build un unico punteggio scritto a mano. actiVIty ora lo calcola a partire da più parti, dice da dove viene ognuna e lascia fuori quello che nessuno ha misurato invece di tirare a indovinare.",
 		"partsTitle": "Le cinque parti",
 		"weightLabel": "Peso di {label}",
 		"togetherTitle": "Mettere tutto insieme",
@@ -614,7 +611,6 @@
 			"many": "{count} modifiche registrate dal {date}",
 			"other": "{count} modifiche registrate dal {date}"
 		},
-		"oldScoreSeries": "Vecchio punteggio (scritto a mano)",
 		"historyAria": "Punteggio actiVIty e vecchio punteggio di {name} nel tempo",
 		"oneRecord": "Per ora c'è un solo record. Il grafico comparirà dopo la prima modifica.",
 		"everyChangeKept": "Ogni modifica è conservata. Niente viene sovrascritto.",

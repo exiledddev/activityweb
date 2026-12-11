@@ -67,7 +67,6 @@
 					<p class="m-0 text-text-2">
 						{t('method.minCoverage', { pct: Math.round(m.minimumCoverage * 100) })}
 					</p>
-					<p class="m-0 text-text-2">{t('method.maxScore', { max: m.maxScore })}</p>
 				</Card.Root>
 				<Card.Root data-reveal>
 					<Card.Title>{t('method.labelled')}</Card.Title>

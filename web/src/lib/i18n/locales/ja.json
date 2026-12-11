@@ -292,7 +292,6 @@
 			"other": "actiVIty / {count} ビルド"
 		},
 		"heading": "全ビルド",
-		"intro": "actiVIty スコア順です。旧スコアの列は旧ベンチレポートで手入力された数値で、両者の食い違いがわかるように残しています。",
 		"filter": "名前または作者で絞り込み",
 		"filterLabel": "ビルドを絞り込み",
 		"hideRetired": "終了したビルドを隠す",
@@ -301,7 +300,6 @@
 		"colFps": "FPS",
 		"colStability": "安定性",
 		"colLastChange": "最終変更",
-		"otherRig": "基準環境ではなく {gpu} で計測",
 		"noneSeen": "なし"
 	},
 	"review": {
@@ -413,7 +411,6 @@
 	"method": {
 		"title": "スコアの仕組み",
 		"eyebrow": "actiVIty / 評価方法",
-		"intro": "旧ベンチレポートでは、各ビルドに手入力のスコアが 1 つ付いているだけでした。actiVIty は要素ごとにスコアを計算し、それぞれの出どころを示し、誰も計測していないものは推測せずに除外します。",
 		"partsTitle": "5 つの要素",
 		"weightLabel": "{label} の重み",
 		"togetherTitle": "まとめ方",
@@ -586,7 +583,6 @@
 		"historyCount": {
 			"other": "{date} 以降 {count} 件の変更を記録"
 		},
-		"oldScoreSeries": "旧スコア（手入力）",
 		"historyAria": "{name} の actiVIty スコアと旧スコアの推移",
 		"oneRecord": "記録はまだ 1 件だけです。最初の変更後にグラフが表示されます。",
 		"everyChangeKept": "すべての変更を記録しています。上書きはしません。",

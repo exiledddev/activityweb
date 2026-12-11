@@ -14,7 +14,6 @@ pub const MIN_FRAMES_FOR_PACING: i64 = 1000;
 /// The fair test's reference PC. FPS from other rigs is flagged as not comparable.
 pub const REFERENCE_GPU: &str = "5050";
 /// No build scores above this, however its parts add up (site rule, 8 Dec 2026).
-pub const MAX_SCORE: i64 = 84;
 
 #[derive(Serialize, Clone, Copy)]
 pub struct Weight {
@@ -147,7 +146,7 @@ pub fn compute(i: &Inputs) -> Score {
         .collect();
 
     let coverage = (wsum * 100.0).round() / 100.0;
-    let value = if wsum >= 0.5 { Some(((sum / wsum).round() as i64).min(MAX_SCORE)) } else { None };
+    let value = if wsum >= 0.5 { Some((sum / wsum).round() as i64) } else { None };
     let pacing_measured = parts[1].value.is_some();
     let confidence = if i.verified && pacing_measured && coverage >= 0.9 {
         "high"
@@ -185,9 +184,9 @@ mod tests {
     }
 
     #[test]
-    fn caps_at_84() {
+    fn no_cap_below_100() {
         let s = compute(&Inputs { fps: Some(30.0), stability: Some(95.0), graphics: Some(100.0), story: None, verified: true, bench: None });
-        assert_eq!(s.value, Some(MAX_SCORE));
+        assert_eq!(s.value, Some(98));
     }
 
     #[test]
