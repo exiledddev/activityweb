@@ -8109,7 +8109,7 @@
       "avatar": "https://github.com/ByBogdy.png?size=88",
       "score": 70,
       "status": "Playable",
-      "vendor": "amd",
+      "vendor": "both",
       "os": "windows",
       "verified": true,
       "url": "https://github.com/ByBogdy/victory-bogdy",
@@ -8135,6 +8135,7 @@
       ],
       "derived": {
         "vendors": [
+          "nvidia",
           "amd"
         ],
         "os": "windows",
