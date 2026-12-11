@@ -173,7 +173,6 @@
 		"console": {
 			"series-s": "Series S",
 			"series-x": "Series X",
-			"ours": "自前のベンチ",
 			"theirs": "別のテスターが自分の PC で行ったベンチマーク"
 		}
 	},

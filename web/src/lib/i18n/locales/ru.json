@@ -185,7 +185,6 @@
 		"console": {
 			"series-s": "Series S",
 			"series-x": "Series X",
-			"ours": "Наш тест",
 			"theirs": "Бенчмарк другого тестера на его PC"
 		}
 	},

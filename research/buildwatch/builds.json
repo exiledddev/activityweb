@@ -677,9 +677,15 @@
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 23.9,
+          "fps": 19.5,
           "ours": true,
-          "note": "Our bench, 7 Dec 2026, RTX 5050 Laptop 8 GB: prologue and open world average."
+          "note": "Our fair run, 11 Dec 2026, RTX 5050 Laptop 8 GB: open world, the console's own settings, ray tracing at its lowest."
+        },
+        {
+          "console": "series-x",
+          "fps": 10.2,
+          "ours": true,
+          "note": "Our fair run, 11 Dec 2026, RTX 5050 Laptop 8 GB: open world, the console's own settings, ray tracing at its lowest. Series X runs out of video memory on this 8 GB card."
         }
       ],
       "renderRes": "540p",
@@ -713,7 +719,7 @@
       "verified": false,
       "url": "https://fluxerusercontent.com/attachments/1578858650338861061/1578913497394188289/src.zip?ex=6b189048&is=6b173ec8&hm=70693657266f9990910eda95eb79d473ce7f1db6c8ce0e38ba5478c64e1b6534",
       "updated": "2026-12-08T01:10:00Z",
-      "desc": "CNF on the 7 Dec bench: 23.8 FPS, rendering at 960x544 by default with FSR (DLSS did not start), no crashes.",
+      "desc": "CNF: not fair-tested yet; about 20.5 FPS estimated for the fair test on our RTX 5050 Laptop (old-test FPS x 0.86). By default it renders 960x544 with FSR (DLSS did not start); no crashes in the old test.",
       "details": "CNF benched on 7 Dec on a RTX 5050 Laptop GPU 8 GB, Ryzen 7 260, 31 GB RAM, 1920x1080 output, defaults: Series S 34.0 / 20.6 FPS and Series X 25.8 / 19.5 FPS (prologue / open world), no crashes. It renders 960x544 inside (half the selected resolution, its upscaler's default) and fell back to FSR 3.1.6 because DLSS did not start (FeatureInitResult 0xBAD00004). Graphics is rated lower for both. Fresh save copies, 180 s warm-up, then 300 s measured on a prologue save and 300 s on an open-world save, frame generation off; only seconds with 1,000+ draws count. FPS shown is our average of both saves x 0.95, the factor that matches our numbers to this site's for builds benched in both places.",
       "metrics": {
         "story": "N/A",
@@ -929,15 +935,10 @@
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 27.0,
-          "ours": true,
-          "note": "Our bench, 7 Dec 2026, RTX 5050 Laptop 8 GB: prologue and open world average."
-        },
-        {
-          "console": "series-x",
-          "fps": 22.5,
-          "ours": true,
-          "note": "Our bench, 7 Dec 2026, RTX 5050 Laptop 8 GB: prologue and open world average."
+          "fps": 20.5,
+          "ours": false,
+          "estimated": true,
+          "note": "Estimate for our RTX 5050 Laptop: no fair run yet, so this is the old test's FPS (the build's own settings) x 0.86."
         }
       ],
       "fair": {
@@ -1922,9 +1923,15 @@
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 24.8,
+          "fps": 20.9,
           "ours": true,
-          "note": "Our bench, 7 Dec 2026, RTX 5050 Laptop 8 GB: prologue and open world average."
+          "note": "Our fair run, 11 Dec 2026, RTX 5050 Laptop 8 GB: open world, the console's own settings, ray tracing at its lowest."
+        },
+        {
+          "console": "series-x",
+          "fps": 3.0,
+          "ours": true,
+          "note": "Our fair run, 11 Dec 2026, RTX 5050 Laptop 8 GB: open world, the console's own settings, ray tracing at its lowest. Series X runs out of video memory on this 8 GB card."
         }
       ],
       "renderRes": "540p",
@@ -2043,10 +2050,11 @@
       "renderRes": "540p",
       "consoleFps": [
         {
-          "console": "series-x",
-          "fps": 21.0,
+          "console": "series-s",
+          "fps": 18.1,
           "ours": false,
-          "note": "Another tester's benchmark on their RTX 5060 Ti; not directly comparable with our bench."
+          "estimated": true,
+          "note": "Estimate for our RTX 5050 Laptop: no fair run yet, so this is the old test's FPS (the build's own settings) x 0.86."
         }
       ],
       "fair": {
@@ -2347,10 +2355,11 @@
       "images": [],
       "consoleFps": [
         {
-          "console": "series-x",
-          "fps": 21.8,
+          "console": "series-s",
+          "fps": 18.9,
           "ours": false,
-          "note": "Another tester's benchmark on their RX 7800 XT; not directly comparable with our bench."
+          "estimated": true,
+          "note": "Estimate for our RTX 5050 Laptop: no fair run yet, so this is the old test's FPS (the build's own settings) x 0.86."
         }
       ],
       "fair": {
@@ -2682,15 +2691,10 @@
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 18.4,
-          "ours": true,
-          "note": "Our bench, 3 Dec 2026, RTX 5050 Laptop 8 GB: prologue and open world average."
-        },
-        {
-          "console": "series-x",
-          "fps": 17.1,
+          "fps": 14.6,
           "ours": false,
-          "note": "Another tester's benchmark on their RTX 5060 Ti; not directly comparable with our bench."
+          "estimated": true,
+          "note": "Estimate for our RTX 5050 Laptop: no fair run yet, so this is the old test's FPS (the build's own settings) x 0.86."
         }
       ],
       "fair": {
@@ -3322,10 +3326,11 @@
       ],
       "consoleFps": [
         {
-          "console": "series-x",
-          "fps": 15.8,
+          "console": "series-s",
+          "fps": 13.8,
           "ours": false,
-          "note": "Another tester's benchmark on their RX 7800 XT; not directly comparable with our bench."
+          "estimated": true,
+          "note": "Estimate for our RTX 5050 Laptop: no fair run yet, so this is the old test's FPS (the build's own settings) x 0.86."
         }
       ],
       "fair": {
@@ -3702,10 +3707,11 @@
       ],
       "consoleFps": [
         {
-          "console": "series-x",
-          "fps": 15.0,
+          "console": "series-s",
+          "fps": 12.9,
           "ours": false,
-          "note": "Another tester's benchmark on their RTX 5060 Ti; not directly comparable with our bench."
+          "estimated": true,
+          "note": "Estimate for our RTX 5050 Laptop: no fair run yet, so this is the old test's FPS (the build's own settings) x 0.86."
         }
       ],
       "fair": {
@@ -4105,10 +4111,11 @@
       ],
       "consoleFps": [
         {
-          "console": "series-x",
-          "fps": 15.6,
+          "console": "series-s",
+          "fps": 6.8,
           "ours": false,
-          "note": "Another tester's benchmark on their RTX 4090; not directly comparable with our bench."
+          "estimated": true,
+          "note": "Estimate for our RTX 5050 Laptop from a tester's RTX 5090 run (18.0 FPS) x 0.38: fair test, open world, ray tracing at its lowest. Not run on our PC yet."
         }
       ],
       "fair": {
@@ -5060,15 +5067,10 @@
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 17.2,
-          "ours": true,
-          "note": "Our bench, 3 Dec 2026, RTX 5050 Laptop 8 GB: prologue and open world average."
-        },
-        {
-          "console": "series-x",
-          "fps": 14.9,
+          "fps": 12.9,
           "ours": false,
-          "note": "Another tester's benchmark on their RTX 5070 Ti; not directly comparable with our bench."
+          "estimated": true,
+          "note": "Estimate for our RTX 5050 Laptop: no fair run yet, so this is the old test's FPS (the build's own settings) x 0.86."
         }
       ],
       "fair": {
@@ -5739,10 +5741,11 @@
       ],
       "consoleFps": [
         {
-          "console": "series-x",
-          "fps": 14.0,
+          "console": "series-s",
+          "fps": 12.0,
           "ours": false,
-          "note": "Another tester's benchmark on their RTX 5070; not directly comparable with our bench."
+          "estimated": true,
+          "note": "Estimate for our RTX 5050 Laptop: no fair run yet, so this is the old test's FPS (the build's own settings) x 0.86."
         }
       ],
       "fair": {
@@ -6371,9 +6374,10 @@
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 23.4,
-          "ours": true,
-          "note": "Our bench, 3 Dec 2026, RTX 5050 Laptop 8 GB: prologue and open world average."
+          "fps": 15.8,
+          "ours": false,
+          "estimated": true,
+          "note": "Estimate for our RTX 5050 Laptop from a tester's RX 9070 XT run (35.2 FPS) x 0.45: fair test, open world, ray tracing at its lowest. Not run on our PC yet."
         }
       ],
       "fair": {
@@ -7367,7 +7371,16 @@
         "points": [],
         "adjustments": [],
         "basis": "old FPS x 0.86 (no fair run yet); an estimate, so its confidence is low; no fair run: old graphics rating kept"
-      }
+      },
+      "consoleFps": [
+        {
+          "console": "series-s",
+          "fps": 12.0,
+          "ours": false,
+          "estimated": true,
+          "note": "Estimate for our RTX 5050 Laptop: no fair run yet, so this is the old test's FPS (the build's own settings) x 0.86."
+        }
+      ]
     },
     {
       "id": "victory-lowmem",
@@ -7867,9 +7880,10 @@
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 15.6,
-          "ours": true,
-          "note": "Our bench, 3 Dec 2026, RTX 5050 Laptop 8 GB: prologue and open world average."
+          "fps": 13.8,
+          "ours": false,
+          "estimated": true,
+          "note": "Estimate for our RTX 5050 Laptop: no fair run yet, so this is the old test's FPS (the build's own settings) x 0.86."
         }
       ],
       "fair": {
@@ -8165,7 +8179,16 @@
         "points": [],
         "adjustments": [],
         "basis": "old FPS x 0.86 (no fair run yet); an estimate, so its confidence is low; no fair run: old graphics rating kept"
-      }
+      },
+      "consoleFps": [
+        {
+          "console": "series-s",
+          "fps": 14.6,
+          "ours": false,
+          "estimated": true,
+          "note": "Estimate for our RTX 5050 Laptop: no fair run yet, so this is the old test's FPS (the build's own settings) x 0.86."
+        }
+      ]
     },
     {
       "id": "project-echidna",
@@ -8666,9 +8689,10 @@
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 14.8,
-          "ours": true,
-          "note": "Our bench, 3 Dec 2026, RTX 5050 Laptop 8 GB: prologue and open world average."
+          "fps": 12.9,
+          "ours": false,
+          "estimated": true,
+          "note": "Estimate for our RTX 5050 Laptop: no fair run yet, so this is the old test's FPS (the build's own settings) x 0.86."
         }
       ],
       "fair": {
@@ -9289,7 +9313,21 @@
           "Stability 78 instead of the testers' 92 (our call, 11 Dec): the first start builds pipelines for about 28 minutes and one Series S prologue pass was washed out."
         ],
         "basis": "our fair run (RTX 5050 Laptop, Series S open world, ray tracing lowest)"
-      }
+      },
+      "consoleFps": [
+        {
+          "console": "series-s",
+          "fps": 21.4,
+          "ours": true,
+          "note": "Our fair run, 11 Dec 2026, RTX 5050 Laptop 8 GB: open world, the console's own settings, ray tracing at its lowest."
+        },
+        {
+          "console": "series-x",
+          "fps": 8.0,
+          "ours": true,
+          "note": "Our fair run, 11 Dec 2026, RTX 5050 Laptop 8 GB: open world, the console's own settings, ray tracing at its lowest. Series X runs out of video memory on this 8 GB card."
+        }
+      ]
     },
     {
       "id": "hyphen",
@@ -9841,7 +9879,16 @@
         "points": [],
         "adjustments": [],
         "basis": "old FPS x 0.86 (no fair run yet); an estimate, so its confidence is low; no fair run: old graphics rating kept"
-      }
+      },
+      "consoleFps": [
+        {
+          "console": "series-s",
+          "fps": 16.3,
+          "ours": false,
+          "estimated": true,
+          "note": "Estimate for our RTX 5050 Laptop: no fair run yet, so this is the old test's FPS (the build's own settings) x 0.86."
+        }
+      ]
     },
     {
       "id": "whiplash",
@@ -10057,7 +10104,16 @@
         "points": [],
         "adjustments": [],
         "basis": "old FPS x 0.86 (no fair run yet); an estimate, so its confidence is low; no fair run: old graphics rating kept"
-      }
+      },
+      "consoleFps": [
+        {
+          "console": "series-s",
+          "fps": 10.3,
+          "ours": false,
+          "estimated": true,
+          "note": "Estimate for our RTX 5050 Laptop: no fair run yet, so this is the old test's FPS (the build's own settings) x 0.86."
+        }
+      ]
     },
     {
       "id": "victory-rtx3050-4gb",
@@ -10561,7 +10617,16 @@
         "points": [],
         "adjustments": [],
         "basis": "old FPS x 0.86 (no fair run yet); an estimate, so its confidence is low; no fair run: old graphics rating kept"
-      }
+      },
+      "consoleFps": [
+        {
+          "console": "series-s",
+          "fps": 4.3,
+          "ours": false,
+          "estimated": true,
+          "note": "Estimate for our RTX 5050 Laptop: no fair run yet, so this is the old test's FPS (the build's own settings) x 0.86."
+        }
+      ]
     },
     {
       "id": "vodka",
@@ -11154,9 +11219,15 @@
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 28.2,
+          "fps": 22.7,
           "ours": true,
-          "note": "Our bench, 7 Dec 2026, RTX 5050 Laptop 8 GB: prologue and open world average."
+          "note": "Our fair run, 11 Dec 2026, RTX 5050 Laptop 8 GB: open world, the console's own settings, ray tracing at its lowest."
+        },
+        {
+          "console": "series-x",
+          "fps": 6.1,
+          "ours": true,
+          "note": "Our fair run, 11 Dec 2026, RTX 5050 Laptop 8 GB: open world, the console's own settings, ray tracing at its lowest. Series X runs out of video memory on this 8 GB card."
         }
       ],
       "renderRes": "540p",
@@ -11193,7 +11264,7 @@
       "url": "https://github.com/ScikuVRC/project-luna",
       "releasesUrl": "https://github.com/ScikuVRC/project-luna/releases",
       "updated": "2026-12-08T05:10:00Z",
-      "desc": "Luna v2026.12.08: 17.2 FPS on Series S with ray tracing off and no crashes; with hardware ray tracing on it lost the GPU in 3 of 6 runs.",
+      "desc": "Luna v2026.12.08: not fair-tested yet; about 14.8 FPS estimated for the fair test on our RTX 5050 Laptop (old-test FPS x 0.86). No crashes with ray tracing off; with hardware ray tracing on it lost the GPU in 3 of 6 old-test runs.",
       "details": "Luna v2026.12.08 benched on 8 Dec on a RTX 5050 Laptop GPU 8 GB, Ryzen 7 260, 31 GB RAM, on Series S and Series X. The score uses the Series S open world with ray tracing off (17.2 FPS, no freezes or crashes; Series X 11.1 FPS). With hardware ray tracing on, Series S ran 14.4 FPS in the open world but the prologue crashed after 65 s, and Series X crashed twice. Every crash was with ray tracing on.",
       "metrics": {
         "story": "N/A",
@@ -11273,15 +11344,10 @@
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 17.2,
-          "ours": true,
-          "note": "Our bench, 8 Dec 2026, RTX 5050 Laptop 8 GB: open world with ray tracing off (with it on, 14.4 FPS and GPU crashes)."
-        },
-        {
-          "console": "series-x",
-          "fps": 11.1,
-          "ours": true,
-          "note": "Our bench, 8 Dec 2026, RTX 5050 Laptop 8 GB: open world with ray tracing off (with it on, 8.3 FPS and GPU crashes)."
+          "fps": 14.8,
+          "ours": false,
+          "estimated": true,
+          "note": "Estimate for our RTX 5050 Laptop: no fair run yet, so this is the old test's FPS (the build's own settings) x 0.86."
         }
       ],
       "fair": {
@@ -11775,15 +11841,10 @@
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 21.6,
-          "ours": true,
-          "note": "Our bench, 9 Dec 2026, RTX 5050 Laptop 8 GB: open world with ray tracing at its lowest (on high: 7.3 FPS)."
-        },
-        {
-          "console": "series-x",
-          "fps": 15.5,
-          "ours": true,
-          "note": "Our bench, 9 Dec 2026, RTX 5050 Laptop 8 GB: open world with ray tracing at its lowest (on high: 6.7 FPS)."
+          "fps": 19.7,
+          "ours": false,
+          "estimated": true,
+          "note": "Estimate for our RTX 5050 Laptop from a tester's RTX 5070 Ti run (45.8 FPS) x 0.43: fair test, open world, ray tracing at its lowest. Not run on our PC yet."
         }
       ],
       "renderRes": "540p",
@@ -12470,15 +12531,10 @@
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 18.7,
-          "ours": true,
-          "note": "Our bench, 9 Dec 2026, RTX 5050 Laptop 8 GB: open world with ray tracing at its lowest (on high: 7.7 FPS)."
-        },
-        {
-          "console": "series-x",
-          "fps": 16.3,
-          "ours": true,
-          "note": "Our bench, 9 Dec 2026, RTX 5050 Laptop 8 GB: open world with ray tracing at its lowest (on high: 6.5 FPS)."
+          "fps": 18.3,
+          "ours": false,
+          "estimated": true,
+          "note": "Estimate for our RTX 5050 Laptop from a tester's RX 9070 XT Series X run (35.4 FPS) / 0.87 x 0.45: fair test, open world, ray tracing at its lowest. Not run on our PC yet."
         }
       ],
       "renderRes": "540p",
@@ -13119,7 +13175,7 @@
       "url": "https://github.com/RicerBoy/DropItLikeItsHot",
       "releasesUrl": "https://github.com/RicerBoy/DropItLikeItsHot/releases",
       "updated": "2026-12-09T12:17:00Z",
-      "desc": "DropItLikeItsHot (larp-dilih) v1.2.4: 16.6 FPS in the open world on Series S with ray tracing at its lowest; no crashes on either console.",
+      "desc": "DropItLikeItsHot (larp-dilih) v1.2.4: not fair-tested yet; about 14.3 FPS estimated for the fair test on our RTX 5050 Laptop (old-test FPS x 0.86). No crashes on either console in the old test.",
       "details": "DropItLikeItsHot (larp-dilih) v1.2.4 benched on 8 Dec on a RTX 5050 Laptop GPU 8 GB, Ryzen 7 260, 31 GB RAM, on Series S and Series X. The score uses the Series S open world with ray tracing at its lowest (16.6 FPS; Series X 15.6 FPS). With ray tracing on high: prologue 14.5 FPS, open world 7.3 FPS (Series X 10.7 and 6.8). No crashes or freezes in any pass. Built from the v1.2.4 tag with its NVIDIA driver profile write switched off.",
       "metrics": {
         "story": "N/A",
@@ -13204,15 +13260,10 @@
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 16.6,
-          "ours": true,
-          "note": "Our bench, 8 Dec 2026, RTX 5050 Laptop 8 GB: open world with ray tracing at its lowest (on high: 7.3 FPS)."
-        },
-        {
-          "console": "series-x",
-          "fps": 15.6,
-          "ours": true,
-          "note": "Our bench, 8 Dec 2026, RTX 5050 Laptop 8 GB: open world with ray tracing at its lowest (on high: 6.8 FPS)."
+          "fps": 14.3,
+          "ours": false,
+          "estimated": true,
+          "note": "Estimate for our RTX 5050 Laptop: no fair run yet, so this is the old test's FPS (the build's own settings) x 0.86."
         }
       ],
       "renderRes": "540p",
@@ -13619,7 +13670,7 @@
       "url": "https://github.com/dasidk/bandaid",
       "releasesUrl": "https://github.com/dasidk/bandaid/releases",
       "updated": "2026-12-09T23:53:00Z",
-      "desc": "bandaid 1.0.7 (larp base): 15.9 FPS in the open world on Series S with ray tracing at its lowest, and 15.1 FPS with it on high, about twice the other larp builds; no crashes. Provisional score, Series S only.",
+      "desc": "bandaid 1.0.7 (larp base): not fair-tested yet; about 13.7 FPS estimated for the fair test on our RTX 5050 Laptop (old-test FPS x 0.86). Ray tracing on high cost it little in the old test (15.9 to 15.1 FPS); no crashes.",
       "details": "bandaid 1.0.7 (dasidk/bandaid, efa018b; larp base) benched on 9 Dec on a RTX 5050 Laptop GPU 8 GB, Ryzen 7 260, 31 GB RAM, on Series S only so far, built from source and started with the build's own launch switches. The score uses the Series S open world with ray tracing at its lowest (15.9 FPS), the slowest of the larp builds there. With ray tracing on high it is the fastest build we have run: prologue 21.5 FPS, open world 15.1 FPS, where SHADDER, MiniXS and DropItLikeItsHot drop to 7.3-7.7 FPS. Video memory peaked at 7.8 GB in the prologue, over the 6.6 GB budget the build sets on an 8 GB card. No crashes or freezes in any pass. The prologue cutscene shows blocky, stair-stepped shadows on clothing; the open world looked clean. Provisional score until more data comes: no Series X run yet, and no frame-time log, so frame pacing is not measured (the other larp builds have a pacing estimate in their score; scored that way bandaid would be about 62). Tested by 2 testers: the other testers' results are under PC 2 in the Benchmark tab, for reference only (not scored).",
       "metrics": {
         "story": "N/A",
@@ -13643,9 +13694,10 @@
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 15.9,
-          "ours": true,
-          "note": "Our bench, 9 Dec 2026, RTX 5050 Laptop 8 GB: open world with ray tracing at its lowest (on high: 15.1 FPS)."
+          "fps": 13.7,
+          "ours": false,
+          "estimated": true,
+          "note": "Estimate for our RTX 5050 Laptop: no fair run yet, so this is the old test's FPS (the build's own settings) x 0.86."
         }
       ],
       "renderRes": "540p",
@@ -14165,9 +14217,10 @@
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 13.3,
-          "ours": true,
-          "note": "Estimate for our RTX 5050 laptop from two testers' runs, anchored to MiniXS: open world with ray tracing off."
+          "fps": 10.9,
+          "ours": false,
+          "estimated": true,
+          "note": "Estimate for our RTX 5050 Laptop from a tester's RTX 5070 Ti run (25.3 FPS) x 0.43: fair test, open world, ray tracing at its lowest. Not run on our PC yet."
         }
       ],
       "fair": {
@@ -14656,7 +14709,7 @@
       "verified": false,
       "url": "https://gitgud.io/Jrjy3/ReVIve",
       "updated": "2026-12-09T19:52:00Z",
-      "desc": "ReVIve, an AMD-focused VIctory port: 13.2 FPS in the Series S open world on an RX 9070 XT under Linux, with very uneven frame pacing.",
+      "desc": "ReVIve, an AMD-focused VIctory port: not fair-tested yet; about 11.4 FPS estimated for the fair test on our RTX 5050 Laptop (old-test FPS x 0.86). A tester's old-test run on an RX 9070 XT under Linux had very uneven frame pacing.",
       "details": "ReVIve (AMD-focused VIctory port, commit 9a4306b) was run by another tester on an RX 9070 XT with a Ryzen 7 5800X3D under Linux (GE-Proton 11): Series S prologue 14.1 FPS, open world 13.2 FPS; Series X 11.3 and 10.3 FPS. No crashes or freezes, but 2493 of 2703 frames took over 50 ms (median 86.9 ms). Hair and edges look grainy (dithered). Scored from that run as measured; not benched on our PC (an NVIDIA laptop) and not directly comparable with builds we benched.",
       "metrics": {
         "story": "N/A",
@@ -14719,15 +14772,10 @@
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 13.2,
+          "fps": 11.4,
           "ours": false,
-          "note": "Another tester's benchmark on their RX 9070 XT (Linux); not directly comparable with our bench."
-        },
-        {
-          "console": "series-x",
-          "fps": 10.3,
-          "ours": false,
-          "note": "Another tester's benchmark on their RX 9070 XT (Linux); not directly comparable with our bench."
+          "estimated": true,
+          "note": "Estimate for our RTX 5050 Laptop: no fair run yet, so this is the old test's FPS (the build's own settings) x 0.86."
         }
       ],
       "fair": {
@@ -15403,15 +15451,15 @@
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 20.2,
+          "fps": 19.4,
           "ours": true,
-          "note": "Our bench, 10 Dec 2026, RTX 5050 Laptop 8 GB: open world with ray tracing at its lowest (on high: 19.7 FPS)."
+          "note": "Our fair run, 11 Dec 2026, RTX 5050 Laptop 8 GB: open world, the console's own settings, ray tracing at its lowest."
         },
         {
           "console": "series-x",
-          "fps": 18,
+          "fps": 5.7,
           "ours": true,
-          "note": "Our bench, 10 Dec 2026, RTX 5050 Laptop 8 GB: open world with ray tracing at its lowest (on high: 15.6 FPS)."
+          "note": "Our fair run, 11 Dec 2026, RTX 5050 Laptop 8 GB: open world, the console's own settings, ray tracing at its lowest. Series X runs out of video memory on this 8 GB card."
         }
       ],
       "fair": {
@@ -15448,7 +15496,7 @@
       "url": "https://github.com/MasterProgramX/valkyrie",
       "releasesUrl": "https://github.com/MasterProgramX/valkyrie/releases",
       "updated": "2026-12-10T06:11:00Z",
-      "desc": "Valkyrie (9ad9109): 19.2 FPS in the open world on Series S with ray tracing at its lowest, but it crashes at startup on every Series X launch.",
+      "desc": "Valkyrie (9ad9109): not fair-tested yet; about 16.5 FPS estimated for the fair test on our RTX 5050 Laptop (old-test FPS x 0.86). It crashed at startup on every Series X launch in the old test.",
       "details": "Valkyrie (MasterProgramX, 9ad9109, larp base) benched on 10 Dec on a RTX 5050 Laptop GPU 8 GB, Ryzen 7 260, 31 GB RAM, with its own launcher's tuning variables. On Series S the open world with ray tracing at its lowest ran at 19.2 FPS (scored), 18.2 on high, prologue 25.4, with no crashes. On Series X it crashed on every launch right after the graphics device was made (exit code -2147483645, the game's crash dump says System Init, Frame 0), so it has no Series X result and its stability is scored 60. Started directly it renders at 0.5 scale; its .bat launcher picks 0.667 with frame generation.",
       "metrics": {
         "story": "N/A",
@@ -15470,9 +15518,10 @@
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 19.2,
-          "ours": true,
-          "note": "Our bench, 10 Dec 2026, RTX 5050 Laptop 8 GB: open world with ray tracing at its lowest (on high: 18.2 FPS)."
+          "fps": 16.5,
+          "ours": false,
+          "estimated": true,
+          "note": "Estimate for our RTX 5050 Laptop: no fair run yet, so this is the old test's FPS (the build's own settings) x 0.86."
         }
       ],
       "fair": {
@@ -15879,7 +15928,7 @@
       "verified": false,
       "url": "https://iris.radicle.network/z2tadPKSM3uTodtWFW6Fxwco7aksS",
       "updated": "2026-12-10T06:11:00Z",
-      "desc": "mythical - larp (bcfc8bf): 18.6 FPS in the open world on Series S with ray tracing at its lowest; no crashes, but frame pacing is uneven.",
+      "desc": "mythical - larp (bcfc8bf): not fair-tested yet; about 16 FPS estimated for the fair test on our RTX 5050 Laptop (old-test FPS x 0.86). No crashes in the old test, but frame pacing was uneven.",
       "details": "mythical - larp (bcfc8bf, a larp fork hosted on Radicle) benched on 10 Dec on a RTX 5050 Laptop GPU 8 GB, Ryzen 7 260, 31 GB RAM, on Series S and Series X. The score uses the Series S open world with ray tracing at its lowest (18.6 FPS; Series X 16.9). With ray tracing on high: prologue 20.8 FPS, open world 17.9 (Series X 18 and 15.6). No crashes or freezes. It writes an NVIDIA driver profile at every start; that was switched off for our run. It renders at 960 × 544 by default (0.5 scale), so its graphics are rated 71, as CNF.",
       "metrics": {
         "story": "N/A",
@@ -15903,15 +15952,10 @@
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 18.6,
-          "ours": true,
-          "note": "Our bench, 10 Dec 2026, RTX 5050 Laptop 8 GB: open world with ray tracing at its lowest (on high: 17.9 FPS)."
-        },
-        {
-          "console": "series-x",
-          "fps": 16.9,
-          "ours": true,
-          "note": "Our bench, 10 Dec 2026, RTX 5050 Laptop 8 GB: open world with ray tracing at its lowest (on high: 15.6 FPS)."
+          "fps": 16.0,
+          "ours": false,
+          "estimated": true,
+          "note": "Estimate for our RTX 5050 Laptop: no fair run yet, so this is the old test's FPS (the build's own settings) x 0.86."
         }
       ],
       "fair": {
@@ -16315,7 +16359,7 @@
       "url": "https://github.com/larpalpatin/LarpCeption",
       "releasesUrl": "https://github.com/larpalpatin/LarpCeption/releases",
       "updated": "2026-12-10T06:11:00Z",
-      "desc": "LarpCeption v1.2.0-rea-super2: 17.8 FPS in the open world on Series S with ray tracing at its lowest and the fastest prologue of the 10 Dec builds (27.2 FPS); no crashes.",
+      "desc": "LarpCeption v1.2.0-rea-super2: not fair-tested yet; about 15.3 FPS estimated for the fair test on our RTX 5050 Laptop (old-test FPS x 0.86). No crashes in the old test, and the fastest prologue of the 10 Dec builds.",
       "details": "LarpCeption v1.2.0-rea-super2 (larp base) benched on 10 Dec on a RTX 5050 Laptop GPU 8 GB, Ryzen 7 260, 31 GB RAM, on Series S and Series X. The score uses the Series S open world with ray tracing at its lowest (17.8 FPS; Series X 15.4). With ray tracing on high: prologue 27.2 FPS, open world 16.3 (Series X 24.7 and 14.5). No crashes or freezes. Lowest video memory of the batch. It renders at 960 × 544 by default (0.5 scale), so its graphics are rated 71, as CNF.",
       "metrics": {
         "story": "N/A",
@@ -16339,15 +16383,10 @@
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 17.8,
-          "ours": true,
-          "note": "Our bench, 10 Dec 2026, RTX 5050 Laptop 8 GB: open world with ray tracing at its lowest (on high: 16.3 FPS)."
-        },
-        {
-          "console": "series-x",
-          "fps": 15.4,
-          "ours": true,
-          "note": "Our bench, 10 Dec 2026, RTX 5050 Laptop 8 GB: open world with ray tracing at its lowest (on high: 14.5 FPS)."
+          "fps": 15.3,
+          "ours": false,
+          "estimated": true,
+          "note": "Estimate for our RTX 5050 Laptop: no fair run yet, so this is the old test's FPS (the build's own settings) x 0.86."
         }
       ],
       "fair": {

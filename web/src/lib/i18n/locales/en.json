@@ -183,8 +183,9 @@
 		"console": {
 			"series-s": "Series S",
 			"series-x": "Series X",
-			"ours": "Our bench",
-			"theirs": "Another tester's benchmark on their PC"
+			"ours": "Our fair run",
+			"theirs": "Another tester's benchmark on their PC",
+			"estimated": "Estimate for our PC: no fair run of ours yet"
 		}
 	},
 	"event": {

@@ -52,6 +52,7 @@ Details:
 
 - Performance prefers the benchmark. If a benchmark row has `avg_fps`, the snapshot's `fps` is ignored for scoring.
 - A benchmark whose `specs.scored` is `false` (`api::scored`) is left out of the score and of the summary's `benchmark` field: a tester's fair run on their own PC (shown as PC 1 for builds scored from it, scaled, via the snapshot's `fps`) or an old-test run (the build's own settings, before 11 Dec 2026). The build page still shows it, with `detail.pcNotScored`; `otherRuns` entries with `oldTest: true` are labelled `detail.pcOldTest`.
+- `consoleFps` (the FPS tags under a build's name, not scored) holds fair-test figures only: our fair runs on the RTX 5050 Laptop (Series S and X, `ours: true`), or, with `estimated: true` (shown with "≈" and a dotted border), the Series S FPS the score uses for builds we have not fair-tested ourselves.
 - Performance is capped at 100, so any build averaging 30 FPS or more scores 100 on this part. `benchmarks.target_fps` (often 60 in the data) is not used; the target is always `TARGET_FPS`.
 - Every part value is passed through `clamp100` (0..=100).
 - Each part also carries a human `note` string, e.g. `"640 of 13,499 frames took longer than 50 ms."` or `"Not measured: the log has 8 frames, fewer than 1,000."`. `fmt_int` adds thousands separators.

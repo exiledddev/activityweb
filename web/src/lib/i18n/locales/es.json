@@ -181,7 +181,6 @@
 		"console": {
 			"series-s": "Series S",
 			"series-x": "Series X",
-			"ours": "Nuestro bench",
 			"theirs": "Benchmark de otro tester en su PC"
 		}
 	},

@@ -173,7 +173,6 @@
 		"console": {
 			"series-s": "Series S",
 			"series-x": "Series X",
-			"ours": "자체 벤치",
 			"theirs": "다른 테스터가 자기 PC에서 돌린 벤치마크"
 		}
 	},

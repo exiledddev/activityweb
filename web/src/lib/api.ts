@@ -45,6 +45,8 @@ export interface ConsoleFps {
 	console: 'series-s' | 'series-x';
 	fps: number;
 	ours: boolean;
+	/** Not a run on our PC: worked out from a tester's fair run or the old test. Shown with "≈". */
+	estimated?: boolean;
 	note?: string;
 }
 
