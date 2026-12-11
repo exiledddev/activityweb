@@ -45,8 +45,10 @@ export interface ConsoleFps {
 	console: 'series-s' | 'series-x';
 	fps: number;
 	ours: boolean;
-	/** Not a run on our PC: worked out from a tester's fair run or the old test. Shown with "≈". */
+	/** An RTX 4070 estimate for a build with no fair run. Shown with "≈". */
 	estimated?: boolean;
+	/** The average of the build's fair runs, each converted to an RTX 4070. Shown with "=". */
+	averaged?: boolean;
 	note?: string;
 }
 

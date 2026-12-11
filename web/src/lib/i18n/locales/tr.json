@@ -459,10 +459,6 @@
 		"historyBody": "Build'ler, puanlamalar, benchmark'lar ve tüm puan geçmişi eski test raporlarından aktarıldı; puanı değiştiren her rapordan yeniden oluşturuldu. Yeni değişiklikler burada kimin yaptığı ve nedeniyle birlikte kaydedilir.",
 		"repoTitle": "Depo etkinliği",
 		"repoBody": "Commit'ler, sürümler, etiketler ve fork'lar doğrudan GitHub ve Gitea API'lerinden gelir. Gösterilirler, asla puanlanmazlar.",
-		"rigsTitle": "Test sistemleri",
-		"mainRig": "Ana sistem",
-		"lowEndRig": "Düşük donanımlı sistem",
-		"rigsNote": "actiVIty'nin belirttiği şekilde. Bazı benchmark'lar başka kartlarda yapıldı; her biri hangisi olduğunu belirtir.",
 		"droppedTitle": "Neleri çıkardık",
 		"dropped1": "Çıkış tarihi geri sayımı ve \"şu tarihe kadar oynanabilir\" tahmini. O tarihi kimse bilemez.",
 		"dropped2": "Tahmin aracındaki \"yapay zekâ analizi\" adımları. Her zaman sabit bir formüldü; artık bunu açıkça söylüyor ve faktörlerini gösteriyor.",
@@ -522,8 +518,6 @@
 		"benchmark": "Benchmark",
 		"verdict": "Sonuç: {verdict}",
 		"rigNotRecorded": "Sistem kaydedilmedi",
-		"referenceRig": " · referans sistem",
-		"notReferenceRig": " · referans sistem değil, bu yüzden FPS diğer build'lerle doğrudan karşılaştırılamaz",
 		"fullLog": {
 			"one": "Tam kare süresi kaydı: {frames} kare.",
 			"other": "Tam kare süresi kaydı: {frames} kare."

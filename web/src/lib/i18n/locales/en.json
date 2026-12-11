@@ -183,9 +183,9 @@
 		"console": {
 			"series-s": "Series S",
 			"series-x": "Series X",
-			"ours": "Our fair run",
 			"theirs": "Another tester's benchmark on their PC",
-			"estimated": "≈ RTX 4070: the average of the build's fair runs, each converted to a mid-range card. The ranking uses our test PC."
+			"estimated": "≈ RTX 4070 estimate: no fair run of this build yet.",
+			"averaged": "RTX 4070: the average of the build's fair runs, each converted to a mid-range card."
 		}
 	},
 	"event": {
@@ -319,10 +319,10 @@
 		"colStability": "Stability",
 		"colGraphics": "Fidelity",
 		"colLastChange": "Last change",
-		"otherRig": "A tester's fair run on their {gpu}, as they sent it; not our PC",
 		"noneSeen": "None seen",
-		"otherRigNote": "≈ FPS on an RTX 4070: every fair run of the build (ours and our testers') converted to that card and averaged; an estimate where the build has no fair run yet. The ranking uses our test PC (RTX 5050 Laptop); each run, as measured, is on the build's Benchmark tab.",
-		"estimatedFps": "≈ RTX 4070: the average of the build's fair runs converted to a mid-range card (an estimate where there is no fair run yet)."
+		"otherRigNote": "= FPS on an RTX 4070: every fair run of the build converted to that card and averaged. ≈ An estimate: no fair run of the build yet. Each run, as measured, is on the build's Benchmark tab.",
+		"estimatedFps": "≈ RTX 4070 estimate: no fair run of this build yet.",
+		"averagedFps": "= RTX 4070: the average of the build's fair runs, each converted to a mid-range card."
 	},
 	"review": {
 		"title": "Under review",
@@ -399,7 +399,7 @@
 		"title": "Estimate",
 		"eyebrow": "actiVIty / estimate",
 		"heading": "Will it run on my PC?",
-		"intro": "A rough projection from each build's fair-test FPS (Series S, the console's own settings, ray tracing at its lowest, on an RTX 5050 Laptop), scaled by your hardware. It is a formula, not a test, so it gives a range. Where we or one of our testers made a fair run on your exact card and console profile, that number is shown instead.",
+		"intro": "A rough projection from each build's fair-test runs (Series S, the console's own settings, ray tracing at its lowest), scaled by your hardware. It is a formula, not a test, so it gives a range. Where we or one of our testers made a fair run on your exact card and console profile, that number is shown instead.",
 		"loadError": "Could not load the estimator.",
 		"setup": "Your setup",
 		"build": "Build",
@@ -415,18 +415,18 @@
 		"vram": "Video memory: {value} GB, the usual amount for this card.",
 		"measured": "Measured in the fair test on this card",
 		"projection": "Rough projection",
-		"measuredBody": "Fair-test frame rate for {build} on a {gpu}: open world on this console profile, the console's own settings, ray tracing at its lowest. From our own and our testers' fair runs.",
+		"measuredBody": "Fair-test frame rate for {build} on a {gpu}: open world on this console profile, the console's own settings, ray tracing at its lowest. From fair runs sent with the fair-test kit.",
 		"wouldGuess": "The formula below would have guessed {low}–{high} FPS.",
 		"projectedBody": "Likely average for {build}, with 1% lows near {low} FPS. Nobody has tested this exact setup, so treat it as a guide.",
 		"barLabel": "Against a 30 FPS target",
 		"barNote": "Bar shows the middle figure against a 30 FPS target.",
 		"factorsTitle": "What moves the number",
-		"factorsNote": "Starts from the build's fair-test FPS on the RTX 5050 Laptop and multiplies by each factor, capped at the fair test's 60 FPS. The graphics-card scaling is fitted to the testers' fair runs, which it matches within about 16%. The range is ±25%.",
+		"factorsNote": "Starts from the build's fair-test FPS and multiplies by each factor, capped at the fair test's 60 FPS. The graphics-card scaling is fitted to the testers' fair runs, which it matches within about 16%. The range is ±25%.",
 		"factor": {
 			"gpu": "Graphics card",
 			"gpuWhy": "{gpu} is {pct}% of the test card's speed.",
 			"entry": "Entry-level card",
-			"entryWhy": "Cards slower than an RTX 4060 lose extra frames in these builds; counted against the RTX 5050 Laptop, which is one too.",
+			"entryWhy": "Cards slower than an RTX 4060 lose extra frames in these builds.",
 			"cpu": "Processor",
 			"cpuWhy": "Translation work leans on the CPU; {cpu} is rated {rating}.",
 			"ram": "System memory",
@@ -439,11 +439,11 @@
 			"consoleWhy": "On the same PC, Series X ran at about {pct}% of the Series S frame rate in testers' fair runs.",
 			"rt": "Ray tracing",
 			"rtWhy": "Turning ray tracing on costs about a quarter to a third of the frame rate.",
-			"consoleSmallVramWhy": "With less than {gb} GB of video memory, Series X ran at about {pct}% of the Series S frame rate in our fair runs: it runs out of video memory."
+			"consoleSmallVramWhy": "With less than {gb} GB of video memory, Series X ran at about {pct}% of the Series S frame rate in fair runs: it runs out of video memory."
 		},
 		"basis": {
-			"ours": "Starts from our own fair run of this build.",
-			"tester": "Starts from a tester's fair run, scaled to the RTX 5050 Laptop.",
+			"ours": "Starts from a fair run of this build.",
+			"tester": "Starts from a fair run of this build.",
 			"old": "No fair run yet: starts from the old frame rate x 0.86, so treat it as rougher."
 		}
 	},
@@ -480,7 +480,7 @@
 				"text": "Estimated, or too little measured to lean on."
 			}
 		},
-		"pacingNote": "Frame pacing needs at least {minFrames} logged frames. FPS from any card other than the fair test's RTX {gpu} Laptop is marked, because a faster card makes a build look better than it is.",
+		"pacingNote": "Frame pacing needs at least {minFrames} logged frames.",
 		"disagreeTitle": "Where we disagree with the old bench reports most",
 		"disagreeIntro": "Fair-test scores against the old BuildWatch scores, which mostly came from default-config runs on faster PCs.",
 		"disagreeRow": "{here} here · {old} in the old reports · {diff}",
@@ -490,10 +490,6 @@
 		"historyBody": "Builds, ratings, benchmarks and the full score history were imported from old bench reports, rebuilt from every report that changed a score. New changes are recorded here with who made them and why.",
 		"repoTitle": "Repo activity",
 		"repoBody": "Commits, releases, tags and forks come straight from the GitHub and Gitea APIs. They are shown, never scored.",
-		"rigsTitle": "Test rigs",
-		"mainRig": "Main rig",
-		"lowEndRig": "Low-end rig",
-		"rigsNote": "As stated by actiVIty. Several benchmarks were run on other cards; each says which.",
 		"droppedTitle": "What we dropped",
 		"dropped1": "The release-date countdown and the \"playable by\" prediction. Nobody can know that date.",
 		"dropped2": "The \"AI analysis\" steps in the estimator. It was always a fixed formula; it now says so and shows its factors.",
@@ -509,7 +505,7 @@
 				"1": "The Series S profile with the console's own settings: 1920 × 1080 output from a 1280 × 720 render, the game's own upscaler, all 90 graphics values the console uses.",
 				"2": "Its frame-rate cap is raised from 30 to 60, so faster builds are not held back. Performance is still measured against the console's 30 FPS.",
 				"3": "About 40 of the build's own shortcuts are switched off: other upscalers and their scale, frame generation, lower detail and level-of-detail tweaks, leaving out shaders or pipelines, 16-bit or fast shader math, turning off vignette or depth of field.",
-				"4": "Five minutes in the open world with ray tracing at its lowest, on our RTX 5050 Laptop, every frame logged.",
+				"4": "Five minutes in the open world with ray tracing at its lowest, every frame logged.",
 				"5": "The build's own read-back of its settings is checked against the console's. A switch it cannot run without is given back and costs points.",
 				"6": "A run that draws a black picture does not count."
 			},
@@ -531,12 +527,12 @@
 				"3": "Where we set a part by hand, the build page says so and why, under \"Set by hand\"."
 			},
 			"estimates": {
-				"title": "Builds without our own fair run",
-				"1": "A tester's fair run from our Discord is shown as they sent it. For the score only, its frame rate is converted to our RTX 5050 Laptop: × 0.43 from an RTX 5070 Ti and × 0.38 from an RTX 5090, measured on builds both of us ran; × 0.45 from an RX 9070 XT, a guess, as no build has run on both.",
-				"2": "With no fair run at all, the old frame rate × 0.86, the usual drop from old runs to fair runs on our PC.",
+				"title": "Fair runs and estimates",
+				"1": "Every fair run is shown on the build's Benchmark tab with the frame rate it got.",
+				"2": "A build with no fair run at all uses its old frame rate × 0.86, the usual drop from old runs to fair runs.",
 				"3": "Estimates are not verified, so their confidence is always low, and their frame pacing is not measured.",
 				"4": "Their default-config list is filled in where we have read the build's source or launcher.",
-				"5": "The FPS tags and the builds list show an RTX 4070, a mid-range card: every fair run of the build, ours and our testers', converted with the estimator's curve and averaged (× 1.69 from our laptop). They do not change the ranking, which stays on our test PC."
+				"5": "The FPS tags and the builds list show an RTX 4070, a mid-range card: every fair run of the build converted with the estimator's curve and averaged (\"=\"). A build with no fair run shows an estimate (\"≈\")."
 			}
 		},
 		"why": {
@@ -545,9 +541,9 @@
 			"intro": "On 11 Dec 2026 every build was scored again with the fair test. Most scores dropped, many by 10 to 25 points, and a few rose. The builds did not get worse: the old test let each build run its own way, and the new one makes them all draw what the console draws.",
 			"whyTitle": "Why the scores are lower",
 			"why": {
-				"1": "More pixels. Most builds render 540p by default; the fair test makes them render the console's 720p, about 1.8 times as many pixels. On our PC that alone cost about 14% of the frame rate.",
+				"1": "More pixels. Most builds render 540p by default; the fair test makes them render the console's 720p, about 1.8 times as many pixels. In fair runs that alone cost about 14% of the frame rate.",
 				"2": "No shortcuts. Other upscalers, frame generation, lower detail, skipped shaders and fast shader math are switched off, so frame rates are what the full picture costs.",
-				"3": "One PC. Old scores came from whatever card each tester had, often much faster ones; now we test on our RTX 5050 Laptop, and testers' fair runs are shown as they sent them.",
+				"3": "Same settings for everyone. Old scores came from each build's own settings; now every fair run uses the console's own, and each run is shown as it was sent.",
 				"4": "Fidelity is counted, not eyeballed. Every unfair default costs points, even though the fair test turns it off, because that is what players get out of the box.",
 				"5": "Stability is the testers' rating from longer play, not a short run without crashes.",
 				"6": "Builds without a fair run are estimates and are marked low confidence."
@@ -585,7 +581,7 @@
 				"pc": {
 					"label": "PC",
 					"old": "Each tester's own, from mid-range cards to an RTX 5090",
-					"new": "Our RTX 5050 Laptop, plus testers' fair runs on their own PCs"
+					"new": "Fair runs with the fair-test kit, shown as they were sent"
 				},
 				"fidelity": {
 					"label": "Graphics",
@@ -621,10 +617,7 @@
 		"tabBenchmark": "Benchmark",
 		"pcSwitch": "Test PC",
 		"pcN": "PC {n}",
-		"pcRecorded": "Sent in by the tester, run {date}.",
-		"pcOurs": "Our run. This is the one the score uses.",
-		"pcTesterBase": "Another tester's run on their own PC. We have not benched this build ourselves; the score is worked out from this run (see notes).",
-		"pcOther": "Another tester's run on their own PC. Shown for reference, not scored, and not directly comparable with PC 1.",
+		"pcRecorded": "Run {date}.",
 		"tabHistory": "History",
 		"tabActivity": "Activity",
 		"tabImages": "Images",
@@ -665,8 +658,6 @@
 		"benchmark": "Benchmark",
 		"verdict": "Verdict: {verdict}",
 		"rigNotRecorded": "Rig not recorded",
-		"referenceRig": " · reference rig",
-		"notReferenceRig": " · not the reference rig, so FPS is not directly comparable with other builds",
 		"fullLog": {
 			"one": "Full frame-time log: {frames} frame.",
 			"other": "Full frame-time log: {frames} frames."
@@ -787,8 +778,8 @@
 		"fairNone": "Nothing taken off.",
 		"fairPointsTitle": "Fidelity points taken off",
 		"fairAdjustTitle": "Set by hand",
-		"pcNotScored": "Shown for reference, not part of the score: we have no fair run of our own for this build, so its score uses an estimate (see Fair test on the Overview tab).",
-		"pcOldTest": "A run from the old test, on the build's own settings, before the fair test of 11 Dec 2026. Shown for reference, not scored."
+		"pcOldTest": "A run from the old test, on the build's own settings, before the fair test of 11 Dec 2026. Shown for reference, not scored.",
+		"pcRun": "A fair run with the fair-test kit: open world, the console's own settings, ray tracing at its lowest."
 	},
 	"announcement": {
 		"from": "Statement from Nathan Reed",

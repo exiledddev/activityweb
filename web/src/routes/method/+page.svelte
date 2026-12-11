@@ -139,11 +139,6 @@
 					</p>
 				</Card.Root>
 				<Card.Root data-reveal>
-					<Card.Title>{t('method.rigsTitle')}</Card.Title>
-					<Facts items={[[t('method.mainRig'), m.testRigs.primary], [t('method.lowEndRig'), m.testRigs.lowEnd]]} />
-					<p class="m-0 text-[12px] text-text-3">{t('method.rigsNote')}</p>
-				</Card.Root>
-				<Card.Root data-reveal>
 					<Card.Title>{t('method.droppedTitle')}</Card.Title>
 					<ul class="m-0 flex list-disc flex-col gap-1.5 pl-5 text-text-2">
 						<li>{t('method.dropped1')}</li>

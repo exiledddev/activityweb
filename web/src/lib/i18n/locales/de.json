@@ -459,10 +459,6 @@
 		"historyBody": "Builds, Wertungen, Benchmarks und die komplette Score-Historie wurden aus alten Benchmark-Berichten importiert und aus jedem Bericht rekonstruiert, der einen Score geändert hat. Neue Änderungen werden hier mit Urheber und Grund erfasst.",
 		"repoTitle": "Repo-Aktivität",
 		"repoBody": "Commits, Releases, Tags und Forks kommen direkt aus den APIs von GitHub und Gitea. Sie werden angezeigt, aber nie bewertet.",
-		"rigsTitle": "Testsysteme",
-		"mainRig": "Hauptsystem",
-		"lowEndRig": "Low-End-System",
-		"rigsNote": "Laut Angabe von actiVIty. Mehrere Benchmarks liefen auf anderen Karten; jeder gibt an, auf welcher.",
 		"droppedTitle": "Was wir gestrichen haben",
 		"dropped1": "Den Countdown zum Release-Datum und die „spielbar ab“-Vorhersage. Dieses Datum kann niemand kennen.",
 		"dropped2": "Die „KI-Analyse“-Schritte im Schätzer. Das war immer eine feste Formel; jetzt steht das auch da, samt ihrer Faktoren.",
@@ -522,8 +518,6 @@
 		"benchmark": "Benchmark",
 		"verdict": "Urteil: {verdict}",
 		"rigNotRecorded": "System nicht erfasst",
-		"referenceRig": " · Referenzsystem",
-		"notReferenceRig": " · nicht das Referenzsystem, daher sind die FPS nicht direkt mit anderen Builds vergleichbar",
 		"fullLog": {
 			"one": "Vollständiges Frametime-Log: {frames} Frame.",
 			"other": "Vollständiges Frametime-Log: {frames} Frames."

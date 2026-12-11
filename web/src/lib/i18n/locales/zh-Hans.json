@@ -447,10 +447,6 @@
 		"historyBody": "构建版、评分、基准测试和完整的评分历史均导入自旧测试报告，并根据每份改动过评分的报告重建。新的变动会记录在这里，包括由谁修改以及原因。",
 		"repoTitle": "仓库动态",
 		"repoBody": "提交、发布、标签和分支直接来自 GitHub 和 Gitea 的 API。只展示，不计分。",
-		"rigsTitle": "测试平台",
-		"mainRig": "主测试平台",
-		"lowEndRig": "低配测试平台",
-		"rigsNote": "配置由 actiVIty 提供。有几项基准测试是在其他显卡上跑的，各自都有注明。",
 		"droppedTitle": "我们去掉了什么",
 		"dropped1": "发售日倒计时和“何时可玩”预测。没人能知道那个日期。",
 		"dropped2": "估算器里的“AI 分析”步骤。它一直都只是一个固定公式，现在如实说明并展示各项因素。",
@@ -510,8 +506,6 @@
 		"benchmark": "基准测试",
 		"verdict": "结论：{verdict}",
 		"rigNotRecorded": "未记录测试平台",
-		"referenceRig": " · 参考平台",
-		"notReferenceRig": " · 非参考平台，FPS 无法与其他构建版直接比较",
 		"fullLog": {
 			"other": "完整帧时间日志：{frames} 帧。"
 		},

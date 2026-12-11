@@ -127,7 +127,7 @@
 							</span>
 						</td>
 						<td class="hidden phone:table-cell num text-text-2">{b.reportedScore ?? '–'}</td>
-						<td class="hidden phone:table-cell num">{#if b.consoleFps?.find((c) => c.console === 'series-s')}<span class="text-text-3" title={t('builds.estimatedFps')}>≈</span>{/if}{num(b.consoleFps?.find((c) => c.console === 'series-s')?.fps, 1)}</td>
+						<td class="hidden phone:table-cell num">{#if b.consoleFps?.find((c) => c.console === 'series-s')}{@const s = b.consoleFps.find((c) => c.console === 'series-s')}<span class="text-text-3" title={t(s?.estimated ? 'builds.estimatedFps' : 'builds.averagedFps')}>{s?.estimated ? '≈' : '='}</span>{/if}{num(b.consoleFps?.find((c) => c.console === 'series-s')?.fps, 1)}</td>
 						<td class="hidden phone:table-cell num">{b.metrics?.stability ?? '–'}</td>
 						<td class="hidden phone:table-cell num">{b.metrics?.graphics ?? '–'}</td>
 						<td class="hidden phone:table-cell num whitespace-nowrap text-text-2">

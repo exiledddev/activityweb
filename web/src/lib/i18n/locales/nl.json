@@ -459,10 +459,6 @@
 		"historyBody": "Builds, beoordelingen, benchmarks en de volledige scoregeschiedenis zijn geïmporteerd uit oude benchmarkrapporten, opnieuw opgebouwd uit elk rapport dat een score veranderde. Nieuwe wijzigingen worden hier vastgelegd met wie ze maakte en waarom.",
 		"repoTitle": "Repo-activiteit",
 		"repoBody": "Commits, releases, tags en forks komen rechtstreeks uit de API's van GitHub en Gitea. Ze worden getoond, nooit gescoord.",
-		"rigsTitle": "Testsystemen",
-		"mainRig": "Hoofdsysteem",
-		"lowEndRig": "Low-end-systeem",
-		"rigsNote": "Zoals opgegeven door actiVIty. Verschillende benchmarks draaiden op andere kaarten; bij elke staat welke.",
 		"droppedTitle": "Wat we hebben geschrapt",
 		"dropped1": "De countdown naar de releasedatum en de “speelbaar vanaf”-voorspelling. Niemand kan die datum weten.",
 		"dropped2": "De “AI-analyse”-stappen in de schatting. Het was altijd een vaste formule; dat staat er nu ook bij, met de factoren.",
@@ -522,8 +518,6 @@
 		"benchmark": "Benchmark",
 		"verdict": "Oordeel: {verdict}",
 		"rigNotRecorded": "Systeem niet vastgelegd",
-		"referenceRig": " · referentiesysteem",
-		"notReferenceRig": " · niet het referentiesysteem, dus FPS is niet direct vergelijkbaar met andere builds",
 		"fullLog": {
 			"one": "Volledige frametime-log: {frames} frame.",
 			"other": "Volledige frametime-log: {frames} frames."

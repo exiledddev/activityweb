@@ -13,7 +13,7 @@
 	const builds = $derived((data.overview?.builds ?? []).filter((b) => m?.buildBaselines[b.id]));
 
 	let buildId = $state('');
-	let gpuId = $state('rtx5050m');
+	let gpuId = $state('rtx4070');
 	let cpuId = $state('');
 	let ram = $state('32');
 	let rt = $state('off');
