@@ -667,5 +667,11 @@
 		"noScreenshotsBody": "actiVIty had no screenshots for this build.",
 		"imageTitle": "{name} · {n} of {total}",
 		"openSourceWeb": "Open source on the web"
+	},
+	"announcement": {
+		"from": "Statement from Nathan Reed",
+		"title": "In memory of Nightmare Eclipse",
+		"body": "The open-source community has lost one of its legends. Nightmare Eclipse passed away last night, and the news has left many of us heartbroken. He was a legendary hacker whose curiosity and fearlessness pushed the boundaries of what people thought was possible, and he shared what he learned openly with everyone. To many, he was a beloved symbol and a true symbol of freedom: a reminder that knowledge belongs to everyone and that one determined person can change how the world thinks about technology. His work and his spirit will go down in history, and his influence will live on in everyone he inspired. Rest in peace, Nightmare Eclipse.",
+		"avatarAlt": "Nathan Reed"
 	}
 }

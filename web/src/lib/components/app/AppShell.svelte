@@ -1,6 +1,7 @@
 <script lang="ts">
 	import LogoMark from './LogoMark.svelte';
 	import ChaosLayer from './ChaosLayer.svelte';
+	import Announcement from './Announcement.svelte';
 
 	import type { Snippet } from 'svelte';
 	import { page } from '$app/state';
@@ -54,6 +55,7 @@
 
 <div class="flex min-h-dvh flex-col bg-stage">
 	<ChaosLayer />
+	<Announcement />
 	<!-- Top bar -->
 	<header class="sticky top-0 z-40 border-b border-line bg-titlebar">
 		<div class="site-container flex h-16 items-center gap-4">
