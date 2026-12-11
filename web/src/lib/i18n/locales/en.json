@@ -601,6 +601,16 @@
 			},
 			"outro": "Scores from the old test stay in each build's history. A build without a fair run yet keeps an estimate until we test it.",
 			"more": "Read the fair test rules"
+		},
+		"benchConfig": {
+			"title": "The bench config",
+			"intro": "Every fair benchmark on this site runs with these settings, on every build and every PC: the game's own settings for each console, with the frame-rate cap raised to 60 for every build (the consoles run at 30), and every shortcut a build adds switched off. The FPS shown comes from the open-world pass with ray tracing at its lowest; the other passes keep the console's ray tracing.",
+			"build": "Set by the bench on every build",
+			"game": "The game's own settings (the console's values)",
+			"setting": "Setting",
+			"seriesS": "Series S",
+			"seriesX": "Series X",
+			"console": "(console: {value})"
 		}
 	},
 	"detail": {
@@ -771,15 +781,17 @@
 		"noScreenshotsBody": "actiVIty had no screenshots for this build.",
 		"imageTitle": "{name} · {n} of {total}",
 		"openSourceWeb": "Open source on the web",
-		"defaultConfigTitle": "Default config: what it does that the console does not",
-		"defaultConfigIntro": "With its own settings. Each of these costs fidelity points, even where the fair test switches it off; the list says which stayed on in the fair run.",
+		"defaultConfigTitle": "Its own launcher vs the bench",
+		"defaultConfigIntro": "What this build's own launcher and defaults set differently from the bench config. The bench replaced these with its own settings, except where a line says it stayed on; the points it cost are under Fair test on the Overview tab.",
 		"fairTitle": "Fair test",
 		"fairBasis": "Score basis: {basis}",
 		"fairNone": "Nothing taken off.",
 		"fairPointsTitle": "Fidelity points taken off",
 		"fairAdjustTitle": "Set by hand",
 		"pcOldTest": "A run from the old test, on the build's own settings, before the fair test of 11 Dec 2026. Shown for reference, not scored.",
-		"pcRun": "A fair run with the fair-test kit: open world, the console's own settings, ray tracing at its lowest."
+		"pcRun": "A fair run with the fair-test kit: open world, the console's own settings, ray tracing at its lowest.",
+		"benchConfigLink": "See the bench config",
+		"defaultConfigNone": "Not checked yet: we have not read this build's launcher."
 	},
 	"announcement": {
 		"from": "Statement from Nathan Reed",

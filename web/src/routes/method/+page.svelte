@@ -8,6 +8,14 @@
 	import { num } from '#lib/format.js';
 	import type { PageProps } from './$types';
 	import { t } from '#lib/i18n/index.svelte.js';
+	import { Table } from '#lib/components/ui/table/index.js';
+	import benchConfig from '#lib/data/bench-config.json';
+
+	type ConfigRow = { setting: string; s: string; x: string; console?: string };
+	const configGroups: [string, ConfigRow[]][] = [
+		['build', benchConfig.build],
+		['game', benchConfig.game]
+	];
 
 	let { data }: PageProps = $props();
 	let whyOpen = $state(false);
@@ -94,6 +102,33 @@
 					</Card.Root>
 				{/each}
 			</div>
+		</section>
+
+		<section id="bench-config" class="mx-auto mt-10 flex w-full max-w-[880px] scroll-mt-24 flex-col gap-[18px]" aria-labelledby="bench-config-heading">
+			{@render sectionHead('bench-config-heading', t('method.benchConfig.title'), t('method.benchConfig.intro'))}
+			{#each configGroups as [key, rows] (key)}
+				<Card.Root data-reveal>
+					<Card.Title>{t(`method.benchConfig.${key}`)}</Card.Title>
+					<Table>
+						<thead>
+							<tr>
+								<th>{t('method.benchConfig.setting')}</th>
+								<th>{t('method.benchConfig.seriesS')}</th>
+								<th>{t('method.benchConfig.seriesX')}</th>
+							</tr>
+						</thead>
+						<tbody>
+							{#each rows as r (r.setting)}
+								<tr>
+									<td>{r.setting}</td>
+									<td>{r.s}{#if r.console}<span class="text-text-3"> {t('method.benchConfig.console', { value: r.console })}</span>{/if}</td>
+									<td>{r.x}{#if r.console}<span class="text-text-3"> {t('method.benchConfig.console', { value: r.console })}</span>{/if}</td>
+								</tr>
+							{/each}
+						</tbody>
+					</Table>
+				</Card.Root>
+			{/each}
 		</section>
 
 		<section class="mx-auto mt-10 flex w-full max-w-[880px] flex-col gap-[18px]" aria-labelledby="confidence-heading">

@@ -224,15 +224,6 @@
 							</Card.Root>
 						</div>
 					{/if}
-					{#if b.fair?.defaultConfig?.length}
-						<Card.Root data-reveal>
-							<Card.Title>{t('detail.defaultConfigTitle')}</Card.Title>
-							<p class="m-0 text-[13px] text-text-3">{t('detail.defaultConfigIntro')}</p>
-							<ul class="m-0 flex list-disc flex-col gap-1.5 pl-5 text-text-2">
-								{#each b.fair.defaultConfig as item, i (i)}<li>{item}</li>{/each}
-							</ul>
-						</Card.Root>
-					{/if}
 					{#if b.fair}
 						<Card.Root data-reveal>
 							<Card.Title>{t('detail.fairTitle')}</Card.Title>
@@ -465,6 +456,19 @@
 						{#snippet icon()}<GaugeIcon class="size-[22px]" strokeWidth={1.8} />{/snippet}
 					</EmptyState>
 				{/if}
+				<Card.Root data-reveal>
+					<Card.Title>{t('detail.defaultConfigTitle')}</Card.Title>
+					<p class="m-0 text-[13px] text-text-3">
+						{t('detail.defaultConfigIntro')} <a href="/method#bench-config" class="font-semibold text-signal-hi">{t('detail.benchConfigLink')}</a>
+					</p>
+					{#if b.fair?.defaultConfig?.length}
+						<ul class="m-0 flex list-disc flex-col gap-1.5 pl-5 text-text-2">
+							{#each b.fair.defaultConfig as item, i (i)}<li>{item}</li>{/each}
+						</ul>
+					{:else}
+						<p class="m-0 text-[13px] text-text-3">{t('detail.defaultConfigNone')}</p>
+					{/if}
+				</Card.Root>
 			</Tabs.Content>
 
 			<!-- History -->

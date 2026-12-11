@@ -694,7 +694,8 @@
       "fair": {
         "defaultConfig": [
           "Upscales with DLSS (FSR on AMD) from half the output size (\"performance\", 960x540 at 1080p) instead of the game's own upscaler from two thirds (1280x720).",
-          "Replaces 86 of the game's shaders with hand-written ones (bin\\shader-replace). Still on in the fair run."
+          "Replaces 86 of the game's shaders with hand-written ones (bin\\shader-replace). Still on in the fair run.",
+          "Keeps the game's 30 FPS cap, the console's own rate (the bench runs every build at 60)."
         ],
         "points": [
           "Fair run: -2 86 replacement shaders",
@@ -1577,7 +1578,10 @@
           "Replaces the game's ambient light probes with its own estimate at 0.8 strength, caps the light the air scatters at 1.5x, and turns ambient specular off. Still on in the fair run (the kit has no switch for it).",
           "Draws textures before they finish loading (VICTORY_TEXTURE_NO_WAIT). Still on in the fair run.",
           "Replaces 111 of the game's shaders with hand-written ones. Still on in the fair run.",
-          "Has no setting for 21 texture-distance, texture-limit and detail options, so the game keeps its own values for them."
+          "Has no setting for 21 texture-distance, texture-limit and detail options, so the game keeps its own values for them.",
+          "Its launcher turns on DLSS frame generation 2x.",
+          "Its launcher removes the frame-rate cap.",
+          "Draws textures before they finish loading (VICTORY_TEXTURE_NO_WAIT)."
         ],
         "points": [
           "Fair run: -1 dropped draws (0.31 a frame at most)",
@@ -3371,7 +3375,12 @@
       ],
       "fair": {
         "defaultConfig": [
-          "No read-back: the fair kit could not check which settings it really runs with."
+          "No read-back: the fair kit could not check which settings it really runs with.",
+          "Its launcher outputs 2560x1440 and upscales with DLSS at \"balanced\" (58% of the output).",
+          "Its launcher turns ray tracing off.",
+          "Keeps the game's 30 FPS cap, the console's own rate (the bench runs every build at 60).",
+          "Replaces the game's ambient light probes with its own estimate at 0.8 strength and caps the light the air scatters at 1.5x.",
+          "Draws textures before they finish loading (VICTORY_TEXTURE_NO_WAIT)."
         ],
         "points": [],
         "adjustments": [],
@@ -5430,7 +5439,10 @@
         "defaultConfig": [
           "Its launcher turns off the game's vignette and depth of field.",
           "Its launcher uses a faster 16-bit shader translation.",
-          "Cannot hold 60 FPS as a cap: the fair run had to give it its own frame-rate cap back."
+          "Cannot hold 60 FPS as a cap: the fair run had to give it its own frame-rate cap back.",
+          "Its launcher turns motion blur off and AMD Anti-Lag 2 on.",
+          "Its launcher picks a profile for your PC. With a 12 GB+ card and 24 GB+ of RAM: Series X at 1920x1080, upscaled by FSR at \"quality\" (two thirds).",
+          "With less: Series S, FSR at \"performance\" (half size), texture detail one level down, draw distance 0.5, grass distance 0.25, small objects culled at 2, and sun shadows, volumetrics, particles and hair memory at low."
         ],
         "points": [
           "Fair run: -10 frame-rate cap given back (crashed at 60 FPS)",
@@ -6901,7 +6913,12 @@
       ],
       "fair": {
         "defaultConfig": [
-          "Not checked yet: we have not read its source or launcher for the fair test."
+          "Its launcher (Play-lowmem.cmd) starts as a Series S with 2560x1440 output from a 1920x1080 picture, upscaled by DLSS at \"ultra performance\" (a third of the size).",
+          "Its launcher turns on FSR frame generation 2x and caps the game at 30 FPS.",
+          "Draw distance 0.35 (the game's: 1) and small objects culled at 2 (the game's: 1).",
+          "Grass shadows and extra shadows off, shadows lower, volumetrics and trees at their lowest, water lighting off.",
+          "Sets 15 more of the game's settings to 0 directly in memory (VICTORY_GAME_SETTINGS).",
+          "Gives up on a draw whose pipeline is not ready within 25 ms (VICTORY_PIPELINE_WAIT_MS=25)."
         ],
         "points": [],
         "adjustments": [],
@@ -8694,7 +8711,8 @@
           "Raises reflections from low to medium.",
           "Sets vehicle detail bias to 0.5 instead of 0.",
           "Sets the detail-distance scale to 1.5 instead of 1.",
-          "The game's own upscaler draws a black picture, so the fair run had to use its FSR upscaler."
+          "The game's own upscaler draws a black picture, so the fair run had to use its FSR upscaler.",
+          "Its settings file sets the upscaler's sharpening to full strength (1)."
         ],
         "points": [
           "Fair run: -10 needs its own upscaler (black picture with the game's)",
@@ -10596,7 +10614,9 @@
           "Adds RCAS sharpening at 0.2; the console has none.",
           "Replaces 94 of the game's shaders with hand-written ones (its shader-replace folder; it will not start without it). Still on in the fair run.",
           "Lets draws go ahead without their pipeline while it is still being made: 0.2-0.4 draws a frame were missing on Series S in the fair run.",
-          "Has no setting for 21 texture-distance, texture-limit and detail options, so the game keeps its own values for them."
+          "Has no setting for 21 texture-distance, texture-limit and detail options, so the game keeps its own values for them.",
+          "Uses 16-bit shader math by default (LARP_F16_NATIVE and half-precision interpolation on).",
+          "Keeps the game's 30 FPS cap, the console's own rate (the bench runs every build at 60)."
         ],
         "points": [
           "Fair run: -1 dropped draws (0.42 a frame at most)",
@@ -10845,7 +10865,12 @@
           "Reduces ray tracing on cards with little video memory, and uses faster ray tracing elsewhere (LARP_RAY_TRACING reduced, LARP_RT_FAST_TRACE=1).",
           "Turns off the water clear pass (LARP_WATER_CLEAR=0).",
           "Ray-traced sun shadows stay at medium where the console has low, even in the fair run.",
-          "Needs its own upscaler: with the game's own, a fair run drew a black picture."
+          "Needs its own upscaler: with the game's own, a fair run drew a black picture.",
+          "Its launcher upscales with DLSS at \"balanced\" (58% of the output) and adds CAS sharpening at 0.2.",
+          "Its launcher turns on frame generation 2x (MVFG) and NVIDIA Reflex boost.",
+          "Its launcher sets texture detail one level down.",
+          "Its launcher turns motion blur and particle shadows off.",
+          "Its launcher sets grass detail distance to 0.75 (Series S: 0.8)."
         ],
         "points": [
           "Fair run: -10 needs its own upscaler (LARP_UPSCALER given back)",
@@ -11414,7 +11439,8 @@
           "Upscales with DLSS (FSR on AMD) from half the output size (\"performance\", 960x540 at 1080p).",
           "On RX 9000 cards it skips one of the game's pipelines (06a8af4c912176a2) by default.",
           "Cannot hold 60 FPS as a cap on Series X: the fair run had to give it its own frame-rate cap back.",
-          "Has no setting for 21 texture-distance, texture-limit and detail options, so the game keeps its own values for them."
+          "Has no setting for 21 texture-distance, texture-limit and detail options, so the game keeps its own values for them.",
+          "Its launcher (MiniXS-Launcher, a separate download, checked at its newest version) starts as a Series X at 2560x1440 with DLSS at \"quality\", ray tracing off and no frame-rate cap, and may tune these for your card."
         ],
         "points": [
           "Fair run: -10 frame-rate cap given back on Series X (crashed at 60 FPS)",
@@ -12154,7 +12180,12 @@
       ],
       "fair": {
         "defaultConfig": [
-          "Runs with its author's own settings. The fair kit could not check them: it prints no read-back."
+          "Runs with its author's own settings. The fair kit could not check them: it prints no read-back.",
+          "Its launcher turns ray tracing off unless you tick it.",
+          "Its launcher upscales with DLSS at \"balanced\" (58% of the output) on RTX cards.",
+          "Sets texture detail one level down (VICTORY_TEXTURE_MIP_DROP=1).",
+          "Leaves out 2 of the game's water shaders (VICTORY_SKIP_PIPELINES).",
+          "Draws textures before they finish loading (VICTORY_TEXTURE_NO_WAIT)."
         ],
         "points": [],
         "adjustments": [],
@@ -13273,7 +13304,8 @@
           "Upscales with DLSS (FSR on AMD) at \"quality\" (two thirds of the output) in place of the game's own upscaler.",
           "Turns off the screen vignette and the aiming vignette.",
           "Simplifies some shader float math on NVIDIA cards (LARP_NV_FAST_FLOAT 13: min/max sign, med3 and fract shortcuts).",
-          "Replaces 86 of the game's shaders with hand-written ones (bin\\shader-replace). Still on in the fair run."
+          "Replaces 86 of the game's shaders with hand-written ones (bin\\shader-replace). Still on in the fair run.",
+          "Keeps the game's 30 FPS cap, the console's own rate (the bench runs every build at 60)."
         ],
         "points": [
           "Fair run: -2 86 replacement shaders",
