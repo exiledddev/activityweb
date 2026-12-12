@@ -161,17 +161,17 @@
 </nav>
 
 <Dialog.Root bind:open={menuOpen}>
-	<Dialog.Content size="sm" aria-label={t('shell.menu')}>
+	<Dialog.Content size="sm" class="[--f5-r:36px] max-phone:!bottom-[120px] max-phone:!top-4 max-phone:!max-h-[calc(100dvh-136px)]" aria-label={t('shell.menu')}>
 		<Dialog.Header><Dialog.Title>{t('shell.menu')}</Dialog.Title></Dialog.Header>
-		<Dialog.Body class="!gap-1 !p-2">
-			<nav aria-label={t('nav.main')} class="flex flex-col gap-1">
+		<Dialog.Body class="!gap-0.5 !p-1.5">
+			<nav aria-label={t('nav.main')} class="flex flex-col gap-0.5">
 				{#each [home, ...nav] as n (n.href)}
 					{@const active = isActive(page.url.pathname, n.href)}
 					<a
 						href={n.href}
 						aria-current={active ? 'page' : undefined}
 						onclick={() => (menuOpen = false)}
-						class="flex h-12 items-center gap-3 rounded-[24px] px-4 text-[16px] font-semibold transition-colors duration-150 {active
+						class="flex h-11 items-center gap-3 rounded-[22px] px-4 text-[16px] font-semibold transition-colors duration-150 {active
 							? 'bg-signal text-ink'
 							: 'text-text-2 hover:bg-hover hover:text-text'}"><Icon name={n.icon} size={22} />{t(n.key)}</a
 					>

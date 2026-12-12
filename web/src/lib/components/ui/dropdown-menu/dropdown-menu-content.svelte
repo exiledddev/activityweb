@@ -2,18 +2,24 @@
 	import { DropdownMenu as DropdownMenuPrimitive } from 'bits-ui';
 	import { cn } from '#lib/utils.js';
 
-	let { ref = $bindable(null), class: className, sideOffset = 6, ...restProps }: DropdownMenuPrimitive.ContentProps = $props();
+	let { ref = $bindable(null), class: className, sideOffset = 8, collisionPadding = { top: 16, bottom: 124, left: 16, right: 16 }, children, ...restProps }: DropdownMenuPrimitive.ContentProps = $props();
 </script>
 
+<!-- Framework5 popup: rim + inset body + pill items (classes in framework5/site.css). -->
 <DropdownMenuPrimitive.Portal>
 	<DropdownMenuPrimitive.Content
 		bind:ref
 		{sideOffset}
+		{collisionPadding}
 		data-slot="dropdown-menu-content"
 		class={cn(
-			'z-50 flex flex-col gap-0.5 rounded-[30px] bg-panel-2 p-2 text-text shadow-[inset_0_0_0_1px_var(--f5-line-strong),var(--f5-shadow-float)] outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:duration-200 min-w-[230px]',
+			'popup-menu z-50 outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:duration-200 min-w-[230px] max-h-[min(440px,var(--bits-dropdown-menu-content-available-height))]',
 			className
 		)}
 		{...restProps}
-	/>
+	>
+		<div class="popup-menu__inset">
+			{@render children?.()}
+		</div>
+	</DropdownMenuPrimitive.Content>
 </DropdownMenuPrimitive.Portal>

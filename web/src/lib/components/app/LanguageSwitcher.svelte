@@ -21,8 +21,8 @@
 			</IconTip>
 		{/snippet}
 	</DropdownMenu.Trigger>
-	<DropdownMenu.Content align="end" class="max-h-[min(480px,calc(100dvh-96px))] min-w-[200px] overflow-y-auto">
-		<DropdownMenu.RadioGroup value={i18n.locale} onValueChange={(v) => i18n.set(v as Locale)} aria-label={t('language.label')}>
+	<DropdownMenu.Content align="end" class="min-w-[220px]">
+		<DropdownMenu.RadioGroup class="flex flex-col gap-0.5" value={i18n.locale} onValueChange={(v) => i18n.set(v as Locale)} aria-label={t('language.label')}>
 			{#each available as l (l.code)}
 				<DropdownMenu.RadioItem value={l.code} lang={l.code}>{l.name}</DropdownMenu.RadioItem>
 			{/each}

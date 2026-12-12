@@ -118,7 +118,7 @@
 			</p>
 		</div>
 		<div class="f5-widget" data-reveal>
-		<div class="f5-widget__body grid grid-cols-1 gap-2 !p-2 sm:grid-cols-2 lg:grid-cols-3">
+		<div class="f5-widget__body f5-widget__body--tight grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
 			{#each repos as r (r.key)}
 				<a
 					href="/builds/{r.buildId}"
