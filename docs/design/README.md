@@ -16,7 +16,7 @@ The site's look is NativeCompute's **Framework5** (F5), vendored as one CSS bund
 | `web/src/lib/framework5/tailwind.css` | Bridge: maps the old role variables (`--panel`, `--text-2`, `--signal`, `--line`, chart and tag colours, shadcn variables) onto F5 tokens and exposes them as Tailwind v4 utilities (`bg-panel`, `text-text-2`, `rounded-lg`...). Also sets the Tailwind breakpoints (all in px) to F5's: `sm` 481, `md`/`phone` 641, `lg`/`inspector` 1025, `xl` 1281. |
 | `web/src/lib/framework5/site.css` | Site-only classes: `site-container`, `site-page`, `.wordmark`, `.type-*` roles on the F5 scale, `.race-item`, `.mesh-bar` (now an F5 progress track), `.mesh-empty-icon`, `.spin`. |
 | `web/src/app.css` | Entry stylesheet. Declares the cascade layers `theme, base, f5, components, utilities` (F5 sits under Tailwind utilities, so utility classes win), imports Tailwind, `tw-animate-css`, Framework5 and the bridge, and keeps `--score-1..5`. |
-| `web/src/app.html` | `<html data-f5-accent="pink" class="dark">`, `<body class="f5-page">`. |
+| `web/src/app.html` | `<html data-f5-accent="pink" class="dark">`, `<body class="f5-page" data-f5-bg="waves">` (Framework5 background preset; fainter on phones via `site.css`). |
 | `web/src/lib/components/app/Icon.svelte` | `<Icon name="home" size={20} />`: a Material Symbols Rounded glyph (`.f5-icon`). Replaces Lucide. |
 
 Framework5's JavaScript is **not** loaded: bits-ui already drives tabs, dialogs, selects and menus, and F5's delegated handlers would fight it. Only F5's CSS classes are used.
