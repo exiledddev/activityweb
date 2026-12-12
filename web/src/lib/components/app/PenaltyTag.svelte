@@ -1,5 +1,5 @@
 <script lang="ts">
-	import TriangleAlertIcon from '@lucide/svelte/icons/triangle-alert';
+	import Icon from '#lib/components/app/Icon.svelte';
 	import { cn } from '#lib/utils.js';
 
 	// Graphics penalty note (text from renderPenalty() in #lib/format.js).
@@ -10,12 +10,12 @@
 
 <span
 	class={cn(
-		'inline-flex w-fit max-w-full gap-1.5 rounded-md bg-danger-soft px-2 py-0.5 text-[12px] font-medium text-danger-hi',
+		'inline-flex w-fit max-w-full gap-1.5 rounded-[14px] bg-danger-soft py-1 pl-2 pr-3 font-ui text-[13px] text-danger-hi',
 		wrap ? 'items-start text-left' : 'items-center',
 		className
 	)}
 	title={wrap ? undefined : text}
 >
-	<TriangleAlertIcon class={cn('size-[13px] shrink-0', wrap && 'mt-[0.2em]')} strokeWidth={1.8} aria-hidden="true" />
+	<Icon name="warning" class={cn('[--f5-icon-size:16px] shrink-0', wrap && 'mt-[0.2em]')} />
 	<span class={cn('min-w-0', wrap ? '[overflow-wrap:anywhere]' : 'truncate')}>{text}</span>
 </span>

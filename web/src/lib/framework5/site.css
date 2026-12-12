@@ -1,0 +1,172 @@
+/*
+  actiVIty site layer on Framework5.
+  Page structure, the wordmark, and the old type-* / mesh-* class names the app
+  uses, re-drawn with Framework5 tokens: flat opaque surfaces, concentric corners,
+  one accent (pink), no gradients or grain. Loaded after framework5.css.
+*/
+
+/* ---- Page structure ------------------------------------------------------ */
+
+@utility site-container {
+	width: 100%;
+	max-width: var(--f5-container);
+	margin-inline: auto;
+	padding-inline: var(--f5-gutter);
+}
+@utility site-page {
+	display: flex;
+	flex-direction: column;
+	gap: var(--f5-space-5);
+	padding-block: var(--f5-space-5) var(--f5-space-8);
+}
+
+/* ---- Wordmark: live text, Urbanist 800, the VI in the accent ------------- */
+
+.wordmark {
+	font-family: var(--f5-font);
+	font-weight: 800;
+	font-size: 22px;
+	line-height: 1;
+	letter-spacing: -0.02em;
+	white-space: nowrap;
+	color: var(--f5-text);
+}
+.wordmark-vi {
+	color: var(--f5-accent);
+}
+
+/* ---- Type roles (Framework5 scale) --------------------------------------- */
+
+.type-hero { font: 800 var(--f5-fs-5xl)/0.98 var(--f5-font-display); letter-spacing: -0.035em; text-wrap: balance; }
+.type-title { font: 700 var(--f5-fs-3xl)/var(--f5-lh-tight) var(--f5-font-display); letter-spacing: var(--f5-tracking-tight); text-wrap: balance; }
+.type-number { font: 700 var(--f5-fs-3xl)/1 var(--f5-font-display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums lining-nums; }
+.type-tile-title { font: 700 var(--f5-fs-lg)/1.2 var(--f5-font); letter-spacing: var(--f5-tracking-snug); }
+.type-dialog { font: 700 var(--f5-fs-lg)/1.2 var(--f5-font); letter-spacing: var(--f5-tracking-snug); }
+.type-section { font: 700 var(--f5-fs-lg)/1.2 var(--f5-font); letter-spacing: var(--f5-tracking-snug); }
+.type-heading { font: 700 var(--f5-fs-md)/1.2 var(--f5-font); letter-spacing: var(--f5-tracking-snug); }
+.type-lane { font: 700 15px/1.2 var(--f5-font); }
+.type-body { font: 400 var(--f5-fs-sm)/1.5 var(--f5-font); }
+.type-label { font: 400 var(--f5-fs-xs)/1.3 var(--f5-font-ui); color: var(--f5-text-2); }
+.type-caption { font: 400 var(--f5-fs-xs)/1.4 var(--f5-font-ui); color: var(--f5-text-3); }
+.type-eyebrow { font: 400 var(--f5-fs-xs)/1.3 var(--f5-font-eyebrow); letter-spacing: var(--f5-tracking-wide); text-transform: uppercase; color: var(--f5-text-2); margin: 0; }
+.type-group { font: 400 12px/1.3 var(--f5-font-eyebrow); letter-spacing: var(--f5-tracking-wide); text-transform: uppercase; color: var(--f5-text-3); }
+
+body {
+	font-family: var(--f5-font);
+	font-size: var(--f5-fs-sm);
+	line-height: 1.5;
+	font-variant-numeric: tabular-nums;
+}
+
+kbd, .kbd {
+	font: 400 12px/1 var(--f5-font-ui);
+	padding: 4px 7px;
+	border-radius: var(--f5-radius-xs);
+	background: var(--f5-surface-2);
+	color: var(--f5-text-2);
+	box-shadow: inset 0 0 0 1px var(--f5-line);
+	white-space: nowrap;
+}
+
+/* ---- Old mesh classes, re-drawn flat ------------------------------------- */
+
+/* Grain is gone: Framework5 keeps working surfaces free of texture. */
+.grain { position: relative; }
+
+/* Letter tile used when a build has no icon: an opaque neutral square. */
+.mesh-cover {
+	width: 40px;
+	height: 40px;
+	border-radius: var(--f5-radius-sm);
+	display: grid;
+	place-items: center;
+	font: 800 17px/1 var(--f5-font);
+	color: var(--f5-text);
+	flex: none;
+	background: var(--f5-surface-3);
+}
+.mesh-cover-0, .mesh-cover-1, .mesh-cover-2 { background: var(--f5-surface-3); }
+
+/* Icon circle (feature columns, empty states): the Framework5 round backing. */
+.mesh-empty-icon {
+	width: 56px;
+	height: 56px;
+	border-radius: 50%;
+	display: grid;
+	place-items: center;
+	flex: none;
+	background: var(--f5-surface-3);
+	color: var(--f5-text);
+	-webkit-mask: var(--f5-round-mask);
+	mask: var(--f5-round-mask);
+	--f5-icon-size: 28px;
+}
+
+/* Weight bar (method page): a Framework5 progress track with an inset fill. */
+.mesh-bar {
+	--p: 2px;
+	height: 12px;
+	padding: var(--p);
+	border-radius: 999px;
+	background: var(--f5-surface-2);
+	overflow: hidden;
+}
+.mesh-bar > span { display: block; height: 100%; min-width: 8px; border-radius: 999px; background: var(--f5-text); }
+
+.spin { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--f5-line-strong); border-top-color: var(--f5-accent); animation: site-spin 0.8s linear infinite; flex: none; }
+@keyframes site-spin { to { transform: rotate(360deg); } }
+
+/* ---- Rows inside a widget body (race list, review list, events) ---------- */
+
+/* A row is a nested shape in a tight widget body: concentric radius r - p. */
+.race-item {
+	border-radius: var(--f5-child-r, 16px);
+	background: var(--f5-surface-1);
+	box-shadow: inset 0 0 0 1px var(--f5-line);
+	transition: background-color var(--f5-dur) var(--f5-ease), box-shadow var(--f5-dur) var(--f5-ease);
+}
+.race-item:hover {
+	background: var(--f5-surface-2);
+	box-shadow: inset 0 0 0 1px var(--f5-line-strong);
+}
+
+/* Feature section: open space on the page background (no band, no gradient). */
+.mesh-section {
+	padding-block: var(--f5-space-5);
+}
+
+/* ---- Card = Framework5 widget: link widgets get a hover hairline --------- */
+
+a.f5-widget { transition: box-shadow var(--f5-dur) var(--f5-ease), background-color var(--f5-dur) var(--f5-ease); }
+a.f5-widget:hover { box-shadow: inset 0 0 0 1px var(--f5-line-strong); background: color-mix(in oklab, var(--f5-surface-1) 92%, #fff); }
+
+/* Body copy inside widgets is a touch smaller than Framework5's 18px default,
+   the site is data-dense. */
+.f5-widget__body { font-size: var(--f5-fs-sm); }
+
+/* Navbar items are links rendered by Svelte; keep the label from wrapping. */
+.f5-navbar__label { white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after {
+		animation-duration: 0.01ms !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}
+
+/* Phones and tablets: a tab track wider than the screen scrolls sideways instead of being cut off. */
+@media (max-width: 1024px) {
+	.f5-tabs {
+		max-width: 100%;
+		overflow-x: auto;
+		scrollbar-width: none;
+		overscroll-behavior-x: contain;
+	}
+	.f5-tabs::-webkit-scrollbar {
+		display: none;
+	}
+	.f5-tabs:not(.f5-tabs--block) > .f5-tab {
+		flex-shrink: 0;
+	}
+}

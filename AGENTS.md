@@ -1,6 +1,6 @@
 # actiVIty: agent entry map
 
-actiVIty tracks community GTA VI PC port builds: who is ahead, why, and what changed. It is a rebuild of BuildWatch VI ("actiVIty v1" in some code) with worked-out scores, kept history and live repo tracking, styled with NCF's Mesh & Grain design system.
+actiVIty tracks community GTA VI PC port builds: who is ahead, why, and what changed. It is a rebuild of BuildWatch VI ("actiVIty v1" in some code) with worked-out scores, kept history and live repo tracking, styled with NativeCompute's Framework5 (dark, headless, floating bottom navbar).
 
 Start here, then open the one doc for the area you are touching. Full index: [`docs/README.md`](docs/README.md).
 
@@ -9,8 +9,8 @@ Start here, then open the one doc for the area you are touching. Full index: [`d
 | Path | What it is | Docs |
 |---|---|---|
 | `web/` | SvelteKit (Svelte 5 runes) + TypeScript + Tailwind v4 + shadcn-svelte/bits-ui. Client-only static app (`ssr = false`), built to `web/build`. Motion + GSAP for animation. | [`docs/frontend/`](docs/frontend/README.md) |
-| `web/src/lib/ncf-mesh/`, `web/src/app.css` | The site's copy of the design tokens, mesh classes, Tailwind theme, fonts. | [`docs/design/`](docs/design/README.md) |
-| `design/ncf-mesh/` | Vendored NCF Mesh & Grain reference (`RULES.md`, `knowledge/`, `index/`). **Read only.** | [`docs/design/ncf-mesh-reference.md`](docs/design/ncf-mesh-reference.md) |
+| `web/src/lib/framework5/`, `web/src/app.css` | Vendored Framework5 CSS + fonts, the "Built on Framework5 Alpha" credit override, the Tailwind bridge and site classes. | [`docs/design/`](docs/design/README.md) |
+| `design/ncf-mesh/`, `web/src/lib/ncf-mesh/` | The previous NCF Mesh & Grain system, no longer imported. **Read only.** | [`docs/design/ncf-mesh-reference.md`](docs/design/ncf-mesh-reference.md) |
 | `server/` | Rust + Axum + sqlx + SQLite (WAL). One binary: API, tracker, X/Discord pollers, and serves `web/build`. | [`docs/backend/`](docs/backend/README.md) |
 | `server/src/score.rs`, `tracker.rs`, `seed.rs`, `news.rs`, `discord.rs` | Scoring formula, GitHub/Gitea tracker, seed import, X feed (API posts or editor pins), Discord banner. | [`docs/tracking/`](docs/tracking/README.md) |
 | `server/src/review.rs` | Repos under review (`/review`), list sent by the Discord bot on the server. | [`docs/tracking/under-review.md`](docs/tracking/under-review.md) |
@@ -55,8 +55,8 @@ Start here, then open the one doc for the area you are touching. Full index: [`d
 ## Rules that bite if you skip them
 
 - **The name is `actiVIty`**, capital VI, everywhere visible. The wordmark is live text in `LogoMark.svelte`, not an image. The imported data is "old bench reports" in UI text: never name the old site, "actiVIty v1" or its repo.
-- **Never edit `design/ncf-mesh/`**. It is a vendored snapshot. Token values in `web/src/lib/ncf-mesh/` are generated upstream; don't hand-edit them either.
-- **Colours only from tokens/utilities** (`bg-panel`, `text-text-2`, `border-line`, mesh classes). No hex, no Tailwind palette colours, no home-made gradients. Cards are flat with a 1px line border. Sentence case. Motion 100-300 ms, ease-out, respects reduced motion. Details: [`docs/design/README.md`](docs/design/README.md).
+- **Never edit `design/ncf-mesh/` or `web/src/lib/framework5/framework5.css`**. Both are vendored. Update Framework5 as `web/src/lib/framework5/README.md` says; the credit pill must stay on and read "Built on Framework5 Alpha".
+- **Use Framework5 classes and tokens** (`Card` = `.f5-widget`, `Button` = `.f5-btn` with carved `icon`, `Icon` for Material Symbols, `var(--f5-*)`, `bg-panel`, `text-text-2`). No hex, no Tailwind palette colours, no gradients. One accent per page, opaque colour, concentric corners, no top bar (the bottom navbar is the only nav). Dark only. Sentence case. Motion 100-300 ms, ease-out, respects reduced motion. Details: [`docs/design/README.md`](docs/design/README.md).
 - **Svelte 5 runes only** (`$props`, `$state`, `$derived`, `$effect`, snippets, `onclick=`). Imports use the `#lib/...` alias with `.js` extensions on `.ts` files, not `$lib`.
 - **No literal UI text.** Visible strings go in `web/src/lib/i18n/locales/en.json` and render with `t()` from `#lib/i18n/index.svelte.js` (other languages are `locales/<code>.json`). Score part labels/`how` texts there mirror `score.rs`.
 - **Navigate with `navigate()` from `#lib/nav.js`, never `goto()`**, or the hash-routed preview build breaks. All fetches go through `api()` in `web/src/lib/api.ts`.

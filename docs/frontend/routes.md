@@ -9,7 +9,7 @@ Every route in `web/src/routes/`: its URL, what it loads, which components it us
 | Path | What it does |
 |---|---|
 | `web/src/routes/+layout.ts` | Root loader: `/overview` for every page; re-exports `ssr`/`prerender` from `#lib/page-options.js`. |
-| `web/src/routes/+layout.svelte` | App frame: CSS, font preload, `ModeWatcher`, `Tooltip.Provider`, `AppShell`, `Toaster`, 60 s refresh, preview link rewriting. |
+| `web/src/routes/+layout.svelte` | App frame: CSS, font preload, `Tooltip.Provider`, `AppShell`, `Toaster`, 60 s refresh, preview link rewriting. |
 | `web/src/routes/+error.svelte` | Error page (404 and loader errors). |
 | `web/src/routes/+page.{ts,svelte}` | `/` overview / landing page; `+page.ts` loads `/api/review` for the under-review card. |
 | `web/src/routes/review/+page.{ts,svelte}` | `/review` repos under review. |
@@ -44,7 +44,7 @@ All routes are client-rendered (`ssr = false`). All loaders call `api()` from `w
 
 `web/src/routes/+layout.svelte`
 - Imports `../app.css`; preloads `#lib/ncf-mesh/fonts/mona-sans-vf.woff2?url` via `<link rel="preload">`.
-- `<ModeWatcher defaultMode="system" lightClassNames={['light']} darkClassNames={['dark']} />`.
+- No theme watcher: `app.html` sets `class="dark"` and `data-f5-accent="pink"`.
 - Wraps everything in `Tooltip.Provider delayDuration={300}` and `AppShell overview={data.overview}`; mounts `<Toaster />`.
 - Live refresh: `$effect` with `setInterval(() => invalidate('app:overview'), 60_000)`. The comment cites knowledge/18: values swap in place, no animation.
 - Preview only (`__PREVIEW__`): a capturing document click listener `previewLinks` turns left-clicks on `<a href="/...">` (no target, no modifier keys) into `location.hash = '#' + href`.
@@ -79,7 +79,7 @@ Data: `data.overview.builds`; no `+page.ts`.
 
 - Controls: vendor `Tabs` (`all` / `nvidia` / `amd`), `Input` text filter on `name author`, button "Show retired builds (N)".
 - `toggleRetired()` fetches `api(fetch, '/builds?removed=true')` once and keeps builds with `removedAt`, appended to the list.
-- Sort keys (`SortKey`): `score`, `reported` (old score), `fps` (`benchmark.avgFps ?? metrics.fps`), `stability`, `graphics`, `activity` (`repo.lastEventAt`), `name`. Numeric sorts are descending, missing values as -1; `name` ascending. Clicking a column header sets the sort; there is no ascending/descending toggle.
+- Sort keys (`SortKey`): `score`, `reported` (old score), `fps` (`benchmark.avgFps ?? metrics.fps`), `stability`, `graphics`, `activity` (`repo.lastEventAt`), `name`. Numeric sorts are descending, missing values as -1; `name` ascending. Clicking a column header sets the sort; there is no ascending/descending toggle. Columns drop out as the screen narrows: stability, graphics and last change show from `xl`, FPS from `lg`, old score from `phone`; phones show rank, name and score in a fixed-layout table.
 - Table (`ui/table`): rank, `Cover` + name + meta, score + `Confidence`, then (from `phone:` up) v1, FPS (the Series S `consoleFps` tag, an RTX 4070 average, with "≈"), stability, graphics, last change.
 - Whole row is clickable via `navigate('/builds/' + id)`; the name link stops propagation.
 - All filter/sort state is local, not in the URL.
@@ -108,7 +108,7 @@ Loader: copies `build` and `kind` from the URL query, sets `limit=50`, calls `ap
 
 - Filters live in the URL: kind `Tabs` (`all`, `commit`, `release`, `tag`, `fork`) and a build `Select` (only builds whose `repo.kind` is not `untracked`). `setFilter()` edits `page.url` and calls `navigate(path, { reset: false })`, which re-runs the loader.
 - Paging: `next` starts at `data.page.nextBefore`; "Load older activity" calls `api('/activity?...&before={next}&limit=50')` and appends to `extra`. An `$effect` resets `extra` and `next` whenever `data.page` changes. The button shows the `.spin` spinner while loading.
-- "What we follow": one card per `data.page.repos` entry linking to `/builds/{buildId}`, showing kind (GitHub / Gitea / Not trackable) and last read / error / untracked reason. Interval text uses `sync.intervalSeconds`.
+- "What we follow": one outer widget holding a `race-item` tile per `data.page.repos` entry linking to `/builds/{buildId}`, showing kind (GitHub / Gitea / Not trackable) and last read / error / untracked reason. Interval text uses `sync.intervalSeconds`.
 
 ## `/compare` Compare (`compare/+page.{ts,svelte}`)
 

@@ -1,124 +1,23 @@
+@layer theme, base, f5, components, utilities;
 @import "tailwindcss";
 @import "tw-animate-css";
-@import "./lib/ncf-mesh/tailwind.css";
-
-/* Website layout (after nativecompute.net's page structure; look stays ncf-mesh). */
-@utility site-container {
-  width: 100%;
-  max-width: 1120px;
-  margin-inline: auto;
-  padding-inline: 16px;
-  @media (width >= 760px) {
-    padding-inline: 28px;
-  }
-}
-@utility site-page {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  padding-block: 40px 64px;
-  @media (width >= 760px) {
-    padding-block: 56px 88px;
-  }
-}
-
-/* Wordmark: Unbounded (SIL OFL 1.1), latin subset, used only for the logo. */
-@font-face {
-	font-family: 'Unbounded';
-	src: url('./lib/ncf-mesh/fonts/unbounded-vf.woff2') format('woff2');
-	font-weight: 200 900;
-	font-style: normal;
-	font-display: swap;
-}
-
-.wordmark {
-	font-family: 'Unbounded', var(--display);
-	font-weight: 600;
-	font-size: 15px;
-	line-height: 1;
-	letter-spacing: 0.04em;
-	text-transform: uppercase;
-	white-space: nowrap;
-}
-
-/* The VI picks up the progress-bar sunrise gradient. */
-.wordmark-vi {
-	font-weight: 900;
-	font-size: 1.3em;
-	letter-spacing: 0.02em;
-	vertical-align: -0.08em;
-	background: linear-gradient(90deg, var(--mesh-3), var(--mesh-2), var(--mesh-4), var(--mesh-1));
-	-webkit-background-clip: text;
-	background-clip: text;
-	color: transparent;
-}
-
-/* Big feature sections: the empty-state mesh wash at section scale, with grain. */
-.mesh-section {
-	border-radius: 20px;
-	border: 1px solid var(--line);
-	padding: 48px 20px;
-	background:
-		radial-gradient(55% 70% at 50% 0%, color-mix(in srgb, var(--mesh-2) 22%, transparent), transparent 70%),
-		radial-gradient(35% 55% at 100% 100%, color-mix(in srgb, var(--mesh-1) 16%, transparent), transparent 70%),
-		radial-gradient(35% 55% at 0% 100%, color-mix(in srgb, var(--mesh-3) 14%, transparent), transparent 70%),
-		var(--deep);
-	@media (width >= 760px) {
-		padding: 64px 40px;
-	}
-}
-.mesh-section.grain::after { opacity: 0.35; }
-
-/* Race list items: each row is its own soft card with a faint mesh wash. */
-.race-item {
-	border: 1px solid var(--line);
-	border-radius: 12px;
-	background:
-		radial-gradient(80% 140% at 0% 0%, color-mix(in srgb, var(--mesh-3) 7%, transparent), transparent 60%),
-		radial-gradient(70% 140% at 100% 100%, color-mix(in srgb, var(--mesh-2) 7%, transparent), transparent 60%),
-		var(--panel-2);
-	transition: border-color 150ms, background-color 150ms;
-}
-.race-item:hover {
-	border-color: var(--line-strong);
-	background:
-		radial-gradient(80% 140% at 0% 0%, color-mix(in srgb, var(--mesh-3) 11%, transparent), transparent 60%),
-		radial-gradient(70% 140% at 100% 100%, color-mix(in srgb, var(--mesh-4) 10%, transparent), transparent 60%),
-		var(--panel-2);
-}
+/* Framework5 (vendored dist, see lib/framework5/README.md) in its own layer, so
+   Tailwind utilities still win over its base styles. */
+@import "./lib/framework5/framework5.css" layer(f5);
+@import "./lib/framework5/credit-alpha.css" layer(f5);
+@import "./lib/framework5/tailwind.css";
+@import "./lib/framework5/site.css";
 
 /* Pinned X posts: X's embed brings its own card, so drop its default margins. */
 .news-pins .twitter-tweet-rendered { margin: 0 !important; }
 .news-pins .twitter-tweet-rendered iframe { border-radius: 12px; }
 
 /* Score bar segment shades (ScoreBar.svelte): five fixed steps from red (0-20) to green (80-100).
-   Site-level tokens, since ncf-mesh token files are generated upstream. The ends reuse --danger and
-   --ok; the middle three are oklch() steps tuned per theme (brighter on dark, deeper on light) so each
-   reads against --sunken. Selectors mirror ncf-tokens.css: dark is the default, light via system
-   preference (no explicit theme) or [data-theme="light"] / .light. */
-:root,
-[data-theme="dark"],
-.dark {
-	--score-1: var(--danger);
+   Opaque, tuned for Framework5's dark surfaces. */
+:root {
+	--score-1: var(--f5-danger);
 	--score-2: oklch(0.7 0.17 45);
 	--score-3: oklch(0.83 0.15 85);
 	--score-4: oklch(0.8 0.17 128);
-	--score-5: var(--ok);
-}
-@media (prefers-color-scheme: light) {
-	:root:not([data-theme]):not(.dark):not(.light) {
-		--score-1: var(--danger);
-		--score-2: oklch(0.63 0.18 45);
-		--score-3: oklch(0.74 0.15 75);
-		--score-4: oklch(0.66 0.17 128);
-		--score-5: var(--ok);
-	}
-}
-[data-theme="light"],
-.light {
-	--score-1: var(--danger);
-	--score-2: oklch(0.63 0.18 45);
-	--score-3: oklch(0.74 0.15 75);
-	--score-4: oklch(0.66 0.17 128);
-	--score-5: var(--ok);
+	--score-5: var(--f5-success);
 }

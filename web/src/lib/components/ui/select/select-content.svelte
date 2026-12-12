@@ -11,7 +11,7 @@
 		{sideOffset}
 		data-slot="select-content"
 		class={cn(
-			'z-50 max-h-[min(360px,var(--bits-select-content-available-height))] min-w-[var(--bits-select-anchor-width)] overflow-y-auto rounded-md border border-line-strong bg-menu-bg p-1.5 shadow-ncf-float data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:duration-200',
+			'z-50 flex flex-col gap-0.5 rounded-[30px] bg-panel-2 p-2 text-text shadow-[inset_0_0_0_1px_var(--f5-line-strong),var(--f5-shadow-float)] outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:duration-200 max-h-[min(360px,var(--bits-select-content-available-height))] min-w-[var(--bits-select-anchor-width)] overflow-y-auto',
 			className
 		)}
 		{...restProps}

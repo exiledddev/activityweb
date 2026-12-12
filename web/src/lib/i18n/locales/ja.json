@@ -60,6 +60,7 @@
 		"compareBuilds": "ビルドを比較",
 		"openMenu": "メニューを開く",
 		"menu": "メニュー",
+		"breadcrumb": "パンくずリスト",
 		"sync": {
 			"preview": "データのスナップショットによるプレビューです。ライブ追跡はサーバー上で動作します。",
 			"off": "リポジトリ追跡はオフです",
@@ -221,7 +222,7 @@
 		"readOnX": "X でこの投稿を読む →",
 		"loadingPost": "投稿を読み込み中…",
 		"follow": "@{handle} をフォロー →",
-		"seePosts": "X で投稿を見る →"
+		"seePosts": "X で投稿を見る"
 	},
 	"home": {
 		"title": "actiVIty · GTA VI PC ビルドトラッカー",
@@ -247,7 +248,7 @@
 		"lowEnd": "ローエンド",
 		"lowEndNote": "actiVIty が VRAM 8 GB、RAM 16 GB の RTX 5050 で手動で順位付けしました。順位は手動で選んでいますが、スコアは計算によるものです。",
 		"seeAll": {
-			"other": "全 {count} ビルドを見る →"
+			"other": "全 {count} ビルドを見る"
 		},
 		"leading": "トップを走る",
 		"bestVerified": "検証済み最高 · {vendor}",
@@ -272,7 +273,7 @@
 		"recentEyebrow": "最近のアクティビティ",
 		"recentTitle": "最近の変更",
 		"recentIntro": "今週、{repos} リポジトリで {events} 件のコミット、リリース、フォークがありました。",
-		"seeAllActivity": "すべてのアクティビティを見る →",
+		"seeAllActivity": "すべてのアクティビティを見る",
 		"noActivity": "まだアクティビティはありません",
 		"noActivityRan": "トラッカーは実行されましたが、まだコミットやリリースは見つかっていません。",
 		"noActivityFirst": "トラッカーの初回同期がまだ終わっていません。コミットやリリースはここに表示されます。",
@@ -318,7 +319,7 @@
 		"homeTitle": "審査中",
 		"homeIntro": "チェック中です。スコアとダウンロードはまだありません。",
 		"seeAll": {
-			"other": "審査中の {count} 件をすべて見る →"
+			"other": "審査中の {count} 件をすべて見る"
 		}
 	},
 	"activity": {

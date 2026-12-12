@@ -61,6 +61,7 @@
 		"compareBuilds": "Builds vergleichen",
 		"openMenu": "Menü öffnen",
 		"menu": "Menü",
+		"breadcrumb": "Navigationspfad",
 		"sync": {
 			"preview": "Vorschau mit Daten-Snapshot. Live-Tracking läuft auf dem Server.",
 			"off": "Repo-Tracking ist aus",
@@ -225,7 +226,7 @@
 		"readOnX": "Diesen Post auf X lesen →",
 		"loadingPost": "Post lädt…",
 		"follow": "@{handle} folgen →",
-		"seePosts": "Posts auf X ansehen →"
+		"seePosts": "Posts auf X ansehen"
 	},
 	"home": {
 		"title": "actiVIty · GTA VI PC-Build-Tracker",
@@ -252,8 +253,8 @@
 		"lowEnd": "Low-End",
 		"lowEndNote": "Von actiVIty von Hand gerankt auf einer RTX 5050 mit 8 GB VRAM und 16 GB RAM. Die Reihenfolge ist handverlesen, die Scores sind berechnet.",
 		"seeAll": {
-			"one": "{count} Build ansehen →",
-			"other": "Alle {count} Builds ansehen →"
+			"one": "{count} Build ansehen",
+			"other": "Alle {count} Builds ansehen"
 		},
 		"leading": "Vorne im Rennen",
 		"bestVerified": "Bester verifizierter · {vendor}",
@@ -280,7 +281,7 @@
 		"recentEyebrow": "Letzte Aktivität",
 		"recentTitle": "Was sich zuletzt getan hat",
 		"recentIntro": "{events} Commits, Releases und Forks diese Woche in {repos} Repos.",
-		"seeAllActivity": "Alle Aktivitäten ansehen →",
+		"seeAllActivity": "Alle Aktivitäten ansehen",
 		"noActivity": "Noch keine Aktivität",
 		"noActivityRan": "Der Tracker ist gelaufen, hat aber noch keine Commits oder Releases gesehen.",
 		"noActivityFirst": "Der Tracker hat seinen ersten Sync noch nicht abgeschlossen. Commits und Releases erscheinen hier.",
@@ -328,8 +329,8 @@
 		"homeTitle": "In Prüfung",
 		"homeIntro": "Wird gerade geprüft. Noch kein Score und keine Downloads.",
 		"seeAll": {
-			"one": "{count} Repo in Prüfung ansehen →",
-			"other": "Alle {count} in Prüfung ansehen →"
+			"one": "{count} Repo in Prüfung ansehen",
+			"other": "Alle {count} in Prüfung ansehen"
 		}
 	},
 	"activity": {

@@ -1,7 +1,6 @@
 <script lang="ts">
 	import '../app.css';
-	import fontUrl from '#lib/ncf-mesh/fonts/mona-sans-vf.woff2?url';
-	import { ModeWatcher } from 'mode-watcher';
+	import fontUrl from '#lib/framework5/fonts/urbanist-latin.woff2?url';
 	import { invalidate } from '$app/navigation';
 	import * as Tooltip from '#lib/components/ui/tooltip/index.js';
 	import { Toaster } from '#lib/components/ui/sonner/index.js';
@@ -37,7 +36,6 @@
 	<link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin="anonymous" />
 </svelte:head>
 
-<ModeWatcher defaultMode="system" lightClassNames={['light']} darkClassNames={['dark']} />
 <Tooltip.Provider delayDuration={300}>
 	<AppShell overview={data.overview}>
 		{@render children()}

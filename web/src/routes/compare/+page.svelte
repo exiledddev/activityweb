@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Icon from '#lib/components/app/Icon.svelte';
 	import * as Card from '#lib/components/ui/card/index.js';
 	import * as Select from '#lib/components/ui/select/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';
@@ -10,7 +11,6 @@
 	import { page } from '$app/state';
 	import { num, vendorLabel, osLabel, basisLabel, buildIcons } from '#lib/format.js';
 	import type { BuildDetail } from '#lib/api.js';
-	import ArrowLeftRightIcon from '@lucide/svelte/icons/arrow-left-right';
 	import type { PageProps } from './$types';
 	import { t } from '#lib/i18n/index.svelte.js';
 
@@ -106,7 +106,7 @@
 	<div class="mx-auto grid w-full max-w-[820px] grid-cols-1 items-center gap-3 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]" data-reveal>
 		{#each [['a', data.a], ['b', data.b]] as [side, id], i (side)}
 			{#if i === 1}
-				<Button variant="ghost" size="icon" aria-label={t('compare.swap')} onclick={swap} class="justify-self-center"><ArrowLeftRightIcon strokeWidth={1.8} /></Button>
+				<Button variant="ghost" size="icon" aria-label={t('compare.swap')} onclick={swap} class="justify-self-center" icon="swap_horiz"></Button>
 			{/if}
 			<Select.Root type="single" value={id ?? ''} onValueChange={(v) => pick(side as 'a' | 'b', v)}>
 				<Select.Trigger aria-label={t(side === 'a' ? 'compare.first' : 'compare.second')}>
@@ -120,25 +120,26 @@
 	</div>
 
 	{#if sameRig === false}
-		<p class="m-0 mx-auto max-w-[820px] rounded-md border border-line bg-panel-2 px-3.5 py-3 text-center text-[13px] text-text-2" data-reveal>
-			{t('compare.differentRigs', { a: rigs[0] ?? '', b: rigs[1] ?? '' })}
-		</p>
+		<div class="f5-alert f5-alert--warning mx-auto w-full max-w-[820px]" role="status" data-reveal>
+			<span class="f5-alert__icon" aria-hidden="true"><span class="f5-icon">priority_high</span></span>
+			<div class="f5-alert__body">{t('compare.differentRigs', { a: rigs[0] ?? '', b: rigs[1] ?? '' })}</div>
+		</div>
 	{/if}
 
-	<div class="grid grid-cols-2 gap-[18px]">
+	<div class="grid grid-cols-2 gap-2 phone:gap-6">
 		{#each sides as s, i (i)}
-			<Card.Root href={s ? `/builds/${s.id}` : undefined} data-reveal>
+			<Card.Root href={s ? `/builds/${s.id}` : undefined} bodyClass="max-phone:!p-4" data-reveal>
 				{#if s}
-					<div class="flex items-center gap-3">
+					<div class="flex flex-col items-start gap-2 phone:flex-row phone:items-center phone:gap-3">
 						<Cover id={s.id} name={s.name} icons={buildIcons(s)} />
-						<div class="min-w-0">
-							<p class="type-heading m-0 truncate">{s.name}</p>
-							<p class="m-0 truncate text-[12px] text-text-3">{s.author} · {vendorLabel(s.vendors)} · {osLabel(s.os)}</p>
+						<div class="w-full min-w-0">
+							<p class="m-0 text-[17px] font-bold leading-tight [overflow-wrap:anywhere] phone:truncate phone:text-[18px]">{s.name}</p>
+							<p class="m-0 truncate font-ui text-[13px] text-text-3">{s.author} · {vendorLabel(s.vendors)} · {osLabel(s.os)}</p>
 						</div>
 					</div>
 					<p class="type-number m-0">{s.score?.value ?? '–'}</p>
 					<Confidence score={s.score} />
-					<p class="m-0 text-[12px] text-text-3">{s.status} · {t(s.verified ? 'common.verified' : 'common.estimated')} · {bench(s)?.gpu ?? t('compare.noBenchmark')}</p>
+					<p class="m-0 font-ui text-[13px] text-text-3">{s.status} · {t(s.verified ? 'common.verified' : 'common.estimated')} · {bench(s)?.gpu ?? t('compare.noBenchmark')}</p>
 				{:else}
 					<p class="m-0 text-text-3">{t('compare.pickBuild')}</p>
 				{/if}
@@ -147,22 +148,20 @@
 	</div>
 
 	{#each groups as g (g.title)}
-		<Card.Root class="gap-0 py-3" data-reveal>
-			<p class="type-heading m-0 pb-2">{t(g.title)}</p>
+		<Card.Root class="gap-0" title={t(g.title)} data-reveal>
 			{#each g.rows as r (r.label)}
-				<div class="grid grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_minmax(0,1fr)] items-center gap-3 border-b border-line py-2.5 text-[14px] last:border-0">
+				<div class="grid grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_minmax(0,1fr)] items-center gap-3 border-b border-line py-3 text-[16px] first:pt-0 last:border-0 last:pb-0">
 					<span class="tabular-nums {better(r, 0) ? 'font-bold text-text' : 'text-text-2'}">{sides[0] ? fmt(r.get(sides[0]), r) : '–'}</span>
-					<span class="text-center text-[12px] text-text-3">{t(r.label)}</span>
+					<span class="text-center font-ui text-[13px] text-text-3">{t(r.label)}</span>
 					<span class="text-right tabular-nums {better(r, 1) ? 'font-bold text-text' : 'text-text-2'}">{sides[1] ? fmt(r.get(sides[1]), r) : '–'}</span>
 				</div>
 			{/each}
 		</Card.Root>
 	{/each}
 
-	<Card.Root class="gap-0 py-3" data-reveal>
-		<p class="type-heading m-0 pb-2">{t('compare.whereFrom')}</p>
+	<Card.Root class="gap-0" title={t('compare.whereFrom')} data-reveal>
 		{#each ['performance', 'pacing', 'stability', 'graphics', 'story'] as k (k)}
-			<div class="grid grid-cols-2 gap-6 border-b border-line py-2.5 text-[12px] text-text-3 last:border-0">
+			<div class="grid grid-cols-2 gap-6 border-b border-line py-3 font-ui text-[13px] text-text-3 first:pt-0 last:border-0 last:pb-0">
 				{#each sides as s, i (i)}
 					{@const p = s?.score?.parts.find((x) => x.key === k)}
 					<span class={i === 1 ? 'text-right' : ''}><b class="font-semibold text-text-2">{t(`score.parts.${k}.label`)}</b> · {p?.basis ? `${basisLabel(p.basis)} · ` : ''}{p?.note}</span>

@@ -11,7 +11,7 @@
 		data-slot="tooltip-content"
 		{sideOffset}
 		class={cn(
-			'z-50 max-w-[280px] rounded-xs bg-tooltip px-[9px] py-[7px] text-[12px] font-medium leading-snug text-tooltip-text animate-in fade-in-0 duration-200 data-[state=closed]:animate-out data-[state=closed]:fade-out-0',
+			'z-50 max-w-[280px] rounded-[12px] bg-tooltip px-3 py-2 text-[14px] font-semibold leading-snug text-tooltip-text shadow-[0_8px_24px_-8px_rgba(0,0,0,.6)] animate-in fade-in-0 duration-200 data-[state=closed]:animate-out data-[state=closed]:fade-out-0',
 			className
 		)}
 		{...restProps}

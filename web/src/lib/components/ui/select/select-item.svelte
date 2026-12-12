@@ -1,6 +1,6 @@
 <script lang="ts">
+	import Icon from '#lib/components/app/Icon.svelte';
 	import { Select as SelectPrimitive } from 'bits-ui';
-	import CheckIcon from '@lucide/svelte/icons/check';
 	import { cn } from '#lib/utils.js';
 
 	let { ref = $bindable(null), class: className, value, label, children: childrenProp, ...restProps }: SelectPrimitive.ItemProps = $props();
@@ -11,7 +11,7 @@
 	{value}
 	data-slot="select-item"
 	class={cn(
-		'flex h-[34px] cursor-default select-none items-center justify-between gap-4 rounded-xs px-2.5 text-[13px] font-medium text-text outline-none data-[highlighted]:bg-hover data-[selected]:bg-signal-soft data-[selected]:text-signal-hi data-[disabled]:opacity-45',
+		'flex h-11 cursor-default select-none items-center justify-between gap-4 rounded-[22px] px-4 text-[15px] font-semibold text-text outline-none data-[highlighted]:bg-hover data-[disabled]:opacity-45 [--f5-icon-size:18px] data-[selected]:bg-signal data-[selected]:text-ink',
 		className
 	)}
 	{...restProps}
@@ -20,6 +20,6 @@
 		<span class="truncate">
 			{#if childrenProp}{@render childrenProp({ selected, highlighted })}{:else}{label || value}{/if}
 		</span>
-		{#if selected}<CheckIcon class="size-4" strokeWidth={1.8} />{/if}
+		{#if selected}<Icon name="check" class="[--f5-icon-size:16px]" />{/if}
 	{/snippet}
 </SelectPrimitive.Item>

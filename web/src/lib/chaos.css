@@ -198,7 +198,7 @@ html.chaos footer::before {
 		chaos-bounce 1.4s 700ms ease-in-out infinite;
 }
 
-@media (width < 760px) {
+@media (width < 641px) {
 	.chaos-sticker {
 		scale: 0.72;
 	}

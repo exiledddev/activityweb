@@ -1,0 +1,331 @@
+/*
+  Framework5 for actiVIty: SvelteKit + Tailwind CSS v4 + shadcn-svelte bridge.
+
+  framework5.css (vendored from NativeCompute/Framework5 dist/, see README.md) is
+  imported by app.css into the `f5` cascade layer, below Tailwind's utilities.
+  This file keeps the role names the app was written against (bg-panel, text-text-2,
+  border-line, bg-signal ...) and points every one of them at a Framework5 token,
+  so utilities, shadcn-svelte primitives and component CSS all speak Framework5.
+
+  Framework5 is dark only. "signal" is the page's one accent (--f5-accent, pink).
+*/
+
+:root {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --void: var(--f5-bg);
+  --deep: var(--f5-bg);
+  --stage: var(--f5-bg);
+  --panel: var(--f5-surface-1);
+  --panel-2: var(--f5-surface-2);
+  --sunken: var(--f5-surface-inset);
+  --titlebar: var(--f5-surface-1);
+  --side-bg: var(--f5-surface-1);
+  --toolbar-bg: var(--f5-surface-1);
+  --menu-bg: var(--f5-surface-1);
+  --field: var(--f5-surface-2);
+  --lane-bg: var(--f5-surface-inset);
+  --line: var(--f5-line);
+  --line-strong: var(--f5-line-strong);
+  --control-line: var(--f5-line-strong);
+  --win-line: var(--f5-line-strong);
+
+  /* Text */
+  --text: var(--f5-text);
+  --text-2: var(--f5-text-2);
+  --text-3: var(--f5-text-3);
+
+  /* The one accent */
+  --signal: var(--f5-accent);
+  --signal-hi: var(--f5-accent-2);
+  --signal-deep: color-mix(in oklab, var(--f5-accent) 86%, #000);
+  --signal-soft: var(--f5-accent-soft);
+  --ink: var(--f5-on-accent);
+  --focus: var(--f5-accent);
+
+  /* States */
+  --hover: var(--f5-surface-3);
+  --nav-on: var(--f5-accent);
+  --nav-on-text: var(--f5-on-accent);
+  --seg-on: var(--f5-accent);
+  --switch-off: var(--f5-surface-3);
+  --danger: var(--f5-danger);
+  --danger-hi: color-mix(in oklab, var(--f5-danger) 70%, #fff);
+  --danger-soft: var(--f5-danger-soft);
+  --on-danger: #140a0a;
+  --ok: var(--f5-success);
+  --ok-text: color-mix(in oklab, var(--f5-success) 70%, #fff);
+  --ok-soft: var(--f5-success-soft);
+  --warn: var(--f5-warning);
+  --info-soft: var(--f5-surface-2);
+  --info-text: var(--f5-text-2);
+
+  /* Floating */
+  --tooltip: var(--f5-tooltip-bg);
+  --tooltip-text: var(--f5-tooltip-text);
+  --toast-bg: var(--f5-glass-bg-solid);
+  --toast-text: var(--f5-text);
+  --toast-ok: var(--f5-success);
+  --scrim: var(--f5-scrim);
+  --shadow-rest: none;
+  --shadow-float: var(--f5-shadow-float);
+  --shadow-win: var(--f5-shadow-float);
+  --shadow-btn: none;
+  --shadow-seg: none;
+  --shadow-page: none;
+  --shadow: var(--f5-shadow-float);
+
+  /* Tags: opaque tints (colour mixed into the shell, never see-through) */
+  --tag-soft-1: var(--f5-accent-soft);
+  --tag-text-1: var(--f5-accent-2);
+  --tag-soft-2: var(--f5-success-soft);
+  --tag-text-2: color-mix(in oklab, var(--f5-success) 70%, #fff);
+  --tag-soft-3: var(--f5-warning-soft);
+  --tag-text-3: color-mix(in oklab, var(--f5-warning) 70%, #fff);
+  --avatar-1: var(--f5-surface-3);
+  --avatar-2: var(--f5-surface-3);
+  --avatar-3: var(--f5-surface-3);
+  --avatar-4: var(--f5-surface-3);
+  --group-1: var(--f5-chart-n1, #e4e4e7);
+  --group-2: var(--f5-chart-n2, #8a8a94);
+  --group-3: var(--f5-chart-n3, #55555c);
+  --group-4: var(--f5-chart-n1, #e4e4e7);
+  --group-5: var(--f5-chart-n2, #8a8a94);
+  --group-6: var(--f5-chart-n3, #55555c);
+
+  /* Charts: one accent per chart, neutrals for the rest (Framework5 charts.md).
+     The old mesh hue names stay as aliases so chart code keeps working. */
+  --mesh-1: var(--f5-accent);
+  --mesh-2: var(--f5-accent);
+  --mesh-3: var(--f5-chart-n1, #e4e4e7);
+  --mesh-4: var(--f5-chart-n2, #8a8a94);
+
+  /* Type shortcuts used by component CSS */
+  --font: var(--f5-font-ui);
+  --display: var(--f5-font);
+
+  /* shadcn-svelte variables */
+  --radius: var(--f5-radius-sm);
+  --ncf-lift: var(--f5-shadow-float);
+  --background: var(--stage);
+  --foreground: var(--text);
+  --card: var(--panel);
+  --card-foreground: var(--text);
+  --popover: var(--menu-bg);
+  --popover-foreground: var(--text);
+  --primary: var(--signal);
+  --primary-foreground: var(--ink);
+  --secondary: var(--panel-2);
+  --secondary-foreground: var(--text);
+  --muted: var(--sunken);
+  --muted-foreground: var(--text-2);
+  --accent: var(--hover);
+  --accent-foreground: var(--text);
+  --destructive: var(--danger);
+  --destructive-foreground: var(--on-danger);
+  --border: var(--line);
+  --input: var(--control-line);
+  --ring: var(--focus);
+  --sidebar: var(--side-bg);
+  --sidebar-foreground: var(--text-2);
+  --sidebar-primary: var(--signal);
+  --sidebar-primary-foreground: var(--ink);
+  --sidebar-accent: var(--nav-on);
+  --sidebar-accent-foreground: var(--nav-on-text);
+  --sidebar-border: var(--line);
+  --sidebar-ring: var(--focus);
+  --chart-1: var(--f5-accent);
+  --chart-2: var(--f5-chart-n1, #e4e4e7);
+  --chart-3: var(--f5-chart-n2, #8a8a94);
+  --chart-4: var(--f5-chart-n3, #55555c);
+  --chart-5: var(--f5-chart-n2, #8a8a94);
+}
+
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+@theme inline {
+  --font-sans: var(--f5-font);
+  --font-display: var(--f5-font-display);
+  --font-mono: var(--f5-font-mono);
+  --font-ui: var(--f5-font-ui);
+  --font-eyebrow: var(--f5-font-eyebrow);
+
+  /* Framework5 radius scale (6 / 10 / 16 / 24 / 32 / 40). Nested shapes use
+     var(--f5-inner-r) or .f5-nest instead of picking a radius by hand. */
+  --radius-xs: var(--f5-radius-xs);
+  --radius-sm: var(--f5-radius-sm);
+  --radius-md: var(--f5-radius-md);
+  --radius-lg: var(--f5-radius-lg);
+  --radius-xl: var(--f5-radius-xl);
+  --radius-2xl: var(--f5-radius-2xl);
+  --radius-3xl: var(--f5-radius-2xl);
+  --radius-4xl: var(--f5-radius-2xl);
+  --radius-pill: 999px;
+
+  /* shadcn-svelte bridge */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* NCF roles as utilities: bg-void, bg-panel, text-text-2, border-line-strong ... */
+  --color-void: var(--void);
+  --color-deep: var(--deep);
+  --color-panel: var(--panel);
+  --color-panel-2: var(--panel-2);
+  --color-sunken: var(--sunken);
+  --color-stage: var(--stage);
+  --color-titlebar: var(--titlebar);
+  --color-side-bg: var(--side-bg);
+  --color-toolbar-bg: var(--toolbar-bg);
+  --color-menu-bg: var(--menu-bg);
+  --color-field: var(--field);
+  --color-lane-bg: var(--lane-bg);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-control-line: var(--control-line);
+  --color-win-line: var(--win-line);
+  --color-text: var(--text);
+  --color-text-2: var(--text-2);
+  --color-text-3: var(--text-3);
+  --color-signal: var(--signal);
+  --color-signal-hi: var(--signal-hi);
+  --color-signal-deep: var(--signal-deep);
+  --color-signal-soft: var(--signal-soft);
+  --color-ink: var(--ink);
+  --color-hover: var(--hover);
+  --color-nav-on: var(--nav-on);
+  --color-nav-on-text: var(--nav-on-text);
+  --color-seg-on: var(--seg-on);
+  --color-switch-off: var(--switch-off);
+  --color-focus: var(--focus);
+  --color-danger: var(--danger);
+  --color-danger-hi: var(--danger-hi);
+  --color-danger-soft: var(--danger-soft);
+  --color-on-danger: var(--on-danger);
+  --color-ok: var(--ok);
+  --color-ok-text: var(--ok-text);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn: var(--warn);
+  --color-info-soft: var(--info-soft);
+  --color-info-text: var(--info-text);
+  --color-tooltip: var(--tooltip);
+  --color-tooltip-text: var(--tooltip-text);
+  --color-toast-bg: var(--toast-bg);
+  --color-toast-text: var(--toast-text);
+  --color-toast-ok: var(--toast-ok);
+  --color-scrim: var(--scrim);
+  --color-tag-soft-1: var(--tag-soft-1);
+  --color-tag-soft-2: var(--tag-soft-2);
+  --color-tag-soft-3: var(--tag-soft-3);
+  --color-tag-text-1: var(--tag-text-1);
+  --color-tag-text-2: var(--tag-text-2);
+  --color-tag-text-3: var(--tag-text-3);
+  --color-avatar-1: var(--avatar-1);
+  --color-avatar-2: var(--avatar-2);
+  --color-avatar-3: var(--avatar-3);
+  --color-avatar-4: var(--avatar-4);
+  --color-group-1: var(--group-1);
+  --color-group-2: var(--group-2);
+  --color-group-3: var(--group-3);
+  --color-group-4: var(--group-4);
+  --color-group-5: var(--group-5);
+  --color-group-6: var(--group-6);
+
+  /* Depth: shadows only under things that float (menus, popovers, toasts, dialogs, palette).
+     Utilities are prefixed ncf- so they never shadow the token names: shadow-ncf-float, shadow-ncf-lift ... */
+  --shadow-ncf-rest: var(--shadow-rest);
+  --shadow-ncf-float: var(--shadow-float);
+  --shadow-ncf-lift: var(--ncf-lift);
+  --shadow-ncf-win: var(--shadow-win);
+  --shadow-ncf-btn: var(--shadow-btn);
+  --shadow-ncf-seg: var(--shadow-seg);
+  --shadow-ncf-page: var(--shadow-page);
+
+  /* Tailwind's stock shadows, re-pointed so shadcn-svelte components follow "hairlines, not shadows":
+     shadow-xs / shadow-sm (buttons, inputs, cards) draw nothing; shadow-md / shadow-lg (popovers, menus,
+     toasts) are float; shadow-xl / shadow-2xl (dialogs, palette) are lift. */
+  --shadow-2xs: 0 0 #0000;
+  --shadow-xs: 0 0 #0000;
+  --shadow-sm: 0 0 #0000;
+  --shadow-md: var(--shadow-float);
+  --shadow-lg: var(--shadow-float);
+  --shadow-xl: var(--ncf-lift);
+  --shadow-2xl: var(--ncf-lift);
+
+  /* Motion: Framework5 durations and easing (all under 400 ms). */
+  --ease-ncf-out: var(--f5-ease);
+  --ease-ncf-in: var(--f5-ease-in-out);
+  --default-transition-duration: 200ms;
+  --default-transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Type scale: text-hero, text-title, text-number ... (pair with the .type-* classes for width and tracking) */
+  --text-hero: 46px;
+  --text-hero--line-height: 1.1;
+  --text-title: 34px;
+  --text-title--line-height: 1.1;
+  --text-number: 40px;
+  --text-number--line-height: 1;
+  --text-tile-title: 24px;
+  --text-tile-title--line-height: 1.2;
+  --text-dialog: 18px;
+  --text-dialog--line-height: 1.2;
+  --text-section: 17px;
+  --text-section--line-height: 1.2;
+  --text-heading: 16px;
+  --text-heading--line-height: 1.2;
+  --text-body: 14px;
+  --text-body--line-height: 1.5;
+  --text-label: 13px;
+  --text-label--line-height: 1.3;
+  --text-chip: 12px;
+  --text-chip--line-height: 1.2;
+  --text-caption: 12px;
+  --text-caption--line-height: 1.4;
+  --text-micro: 11px;
+  --text-micro--line-height: 1.2;
+
+  --breakpoint-inspector: 1025px;
+  /* "phone:" = md and up in Framework5 terms (min-width 641px). */
+  --breakpoint-phone: 641px;
+  --breakpoint-md: 641px;
+  --breakpoint-lg: 1025px;
+  --breakpoint-sm: 481px;
+  --breakpoint-xl: 1281px;
+  --breakpoint-2xl: 1537px;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+}

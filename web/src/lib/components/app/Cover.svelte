@@ -18,11 +18,11 @@
 </script>
 
 {#if src}
-	<span class="mesh-cover {size} overflow-hidden border border-line-strong bg-panel-2 {cut} {className}" aria-hidden="true">
+	<span class="mesh-cover {size} !rounded-full overflow-hidden bg-panel-2 {cut} {className}" aria-hidden="true">
 		<img {src} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" class="h-full w-full object-cover" onerror={() => failed++} />
 	</span>
 {:else}
-	<span class="{coverClass(id)} {size} border border-line-strong {cut} {className}" aria-hidden="true"><span>{initials(name)}</span></span>
+	<span class="{coverClass(id)} {size} !rounded-full {cut} {className}" aria-hidden="true"><span>{initials(name)}</span></span>
 {/if}
 
 <style>

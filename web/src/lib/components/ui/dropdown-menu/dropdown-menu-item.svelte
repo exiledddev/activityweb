@@ -9,7 +9,7 @@
 	bind:ref
 	data-slot="dropdown-menu-item"
 	class={cn(
-		'flex h-[34px] cursor-default select-none items-center justify-between gap-4 rounded-xs px-2.5 text-[13px] font-medium text-text outline-none data-[highlighted]:bg-hover data-[disabled]:opacity-45 [&_svg]:size-4',
+		'flex h-11 cursor-default select-none items-center justify-between gap-4 rounded-[22px] px-4 text-[15px] font-semibold text-text outline-none data-[highlighted]:bg-hover data-[disabled]:opacity-45 [--f5-icon-size:18px]',
 		className
 	)}
 	{...restProps}
