@@ -1,6 +1,6 @@
 # Vendored Framework5
 
-`framework5.css` and `fonts/` are copied verbatim from the `dist/` folder of NativeCompute/Framework5 (`main`, commit `f7598c4`). Don't edit them by hand.
+`framework5.css` and `fonts/` are copied verbatim from the `dist/` folder of NativeCompute/Framework5 (commit `81d286c`, the button-hover change in NativeCompute/Framework5 PR 15). Don't edit them by hand.
 
 ## Update to a newer Framework5
 

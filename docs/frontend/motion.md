@@ -52,7 +52,7 @@ Used on: the home page "Leading the race" score and the two best-verified scores
 
 | Where | What | Mechanism |
 |---|---|---|
-| ui `button` | Colour transitions, 1px press nudge (`active:translate-y-px`), `duration-150 ease-ncf-out` | Tailwind transitions |
+| ui `button` | Framework5 `.f5-btn`: on hover the icon circle brightens and its glyph scales up in place; on a button with an icon the hover colour sweeps across the pill from the icon's side (right to left for `--icon-end`), ease-out; press scales down. Reduced motion: no scale, fill appears at once | Vendored `framework5.css` (`--f5-sweep` on the carved `::before`) |
 | ui `dialog` content / overlay | Fade + zoom from 97% in 200 ms; fade out 150 ms | tw-animate-css (`animate-in fade-in-0 zoom-in-[0.97]`) via bits-ui `data-state` |
 | ui `tooltip`, `select` content | Fade in 200 ms | tw-animate-css |
 | ui `tabs` trigger, nav links, rows, cards with `href`, `race-item` | Hover colour/border fades, 150 ms | Tailwind `transition-colors` / CSS in `app.css` |
