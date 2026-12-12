@@ -1,6 +1,6 @@
 # Vendored Framework5
 
-`framework5.css` and `fonts/` are copied verbatim from the `dist/` folder of NativeCompute/Framework5 (`main`, commit `f7598c4`). Don't edit them by hand.
+`framework5.css` and `fonts/` are copied verbatim from the `dist/` folder of NativeCompute/Framework5 (`main`, commit `b4dd17d`). Don't edit them by hand.
 
 ## Update to a newer Framework5
 

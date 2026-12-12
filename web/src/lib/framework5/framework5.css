@@ -1203,13 +1203,37 @@ a.f5-widget:hover {
   border-radius: inherit;
   background: var(--body);
   box-shadow: inset 0 0 0 1px var(--f5-line, rgba(255,255,255,.07));
-  transition: background var(--f5-dur-fast, 120ms) var(--f5-ease, ease);
+}
+@property --f5-sweep { syntax: "<number>"; inherits: false; initial-value: 0; }
+.f5-btn:has(> .f5-btn__icon):not(.f5-btn--icon) {
+  --fill: color-mix(in oklab, var(--body) 90%, #fff);
+}
+.f5-btn:has(> .f5-btn__icon):not(.f5-btn--icon)::before {
+  --r: calc(var(--h) / 2);
+  --f5-sweep: 0;
+  background:
+    radial-gradient(
+      circle var(--r) at 0 50%,
+      var(--fill) calc(100% - 1px),
+      transparent 100%) calc(var(--f5-sweep) * 100% + (1 - var(--f5-sweep)) * var(--r)) 0 / var(--r) 100% no-repeat,
+    linear-gradient(var(--fill), var(--fill)) 0 0 / calc(var(--f5-sweep) * 100% + (.5 - var(--f5-sweep)) * var(--h) + 1px) 100% no-repeat,
+    var(--body);
+  transition: --f5-sweep var(--f5-dur-slow, 320ms) var(--f5-ease, ease);
+}
+.f5-btn--icon-end:has(> .f5-btn__icon):not(.f5-btn--icon)::before {
+  background:
+    radial-gradient(
+      circle var(--r) at 100% 50%,
+      var(--fill) calc(100% - 1px),
+      transparent 100%) right calc(var(--f5-sweep) * 100% + (1 - var(--f5-sweep)) * var(--r)) top 0 / var(--r) 100% no-repeat,
+    linear-gradient(var(--fill), var(--fill)) 100% 0 / calc(var(--f5-sweep) * 100% + (.5 - var(--f5-sweep)) * var(--h) + 1px) 100% no-repeat,
+    var(--body);
+}
+.f5-btn:has(> .f5-btn__icon):not(.f5-btn--icon):hover::before {
+  --f5-sweep: 1.03;
 }
 .f5-btn:has(> .f5-btn__icon):not(.f5-btn--icon):hover {
   background: transparent;
-}
-.f5-btn:has(> .f5-btn__icon):not(.f5-btn--icon):hover::before {
-  background: color-mix(in oklab, var(--body) 90%, #fff);
 }
 .f5-btn--primary:has(> .f5-btn__icon):not(.f5-btn--icon)::before {
   box-shadow: none;
@@ -1223,8 +1247,11 @@ a.f5-widget:hover {
 .f5-btn--ghost:has(> .f5-btn__icon):not(.f5-btn--icon) {
   --carve-line: transparent;
 }
-.f5-btn--ghost:has(> .f5-btn__icon):not(.f5-btn--icon):hover::before {
-  background: rgba(255, 255, 255, .05);
+.f5-btn--ghost:has(> .f5-btn__icon):not(.f5-btn--icon) {
+  --fill: #fff;
+}
+.f5-btn--ghost:has(> .f5-btn__icon):not(.f5-btn--icon)::before {
+  opacity: .05;
 }
 .f5-btn--danger:has(> .f5-btn__icon):not(.f5-btn--icon)::before {
   box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--f5-danger, #e5484d) 25%, var(--f5-surface-2, #26262a));
@@ -1260,7 +1287,7 @@ a.f5-widget:hover {
 }
 .f5-btn__icon .f5-icon {
   font-size: calc((var(--h) - 2 * var(--p)) * 0.55);
-  transition: transform var(--f5-dur, 200ms) var(--f5-ease, ease);
+  transition: transform var(--f5-dur-slow, 320ms) var(--f5-ease, ease);
 }
 .f5-btn__label {
   padding-block: 2px;
@@ -1272,10 +1299,7 @@ a.f5-widget:hover {
   background: color-mix(in oklab, var(--circle) 86%, #fff);
 }
 .f5-btn:hover .f5-btn__icon .f5-icon {
-  transform: translateX(2px);
-}
-.f5-btn--icon-end:hover .f5-btn__icon .f5-icon {
-  transform: translateX(2px);
+  transform: scale(1.14);
 }
 .f5-btn:active {
   transform: scale(.97);
@@ -1341,9 +1365,6 @@ a.f5-widget:hover {
 }
 .f5-btn--icon:has(> .f5-btn__icon) {
   padding: var(--p);
-}
-.f5-btn--icon:hover .f5-btn__icon .f5-icon {
-  transform: none;
 }
 .f5-btn--icon.f5-btn--ghost {
   --circle: transparent;
@@ -3079,6 +3100,7 @@ a.f5-announce:hover .f5-announce__body .f5-icon {
 }
 @media (prefers-reduced-motion: reduce) {
   .f5-btn,
+  .f5-btn::before,
   .f5-btn__icon,
   .f5-btn__icon .f5-icon,
   .f5-navbar,
