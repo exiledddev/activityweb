@@ -17,7 +17,7 @@
 </script>
 
 <Tooltip.Root>
-	<Tooltip.Trigger class="w-fit cursor-help text-left text-[12px] text-text-3 underline decoration-line-strong decoration-dotted underline-offset-4">
+	<Tooltip.Trigger class="w-fit cursor-help text-left font-ui text-[13px] text-text-3 underline decoration-line-strong decoration-dotted underline-offset-4">
 		{score ? confidenceLabel(score.confidence) : t('score.noScore')}
 	</Tooltip.Trigger>
 	<Tooltip.Content>{tip}</Tooltip.Content>

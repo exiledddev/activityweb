@@ -63,6 +63,7 @@
 		"compareBuilds": "Porównaj buildy",
 		"openMenu": "Otwórz menu",
 		"menu": "Menu",
+		"breadcrumb": "Ścieżka nawigacji",
 		"sync": {
 			"preview": "Podgląd ze snapshotem danych. Śledzenie na żywo działa na serwerze.",
 			"off": "Śledzenie repozytoriów jest wyłączone",
@@ -233,7 +234,7 @@
 		"readOnX": "Przeczytaj ten post na X →",
 		"loadingPost": "Ładowanie posta…",
 		"follow": "Obserwuj @{handle} →",
-		"seePosts": "Zobacz posty na X →"
+		"seePosts": "Zobacz posty na X"
 	},
 	"home": {
 		"title": "actiVIty · tracker buildów GTA VI na PC",
@@ -262,10 +263,10 @@
 		"lowEnd": "Słabszy sprzęt",
 		"lowEndNote": "Ranking ułożony ręcznie przez actiVIty na RTX 5050 z 8 GB VRAM i 16 GB RAM. Kolejność jest wybrana ręcznie, wyniki są wyliczane.",
 		"seeAll": {
-			"one": "Zobacz {count} build →",
-			"few": "Zobacz wszystkie {count} buildy →",
-			"many": "Zobacz wszystkie {count} buildów →",
-			"other": "Zobacz wszystkie {count} buildu →"
+			"one": "Zobacz {count} build",
+			"few": "Zobacz wszystkie {count} buildy",
+			"many": "Zobacz wszystkie {count} buildów",
+			"other": "Zobacz wszystkie {count} buildu"
 		},
 		"leading": "Prowadzi w wyścigu",
 		"bestVerified": "Najlepszy zweryfikowany · {vendor}",
@@ -296,7 +297,7 @@
 		"recentEyebrow": "Ostatnia aktywność",
 		"recentTitle": "Co się ostatnio zmieniło",
 		"recentIntro": "Commity, wydania i forki w tym tygodniu: {events} w {repos} repozytoriach.",
-		"seeAllActivity": "Zobacz całą aktywność →",
+		"seeAllActivity": "Zobacz całą aktywność",
 		"noActivity": "Brak aktywności",
 		"noActivityRan": "Tracker już działał, ale nie wykrył jeszcze żadnych commitów ani wydań.",
 		"noActivityFirst": "Tracker nie skończył jeszcze pierwszej synchronizacji. Commity i wydania pojawią się tutaj.",
@@ -348,10 +349,10 @@
 		"homeTitle": "W weryfikacji",
 		"homeIntro": "Właśnie sprawdzane. Bez wyniku i pobrań na razie.",
 		"seeAll": {
-			"one": "Zobacz {count} repozytorium →",
-			"few": "Wszystkie {count} w weryfikacji →",
-			"many": "Wszystkie {count} w weryfikacji →",
-			"other": "Wszystkie {count} w weryfikacji →"
+			"one": "Zobacz {count} repozytorium",
+			"few": "Wszystkie {count} w weryfikacji",
+			"many": "Wszystkie {count} w weryfikacji",
+			"other": "Wszystkie {count} w weryfikacji"
 		}
 	},
 	"activity": {

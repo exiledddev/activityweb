@@ -61,6 +61,7 @@
 		"compareBuilds": "Build'leri karşılaştır",
 		"openMenu": "Menüyü aç",
 		"menu": "Menü",
+		"breadcrumb": "Gezinti yolu",
 		"sync": {
 			"preview": "Veri anlık görüntüsüyle önizleme. Canlı takip sunucuda çalışır.",
 			"off": "Depo takibi kapalı",
@@ -225,7 +226,7 @@
 		"readOnX": "Bu gönderiyi X'te oku →",
 		"loadingPost": "Gönderi yükleniyor…",
 		"follow": "@{handle} hesabını takip et →",
-		"seePosts": "Gönderileri X'te gör →"
+		"seePosts": "Gönderileri X'te gör"
 	},
 	"home": {
 		"title": "actiVIty · GTA VI PC build takipçisi",
@@ -252,8 +253,8 @@
 		"lowEnd": "Düşük donanım",
 		"lowEndNote": "actiVIty tarafından 8 GB VRAM ve 16 GB RAM'li bir RTX 5050 üzerinde elle sıralandı. Sıra elle seçildi; puanlar hesaplandı.",
 		"seeAll": {
-			"one": "{count} build'i gör →",
-			"other": "{count} build'in hepsini gör →"
+			"one": "{count} build'i gör",
+			"other": "{count} build'in hepsini gör"
 		},
 		"leading": "Yarışın lideri",
 		"bestVerified": "En iyi doğrulanmış · {vendor}",
@@ -280,7 +281,7 @@
 		"recentEyebrow": "Son etkinlik",
 		"recentTitle": "Son zamanlarda neler değişti",
 		"recentIntro": "Bu hafta {repos} depoda {events} commit, sürüm ve fork.",
-		"seeAllActivity": "Tüm etkinliği gör →",
+		"seeAllActivity": "Tüm etkinliği gör",
 		"noActivity": "Henüz etkinlik yok",
 		"noActivityRan": "Takipçi çalıştı ama henüz commit veya sürüm görmedi.",
 		"noActivityFirst": "Takipçi ilk senkronizasyonunu bitirmedi. Commit'ler ve sürümler burada görünecek.",
@@ -328,8 +329,8 @@
 		"homeTitle": "İncelemede",
 		"homeIntro": "Şu anda kontrol ediliyor. Henüz puan veya indirme yok.",
 		"seeAll": {
-			"one": "İncelemedeki {count} depoyu gör →",
-			"other": "İncelemedeki {count} deponun hepsini gör →"
+			"one": "İncelemedeki {count} depoyu gör",
+			"other": "İncelemedeki {count} deponun hepsini gör"
 		}
 	},
 	"activity": {

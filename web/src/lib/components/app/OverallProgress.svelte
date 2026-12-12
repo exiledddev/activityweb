@@ -79,16 +79,16 @@
 		<div class="grid grid-cols-[44px_minmax(0,1fr)_auto] items-center gap-3">
 			<span class="inline-flex items-center text-text-2"><VendorIcon vendor={lane.v} class={lane.v === 'nvidia' ? '!size-5' : ''} /></span>
 			<div
-				class="relative h-2.5 overflow-hidden rounded-full bg-sunken"
+				class="relative h-[14px] rounded-full bg-panel-2 p-[3px]"
 				role="progressbar"
 				aria-label={t('progress.barLabel', { vendor: lane.label })}
 				aria-valuemin={0}
 				aria-valuemax={100}
 				aria-valuenow={lane.best ?? undefined}
 			>
-				<span class="block h-full rounded-full" style:width="{lane.best ?? 0}%" style:background={progressColor(lane.best)}></span>
+				<span class="block h-full min-w-2 rounded-full" style:width="{lane.best ?? 0}%" style:background={progressColor(lane.best)}></span>
 				{#each lane.placed as p (p.b.id)}
-					<span class="absolute inset-y-0 w-px bg-white/80 mix-blend-overlay" style:left="{p.score}%" aria-hidden="true"></span>
+					<span class="absolute inset-y-0 w-px bg-[var(--f5-bg)]" style:left="{p.score}%" aria-hidden="true"></span>
 				{/each}
 			</div>
 			<span class="type-heading min-w-[52px] text-right text-[24px] leading-none tabular-nums" style:color={progressColor(lane.best)}>
@@ -96,7 +96,7 @@
 			</span>
 		</div>
 	{/each}
-	<p class="m-0 text-center text-[11px] text-text-3"><Rich k="progress.phoneNote" boldClass="font-semibold text-text-2" /></p>
+	<p class="m-0 text-center font-ui text-[13px] text-text-3"><Rich k="progress.phoneNote" boldClass="font-semibold text-text-2" /></p>
 </div>
 
 <!-- Wider screens: every verified build's icon above its tick. -->
@@ -125,34 +125,34 @@
 							style:top="{(lane.rows - 1 - p.row) * ROW}px"
 							title="{p.b.name}: {p.score}%"
 						>
-							<Cover id={p.b.id} name={p.b.name} icons={buildIcons(p.b)} class="!h-[20px] !w-[20px] !rounded-[6px] !text-[9px] transition-transform duration-150 ease-out group-hover:-translate-y-0.5" />
-							<span class="text-[9px] leading-[11px] font-semibold tabular-nums text-text-2 group-hover:text-text">{p.score}%</span>
+							<Cover id={p.b.id} name={p.b.name} icons={buildIcons(p.b)} class="!h-[20px] !w-[20px] !text-[9px] transition-transform duration-150 ease-out group-hover:-translate-y-0.5" />
+							<span class="font-ui text-[10px] leading-[11px] tabular-nums text-text-2 group-hover:text-text">{p.score}%</span>
 						</a>
 					{/each}
 				{/if}
 				<div
-					class="absolute inset-x-0 bottom-0 h-3 overflow-hidden rounded-full bg-sunken"
+					class="absolute inset-x-0 bottom-0 h-[14px] rounded-full bg-panel-2 p-[3px]"
 					role="progressbar"
 					aria-label={t('progress.barLabel', { vendor: lane.label })}
 					aria-valuemin={0}
 					aria-valuemax={100}
 					aria-valuenow={lane.best ?? undefined}
 				>
-					<span class="block h-full rounded-full" style:width="{lane.best ?? 0}%" style:background={progressColor(lane.best)}></span>
+					<span class="block h-full min-w-2 rounded-full" style:width="{lane.best ?? 0}%" style:background={progressColor(lane.best)}></span>
 					{#each lane.placed as p (p.b.id)}
-						<span class="absolute inset-y-0 w-0.5 -translate-x-1/2 bg-white/80 mix-blend-overlay" style:left="{p.score}%" aria-hidden="true"></span>
+						<span class="absolute inset-y-0 w-0.5 -translate-x-1/2 bg-[var(--f5-bg)]" style:left="{p.score}%" aria-hidden="true"></span>
 					{/each}
 				</div>
 			</div>
 			<div class="flex items-center justify-between gap-3 phone:flex-col phone:items-end phone:gap-1">
-				<span class="inline-flex items-center gap-1.5 text-[12px] font-semibold text-text-2"><VendorIcon vendor={lane.v} />{lane.v === 'nvidia' ? 'NVIDIA' : ''}</span>
+				<span class="inline-flex items-center gap-1.5 font-ui text-[13px] text-text-2"><VendorIcon vendor={lane.v} />{lane.v === 'nvidia' ? 'NVIDIA' : ''}</span>
 				<span class="type-number leading-none tabular-nums" style:color={progressColor(lane.best)}>
 					{lane.best ?? '–'}<span class="text-[0.55em]">%</span>
 				</span>
 			</div>
 		</div>
 	{/each}
-	<p class="m-0 text-center text-[12px] text-text-3">
+	<p class="m-0 text-center font-ui text-[13px] text-text-3">
 		<Rich k="progress.note" boldClass="font-semibold text-text-2" />
 	</p>
 </div>

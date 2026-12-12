@@ -3,26 +3,28 @@
 	import type { HTMLAnchorAttributes, HTMLButtonAttributes } from 'svelte/elements';
 	import { type VariantProps, tv } from 'tailwind-variants';
 
-	// shadcn-svelte Button, restyled to ncf-mesh (knowledge/16-shadcn-svelte-mapping.md).
+	// shadcn-svelte Button API on Framework5's .f5-btn: a pill, and with `icon` a
+	// separate icon circle the pill is carved around (concentric empty ring).
+	// default = the view's one accent action (.f5-btn--primary).
 	export const buttonVariants = tv({
-		base: 'inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-sm border border-transparent font-semibold leading-none transition-[background-color,border-color,color,box-shadow,transform] duration-150 ease-ncf-out active:translate-y-px disabled:pointer-events-none disabled:opacity-45 disabled:active:translate-y-0 aria-disabled:pointer-events-none aria-disabled:opacity-45 aria-busy:cursor-progress focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:fill-none',
+		base: 'f5-btn shrink-0 whitespace-nowrap aria-busy:cursor-progress',
 		variants: {
 			variant: {
-				default: 'bg-signal text-ink shadow-ncf-btn hover:bg-signal-deep',
-				secondary: 'bg-panel border-line-strong text-text hover:bg-hover',
-				outline: 'bg-panel border-line-strong text-text hover:bg-hover',
-				ghost: 'text-text-2 hover:bg-hover hover:text-text',
-				destructive: 'bg-danger text-on-danger hover:brightness-90',
-				link: 'h-auto px-0 text-signal-hi underline-offset-4 hover:underline',
-				hero: 'hero-primary hover:opacity-90',
-				'hero-secondary': 'hero-secondary hover:bg-white/20'
+				default: 'f5-btn--primary',
+				secondary: '',
+				outline: '',
+				ghost: 'f5-btn--ghost',
+				destructive: 'f5-btn--danger',
+				link: 'f5-btn--ghost !h-auto !px-0 text-signal-hi hover:!bg-transparent hover:underline',
+				hero: 'f5-btn--primary',
+				'hero-secondary': ''
 			},
 			size: {
-				sm: 'h-8 px-3 text-[13px] [&_svg]:size-4',
-				default: 'h-[38px] px-4 text-[14px] [&_svg]:size-[18px]',
-				lg: 'h-[46px] px-[22px] text-[15px] [&_svg]:size-[18px]',
-				icon: 'size-[38px] p-0 text-text-2 hover:text-text [&_svg]:size-[18px]',
-				'icon-sm': 'size-8 p-0 text-text-2 hover:text-text [&_svg]:size-4'
+				sm: 'f5-btn--sm',
+				default: '',
+				lg: 'f5-btn--lg',
+				icon: 'f5-btn--icon',
+				'icon-sm': 'f5-btn--icon f5-btn--sm'
 			}
 		},
 		defaultVariants: { variant: 'default', size: 'default' }
@@ -35,6 +37,10 @@
 		WithElementRef<HTMLAnchorAttributes> & {
 			variant?: ButtonVariant;
 			size?: ButtonSize;
+			/** Material Symbols name for the icon circle. */
+			icon?: string;
+			/** Put the icon circle at the end (forward actions). */
+			iconEnd?: boolean;
 		};
 </script>
 
@@ -43,6 +49,8 @@
 		class: className,
 		variant = 'default',
 		size = 'default',
+		icon,
+		iconEnd = false,
 		ref = $bindable(null),
 		href = undefined,
 		type = 'button',
@@ -50,30 +58,35 @@
 		children,
 		...restProps
 	}: ButtonProps = $props();
+
+	const iconOnly = $derived(size === 'icon' || size === 'icon-sm');
+	const cls = $derived(cn(buttonVariants({ variant, size }), iconEnd && 'f5-btn--icon-end', className));
 </script>
+
+{#snippet inner()}
+	{#if iconOnly}
+		<span class="f5-btn__icon">{#if icon}<span class="f5-icon" aria-hidden="true">{icon}</span>{:else}{@render children?.()}{/if}</span>
+	{:else}
+		{#if icon}<span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">{icon}</span></span>{/if}
+		<span class="f5-btn__label">{@render children?.()}</span>
+	{/if}
+{/snippet}
 
 {#if href}
 	<a
 		bind:this={ref}
 		data-slot="button"
-		class={cn(buttonVariants({ variant, size }), className)}
+		class={cls}
 		href={disabled ? undefined : href}
 		aria-disabled={disabled}
 		role={disabled ? 'link' : undefined}
 		tabindex={disabled ? -1 : undefined}
 		{...restProps}
 	>
-		{@render children?.()}
+		{@render inner()}
 	</a>
 {:else}
-	<button
-		bind:this={ref}
-		data-slot="button"
-		class={cn(buttonVariants({ variant, size }), className)}
-		{type}
-		{disabled}
-		{...restProps}
-	>
-		{@render children?.()}
+	<button bind:this={ref} data-slot="button" class={cls} {type} {disabled} {...restProps}>
+		{@render inner()}
 	</button>
 {/if}

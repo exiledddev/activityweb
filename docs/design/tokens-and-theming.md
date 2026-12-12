@@ -1,5 +1,7 @@
 # Tokens and theming
 
+> **Superseded on the Framework5 redesign.** This page describes the older NCF Mesh & Grain system, which the site no longer imports. For the current look read [README.md](README.md) (Framework5). Writing rules and layout lessons here still apply where they don't conflict.
+
 Every design token the site uses (colour, space, layout, radius, shadow, type, motion), its CSS variable, its Tailwind v4 utility and shadcn-svelte alias, and how light/dark switching works.
 
 > Read this when: you need the right variable or utility for a colour, size, radius, shadow, font size or duration; you are wiring a new shadcn-svelte component; or you are debugging something that looks wrong in one cast.

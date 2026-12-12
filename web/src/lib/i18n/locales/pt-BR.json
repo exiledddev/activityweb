@@ -62,6 +62,7 @@
 		"compareBuilds": "Comparar builds",
 		"openMenu": "Abrir o menu",
 		"menu": "Menu",
+		"breadcrumb": "Trilha de navegação",
 		"sync": {
 			"preview": "Prévia com um snapshot dos dados. O acompanhamento ao vivo roda no servidor.",
 			"off": "O acompanhamento de repositórios está desligado",
@@ -229,7 +230,7 @@
 		"readOnX": "Leia este post no X →",
 		"loadingPost": "Carregando post…",
 		"follow": "Siga @{handle} →",
-		"seePosts": "Ver posts no X →"
+		"seePosts": "Ver posts no X"
 	},
 	"home": {
 		"title": "actiVIty · Acompanhamento de builds de GTA VI para PC",
@@ -257,9 +258,9 @@
 		"lowEnd": "Entrada",
 		"lowEndNote": "Ranking feito à mão pelo actiVIty numa RTX 5050 com 8 GB de VRAM e 16 GB de RAM. A ordem é escolhida à mão; as pontuações são calculadas.",
 		"seeAll": {
-			"one": "Ver {count} build →",
-			"many": "Ver todas as {count} de builds →",
-			"other": "Ver todas as {count} builds →"
+			"one": "Ver {count} build",
+			"many": "Ver todas as {count} de builds",
+			"other": "Ver todas as {count} builds"
 		},
 		"leading": "Liderando a corrida",
 		"bestVerified": "Melhor verificada · {vendor}",
@@ -288,7 +289,7 @@
 		"recentEyebrow": "Atividade recente",
 		"recentTitle": "O que mudou ultimamente",
 		"recentIntro": "{events} commits, releases e forks nesta semana em {repos} repositórios.",
-		"seeAllActivity": "Ver toda a atividade →",
+		"seeAllActivity": "Ver toda a atividade",
 		"noActivity": "Nenhuma atividade ainda",
 		"noActivityRan": "O rastreador já rodou, mas ainda não viu nenhum commit ou release.",
 		"noActivityFirst": "O rastreador ainda não terminou a primeira sincronização. Commits e releases aparecem aqui.",
@@ -337,8 +338,8 @@
 		"homeTitle": "Em análise",
 		"homeIntro": "Sendo verificados agora. Sem pontuação nem downloads ainda.",
 		"seeAll": {
-			"one": "Ver {count} repositório em análise →",
-			"other": "Ver todos os {count} em análise →"
+			"one": "Ver {count} repositório em análise",
+			"other": "Ver todos os {count} em análise"
 		}
 	},
 	"activity": {

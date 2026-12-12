@@ -10,7 +10,7 @@
 		bind:this={ref}
 		data-slot="table"
 		class={cn(
-			'w-full caption-bottom border-collapse text-[14px] [&_th]:h-10 [&_th]:px-3 [&_th]:text-left [&_th]:align-middle [&_th]:text-[12px] [&_th]:font-semibold [&_th]:text-text-3 [&_td]:px-3 [&_td]:py-2.5 [&_td]:align-middle [&_tr]:border-b [&_tr]:border-line [&_tbody_tr]:transition-colors [&_tbody_tr:hover]:bg-hover [&_tbody_tr:last-child]:border-0 [&_.num]:text-right',
+			'f5-table w-full caption-bottom text-[15px] [&_th]:whitespace-nowrap [&_tbody_tr]:transition-colors [&_tbody_tr:hover]:bg-[var(--f5-surface-2)] [&_.num]:text-right [&_.num]:tabular-nums',
 			className
 		)}
 		{...restProps}

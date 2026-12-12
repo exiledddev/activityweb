@@ -9,7 +9,7 @@ Every route in `web/src/routes/`: its URL, what it loads, which components it us
 | Path | What it does |
 |---|---|
 | `web/src/routes/+layout.ts` | Root loader: `/overview` for every page; re-exports `ssr`/`prerender` from `#lib/page-options.js`. |
-| `web/src/routes/+layout.svelte` | App frame: CSS, font preload, `ModeWatcher`, `Tooltip.Provider`, `AppShell`, `Toaster`, 60 s refresh, preview link rewriting. |
+| `web/src/routes/+layout.svelte` | App frame: CSS, font preload, `Tooltip.Provider`, `AppShell`, `Toaster`, 60 s refresh, preview link rewriting. |
 | `web/src/routes/+error.svelte` | Error page (404 and loader errors). |
 | `web/src/routes/+page.{ts,svelte}` | `/` overview / landing page; `+page.ts` loads `/api/review` for the under-review card. |
 | `web/src/routes/review/+page.{ts,svelte}` | `/review` repos under review. |
@@ -44,7 +44,7 @@ All routes are client-rendered (`ssr = false`). All loaders call `api()` from `w
 
 `web/src/routes/+layout.svelte`
 - Imports `../app.css`; preloads `#lib/ncf-mesh/fonts/mona-sans-vf.woff2?url` via `<link rel="preload">`.
-- `<ModeWatcher defaultMode="system" lightClassNames={['light']} darkClassNames={['dark']} />`.
+- No theme watcher: `app.html` sets `class="dark"` and `data-f5-accent="pink"`.
 - Wraps everything in `Tooltip.Provider delayDuration={300}` and `AppShell overview={data.overview}`; mounts `<Toaster />`.
 - Live refresh: `$effect` with `setInterval(() => invalidate('app:overview'), 60_000)`. The comment cites knowledge/18: values swap in place, no animation.
 - Preview only (`__PREVIEW__`): a capturing document click listener `previewLinks` turns left-clicks on `<a href="/...">` (no target, no modifier keys) into `location.hash = '#' + href`.

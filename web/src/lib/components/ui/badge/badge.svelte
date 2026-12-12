@@ -1,17 +1,17 @@
 <script lang="ts" module>
 	import { type VariantProps, tv } from 'tailwind-variants';
 
-	// Badge replaced by NCF chips (actionable data) and tags (categories). No dot variant (R-070).
+	// Framework5 chips (links, filters, facts) and badges (status, counts). Coloured ones are opaque mixes.
 	export const badgeVariants = tv({
-		base: 'inline-flex shrink-0 items-center gap-1 whitespace-nowrap font-semibold leading-none [&_svg]:size-3.5 [&_svg]:shrink-0',
+		base: 'shrink-0 whitespace-nowrap [--f5-icon-size:16px]',
 		variants: {
 			variant: {
-				chip: 'h-6 rounded-pill border border-line bg-transparent px-[9px] text-[12px] text-text-2',
-				info: 'h-6 rounded-pill bg-info-soft px-[9px] text-[12px] text-info-text',
-				tag: 'h-5 rounded-[6px] bg-sunken px-[7px] text-[11px] text-text-2',
-				'tag-1': 'h-5 rounded-[6px] bg-tag-soft-1 px-[7px] text-[11px] text-tag-text-1',
-				'tag-2': 'h-5 rounded-[6px] bg-tag-soft-2 px-[7px] text-[11px] text-tag-text-2',
-				'tag-3': 'h-5 rounded-[6px] bg-tag-soft-3 px-[7px] text-[11px] text-tag-text-3'
+				chip: 'f5-chip',
+				info: 'f5-chip',
+				tag: 'f5-badge',
+				'tag-1': 'f5-badge f5-badge--success',
+				'tag-2': 'f5-badge !bg-tag-soft-3 !text-tag-text-3',
+				'tag-3': 'f5-badge !bg-tag-soft-3 !text-tag-text-3'
 			}
 		},
 		defaultVariants: { variant: 'tag' }
@@ -38,7 +38,7 @@
 	bind:this={ref}
 	data-slot="badge"
 	{href}
-	class={cn(badgeVariants({ variant }), href && 'transition-colors hover:border-line-strong hover:text-text', className)}
+	class={cn(badgeVariants({ variant }), className)}
 	{...restProps}
 >
 	{@render children?.()}

@@ -1,6 +1,6 @@
 <script lang="ts">
+	import Icon from '#lib/components/app/Icon.svelte';
 	import { onMount } from 'svelte';
-	import TimerIcon from '@lucide/svelte/icons/timer';
 	import { t } from '#lib/i18n/index.svelte.js';
 
 	// Time since the game's EXE was released. Hard-coded; not worked out from scores.
@@ -24,16 +24,16 @@
 	const since = $derived(parts(now - EXE_RELEASED));
 </script>
 
-<div class="race-item flex flex-col items-center gap-1.5 p-2.5 text-center phone:gap-2 phone:p-4">
-	<p class="type-eyebrow m-0 inline-flex items-center gap-1.5 !text-[10px] phone:!text-[12px]"><TimerIcon class="size-3.5" aria-hidden="true" /><span class="phone:hidden">{t('since.short')}</span><span class="hidden phone:inline">{t('since.long')}</span></p>
-	<div class="flex gap-1.5 phone:gap-3">
+<div class="flex flex-col items-center gap-2 border-t border-line pt-6 text-center">
+	<p class="type-eyebrow m-0 inline-flex items-center gap-2"><Icon name="timer" class="[--f5-icon-size:18px]" /><span class="phone:hidden">{t('since.short')}</span><span class="hidden phone:inline">{t('since.long')}</span></p>
+	<div class="flex gap-2 phone:gap-4">
 		{#each since as p (p.u)}
-			<span class="flex min-w-[26px] flex-col items-center phone:min-w-[44px]">
-				<span class="type-heading text-[18px] tabular-nums phone:text-[26px]">{String(p.v).padStart(2, '0')}</span>
-				<span class="text-[9.5px] text-text-3 phone:text-[11px]">{t(p.u)}</span>
+			<span class="flex min-w-[56px] flex-col items-center gap-1 rounded-[20px] bg-panel py-2 phone:min-w-[72px]">
+				<span class="text-[24px] font-bold leading-none tabular-nums phone:text-[32px]">{String(p.v).padStart(2, '0')}</span>
+				<span class="font-ui text-[13px] text-text-3">{t(p.u)}</span>
 			</span>
 		{/each}
 	</div>
-	<p class="m-0 text-[10.5px] text-text-3 phone:text-[12px]">23 Nov 2026, 14:36 UTC</p>
+	<p class="m-0 font-ui text-[13px] text-text-3">23 Nov 2026, 14:36 UTC</p>
 </div>
 

@@ -60,6 +60,7 @@
 		"compareBuilds": "빌드 비교",
 		"openMenu": "메뉴 열기",
 		"menu": "메뉴",
+		"breadcrumb": "탐색 경로",
 		"sync": {
 			"preview": "데이터 스냅샷으로 보는 미리보기예요. 실시간 추적은 서버에서 돌아가요.",
 			"off": "저장소 추적이 꺼져 있어요",
@@ -221,7 +222,7 @@
 		"readOnX": "X에서 이 게시물 보기 →",
 		"loadingPost": "게시물 불러오는 중…",
 		"follow": "@{handle} 팔로우 →",
-		"seePosts": "X에서 게시물 보기 →"
+		"seePosts": "X에서 게시물 보기"
 	},
 	"home": {
 		"title": "actiVIty · GTA VI PC 빌드 트래커",
@@ -247,7 +248,7 @@
 		"lowEnd": "저사양",
 		"lowEndNote": "actiVIty가 RTX 5050(VRAM 8 GB, RAM 16 GB)에서 직접 매긴 순위예요. 순서는 직접 정했고, 점수는 계산된 값이에요.",
 		"seeAll": {
-			"other": "빌드 {count}개 모두 보기 →"
+			"other": "빌드 {count}개 모두 보기"
 		},
 		"leading": "선두",
 		"bestVerified": "최고 검증 빌드 · {vendor}",
@@ -272,7 +273,7 @@
 		"recentEyebrow": "최근 활동",
 		"recentTitle": "최근에 바뀐 것",
 		"recentIntro": "이번 주 저장소 {repos}개에서 커밋, 릴리스, 포크 {events}건이 있었어요.",
-		"seeAllActivity": "모든 활동 보기 →",
+		"seeAllActivity": "모든 활동 보기",
 		"noActivity": "아직 활동 없음",
 		"noActivityRan": "트래커가 실행됐지만 아직 커밋이나 릴리스를 찾지 못했어요.",
 		"noActivityFirst": "트래커가 아직 첫 동기화를 마치지 않았어요. 커밋과 릴리스가 여기에 표시돼요.",
@@ -318,7 +319,7 @@
 		"homeTitle": "검토 중",
 		"homeIntro": "지금 확인 중이에요. 아직 점수와 다운로드가 없어요.",
 		"seeAll": {
-			"other": "검토 중인 {count}개 모두 보기 →"
+			"other": "검토 중인 {count}개 모두 보기"
 		}
 	},
 	"activity": {

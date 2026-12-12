@@ -1,22 +1,14 @@
-import HomeIcon from '@lucide/svelte/icons/house';
-import ListIcon from '@lucide/svelte/icons/list-ordered';
-import ActivityIcon from '@lucide/svelte/icons/activity';
-import ColumnsIcon from '@lucide/svelte/icons/columns-2';
-import GaugeIcon from '@lucide/svelte/icons/gauge';
-import ScaleIcon from '@lucide/svelte/icons/scale';
-import HourglassIcon from '@lucide/svelte/icons/hourglass';
-
 // `key` is an i18n key (locales/en.json); read it with t() where it renders.
-export const home = { href: '/', key: 'nav.overview', icon: HomeIcon };
+export const home = { href: '/', key: 'nav.overview', icon: 'home' };
 
 /** Top navigation, in reading order. */
 export const nav = [
-	{ href: '/builds', key: 'nav.builds', icon: ListIcon },
-	{ href: '/review', key: 'nav.review', icon: HourglassIcon },
-	{ href: '/activity', key: 'nav.activity', icon: ActivityIcon },
-	{ href: '/compare', key: 'nav.compare', icon: ColumnsIcon },
-	{ href: '/estimate', key: 'nav.estimate', icon: GaugeIcon },
-	{ href: '/method', key: 'nav.method', icon: ScaleIcon }
+	{ href: '/builds', key: 'nav.builds', icon: 'format_list_numbered' },
+	{ href: '/review', key: 'nav.review', icon: 'hourglass_top' },
+	{ href: '/activity', key: 'nav.activity', icon: 'timeline' },
+	{ href: '/compare', key: 'nav.compare', icon: 'view_column_2' },
+	{ href: '/estimate', key: 'nav.estimate', icon: 'speed' },
+	{ href: '/method', key: 'nav.method', icon: 'balance' }
 ];
 
 export const allPages = [home, ...nav.map((n) => (n.href === '/method' ? { ...n, key: 'nav.howScoringWorks' } : n))];

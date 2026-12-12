@@ -1,6 +1,6 @@
 <script lang="ts">
+	import Icon from '#lib/components/app/Icon.svelte';
 	import { mergeProps } from 'bits-ui';
-	import LanguagesIcon from '@lucide/svelte/icons/languages';
 	import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import IconTip from './IconTip.svelte';
@@ -15,8 +15,7 @@
 		{#snippet child({ props: menuProps })}
 			<IconTip text={t('language.current', { name: current })}>
 				{#snippet children(tipProps)}
-					<Button {...mergeProps(menuProps, tipProps)} variant="ghost" size="icon" aria-label={t('language.change')}>
-						<LanguagesIcon strokeWidth={1.8} />
+					<Button {...mergeProps(menuProps, tipProps)} variant="ghost" size="icon" aria-label={t('language.change')} icon="translate">
 					</Button>
 				{/snippet}
 			</IconTip>

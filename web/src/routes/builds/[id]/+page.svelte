@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Icon from '#lib/components/app/Icon.svelte';
 	import Metrics from '#lib/components/app/Metrics.svelte';
 	import * as Tabs from '#lib/components/ui/tabs/index.js';
 	import * as Card from '#lib/components/ui/card/index.js';
@@ -17,11 +18,7 @@
 	import PenaltyTag from '#lib/components/app/PenaltyTag.svelte';
 	import { reveal, countUp } from '#lib/components/app/motion.js';
 	import { isArchive, renderPenalty, ago, date, num, osLabel, vendorLabel, pct, fps, oldReportsText } from '#lib/format.js';
-	import ExternalIcon from '@lucide/svelte/icons/external-link';
 	import { CHAOS_BUILD, startChaos } from '#lib/chaos.svelte.js';
-	import ImageIcon from '@lucide/svelte/icons/image';
-	import ActivityIcon from '@lucide/svelte/icons/activity';
-	import GaugeIcon from '@lucide/svelte/icons/gauge';
 	import type { PageProps } from './$types';
 	import type { Benchmark } from '#lib/api.js';
 	import { t, i18n } from '#lib/i18n/index.svelte.js';
@@ -149,14 +146,13 @@
 			{/if}
 			{#snippet actions()}
 				{#if sourceUrl}
-					<Button href={sourceUrl} target="_blank" rel="noopener noreferrer" variant="secondary">
-						<ExternalIcon strokeWidth={1.8} />{sourceLabel}
+					<Button href={sourceUrl} target="_blank" rel="noopener noreferrer" variant="secondary" icon="open_in_new">{sourceLabel}
 					</Button>
 				{:else if b.id === CHAOS_BUILD}
 					<!-- Easter egg: Whiplash has no public source; this switches on chaos mode (#lib/chaos.svelte.ts). -->
-					<Button variant="secondary" onclick={startChaos}><ExternalIcon strokeWidth={1.8} />{t('detail.sourceCode')}</Button>
+					<Button variant="secondary" onclick={startChaos} icon="open_in_new">{t('detail.sourceCode')}</Button>
 				{/if}
-				<Button href="/compare?a={b.id}">{t('detail.compareWith')}</Button>
+				<Button href="/compare?a={b.id}" icon="balance">{t('detail.compareWith')}</Button>
 			{/snippet}
 		</PageHeader>
 
@@ -174,9 +170,9 @@
 				<Tabs.List class="mx-auto">
 					<Tabs.Trigger value="overview">{t('detail.tabOverview')}</Tabs.Trigger>
 					<Tabs.Trigger value="benchmark">{t('detail.tabBenchmark')}</Tabs.Trigger>
-					<Tabs.Trigger value="history">{t('detail.tabHistory')} <span class="text-text-3">{b.history.length}</span></Tabs.Trigger>
-					<Tabs.Trigger value="activity">{t('detail.tabActivity')} <span class="text-text-3">{b.events.length}</span></Tabs.Trigger>
-					<Tabs.Trigger value="images">{t('detail.tabImages')} <span class="text-text-3">{b.images.length}</span></Tabs.Trigger>
+					<Tabs.Trigger value="history">{t('detail.tabHistory')} <span class="f5-badge">{b.history.length}</span></Tabs.Trigger>
+					<Tabs.Trigger value="activity">{t('detail.tabActivity')} <span class="f5-badge">{b.events.length}</span></Tabs.Trigger>
+					<Tabs.Trigger value="images">{t('detail.tabImages')} <span class="f5-badge">{b.images.length}</span></Tabs.Trigger>
 				</Tabs.List>
 			</div>
 
@@ -201,22 +197,19 @@
 				</Card.Root>
 
 				<div class="flex min-w-0 flex-col gap-[18px]">
-					<Card.Root data-reveal>
-						<Card.Title>{t('detail.about')}</Card.Title>
+					<Card.Root data-reveal title={t('detail.about')}>
 						<p class="m-0 whitespace-pre-line text-text-2"><Metrics text={b.details || b.summary} /></p>
-						<p class="m-0 text-[12px] text-text-3">{t('detail.importedNote', { date: date(b.updatedAt) })}</p>
+						<p class="m-0 font-ui text-[13px] text-text-3">{t('detail.importedNote', { date: date(b.updatedAt) })}</p>
 					</Card.Root>
 					{#if b.pros.length || b.cons.length}
 						<div class="grid grid-cols-1 gap-[18px] lg:grid-cols-2">
-							<Card.Root data-reveal>
-								<Card.Title>{t('detail.works')}</Card.Title>
+							<Card.Root data-reveal title={t('detail.works')}>
 								<ul class="m-0 flex list-disc flex-col gap-1.5 pl-5 text-text-2">
 									{#each b.pros as p, i (i)}<li><Metrics text={p} /></li>{/each}
 								</ul>
 								{#if !b.pros.length}<p class="m-0 text-text-3">{t('detail.nothingListed')}</p>{/if}
 							</Card.Root>
-							<Card.Root data-reveal>
-								<Card.Title>{t('detail.blocking')}</Card.Title>
+							<Card.Root data-reveal title={t('detail.blocking')}>
 								<ul class="m-0 flex list-disc flex-col gap-1.5 pl-5 text-text-2">
 									{#each b.cons as c, i (i)}<li><Metrics text={c} /></li>{/each}
 								</ul>
@@ -225,8 +218,7 @@
 						</div>
 					{/if}
 					{#if b.fair}
-						<Card.Root data-reveal>
-							<Card.Title>{t('detail.fairTitle')}</Card.Title>
+						<Card.Root data-reveal title={t('detail.fairTitle')}>
 							{#if b.fair.basis}<p class="m-0 text-text-2">{t('detail.fairBasis', { basis: b.fair.basis })}</p>{/if}
 							<p class="m-0 text-[13px] font-semibold text-text-2">{t('detail.fairPointsTitle')}</p>
 							{#if b.fair.points?.length}
@@ -252,8 +244,7 @@
 						<p class="m-0 text-[14px] text-text-2">{t('detail.glanceIntro')}</p>
 					</div>
 					<div class="grid grid-cols-1 items-start gap-[18px] lg:grid-cols-2">
-						<Card.Root data-reveal>
-							<Card.Title>{t('detail.facts')}</Card.Title>
+						<Card.Root data-reveal title={t('detail.facts')}>
 							<Facts
 			items={[
 				[t('common.activityScore'), b.score?.value ?? null],
@@ -272,8 +263,7 @@
 			]}
 		/>
 						</Card.Root>
-						<Card.Root data-reveal>
-							<Card.Title>{t('detail.source')}</Card.Title>
+						<Card.Root data-reveal title={t('detail.source')}>
 							<Facts
 			items={[
 				[t('detail.fact.host'), b.repoHost ?? t('detail.fact.private')],
@@ -297,18 +287,14 @@
 									<Tabs.Trigger value={String(i)} title={r.gpu ?? undefined}>{t('detail.pcN', { n: i + 1 })}</Tabs.Trigger>
 								{/each}
 							</Tabs.List>
-							<p class="m-0 text-[12px] text-text-3">{t(oldTestRun ? 'detail.pcOldTest' : 'detail.pcRun')}</p>
+							<p class="m-0 font-ui text-[13px] text-text-3">{t(oldTestRun ? 'detail.pcOldTest' : 'detail.pcRun')}</p>
 						</Tabs.Root>
 					{/if}
-					<Card.Root data-reveal>
-						<Card.Header>
-							<Card.Title>{bench.title ?? t('detail.benchmark')}</Card.Title>
-							{#if bench.verdict}<span class="text-[13px] text-text-2">{t('detail.verdict', { verdict: bench.verdict })}</span>{/if}
-						</Card.Header>
+					<Card.Root data-reveal title={bench.title ?? t('detail.benchmark')} subtitle={bench.verdict ? t('detail.verdict', { verdict: bench.verdict }) : undefined}>
 						<p class="m-0 text-[13px] text-text-2">
 							{rigLine || t('detail.rigNotRecorded')}
 						</p>
-						<p class="m-0 text-[12px] text-text-3">
+						<p class="m-0 font-ui text-[13px] text-text-3">
 							{bench.sample === 'full'
 								? t('detail.fullLog', { count: bench.totalFrames ?? 0, frames: num(bench.totalFrames) })
 								: bench.sample === 'small'
@@ -318,8 +304,7 @@
 						</p>
 					</Card.Root>
 					<div class="grid grid-cols-1 gap-[18px] xl:grid-cols-2">
-						<Card.Root data-reveal>
-							<Card.Title>{t('detail.frameRate')}</Card.Title>
+						<Card.Root data-reveal title={t('detail.frameRate')}>
 							<FpsBars
 								target={bench.targetFps ?? 30}
 								rows={[
@@ -332,11 +317,10 @@
 								].filter((r) => r.value !== null)}
 							/>
 							{#if bench.detail?.performance?.footerLeft || bench.duration}
-								<p class="m-0 text-[12px] text-text-3">{[bench.detail?.performance?.footerLeft, bench.duration].filter(Boolean).join(' · ')}</p>
+								<p class="m-0 font-ui text-[13px] text-text-3">{[bench.detail?.performance?.footerLeft, bench.duration].filter(Boolean).join(' · ')}</p>
 							{/if}
 						</Card.Root>
-						<Card.Root data-reveal>
-							<Card.Title>{t('detail.frameTimes')}</Card.Title>
+						<Card.Root data-reveal title={t('detail.frameTimes')}>
 							<Facts
 								items={[
 									[t('detail.medianFrame'), bench.medianMs !== null ? t('common.ms', { value: bench.medianMs }) : null],
@@ -349,24 +333,18 @@
 									[t('detail.framesLogged'), num(bench.totalFrames)]
 								]}
 							/>
-							{#if bench.detail?.frameTimeSubtitle}<p class="m-0 text-[12px] text-text-3">{bench.detail.frameTimeSubtitle}</p>{/if}
+							{#if bench.detail?.frameTimeSubtitle}<p class="m-0 font-ui text-[13px] text-text-3">{bench.detail.frameTimeSubtitle}</p>{/if}
 						</Card.Root>
 					</div>
 					{#if memChart}
 						{@const vPeak = memPeak('vram')}
 						{@const rPeak = memPeak('ram')}
-						<Card.Root data-reveal>
-							<Card.Header>
-								<Card.Title>{t('detail.memoryRun')}</Card.Title>
-								<span class="text-[13px] text-text-2">
-									{[
+						<Card.Root data-reveal title={t('detail.memoryRun')} subtitle={[
 										vPeak !== null ? (memChart.budgetGb ? t('detail.vramPeakOf', { value: vPeak, budget: memChart.budgetGb }) : t('detail.vramPeak', { value: vPeak })) : null,
 										rPeak !== null ? t('detail.ramPeak', { value: rPeak }) : null
 									]
 										.filter(Boolean)
-										.join(' · ')}
-								</span>
-							</Card.Header>
+										.join(' · ')}>
 							<LineChart
 								series={memSeries}
 								yMin={memTicks[0]}
@@ -377,12 +355,11 @@
 								height={220}
 								ariaLabel={t('detail.memoryAria', { vram: vPeak ?? t('common.notMeasuredLower'), ram: rPeak ?? t('common.notMeasuredLower') })}
 							/>
-							{#if memChart.subtitle}<p class="m-0 text-[12px] text-text-3">{memChart.subtitle}</p>{/if}
+							{#if memChart.subtitle}<p class="m-0 font-ui text-[13px] text-text-3">{memChart.subtitle}</p>{/if}
 						</Card.Root>
 					{/if}
 					<div class="grid grid-cols-1 gap-[18px] xl:grid-cols-2">
-						<Card.Root data-reveal>
-							<Card.Title>{t('detail.settings')}</Card.Title>
+						<Card.Root data-reveal title={t('detail.settings')}>
 							<Facts
 								items={[
 									[t('detail.setting.console'), bench.consoleProfile],
@@ -397,18 +374,13 @@
 							/>
 						</Card.Root>
 						{#if bench.note}
-							<Card.Root data-reveal>
-								<Card.Title>{t('detail.notes')}</Card.Title>
+							<Card.Root data-reveal title={t('detail.notes')}>
 								<p class="m-0 text-text-2">{bench.note}</p>
 							</Card.Root>
 						{/if}
 					</div>
 					<div class="grid grid-cols-1 gap-[18px] xl:grid-cols-2">
-						<Card.Root data-reveal>
-							<Card.Header>
-								<Card.Title>{t('detail.rt')}</Card.Title>
-								{#if rt?.mode}<span class="text-[13px] text-text-2">{rt.mode}</span>{/if}
-							</Card.Header>
+						<Card.Root data-reveal title={t('detail.rt')} subtitle={rt?.mode ?? undefined}>
 							{#if rt}
 								<Facts
 									items={[
@@ -420,15 +392,14 @@
 										[t('detail.rtVram'), pair(rt.onVramMb, rt.offVramMb, 'MB')]
 									]}
 								/>
-								{#if rt.note}<p class="m-0 text-[12px] text-text-3">{rt.note}</p>{/if}
+								{#if rt.note}<p class="m-0 font-ui text-[13px] text-text-3">{rt.note}</p>{/if}
 							{:else}
 								<p class="m-0 text-[13px] text-text-3">
 									{t('detail.rtNone', { setting: bench.rayTracing ?? t('detail.notRecorded') })}
 								</p>
 							{/if}
 						</Card.Root>
-						<Card.Root data-reveal>
-							<Card.Title>{t('detail.memoryUse')}</Card.Title>
+						<Card.Root data-reveal title={t('detail.memoryUse')}>
 							{#if mem}
 								<Facts
 									items={[
@@ -442,7 +413,7 @@
 										[t('detail.mem.minFree'), mb(mem.minFreeRamMb)]
 									]}
 								/>
-								{#if mem.note}<p class="m-0 text-[12px] text-text-3">{mem.note}</p>{/if}
+								{#if mem.note}<p class="m-0 font-ui text-[13px] text-text-3">{mem.note}</p>{/if}
 							{:else}
 								<p class="m-0 text-[13px] text-text-3">{t('detail.notMeasuredRun')}</p>
 							{/if}
@@ -453,11 +424,10 @@
 						title={t('detail.noBenchmark')}
 						body={t('detail.noBenchmarkBody', { fps: fps(b.metrics?.fps) })}
 					>
-						{#snippet icon()}<GaugeIcon class="size-[22px]" strokeWidth={1.8} />{/snippet}
+						{#snippet icon()}<Icon name="speed" />{/snippet}
 					</EmptyState>
 				{/if}
-				<Card.Root data-reveal>
-					<Card.Title>{t('detail.defaultConfigTitle')}</Card.Title>
+				<Card.Root data-reveal title={t('detail.defaultConfigTitle')}>
 					<p class="m-0 text-[13px] text-text-3">
 						{t('detail.defaultConfigIntro')} <a href="/method#bench-config" class="font-semibold text-signal-hi">{t('detail.benchConfigLink')}</a>
 					</p>
@@ -473,11 +443,7 @@
 
 			<!-- History -->
 			<Tabs.Content value="history" class="flex flex-col gap-[18px]">
-				<Card.Root data-reveal>
-					<Card.Header>
-						<Card.Title>{t('detail.scoreOverTime')}</Card.Title>
-						<span class="text-[13px] text-text-2">{t('detail.historyCount', { count: b.history.length, date: date(b.history[0]?.recordedAt) })}</span>
-					</Card.Header>
+				<Card.Root data-reveal title={t('detail.scoreOverTime')} subtitle={t('detail.historyCount', { count: b.history.length, date: date(b.history[0]?.recordedAt) })}>
 					{#if b.history.length > 1}
 						<LineChart
 							series={historySeries}
@@ -488,7 +454,7 @@
 					{:else}
 						<p class="m-0 text-text-3">{t('detail.oneRecord')}</p>
 					{/if}
-					<p class="m-0 text-[12px] text-text-3">{t('detail.everyChangeKept')}</p>
+					<p class="m-0 font-ui text-[13px] text-text-3">{t('detail.everyChangeKept')}</p>
 				</Card.Root>
 				<Card.Root class="p-2 phone:p-3" data-reveal>
 					<Table>
@@ -516,7 +482,7 @@
 									<td class="num">{h.stability ?? '–'}</td>
 									<td class="num">{h.graphics ?? '–'}</td>
 									<td class="num">{h.story ?? '–'}</td>
-									<td class="text-[12px] text-text-3" title={oldReportsText(h.reason)}>
+									<td class="font-ui text-[13px] text-text-3" title={oldReportsText(h.reason)}>
 										{sourceNames.includes(h.source) ? t(`detail.sourceName.${h.source}`) : h.source}{#if h.editor} · {h.editor}{/if}
 									</td>
 								</tr>
@@ -533,7 +499,7 @@
 						title={t('detail.untracked')}
 						body={b.repoDetail?.untrackedReason ?? t('detail.untrackedBody')}
 					>
-						{#snippet icon()}<ActivityIcon class="size-[22px]" strokeWidth={1.8} />{/snippet}
+						{#snippet icon()}<Icon name="timeline" />{/snippet}
 					</EmptyState>
 				{:else}
 					<div class="grid grid-cols-2 gap-[18px] lg:grid-cols-4">
@@ -548,11 +514,7 @@
 							</Card.Root>
 						{/each}
 					</div>
-					<Card.Root data-reveal>
-						<Card.Header>
-							<Card.Title>{t('detail.eventsTitle')}</Card.Title>
-							<span class="text-[13px] text-text-2">{b.repoDetail.host}/{b.repoDetail.owner}/{b.repoDetail.name}</span>
-						</Card.Header>
+					<Card.Root data-reveal title={t('detail.eventsTitle')} subtitle={`${b.repoDetail.host}/${b.repoDetail.owner}/${b.repoDetail.name}`}>
 						{#if b.repoDetail.unavailableStatus}
 							<p class="m-0 text-danger-hi">{t(b.repoDetail.unavailableStatus === 404 ? 'detail.repoNotFound' : 'detail.repoLegal', { date: date(b.repoDetail.lastCheckedAt, true) })}</p>
 						{/if}
@@ -563,7 +525,7 @@
 						{:else}
 							<p class="m-0 text-text-3">{t(b.repoDetail.lastOkAt ? 'detail.noEvents' : 'detail.waitingSync')}</p>
 						{/if}
-						<p class="m-0 text-[12px] text-text-3">
+						<p class="m-0 font-ui text-[13px] text-text-3">
 							{b.repoDetail.lastError
 								? t('detail.checkedError', { ago: ago(b.repoDetail.lastCheckedAt), error: b.repoDetail.lastError })
 								: t('detail.checked', { ago: ago(b.repoDetail.lastCheckedAt) })}
@@ -575,23 +537,23 @@
 			<!-- Images -->
 			<Tabs.Content value="images">
 				{#if b.images.length}
-					<div class="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4">
+					<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
 						{#each b.images as img, i (i)}
 							<button
-								class="group flex flex-col gap-1.5 text-left"
+								class="f5-widget group text-left transition-colors hover:bg-[var(--f5-surface-2)]"
 								onclick={() => {
 									imageIndex = i;
 									imageOpen = true;
 								}}
 							>
-								<img src={img.url} alt={img.caption ?? t('detail.screenshotAlt', { name: b.name, n: i + 1 })} loading="lazy" class="aspect-video w-full rounded-md border border-line bg-sunken object-cover transition-colors group-hover:border-line-strong" />
-								<span class="line-clamp-2 text-[12px] text-text-3">{img.caption}</span>
+								<img src={img.url} alt={img.caption ?? t('detail.screenshotAlt', { name: b.name, n: i + 1 })} loading="lazy" class="aspect-video w-full rounded-[24px] bg-sunken object-cover" />
+								{#if img.caption}<span class="line-clamp-2 px-4 pb-2 pt-1 font-ui text-[13px] text-text-3">{img.caption}</span>{/if}
 							</button>
 						{/each}
 					</div>
 				{:else}
 					<EmptyState title={t('detail.noScreenshots')} body={t('detail.noScreenshotsBody')}>
-						{#snippet icon()}<ImageIcon class="size-[22px]" strokeWidth={1.8} />{/snippet}
+						{#snippet icon()}<Icon name="image" />{/snippet}
 					</EmptyState>
 				{/if}
 			</Tabs.Content>
@@ -603,13 +565,13 @@
 		<Dialog.Header>
 			<Dialog.Title>{t('detail.imageTitle', { name: b.name, n: imageIndex + 1, total: b.images.length })}</Dialog.Title>
 		</Dialog.Header>
-		<div class="flex flex-col gap-3 overflow-auto p-5">
-			<img src={b.images[imageIndex]?.url} alt={b.images[imageIndex]?.caption ?? ''} class="max-h-[65vh] w-full rounded-md object-contain" />
-			<p class="m-0 text-[13px] text-text-2">{b.images[imageIndex]?.caption}</p>
-		</div>
+		<Dialog.Body class="!p-2">
+			<img src={b.images[imageIndex]?.url} alt={b.images[imageIndex]?.caption ?? ''} class="max-h-[65vh] w-full rounded-[16px] object-contain" />
+			{#if b.images[imageIndex]?.caption}<p class="m-0 px-3 pb-2 font-ui text-[14px] text-text-2">{b.images[imageIndex]?.caption}</p>{/if}
+		</Dialog.Body>
 		<Dialog.Footer>
-			<Button variant="ghost" disabled={imageIndex === 0} onclick={() => imageIndex--}>{t('common.previous')}</Button>
-			<Button variant="secondary" disabled={imageIndex >= b.images.length - 1} onclick={() => imageIndex++}>{t('common.next')}</Button>
+			<Button variant="ghost" icon="chevron_left" disabled={imageIndex === 0} onclick={() => imageIndex--}>{t('common.previous')}</Button>
+			<Button variant="secondary" icon="chevron_right" iconEnd disabled={imageIndex >= b.images.length - 1} onclick={() => imageIndex++}>{t('common.next')}</Button>
 		</Dialog.Footer>
 	</Dialog.Content>
 </Dialog.Root>

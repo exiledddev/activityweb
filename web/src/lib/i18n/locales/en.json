@@ -61,6 +61,7 @@
 		"compareBuilds": "Compare builds",
 		"openMenu": "Open the menu",
 		"menu": "Menu",
+		"breadcrumb": "Breadcrumb",
 		"sync": {
 			"preview": "Preview with a data snapshot. Live tracking runs on the server.",
 			"off": "Repo tracking is off",
@@ -233,7 +234,7 @@
 		"readOnX": "Read this post on X →",
 		"loadingPost": "Loading post…",
 		"follow": "Follow @{handle} →",
-		"seePosts": "See posts on X →"
+		"seePosts": "See posts on X"
 	},
 	"home": {
 		"title": "actiVIty · GTA VI PC build tracker",
@@ -260,8 +261,8 @@
 		"lowEnd": "Low-end",
 		"lowEndNote": "Hand-ranked by actiVIty on an RTX 5050 with 8 GB of VRAM and 16 GB of RAM. Order is hand-picked; scores are worked out.",
 		"seeAll": {
-			"one": "See {count} build →",
-			"other": "See all {count} builds →"
+			"one": "See {count} build",
+			"other": "See all {count} builds"
 		},
 		"leading": "Leading the race",
 		"bestVerified": "Best verified · {vendor}",
@@ -288,7 +289,7 @@
 		"recentEyebrow": "Recent activity",
 		"recentTitle": "What changed lately",
 		"recentIntro": "{events} commits, releases and forks this week across {repos} repos.",
-		"seeAllActivity": "See all activity →",
+		"seeAllActivity": "See all activity",
 		"noActivity": "No activity yet",
 		"noActivityRan": "The tracker has run but has not seen any commits or releases yet.",
 		"noActivityFirst": "The tracker has not finished its first sync. Commits and releases show up here.",
@@ -341,8 +342,8 @@
 		"homeTitle": "Under review",
 		"homeIntro": "Being checked right now. No score or downloads yet.",
 		"seeAll": {
-			"one": "See {count} repo in review →",
-			"other": "See all {count} in review →"
+			"one": "See {count} repo in review",
+			"other": "See all {count} in review"
 		}
 	},
 	"activity": {

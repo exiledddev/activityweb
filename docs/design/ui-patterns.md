@@ -1,5 +1,7 @@
 # UI patterns
 
+> **Superseded on the Framework5 redesign.** This page describes the older NCF Mesh & Grain system, which the site no longer imports. For the current look read [README.md](README.md) (Framework5). Writing rules and layout lessons here still apply where they don't conflict.
+
 The concrete visual patterns the site uses (mesh hero and sections, cards, page headers, tables, badges, score bars, confidence, empty states, charts), which component implements each, plus the writing, icon and accessibility rules that apply to all of them.
 
 > Read this when: you are building or changing a page or component in `web/` and want to reuse an existing pattern instead of inventing one, or you are writing interface copy, adding an icon, or checking a screen before calling it done.

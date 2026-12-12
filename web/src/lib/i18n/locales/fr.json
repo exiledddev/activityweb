@@ -62,6 +62,7 @@
 		"compareBuilds": "Comparer les builds",
 		"openMenu": "Ouvrir le menu",
 		"menu": "Menu",
+		"breadcrumb": "Fil d'Ariane",
 		"sync": {
 			"preview": "Aperçu avec un instantané des données. Le suivi en direct tourne sur le serveur.",
 			"off": "Le suivi des dépôts est désactivé",
@@ -229,7 +230,7 @@
 		"readOnX": "Lire ce post sur X →",
 		"loadingPost": "Chargement du post…",
 		"follow": "Suivre @{handle} →",
-		"seePosts": "Voir les posts sur X →"
+		"seePosts": "Voir les posts sur X"
 	},
 	"home": {
 		"title": "actiVIty · Suivi des builds PC de GTA VI",
@@ -257,9 +258,9 @@
 		"lowEnd": "Petites configs",
 		"lowEndNote": "Classement manuel par actiVIty sur une RTX 5050 avec 8 GB de VRAM et 16 GB de RAM. L'ordre est choisi à la main ; les scores sont calculés.",
 		"seeAll": {
-			"one": "Voir {count} build →",
-			"many": "Voir les {count} de builds →",
-			"other": "Voir les {count} builds →"
+			"one": "Voir {count} build",
+			"many": "Voir les {count} de builds",
+			"other": "Voir les {count} builds"
 		},
 		"leading": "En tête de la course",
 		"bestVerified": "Meilleure vérifiée · {vendor}",
@@ -288,7 +289,7 @@
 		"recentEyebrow": "Activité récente",
 		"recentTitle": "Ce qui a changé récemment",
 		"recentIntro": "{events} commits, releases et forks cette semaine sur {repos} dépôts.",
-		"seeAllActivity": "Voir toute l'activité →",
+		"seeAllActivity": "Voir toute l'activité",
 		"noActivity": "Pas encore d'activité",
 		"noActivityRan": "Le tracker a tourné mais n'a encore vu aucun commit ni release.",
 		"noActivityFirst": "Le tracker n'a pas fini sa première synchro. Les commits et releases s'afficheront ici.",
@@ -337,8 +338,8 @@
 		"homeTitle": "En revue",
 		"homeIntro": "En cours de vérification. Pas encore de score ni de téléchargement.",
 		"seeAll": {
-			"one": "Voir {count} dépôt en revue →",
-			"other": "Voir les {count} en revue →"
+			"one": "Voir {count} dépôt en revue",
+			"other": "Voir les {count} en revue"
 		}
 	},
 	"activity": {

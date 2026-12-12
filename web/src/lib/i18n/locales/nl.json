@@ -61,6 +61,7 @@
 		"compareBuilds": "Builds vergelijken",
 		"openMenu": "Menu openen",
 		"menu": "Menu",
+		"breadcrumb": "Kruimelpad",
 		"sync": {
 			"preview": "Preview met een datasnapshot. Live tracking draait op de server.",
 			"off": "Repo-tracking staat uit",
@@ -225,7 +226,7 @@
 		"readOnX": "Lees deze post op X →",
 		"loadingPost": "Post laden…",
 		"follow": "Volg @{handle} →",
-		"seePosts": "Bekijk posts op X →"
+		"seePosts": "Bekijk posts op X"
 	},
 	"home": {
 		"title": "actiVIty · GTA VI pc-buildtracker",
@@ -252,8 +253,8 @@
 		"lowEnd": "Low-end",
 		"lowEndNote": "Met de hand gerankt door actiVIty op een RTX 5050 met 8 GB VRAM en 16 GB RAM. De volgorde is handmatig gekozen; de scores zijn berekend.",
 		"seeAll": {
-			"one": "Bekijk {count} build →",
-			"other": "Bekijk alle {count} builds →"
+			"one": "Bekijk {count} build",
+			"other": "Bekijk alle {count} builds"
 		},
 		"leading": "Aan kop",
 		"bestVerified": "Beste geverifieerde · {vendor}",
@@ -280,7 +281,7 @@
 		"recentEyebrow": "Recente activiteit",
 		"recentTitle": "Wat er onlangs veranderde",
 		"recentIntro": "{events} commits, releases en forks deze week in {repos} repo's.",
-		"seeAllActivity": "Bekijk alle activiteit →",
+		"seeAllActivity": "Bekijk alle activiteit",
 		"noActivity": "Nog geen activiteit",
 		"noActivityRan": "De tracker heeft gedraaid, maar nog geen commits of releases gezien.",
 		"noActivityFirst": "De tracker heeft zijn eerste sync nog niet afgerond. Commits en releases verschijnen hier.",
@@ -328,8 +329,8 @@
 		"homeTitle": "In review",
 		"homeIntro": "Wordt nu gecontroleerd. Nog geen score of downloads.",
 		"seeAll": {
-			"one": "Bekijk {count} repo in review →",
-			"other": "Bekijk alle {count} in review →"
+			"one": "Bekijk {count} repo in review",
+			"other": "Bekijk alle {count} in review"
 		}
 	},
 	"activity": {

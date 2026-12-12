@@ -17,7 +17,7 @@
 	<span class="relative z-10 flex w-fit flex-wrap {compact ? 'gap-1' : 'gap-1.5 pt-1'}">
 		{#each items as c, i (`${c.console}-${i}`)}
 			<span
-				class="inline-flex items-center gap-1 whitespace-nowrap rounded-sm border bg-panel text-text-3 {compact ? 'h-5 px-1.5 text-[11px]' : 'h-6 px-2 text-[12px]'} {c.estimated ? 'border-dotted border-line-strong' : 'border-line-strong'}"
+				class="inline-flex items-center gap-1 whitespace-nowrap rounded-full border bg-panel-2 font-ui text-text-2 {compact ? 'h-6 px-2.5 font-ui text-[13px]' : 'h-7 px-3 text-[13px]'} {c.estimated ? 'border-dashed border-line-strong' : 'border-transparent'}"
 				title={c.note ?? t(c.estimated ? 'build.console.estimated' : 'build.console.averaged')}
 			>
 				{t(`build.console.${c.console}`)} ·

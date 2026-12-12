@@ -60,6 +60,7 @@
 		"compareBuilds": "对比构建版",
 		"openMenu": "打开菜单",
 		"menu": "菜单",
+		"breadcrumb": "面包屑导航",
 		"sync": {
 			"preview": "这是使用数据快照的预览版。实时追踪在服务器上运行。",
 			"off": "仓库追踪已关闭",
@@ -221,7 +222,7 @@
 		"readOnX": "在 X 上查看这条帖子 →",
 		"loadingPost": "正在加载帖子…",
 		"follow": "关注 @{handle} →",
-		"seePosts": "在 X 上查看帖子 →"
+		"seePosts": "在 X 上查看帖子"
 	},
 	"home": {
 		"title": "actiVIty · GTA VI PC 构建版追踪",
@@ -247,7 +248,7 @@
 		"lowEnd": "低配",
 		"lowEndNote": "由 actiVIty 在 RTX 5050（8 GB 显存、16 GB 内存）上手动排名。顺序为人工挑选，评分为计算得出。",
 		"seeAll": {
-			"other": "查看全部 {count} 个构建版 →"
+			"other": "查看全部 {count} 个构建版"
 		},
 		"leading": "领跑",
 		"bestVerified": "最佳已验证 · {vendor}",
@@ -272,7 +273,7 @@
 		"recentEyebrow": "近期动态",
 		"recentTitle": "最近有什么变化",
 		"recentIntro": "本周 {repos} 个仓库共有 {events} 次提交、发布和分支。",
-		"seeAllActivity": "查看全部动态 →",
+		"seeAllActivity": "查看全部动态",
 		"noActivity": "暂无动态",
 		"noActivityRan": "追踪器已经运行，但还没有发现任何提交或发布。",
 		"noActivityFirst": "追踪器尚未完成首次同步。提交和发布会显示在这里。",
@@ -318,7 +319,7 @@
 		"homeTitle": "审核中",
 		"homeIntro": "正在检查。暂无评分和下载。",
 		"seeAll": {
-			"other": "查看全部 {count} 个审核中的仓库 →"
+			"other": "查看全部 {count} 个审核中的仓库"
 		}
 	},
 	"activity": {
