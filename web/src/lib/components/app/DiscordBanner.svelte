@@ -24,7 +24,7 @@
 </script>
 
 <!-- Discord invite: a flush widget row; the server icon in a round backing, a neutral carved button. -->
-<a href={info.inviteUrl} target="_blank" rel="noopener noreferrer" class="f5-widget group !flex-row flex-wrap items-center gap-x-4 gap-y-3 !p-2 phone:flex-nowrap" data-reveal>
+<a href={info.inviteUrl} target="_blank" rel="noopener noreferrer" class="f5-widget group !flex-row flex-wrap items-start gap-x-4 gap-y-3 !p-2 phone:flex-nowrap phone:items-center" data-reveal>
 	<span class="grid size-12 shrink-0 place-items-center overflow-hidden rounded-full bg-[var(--f5-surface-3)] [mask:var(--f5-round-mask)]">
 		{#if info.iconUrl && !iconFailed}
 			<img src={info.iconUrl} alt="" width="48" height="48" class="size-full object-cover" onerror={() => (iconFailed = true)} />

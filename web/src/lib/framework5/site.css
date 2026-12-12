@@ -170,3 +170,73 @@ a.f5-widget:hover { box-shadow: inset 0 0 0 1px var(--f5-line-strong); backgroun
 		flex-shrink: 0;
 	}
 }
+
+/*
+ * Popup menus (selects, dropdowns): Framework5's menu shape without its JS.
+ * Rim (surface-2, 8px) around a darker inset body (6px padding) holding 44px pill items,
+ * so every corner is concentric: items 22, inset 22 + 6 = 28, rim 28 + 8 = 36.
+ */
+.popup-menu {
+	--popup-p: 8px;
+	--popup-inset-p: 6px;
+	--popup-item-h: 44px;
+	--popup-r: calc(var(--popup-item-h) / 2 + var(--popup-inset-p) + var(--popup-p));
+	display: flex;
+	flex-direction: column;
+	padding: var(--popup-p);
+	border-radius: var(--popup-r);
+	background: var(--f5-surface-2);
+	color: var(--f5-text);
+	box-shadow:
+		inset 0 0 0 1px color-mix(in oklab, #fff 10%, var(--f5-surface-2)),
+		0 18px 40px rgba(0, 0, 0, 0.45),
+		0 2px 6px rgba(0, 0, 0, 0.3);
+}
+.popup-menu__inset {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-height: 0;
+	padding: var(--popup-inset-p);
+	border-radius: calc(var(--popup-r) - var(--popup-p));
+	background: var(--f5-surface-1);
+	box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(0, 0, 0, 0.25);
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	scrollbar-width: none;
+}
+.popup-menu__inset::-webkit-scrollbar {
+	display: none;
+}
+.popup-menu__item {
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	min-height: var(--popup-item-h);
+	padding: 0 18px;
+	border-radius: calc(var(--popup-item-h) / 2);
+	font-size: 16px;
+	font-weight: 550;
+	line-height: 1.2;
+	color: var(--f5-text);
+	outline: none;
+	cursor: default;
+	user-select: none;
+	transition: background var(--f5-dur-fast, 120ms) var(--f5-ease, ease);
+	--f5-icon-size: 20px;
+}
+.popup-menu__item[data-highlighted] {
+	background: var(--f5-surface-3);
+}
+.popup-menu__item:is([data-selected], [data-state='checked']) {
+	background: var(--f5-accent);
+	color: var(--f5-on-accent);
+}
+.popup-menu__item:is([data-selected], [data-state='checked'])[data-highlighted] {
+	background: color-mix(in oklab, var(--f5-accent) 88%, #fff);
+}
+.popup-menu__item[data-disabled] {
+	opacity: 0.45;
+}
