@@ -12270,67 +12270,107 @@
       "os": "windows",
       "verified": true,
       "url": "https://github.com/skuza-oss/vodka",
-      "updated": "2026-12-08T01:10:00Z",
-      "desc": "vodka: 45.8 FPS on Series S on an RTX 4070, from a fair run (open world, the console's own settings, ray tracing at its lowest).",
-      "details": "vodka v0.5.5 by skuza-oss, fair run on 11 Dec 2026 on an RTX 5050 Laptop GPU 8 GB: Series S with the console's own settings at 60 FPS, ray tracing at its lowest. Open world 27.1 FPS (1% low 13), prologue 31.8 FPS, no crashes or freezes. Series X needs more video memory than an 8 GB card has (5.5 FPS).",
+      "updated": "2026-12-12T20:04:00Z",
+      "desc": "vodka: 41.0 FPS on Series S on an RTX 4070, from a fair run (open world, the console's own settings, ray tracing at its lowest).",
+      "details": "vodka v0.7.0 by skuza-oss, fair run on 13 Dec 2026 on an RTX 5050 Laptop GPU 8 GB: Series S with the console's own settings at 60 FPS, ray tracing at its lowest. Open world 24.3 FPS (1% low 19), prologue 36.9 FPS, no crashes or freezes, and no draws dropped. Series X was not run for this version. Earlier versions' runs (v0.2.2 to v0.6.3) are on the Benchmark tab.",
       "metrics": {
         "story": "N/A",
         "stability": "72%",
-        "graphics": "70%",
-        "fps": "27.1"
+        "graphics": "83%",
+        "fps": "24.3"
       },
       "pros": [
-        "Fastest of the builds fair-tested on an RTX 5050 Laptop (27.1 FPS, Series S open world)",
-        "No crashes or freezes in any pass"
+        "Fastest of the builds fair-tested on an RTX 5050 Laptop (24.3 FPS, Series S open world)",
+        "No crashes, freezes or dropped draws in any pass"
       ],
       "cons": [
         "Renders 540p by default; players were unhappy with its picture resolution",
-        "Series X needs more than 8 GB of video memory"
+        "Series X needs more than 8 GB of video memory (v0.6.3: 12.5 FPS)"
       ],
       "images": [
         {
+          "src": "research/buildwatch/images/vodka/v0.7.0/prologue-01.jpg",
+          "caption": "v0.7.0 · Prologue, 0:05 into the run",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/fc7bc11ed4a84ad3140cf55b1c21757432664cee/research/buildwatch/images/vodka/v0.7.0/prologue-01.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/vodka/v0.7.0/prologue-02.jpg",
+          "caption": "v0.7.0 · Prologue, 0:45 into the run",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/fc7bc11ed4a84ad3140cf55b1c21757432664cee/research/buildwatch/images/vodka/v0.7.0/prologue-02.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/vodka/v0.7.0/prologue-03.jpg",
+          "caption": "v0.7.0 · Prologue, 1:40 into the run",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/fc7bc11ed4a84ad3140cf55b1c21757432664cee/research/buildwatch/images/vodka/v0.7.0/prologue-03.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/vodka/v0.7.0/prologue-04.jpg",
+          "caption": "v0.7.0 · Prologue, 1:50 into the run",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/fc7bc11ed4a84ad3140cf55b1c21757432664cee/research/buildwatch/images/vodka/v0.7.0/prologue-04.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/vodka/v0.7.0/open-world-01.jpg",
+          "caption": "v0.7.0 · Open world, 0:10 into the run",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/fc7bc11ed4a84ad3140cf55b1c21757432664cee/research/buildwatch/images/vodka/v0.7.0/open-world-01.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/vodka/v0.7.0/open-world-02.jpg",
+          "caption": "v0.7.0 · Open world, 0:50 into the run",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/fc7bc11ed4a84ad3140cf55b1c21757432664cee/research/buildwatch/images/vodka/v0.7.0/open-world-02.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/vodka/v0.7.0/open-world-03.jpg",
+          "caption": "v0.7.0 · Open world, 1:40 into the run",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/fc7bc11ed4a84ad3140cf55b1c21757432664cee/research/buildwatch/images/vodka/v0.7.0/open-world-03.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/vodka/v0.7.0/open-world-04.jpg",
+          "caption": "v0.7.0 · Open world, 1:55 into the run",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/fc7bc11ed4a84ad3140cf55b1c21757432664cee/research/buildwatch/images/vodka/v0.7.0/open-world-04.jpg"
+        },
+        {
           "src": "research/buildwatch/images/vodka/prologue-01.jpg",
-          "caption": "Prologue, 0:45 into the run",
+          "caption": "v0.2.2 · Prologue, 0:45 into the run",
           "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8d25da161fd72199289800f707a4dab0abd81437/research/buildwatch/images/vodka/prologue-01.jpg"
         },
         {
           "src": "research/buildwatch/images/vodka/prologue-02.jpg",
-          "caption": "Prologue, 1:55 into the run",
+          "caption": "v0.2.2 · Prologue, 1:55 into the run",
           "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8d25da161fd72199289800f707a4dab0abd81437/research/buildwatch/images/vodka/prologue-02.jpg"
         },
         {
           "src": "research/buildwatch/images/vodka/prologue-03.jpg",
-          "caption": "Prologue, 2:55 into the run",
+          "caption": "v0.2.2 · Prologue, 2:55 into the run",
           "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8d25da161fd72199289800f707a4dab0abd81437/research/buildwatch/images/vodka/prologue-03.jpg"
         },
         {
           "src": "research/buildwatch/images/vodka/prologue-04.jpg",
-          "caption": "Prologue, 4:25 into the run",
+          "caption": "v0.2.2 · Prologue, 4:25 into the run",
           "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8d25da161fd72199289800f707a4dab0abd81437/research/buildwatch/images/vodka/prologue-04.jpg"
         },
         {
           "src": "research/buildwatch/images/vodka/open-world-01.jpg",
-          "caption": "Open world, 0:45 into the run",
+          "caption": "v0.2.2 · Open world, 0:45 into the run",
           "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8d25da161fd72199289800f707a4dab0abd81437/research/buildwatch/images/vodka/open-world-01.jpg"
         },
         {
           "src": "research/buildwatch/images/vodka/open-world-02.jpg",
-          "caption": "Open world, 1:55 into the run",
+          "caption": "v0.2.2 · Open world, 1:55 into the run",
           "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8d25da161fd72199289800f707a4dab0abd81437/research/buildwatch/images/vodka/open-world-02.jpg"
         },
         {
           "src": "research/buildwatch/images/vodka/open-world-03.jpg",
-          "caption": "Open world, 3:15 into the run",
+          "caption": "v0.2.2 · Open world, 3:15 into the run",
           "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8d25da161fd72199289800f707a4dab0abd81437/research/buildwatch/images/vodka/open-world-03.jpg"
         },
         {
           "src": "research/buildwatch/images/vodka/open-world-04.jpg",
-          "caption": "Open world, 4:25 into the run",
+          "caption": "v0.2.2 · Open world, 4:25 into the run",
           "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8d25da161fd72199289800f707a4dab0abd81437/research/buildwatch/images/vodka/open-world-04.jpg"
         }
       ],
       "benchmark": {
-        "title": "vodka · fair run, 11 Dec 2026 (Series S)",
+        "title": "vodka v0.7.0 · fair run, 13 Dec 2026 (Series S)",
         "specs": {
           "consoleProfile": "Xbox Series S",
           "gpu": "NVIDIA RTX 5050 Laptop 8 GB",
@@ -12341,49 +12381,49 @@
         },
         "performance": {
           "targetFps": 30,
-          "avgFps": 27.1,
+          "avgFps": 24.3,
           "bars": [
             {
               "label": "Average",
-              "value": 27.1
+              "value": 24.3
             },
             {
               "label": "Median",
-              "value": 27.0
+              "value": 24.0
             },
             {
               "label": "1% low",
-              "value": 13.0
+              "value": 19.0
             },
             {
               "label": "Lowest sample",
-              "value": 3.0
+              "value": 19.0
             },
             {
               "label": "Highest sample",
-              "value": 35.0
+              "value": 37.0
             }
           ],
-          "footerLeft": "250 seconds in the open world, ray tracing at its lowest",
+          "footerLeft": "267 seconds in the open world, ray tracing at its lowest",
           "duration": "300 s"
         },
         "frameTime": {
-          "medianMs": 37.0,
+          "medianMs": 41.7,
           "p90Ms": 47.6,
-          "p95Ms": 50.0,
-          "p99Ms": 55.6,
-          "longestMs": 333.3,
+          "p95Ms": 47.6,
+          "p99Ms": 52.6,
+          "longestMs": 52.6,
           "subtitle": "Estimated from the per-second FPS samples of the open-world run (ray tracing at its lowest): this run has no per-frame log, so frame pacing is not part of its score."
         },
         "memory": {
-          "peakVramMb": 7032,
-          "avgVramMb": 6956,
+          "peakVramMb": 6686,
+          "avgVramMb": 6553,
           "budgetVramMb": 8151,
-          "peakRamMb": 16085,
-          "avgRamMb": 11657,
-          "privateRamMb": 19215,
-          "commitPeakMb": 47289,
-          "minFreeRamMb": 2620,
+          "peakRamMb": 11337,
+          "avgRamMb": 11025,
+          "privateRamMb": 18338,
+          "commitPeakMb": 43479,
+          "minFreeRamMb": 4648,
           "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
         },
         "memoryTimeline": {
@@ -12392,374 +12432,789 @@
           "points": [
             {
               "label": "0:01",
-              "vramGb": 6.45,
-              "ramGb": 10.4
+              "vramGb": 5.92,
+              "ramGb": 9.99
             },
             {
               "label": "0:06",
-              "vramGb": 6.42,
-              "ramGb": 10.06
+              "vramGb": 5.94,
+              "ramGb": 10.25
             },
             {
-              "label": "0:11",
-              "vramGb": 6.51,
-              "ramGb": 10.35
+              "label": "0:10",
+              "vramGb": 6.03,
+              "ramGb": 10.41
             },
             {
-              "label": "0:15",
-              "vramGb": 6.56,
-              "ramGb": 10.39
-            },
-            {
-              "label": "0:20",
-              "vramGb": 6.58,
-              "ramGb": 10.42
-            },
-            {
-              "label": "0:26",
-              "vramGb": 6.62,
-              "ramGb": 10.48
-            },
-            {
-              "label": "0:30",
-              "vramGb": 6.62,
-              "ramGb": 10.5
-            },
-            {
-              "label": "0:35",
-              "vramGb": 6.66,
-              "ramGb": 10.54
-            },
-            {
-              "label": "0:40",
-              "vramGb": 6.71,
-              "ramGb": 10.63
-            },
-            {
-              "label": "0:46",
-              "vramGb": 6.74,
-              "ramGb": 10.61
-            },
-            {
-              "label": "0:51",
-              "vramGb": 6.74,
-              "ramGb": 10.59
-            },
-            {
-              "label": "0:55",
-              "vramGb": 6.74,
+              "label": "0:16",
+              "vramGb": 6.1,
               "ramGb": 10.58
             },
             {
-              "label": "1:01",
-              "vramGb": 6.74,
-              "ramGb": 10.6
-            },
-            {
-              "label": "1:06",
-              "vramGb": 6.74,
-              "ramGb": 10.64
-            },
-            {
-              "label": "1:10",
-              "vramGb": 6.76,
-              "ramGb": 10.64
-            },
-            {
-              "label": "1:15",
-              "vramGb": 6.76,
-              "ramGb": 10.68
-            },
-            {
-              "label": "1:21",
-              "vramGb": 6.77,
-              "ramGb": 10.55
-            },
-            {
-              "label": "1:25",
-              "vramGb": 6.79,
+              "label": "0:20",
+              "vramGb": 6.19,
               "ramGb": 10.69
             },
             {
-              "label": "1:30",
-              "vramGb": 6.81,
-              "ramGb": 10.71
-            },
-            {
-              "label": "1:35",
-              "vramGb": 6.81,
-              "ramGb": 10.7
-            },
-            {
-              "label": "1:40",
-              "vramGb": 6.81,
-              "ramGb": 10.77
-            },
-            {
-              "label": "1:45",
-              "vramGb": 6.81,
-              "ramGb": 11.14
-            },
-            {
-              "label": "1:51",
-              "vramGb": 6.81,
-              "ramGb": 15.63
-            },
-            {
-              "label": "1:55",
-              "vramGb": 6.81,
-              "ramGb": 15.58
-            },
-            {
-              "label": "2:00",
-              "vramGb": 6.81,
-              "ramGb": 15.61
-            },
-            {
-              "label": "2:06",
-              "vramGb": 6.83,
-              "ramGb": 15.6
-            },
-            {
-              "label": "2:11",
-              "vramGb": 6.84,
-              "ramGb": 15.68
-            },
-            {
-              "label": "2:15",
-              "vramGb": 6.84,
-              "ramGb": 15.66
-            },
-            {
-              "label": "2:20",
-              "vramGb": 6.82,
-              "ramGb": 15.71
-            },
-            {
-              "label": "2:26",
-              "vramGb": 6.84,
-              "ramGb": 14.34
-            },
-            {
-              "label": "2:30",
-              "vramGb": 6.84,
-              "ramGb": 12.61
-            },
-            {
-              "label": "2:35",
-              "vramGb": 6.83,
-              "ramGb": 10.91
-            },
-            {
-              "label": "2:40",
-              "vramGb": 6.83,
-              "ramGb": 10.92
-            },
-            {
-              "label": "2:45",
-              "vramGb": 6.83,
-              "ramGb": 10.93
-            },
-            {
-              "label": "2:51",
-              "vramGb": 6.85,
-              "ramGb": 10.77
-            },
-            {
-              "label": "2:56",
-              "vramGb": 6.85,
+              "label": "0:26",
+              "vramGb": 6.2,
               "ramGb": 10.82
             },
             {
-              "label": "3:00",
-              "vramGb": 6.85,
-              "ramGb": 10.75
+              "label": "0:30",
+              "vramGb": 6.24,
+              "ramGb": 10.83
             },
             {
-              "label": "3:05",
-              "vramGb": 6.85,
-              "ramGb": 10.79
+              "label": "0:36",
+              "vramGb": 6.36,
+              "ramGb": 10.95
             },
             {
-              "label": "3:10",
-              "vramGb": 6.85,
-              "ramGb": 10.81
-            },
-            {
-              "label": "3:15",
-              "vramGb": 6.87,
-              "ramGb": 10.79
-            },
-            {
-              "label": "3:21",
-              "vramGb": 6.87,
-              "ramGb": 10.78
-            },
-            {
-              "label": "3:25",
-              "vramGb": 6.87,
-              "ramGb": 10.86
-            },
-            {
-              "label": "3:30",
-              "vramGb": 6.87,
-              "ramGb": 10.88
-            },
-            {
-              "label": "3:35",
-              "vramGb": 6.87,
+              "label": "0:40",
+              "vramGb": 6.36,
               "ramGb": 10.94
             },
             {
-              "label": "3:40",
-              "vramGb": 6.87,
-              "ramGb": 10.88
+              "label": "0:45",
+              "vramGb": 6.37,
+              "ramGb": 10.99
             },
             {
-              "label": "3:45",
-              "vramGb": 6.87,
-              "ramGb": 10.87
+              "label": "0:51",
+              "vramGb": 6.38,
+              "ramGb": 11.02
             },
             {
-              "label": "3:51",
-              "vramGb": 6.87,
+              "label": "0:55",
+              "vramGb": 6.39,
+              "ramGb": 11.07
+            },
+            {
+              "label": "1:01",
+              "vramGb": 6.4,
               "ramGb": 10.92
             },
             {
-              "label": "3:55",
-              "vramGb": 6.87,
-              "ramGb": 10.93
+              "label": "1:05",
+              "vramGb": 6.37,
+              "ramGb": 10.89
             },
             {
-              "label": "4:00",
-              "vramGb": 6.87,
-              "ramGb": 10.9
-            },
-            {
-              "label": "4:05",
-              "vramGb": 6.87,
+              "label": "1:10",
+              "vramGb": 6.38,
               "ramGb": 10.96
             },
             {
-              "label": "4:10",
-              "vramGb": 6.87,
-              "ramGb": 10.87
+              "label": "1:16",
+              "vramGb": 6.38,
+              "ramGb": 10.97
             },
             {
-              "label": "4:16",
-              "vramGb": 6.87,
-              "ramGb": 10.85
+              "label": "1:20",
+              "vramGb": 6.38,
+              "ramGb": 10.95
             },
             {
-              "label": "4:21",
-              "vramGb": 6.87,
-              "ramGb": 10.85
+              "label": "1:26",
+              "vramGb": 6.38,
+              "ramGb": 10.41
             },
             {
-              "label": "4:25",
-              "vramGb": 6.87,
-              "ramGb": 10.85
+              "label": "1:31",
+              "vramGb": 6.4,
+              "ramGb": 10.41
             },
             {
-              "label": "4:31",
-              "vramGb": 6.87,
-              "ramGb": 10.7
+              "label": "1:35",
+              "vramGb": 6.4,
+              "ramGb": 10.52
             },
             {
-              "label": "4:36",
-              "vramGb": 6.87,
-              "ramGb": 10.73
+              "label": "1:40",
+              "vramGb": 6.38,
+              "ramGb": 10.63
             },
             {
-              "label": "4:41",
-              "vramGb": 6.87,
+              "label": "1:46",
+              "vramGb": 6.39,
+              "ramGb": 10.58
+            },
+            {
+              "label": "1:51",
+              "vramGb": 6.38,
               "ramGb": 10.57
             },
             {
-              "label": "4:45",
-              "vramGb": 6.87,
-              "ramGb": 10.66
+              "label": "1:55",
+              "vramGb": 6.37,
+              "ramGb": 10.57
             },
             {
-              "label": "4:51",
-              "vramGb": 6.87,
-              "ramGb": 10.71
+              "label": "2:01",
+              "vramGb": 6.37,
+              "ramGb": 10.52
+            },
+            {
+              "label": "2:05",
+              "vramGb": 6.32,
+              "ramGb": 10.54
+            },
+            {
+              "label": "2:11",
+              "vramGb": 6.32,
+              "ramGb": 10.58
+            },
+            {
+              "label": "2:15",
+              "vramGb": 6.37,
+              "ramGb": 10.65
+            },
+            {
+              "label": "2:21",
+              "vramGb": 6.4,
+              "ramGb": 10.75
+            },
+            {
+              "label": "2:25",
+              "vramGb": 6.4,
+              "ramGb": 10.88
+            },
+            {
+              "label": "2:31",
+              "vramGb": 6.4,
+              "ramGb": 10.94
+            },
+            {
+              "label": "2:35",
+              "vramGb": 6.47,
+              "ramGb": 10.93
+            },
+            {
+              "label": "2:41",
+              "vramGb": 6.5,
+              "ramGb": 10.93
+            },
+            {
+              "label": "2:45",
+              "vramGb": 6.5,
+              "ramGb": 10.96
+            },
+            {
+              "label": "2:51",
+              "vramGb": 6.5,
+              "ramGb": 10.96
+            },
+            {
+              "label": "2:55",
+              "vramGb": 6.5,
+              "ramGb": 10.97
+            },
+            {
+              "label": "3:01",
+              "vramGb": 6.5,
+              "ramGb": 10.97
+            },
+            {
+              "label": "3:05",
+              "vramGb": 6.53,
+              "ramGb": 11.02
+            },
+            {
+              "label": "3:10",
+              "vramGb": 6.53,
+              "ramGb": 11.02
+            },
+            {
+              "label": "3:16",
+              "vramGb": 6.51,
+              "ramGb": 11.02
+            },
+            {
+              "label": "3:20",
+              "vramGb": 6.51,
+              "ramGb": 10.99
+            },
+            {
+              "label": "3:26",
+              "vramGb": 6.51,
+              "ramGb": 10.99
+            },
+            {
+              "label": "3:30",
+              "vramGb": 6.51,
+              "ramGb": 10.99
+            },
+            {
+              "label": "3:36",
+              "vramGb": 6.51,
+              "ramGb": 10.99
+            },
+            {
+              "label": "3:40",
+              "vramGb": 6.51,
+              "ramGb": 10.99
+            },
+            {
+              "label": "3:46",
+              "vramGb": 6.5,
+              "ramGb": 11.01
+            },
+            {
+              "label": "3:51",
+              "vramGb": 6.5,
+              "ramGb": 10.99
+            },
+            {
+              "label": "3:55",
+              "vramGb": 6.5,
+              "ramGb": 10.96
+            },
+            {
+              "label": "4:01",
+              "vramGb": 6.5,
+              "ramGb": 10.94
+            },
+            {
+              "label": "4:06",
+              "vramGb": 6.48,
+              "ramGb": 10.93
+            },
+            {
+              "label": "4:11",
+              "vramGb": 6.5,
+              "ramGb": 10.93
+            },
+            {
+              "label": "4:16",
+              "vramGb": 6.48,
+              "ramGb": 10.91
+            },
+            {
+              "label": "4:20",
+              "vramGb": 6.48,
+              "ramGb": 10.42
+            },
+            {
+              "label": "4:26",
+              "vramGb": 6.48,
+              "ramGb": 10.41
+            },
+            {
+              "label": "4:30",
+              "vramGb": 6.47,
+              "ramGb": 10.43
+            },
+            {
+              "label": "4:36",
+              "vramGb": 6.46,
+              "ramGb": 10.43
+            },
+            {
+              "label": "4:40",
+              "vramGb": 6.46,
+              "ramGb": 10.43
+            },
+            {
+              "label": "4:46",
+              "vramGb": 6.47,
+              "ramGb": 10.5
+            },
+            {
+              "label": "4:50",
+              "vramGb": 6.47,
+              "ramGb": 10.61
             },
             {
               "label": "4:56",
-              "vramGb": 6.87,
-              "ramGb": 10.74
+              "vramGb": 6.47,
+              "ramGb": 10.6
             }
           ]
         },
         "rayTracing": {
           "mode": "On: series-s console settings; off: lowest (this build has no off switch)",
-          "onFps": 23.1,
-          "offFps": 27.1,
-          "onVramMb": 7030,
-          "offVramMb": 7032
+          "onFps": 23.7,
+          "offFps": 24.3,
+          "onVramMb": 6600,
+          "offVramMb": 6686
         },
-        "pair": {
-          "title": "vodka · fair run, 11 Dec 2026 (Series X)",
-          "gpu": "NVIDIA RTX 5050 Laptop 8 GB",
-          "consoleProfile": "Xbox Series X",
-          "resolution": "3840 × 2160 output, 2560 × 1440 render",
-          "upscaling": "The game's own",
-          "frameGen": "Off",
-          "rayTracing": "Lowest (fair test)",
-          "targetFps": 30,
-          "avgFps": 5.5,
-          "medianFps": 5.0,
-          "low1Fps": 5.0,
-          "minFps": 5.0,
-          "maxFps": 10.0,
-          "duration": "300 s",
-          "totalFrames": 1447,
-          "medianMs": 200.0,
-          "p90Ms": 200.0,
-          "p95Ms": 200.0,
-          "p99Ms": 200.0,
-          "over50Ms": 1447,
-          "over100Ms": 1437,
-          "longestMs": 200.0,
-          "recordedAt": "2026-12-11T12:00:00Z",
-          "detail": {
-            "memory": {
-              "peakVramMb": 7855,
-              "avgVramMb": 7844,
-              "budgetVramMb": 8151,
-              "peakRamMb": 17005,
-              "avgRamMb": 15643,
-              "privateRamMb": 23110,
-              "commitPeakMb": 52959,
-              "minFreeRamMb": 2780,
-              "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+        "note": "Series S only: Series X was not run for this version.",
+        "otherRuns": [
+          {
+            "title": "vodka v0.6.3 · fair run, 12 Dec 2026 (Series S)",
+            "gpu": "NVIDIA RTX 5050 Laptop 8 GB",
+            "consoleProfile": "Xbox Series S",
+            "resolution": "1920 × 1080 output, 1280 × 720 render",
+            "upscaling": "The game's own (two thirds of the output)",
+            "frameGen": "Off",
+            "rayTracing": "Lowest (fair test)",
+            "targetFps": 30,
+            "avgFps": 22.6,
+            "medianFps": 22.0,
+            "low1Fps": 18.0,
+            "minFps": 18.0,
+            "maxFps": 37.0,
+            "duration": "300 s",
+            "medianMs": 45.5,
+            "p90Ms": 50.0,
+            "p95Ms": 52.6,
+            "p99Ms": 55.6,
+            "longestMs": 55.6,
+            "recordedAt": "2026-12-12T11:06:00Z",
+            "detail": {
+              "memory": {
+                "peakVramMb": 6631,
+                "avgVramMb": 6574,
+                "budgetVramMb": 8151,
+                "peakRamMb": 16175,
+                "avgRamMb": 11761,
+                "privateRamMb": 18560,
+                "commitPeakMb": 46069,
+                "minFreeRamMb": 3165,
+                "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+              },
+              "rayTracing": {
+                "mode": "On: series-s console settings; off: lowest (this build has no off switch)",
+                "onFps": 23.4,
+                "offFps": 22.6,
+                "onVramMb": 6723,
+                "offVramMb": 6631
+              },
+              "frameTimeSubtitle": "Estimated from the per-second FPS samples of the open-world run (ray tracing at its lowest): this run has no per-frame log, so frame pacing is not part of its score."
             },
-            "rayTracing": {
-              "mode": "On: series-x console settings; off: lowest (this build has no off switch)",
-              "onFps": 3.3,
-              "offFps": 5.5,
-              "onVramMb": 7790,
-              "offVramMb": 7855
-            },
-            "frameTimeSubtitle": "Estimated from 262 per-second FPS samples (open world, ray tracing at its lowest, 300 s); this run has no per-frame log. Frames in seconds averaging under 20 FPS count as over 50 ms."
+            "pair": {
+              "title": "vodka v0.6.3 · fair run, 12 Dec 2026 (Series X)",
+              "gpu": "NVIDIA RTX 5050 Laptop 8 GB",
+              "consoleProfile": "Xbox Series X",
+              "resolution": "3840 × 2160 output, 2560 × 1440 render",
+              "upscaling": "The game's own",
+              "frameGen": "Off",
+              "rayTracing": "Lowest (fair test)",
+              "targetFps": 30,
+              "avgFps": 12.5,
+              "medianFps": 13.0,
+              "low1Fps": 11.0,
+              "minFps": 11.0,
+              "maxFps": 21.0,
+              "duration": "300 s",
+              "medianMs": 76.9,
+              "p90Ms": 90.9,
+              "p95Ms": 90.9,
+              "p99Ms": 90.9,
+              "longestMs": 90.9,
+              "recordedAt": "2026-12-12T11:40:00Z",
+              "detail": {
+                "memory": {
+                  "peakVramMb": 7542,
+                  "avgVramMb": 7468,
+                  "budgetVramMb": 8151,
+                  "peakRamMb": 11935,
+                  "avgRamMb": 11558,
+                  "privateRamMb": 21426,
+                  "commitPeakMb": 48794,
+                  "minFreeRamMb": 8561,
+                  "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+                },
+                "rayTracing": {
+                  "mode": "On: series-x console settings; off: lowest (this build has no off switch)",
+                  "onFps": 12.4,
+                  "offFps": 12.5,
+                  "onVramMb": 7718,
+                  "offVramMb": 7542
+                },
+                "frameTimeSubtitle": "Estimated from the per-second FPS samples of the open-world run (ray tracing at its lowest): this run has no per-frame log, so frame pacing is not part of its score."
+              }
+            }
           },
-          "cpu": null,
-          "ram": null
-        }
+          {
+            "title": "vodka v0.5.5 · fair run, 11 Dec 2026 (Series S)",
+            "gpu": "NVIDIA RTX 5050 Laptop 8 GB",
+            "consoleProfile": "Xbox Series S",
+            "resolution": "1920 × 1080 output, 1280 × 720 render",
+            "upscaling": "The game's own (two thirds of the output)",
+            "frameGen": "Off",
+            "rayTracing": "Lowest (fair test)",
+            "targetFps": 30,
+            "avgFps": 27.1,
+            "medianFps": 27.0,
+            "low1Fps": 13.0,
+            "minFps": 3.0,
+            "maxFps": 35.0,
+            "duration": "300 s",
+            "medianMs": 37.0,
+            "p90Ms": 47.6,
+            "p95Ms": 50.0,
+            "p99Ms": 55.6,
+            "longestMs": 333.3,
+            "recordedAt": "2026-12-11T19:03:00Z",
+            "detail": {
+              "memory": {
+                "peakVramMb": 7032,
+                "avgVramMb": 6956,
+                "budgetVramMb": 8151,
+                "peakRamMb": 16085,
+                "avgRamMb": 11657,
+                "privateRamMb": 19215,
+                "commitPeakMb": 47289,
+                "minFreeRamMb": 2620,
+                "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+              },
+              "rayTracing": {
+                "mode": "On: series-s console settings; off: lowest (this build has no off switch)",
+                "onFps": 23.1,
+                "offFps": 27.1,
+                "onVramMb": 7030,
+                "offVramMb": 7032
+              },
+              "frameTimeSubtitle": "Estimated from the per-second FPS samples of the open-world run (ray tracing at its lowest): this run has no per-frame log, so frame pacing is not part of its score."
+            },
+            "pair": {
+              "title": "vodka v0.5.5 · fair run, 11 Dec 2026 (Series X)",
+              "gpu": "NVIDIA RTX 5050 Laptop 8 GB",
+              "consoleProfile": "Xbox Series X",
+              "resolution": "3840 × 2160 output, 2560 × 1440 render",
+              "upscaling": "The game's own",
+              "frameGen": "Off",
+              "rayTracing": "Lowest (fair test)",
+              "targetFps": 30,
+              "avgFps": 5.5,
+              "medianFps": 5.0,
+              "low1Fps": 5.0,
+              "minFps": 5.0,
+              "maxFps": 10.0,
+              "duration": "300 s",
+              "totalFrames": 1447,
+              "medianMs": 200.0,
+              "p90Ms": 200.0,
+              "p95Ms": 200.0,
+              "p99Ms": 200.0,
+              "over50Ms": 1447,
+              "over100Ms": 1437,
+              "longestMs": 200.0,
+              "recordedAt": "2026-12-11T12:00:00Z",
+              "detail": {
+                "memory": {
+                  "peakVramMb": 7855,
+                  "avgVramMb": 7844,
+                  "budgetVramMb": 8151,
+                  "peakRamMb": 17005,
+                  "avgRamMb": 15643,
+                  "privateRamMb": 23110,
+                  "commitPeakMb": 52959,
+                  "minFreeRamMb": 2780,
+                  "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+                },
+                "rayTracing": {
+                  "mode": "On: series-x console settings; off: lowest (this build has no off switch)",
+                  "onFps": 3.3,
+                  "offFps": 5.5,
+                  "onVramMb": 7790,
+                  "offVramMb": 7855
+                },
+                "frameTimeSubtitle": "Estimated from 262 per-second FPS samples (open world, ray tracing at its lowest, 300 s); this run has no per-frame log. Frames in seconds averaging under 20 FPS count as over 50 ms."
+              },
+              "cpu": null,
+              "ram": null
+            }
+          },
+          {
+            "title": "vodka v0.5.4 · fair run, 11 Dec 2026 (Series S)",
+            "gpu": "NVIDIA RTX 5050 Laptop 8 GB",
+            "consoleProfile": "Xbox Series S",
+            "resolution": "1920 × 1080 output, 1280 × 720 render",
+            "upscaling": "The game's own (two thirds of the output)",
+            "frameGen": "Off",
+            "rayTracing": "Lowest (fair test)",
+            "targetFps": 30,
+            "avgFps": 22.7,
+            "medianFps": 21.0,
+            "low1Fps": 17.0,
+            "minFps": 14.0,
+            "maxFps": 36.0,
+            "duration": "300 s",
+            "totalFrames": 5828,
+            "medianMs": 47.6,
+            "p90Ms": 50.0,
+            "p95Ms": 52.6,
+            "p99Ms": 52.6,
+            "over50Ms": 355,
+            "over100Ms": 0,
+            "longestMs": 71.4,
+            "recordedAt": "2026-12-11T05:32:00Z",
+            "detail": {
+              "memory": {
+                "peakVramMb": 7052,
+                "avgVramMb": 6930,
+                "budgetVramMb": 8151,
+                "peakRamMb": 14936,
+                "avgRamMb": 11336,
+                "privateRamMb": 19497,
+                "commitPeakMb": 49067,
+                "minFreeRamMb": 3403,
+                "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+              },
+              "rayTracing": {
+                "mode": "On: series-s console settings; off: lowest (this build has no off switch)",
+                "onFps": 22.4,
+                "offFps": 22.7,
+                "onVramMb": 7096,
+                "offVramMb": 7052
+              },
+              "frameTimeSubtitle": "Estimated from 257 per-second FPS samples (open world, ray tracing at its lowest, 300 s); this run has no per-frame log. Frames in seconds averaging under 20 FPS count as over 50 ms."
+            },
+            "pair": {
+              "title": "vodka v0.5.4 · fair run, 11 Dec 2026 (Series X)",
+              "gpu": "NVIDIA RTX 5050 Laptop 8 GB",
+              "consoleProfile": "Xbox Series X",
+              "resolution": "3840 × 2160 output, 2560 × 1440 render",
+              "upscaling": "The game's own",
+              "frameGen": "Off",
+              "rayTracing": "Lowest (fair test)",
+              "targetFps": 30,
+              "avgFps": 6.1,
+              "medianFps": 6.0,
+              "low1Fps": 5.3,
+              "minFps": 5.0,
+              "maxFps": 9.0,
+              "duration": "300 s",
+              "medianMs": 166.7,
+              "p90Ms": 166.7,
+              "p95Ms": 166.7,
+              "p99Ms": 166.7,
+              "longestMs": 200.0,
+              "recordedAt": "2026-12-11T06:10:00Z",
+              "detail": {
+                "memory": {
+                  "peakVramMb": 7837,
+                  "avgVramMb": 7807,
+                  "budgetVramMb": 8151,
+                  "peakRamMb": 12152,
+                  "avgRamMb": 11925,
+                  "privateRamMb": 22795,
+                  "commitPeakMb": 52337,
+                  "minFreeRamMb": 5100,
+                  "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+                },
+                "rayTracing": {
+                  "mode": "On: series-x console settings; off: lowest (this build has no off switch)",
+                  "onFps": 5.1,
+                  "offFps": 6.1,
+                  "onVramMb": 7856,
+                  "offVramMb": 7837
+                },
+                "frameTimeSubtitle": "Estimated from the per-second FPS samples of the open-world run (ray tracing at its lowest): this run has no per-frame log, so frame pacing is not part of its score."
+              }
+            }
+          },
+          {
+            "title": "vodka v0.2.2 · fair run, 11 Dec 2026 (Series S)",
+            "gpu": "NVIDIA RTX 5090 32 GB",
+            "cpu": "AMD Ryzen 7 9800X3D",
+            "ram": "47 GB",
+            "consoleProfile": "Xbox Series S",
+            "resolution": "1920 × 1080 output, 1280 × 720 render",
+            "upscaling": "The game's own",
+            "frameGen": "Off",
+            "rayTracing": "Lowest (fair test)",
+            "targetFps": 30,
+            "avgFps": 55.6,
+            "medianFps": 57.0,
+            "low1Fps": 34.0,
+            "minFps": 31.0,
+            "maxFps": 61.0,
+            "duration": "300 s",
+            "totalFrames": 16718,
+            "medianMs": 17.2,
+            "p90Ms": 20.5,
+            "p95Ms": 23,
+            "p99Ms": 26.6,
+            "over50Ms": 6,
+            "over100Ms": 1,
+            "longestMs": 169.4,
+            "recordedAt": "2026-12-11T04:02:00Z",
+            "detail": {
+              "memory": {
+                "peakVramMb": 8829,
+                "avgVramMb": 8775,
+                "budgetVramMb": 32607,
+                "peakRamMb": 16145,
+                "avgRamMb": 15968,
+                "privateRamMb": 16579,
+                "commitPeakMb": 33186,
+                "minFreeRamMb": 20780,
+                "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+              },
+              "rayTracing": {
+                "mode": "On: series-s console settings; off: lowest (this build has no off switch)",
+                "onFps": 59.1,
+                "offFps": 55.6,
+                "onMedianMs": 16.7,
+                "offMedianMs": 17.2,
+                "onP99Ms": 21.1,
+                "offP99Ms": 26.6,
+                "onVramMb": 8611,
+                "offVramMb": 8829
+              },
+              "frameTimeSubtitle": "Every frame of the open-world run, recorded with PresentMon."
+            },
+            "pair": {
+              "title": "vodka v0.2.2 · fair run, 11 Dec 2026 (Series X)",
+              "gpu": "NVIDIA RTX 5090 32 GB",
+              "consoleProfile": "Xbox Series X",
+              "resolution": "3840 × 2160 output, 2560 × 1440 render",
+              "upscaling": "The game's own",
+              "frameGen": "Off",
+              "rayTracing": "Lowest (fair test)",
+              "targetFps": 30,
+              "avgFps": 50.5,
+              "medianFps": 49.0,
+              "low1Fps": 44.7,
+              "minFps": 44.0,
+              "maxFps": 57.0,
+              "duration": "300 s",
+              "medianMs": 19.8,
+              "p90Ms": 21.7,
+              "p95Ms": 23.3,
+              "p99Ms": 28.1,
+              "longestMs": 160.5,
+              "recordedAt": "2026-12-11T04:02:00Z",
+              "detail": {
+                "memory": {
+                  "peakVramMb": 11414,
+                  "avgVramMb": 11354,
+                  "budgetVramMb": 32607,
+                  "peakRamMb": 10713,
+                  "avgRamMb": 9445,
+                  "privateRamMb": 22288,
+                  "commitPeakMb": 38656,
+                  "minFreeRamMb": 26239,
+                  "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+                },
+                "rayTracing": {
+                  "mode": "On: series-x console settings; off: lowest (this build has no off switch)",
+                  "onFps": 56.3,
+                  "offFps": 50.5,
+                  "onMedianMs": 17.1,
+                  "offMedianMs": 19.8,
+                  "onP99Ms": 24.1,
+                  "offP99Ms": 28.1,
+                  "onVramMb": 11572,
+                  "offVramMb": 11414
+                },
+                "frameTimeSubtitle": "Estimated from the per-second FPS samples of the open-world run (ray tracing at its lowest): this run has no per-frame log, so frame pacing is not part of its score."
+              },
+              "cpu": "AMD Ryzen 7 9800X3D",
+              "ram": "47 GB"
+            }
+          },
+          {
+            "title": "vodka v0.4.15 · fair run, 11 Dec 2026 (Series S)",
+            "gpu": "NVIDIA RTX 5070 Ti 16 GB",
+            "cpu": "AMD Ryzen 7 7800X3D",
+            "ram": "31 GB",
+            "consoleProfile": "Xbox Series S",
+            "resolution": "1920 × 1080 output, 1280 × 720 render",
+            "upscaling": "The game's own",
+            "frameGen": "Off",
+            "rayTracing": "Lowest (fair test)",
+            "targetFps": 30,
+            "avgFps": 57.9,
+            "medianFps": 59.0,
+            "low1Fps": 49.7,
+            "minFps": 48.0,
+            "maxFps": 60.0,
+            "duration": "300 s",
+            "totalFrames": 16100,
+            "medianMs": 16.9,
+            "p90Ms": 18.5,
+            "p95Ms": 18.5,
+            "p99Ms": 19.6,
+            "over50Ms": 0,
+            "over100Ms": 0,
+            "longestMs": 20.8,
+            "recordedAt": "2026-12-11T05:44:00Z",
+            "detail": {
+              "memory": {
+                "peakVramMb": 8628,
+                "avgVramMb": 8556,
+                "budgetVramMb": 16303,
+                "peakRamMb": 10403,
+                "avgRamMb": 9897,
+                "privateRamMb": 19196,
+                "commitPeakMb": 36286,
+                "minFreeRamMb": 12270,
+                "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+              },
+              "rayTracing": {
+                "mode": "On: series-s console settings; off: lowest (this build has no off switch)",
+                "onFps": 58.7,
+                "offFps": 57.9,
+                "onVramMb": 8703,
+                "offVramMb": 8628
+              },
+              "frameTimeSubtitle": "Estimated from 278 per-second FPS samples (open world, ray tracing at its lowest, 300 s); this run has no per-frame log. Frames in seconds averaging under 20 FPS count as over 50 ms."
+            },
+            "pair": {
+              "title": "vodka v0.4.15 · fair run, 11 Dec 2026 (Series X)",
+              "gpu": "NVIDIA RTX 5070 Ti 16 GB",
+              "consoleProfile": "Xbox Series X",
+              "resolution": "3840 × 2160 output, 2560 × 1440 render",
+              "upscaling": "The game's own",
+              "frameGen": "Off",
+              "rayTracing": "Lowest (fair test)",
+              "targetFps": 30,
+              "avgFps": 36.3,
+              "medianFps": 36.0,
+              "low1Fps": 34.7,
+              "minFps": 34.0,
+              "maxFps": 47.0,
+              "duration": "300 s",
+              "medianMs": 27.8,
+              "p90Ms": 27.8,
+              "p95Ms": 28.6,
+              "p99Ms": 28.6,
+              "longestMs": 29.4,
+              "recordedAt": "2026-12-11T05:44:00Z",
+              "detail": {
+                "memory": {
+                  "peakVramMb": 12200,
+                  "avgVramMb": 12154,
+                  "budgetVramMb": 16303,
+                  "peakRamMb": 11231,
+                  "avgRamMb": 10659,
+                  "privateRamMb": 24056,
+                  "commitPeakMb": 41767,
+                  "minFreeRamMb": 11402,
+                  "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+                },
+                "rayTracing": {
+                  "mode": "On: series-x console settings; off: lowest (this build has no off switch)",
+                  "onFps": 35.9,
+                  "offFps": 36.3,
+                  "onVramMb": 12270,
+                  "offVramMb": 12200
+                },
+                "frameTimeSubtitle": "Estimated from the per-second FPS samples of the open-world run (ray tracing at its lowest): this run has no per-frame log, so frame pacing is not part of its score."
+              },
+              "cpu": "AMD Ryzen 7 7800X3D",
+              "ram": "31 GB"
+            }
+          }
+        ]
       },
       "scoreHistory": [],
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 45.8,
+          "fps": 41.0,
           "ours": false,
           "averaged": true,
-          "note": "RTX 4070. Average of 1 fair run converted to an RTX 4070 (RTX 5050 Laptop 27.1). Open world, the console's own settings, ray tracing at its lowest. Each run is on the build's Benchmark tab."
+          "note": "RTX 4070. Average of 1 fair run converted to an RTX 4070 (RTX 5050 Laptop 24.3). Open world, the console's own settings, ray tracing at its lowest. Each run is on the build's Benchmark tab."
         },
         {
           "console": "series-x",
-          "fps": 35.7,
+          "fps": 32.0,
           "ours": false,
           "estimated": true,
           "note": "≈ RTX 4070 estimate. No usable Series X run: worked out from Series S x 0.78. Open world, the console's own settings, ray tracing at its lowest. Each run is on the build's Benchmark tab."
@@ -12768,24 +13223,23 @@
       "renderRes": "540p",
       "fair": {
         "defaultConfig": [
-          "Upscales with DLSS (FSR on AMD) from half the output size (\"performance\", 960x540 at 1080p) instead of the game's own upscaler from two thirds (1280x720).",
+          "Upscales with DLSS (FSR on AMD) from half the output size (\"performance\", 960x540 at 1080p) instead of the game's own upscaler from two thirds (1280x720). Its launcher's \"Best preset\" button sets quality, with frame generation on.",
           "Adds RCAS sharpening at 0.2; the console has none.",
-          "Replaces 94 of the game's shaders with hand-written ones (its shader-replace folder; it will not start without it). Still on in the fair run.",
-          "Lets draws go ahead without their pipeline while it is still being made: 0.2-0.4 draws a frame were missing on Series S in the fair run.",
+          "Replaces 108 of the game's shaders with hand-written ones (its shader-replace folder; it will not start without it). Still on in the fair run.",
+          "Lets draws go ahead without their pipeline while it is still being made. None were missing in the v0.7.0 fair run.",
           "Has no setting for 21 texture-distance, texture-limit and detail options, so the game keeps its own values for them.",
-          "Uses 16-bit shader math by default (LARP_F16_NATIVE and half-precision interpolation on).",
+          "Uses a shorter form of the console's 16-bit float math (LARP_F16_NATIVE) that gives the same bits: not a cut.",
           "Keeps the game's 30 FPS cap, the console's own rate (the bench runs every build at 60)."
         ],
         "points": [
-          "Fair run: -1 dropped draws (0.42 a frame at most)",
-          "Fair run: -2 94 replacement shaders",
+          "Fair run: -2 108 replacement shaders",
           "Default config: -10 renders 540p by default (the console renders 720p)",
           "Default config: -3 adds RCAS sharpening",
-          "Default config: -3 94 replacement shaders by default",
+          "Default config: -3 108 replacement shaders by default",
           "Default config: -3 lets draws go ahead without their pipeline"
         ],
         "adjustments": [
-          "Fidelity 70 instead of 78 (our call, 12 Dec): players were unhappy with its picture resolution (it renders 540p by default)."
+          "Fidelity 83 instead of 79 (our call, 13 Dec): scored at 79, level with clancy-larp."
         ],
         "basis": "fair run (Series S open world, ray tracing lowest)"
       }
@@ -16682,7 +17136,7 @@
       "metrics": {
         "story": "N/A",
         "stability": "80%",
-        "graphics": "92%",
+        "graphics": "89%",
         "fps": "20.9"
       },
       "pros": [
@@ -17224,15 +17678,18 @@
       },
       "fair": {
         "defaultConfig": [
-          "Upscales with AMD FSR: native on Series X, \"quality\" (two thirds of the output) on Series S.",
-          "Frame generation is off and textures are at full detail by default."
+          "Upscales with FSR (DLSS on RTX cards) instead of the game's own upscaler. Its launcher defaults to native size on Series X; its first-start suggestion for a 1080p screen is native, ultra quality or quality by video memory, never under the console's two thirds.",
+          "Replaces 87 of the game's shaders with hand-written ones (shaders/replace). Still on in the fair run.",
+          "Lets draws go ahead without their pipeline while it is still being made (its pipeline wait is off by default). None were missing in the fair run.",
+          "Frame generation and sharpening are off and textures are at full detail by default."
         ],
         "points": [
-          "Fair run: -2 replacement shaders on (87 of the game's shaders, compiled from its own source)"
+          "Fair run: -2 87 replacement shaders",
+          "Default config: -3 FSR/DLSS in place of the game's own upscaler",
+          "Default config: -3 87 replacement shaders by default",
+          "Default config: -3 lets draws go ahead without their pipeline"
         ],
-        "adjustments": [
-          "Fidelity 92 instead of 98 (our call, 12 Dec): scored at 80."
-        ],
+        "adjustments": [],
         "basis": "fair run (Series S open world, ray tracing lowest)"
       }
     }
