@@ -126,14 +126,14 @@
 		</div>
 	{/if}
 
-	<div class="grid grid-cols-2 gap-4 phone:gap-6">
+	<div class="grid grid-cols-2 gap-2 phone:gap-6">
 		{#each sides as s, i (i)}
-			<Card.Root href={s ? `/builds/${s.id}` : undefined} data-reveal>
+			<Card.Root href={s ? `/builds/${s.id}` : undefined} bodyClass="max-phone:!p-4" data-reveal>
 				{#if s}
-					<div class="flex items-center gap-3">
+					<div class="flex flex-col items-start gap-2 phone:flex-row phone:items-center phone:gap-3">
 						<Cover id={s.id} name={s.name} icons={buildIcons(s)} />
-						<div class="min-w-0">
-							<p class="m-0 truncate text-[18px] font-bold">{s.name}</p>
+						<div class="w-full min-w-0">
+							<p class="m-0 text-[17px] font-bold leading-tight [overflow-wrap:anywhere] phone:truncate phone:text-[18px]">{s.name}</p>
 							<p class="m-0 truncate font-ui text-[13px] text-text-3">{s.author} · {vendorLabel(s.vendors)} · {osLabel(s.os)}</p>
 						</div>
 					</div>

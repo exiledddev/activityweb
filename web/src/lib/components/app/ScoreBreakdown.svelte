@@ -10,7 +10,7 @@
 <div class="flex flex-col">
 	{#each score.parts as p (p.key)}
 		<div class="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-1.5 border-b border-line py-3 last:border-0">
-			<span class="flex items-baseline gap-2">
+			<span class="flex flex-wrap items-baseline gap-x-2">
 				<span class="text-[14px] font-semibold">{t(`score.parts.${p.key}.label`)}</span>
 				<span class="font-ui text-[13px] text-text-3">{t('score.shareOfScore', { value: Math.round(p.weight * 100) })}</span>
 			</span>

@@ -67,11 +67,11 @@
 	<div class="flex flex-wrap items-center justify-center gap-2" data-reveal>
 		<Tabs.Root value={kind} onValueChange={(v) => setFilter('kind', v)} class="min-w-0 max-w-full">
 			<Tabs.List>
-				<Tabs.Trigger value="all" class="!h-10 !px-4 !text-[15px]">{t('common.all')}</Tabs.Trigger>
-				<Tabs.Trigger value="commit" class="!h-10 !px-4 !text-[15px]">{t('activity.commits')}</Tabs.Trigger>
-				<Tabs.Trigger value="release" class="!h-10 !px-4 !text-[15px]">{t('activity.releases')}</Tabs.Trigger>
-				<Tabs.Trigger value="tag" class="!h-10 !px-4 !text-[15px]">{t('activity.tags')}</Tabs.Trigger>
-				<Tabs.Trigger value="fork" class="!h-10 !px-4 !text-[15px]">{t('activity.forks')}</Tabs.Trigger>
+				<Tabs.Trigger value="all" class="!h-10 !px-3 !text-[14px] phone:!px-4 phone:!text-[15px]">{t('common.all')}</Tabs.Trigger>
+				<Tabs.Trigger value="commit" class="!h-10 !px-3 !text-[14px] phone:!px-4 phone:!text-[15px]">{t('activity.commits')}</Tabs.Trigger>
+				<Tabs.Trigger value="release" class="!h-10 !px-3 !text-[14px] phone:!px-4 phone:!text-[15px]">{t('activity.releases')}</Tabs.Trigger>
+				<Tabs.Trigger value="tag" class="!h-10 !px-3 !text-[14px] phone:!px-4 phone:!text-[15px]">{t('activity.tags')}</Tabs.Trigger>
+				<Tabs.Trigger value="fork" class="!h-10 !px-3 !text-[14px] phone:!px-4 phone:!text-[15px]">{t('activity.forks')}</Tabs.Trigger>
 			</Tabs.List>
 		</Tabs.Root>
 		<Select.Root type="single" value={build} onValueChange={(v) => setFilter('build', v)}>
@@ -117,12 +117,12 @@
 				{#if data.page?.sync.lastRun}{t('activity.lastSync', { ago: ago(data.page.sync.lastRun.finishedAt) })}{/if}
 			</p>
 		</div>
-		<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+		<div class="f5-widget" data-reveal>
+		<div class="f5-widget__body grid grid-cols-1 gap-2 !p-2 sm:grid-cols-2 lg:grid-cols-3">
 			{#each repos as r (r.key)}
 				<a
 					href="/builds/{r.buildId}"
-					data-reveal
-					class="f5-widget f5-widget--flush !gap-1.5 !p-5"
+					class="race-item flex flex-col gap-1.5 !p-4"
 				>
 					<span class="flex justify-between gap-3 text-[16px]">
 						<span class="truncate font-bold">{r.retired ? t('activity.retiredSuffix', { name: r.buildName ?? nameFor(r.buildId) }) : (r.buildName ?? nameFor(r.buildId))}</span>
@@ -133,6 +133,7 @@
 					</span>
 				</a>
 			{/each}
+		</div>
 		</div>
 	</section>
 </div>

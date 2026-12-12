@@ -92,11 +92,11 @@
 			{/snippet}
 			<Tabs.Root bind:value={tab} class="gap-2">
 				<Tabs.List class="f5-tabs--block mb-1 phone:!w-fit">
-					<Tabs.Trigger value="all" class="!h-10 !px-4 !text-[15px] phone:flex-none" aria-label={t('common.allBuilds')}><Icon name="grid_view" /><span class="hidden phone:inline">{t('common.all')}</span> <span class="f5-badge hidden phone:inline-flex">{lists.all.length}</span></Tabs.Trigger>
-					<Tabs.Trigger value="nvidia" class="!h-10 !px-4 !text-[15px] phone:flex-none" aria-label="NVIDIA"><VendorIcon vendor="nvidia" /><span class="hidden phone:inline">NVIDIA</span> <span class="f5-badge hidden phone:inline-flex">{lists.nvidia.length}</span></Tabs.Trigger>
-					<Tabs.Trigger value="amd" class="!h-10 !px-4 !text-[15px] phone:flex-none" aria-label="AMD"><VendorIcon vendor="amd" /> <span class="f5-badge hidden phone:inline-flex">{lists.amd.length}</span></Tabs.Trigger>
-					<Tabs.Trigger value="both" class="!h-10 !px-4 !text-[15px] phone:flex-none" aria-label="NVIDIA + AMD"><span class="inline-flex items-center gap-0.5"><VendorIcon vendor="nvidia" /><VendorIcon vendor="amd" /></span><span class="hidden phone:inline">NVIDIA + AMD</span> <span class="f5-badge hidden phone:inline-flex">{lists.both.length}</span></Tabs.Trigger>
-					<Tabs.Trigger value="lowend" class="!h-10 !px-4 !text-[15px] phone:flex-none" aria-label={t('home.lowEnd')}><Icon name="speed" /><span class="hidden phone:inline">{t('home.lowEnd')}</span> <span class="f5-badge hidden phone:inline-flex">{lists.lowend.length}</span></Tabs.Trigger>
+					<Tabs.Trigger value="all" class="group !h-10 !px-4 !text-[15px] phone:flex-none" aria-label={t('common.allBuilds')}><Icon name="grid_view" /><span class="hidden group-data-[state=active]:inline lg:inline">{t('common.all')}</span> <span class="f5-badge hidden lg:inline-flex">{lists.all.length}</span></Tabs.Trigger>
+					<Tabs.Trigger value="nvidia" class="group !h-10 !px-4 !text-[15px] phone:flex-none" aria-label="NVIDIA"><VendorIcon vendor="nvidia" /><span class="hidden group-data-[state=active]:inline lg:inline">NVIDIA</span> <span class="f5-badge hidden lg:inline-flex">{lists.nvidia.length}</span></Tabs.Trigger>
+					<Tabs.Trigger value="amd" class="group !h-10 !px-4 !text-[15px] phone:flex-none" aria-label="AMD"><VendorIcon vendor="amd" /> <span class="f5-badge hidden lg:inline-flex">{lists.amd.length}</span></Tabs.Trigger>
+					<Tabs.Trigger value="both" class="group !h-10 !px-4 !text-[15px] phone:flex-none" aria-label="NVIDIA + AMD"><span class="inline-flex items-center gap-0.5"><VendorIcon vendor="nvidia" /><VendorIcon vendor="amd" /></span><span class="hidden group-data-[state=active]:inline lg:inline">NVIDIA + AMD</span> <span class="f5-badge hidden lg:inline-flex">{lists.both.length}</span></Tabs.Trigger>
+					<Tabs.Trigger value="lowend" class="group !h-10 !px-4 !text-[15px] phone:flex-none" aria-label={t('home.lowEnd')}><Icon name="speed" /><span class="hidden group-data-[state=active]:inline lg:inline">{t('home.lowEnd')}</span> <span class="f5-badge hidden lg:inline-flex">{lists.lowend.length}</span></Tabs.Trigger>
 				</Tabs.List>
 				{#each Object.entries(lists) as [k, list] (k)}
 					<Tabs.Content value={k} class="flex flex-col gap-2">

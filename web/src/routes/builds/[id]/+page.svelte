@@ -188,11 +188,11 @@
 		<Tabs.Root bind:value={view} class="gap-[18px]">
 			<div class="flex justify-center" data-reveal>
 				<Tabs.List class="mx-auto">
-					<Tabs.Trigger value="overview">{t('detail.tabOverview')}</Tabs.Trigger>
-					<Tabs.Trigger value="benchmark">{t('detail.tabBenchmark')}</Tabs.Trigger>
-					<Tabs.Trigger value="history">{t('detail.tabHistory')} <span class="f5-badge">{b.history.length}</span></Tabs.Trigger>
-					<Tabs.Trigger value="activity">{t('detail.tabActivity')} <span class="f5-badge">{b.events.length}</span></Tabs.Trigger>
-					<Tabs.Trigger value="images">{t('detail.tabImages')} <span class="f5-badge">{b.images.length}</span></Tabs.Trigger>
+					<Tabs.Trigger value="overview" class="group max-phone:!px-3" aria-label={t('detail.tabOverview')}><Icon name="dashboard" /><span class="hidden group-data-[state=active]:inline lg:inline">{t('detail.tabOverview')}</span></Tabs.Trigger>
+					<Tabs.Trigger value="benchmark" class="group max-phone:!px-3" aria-label={t('detail.tabBenchmark')}><Icon name="speed" /><span class="hidden group-data-[state=active]:inline lg:inline">{t('detail.tabBenchmark')}</span></Tabs.Trigger>
+					<Tabs.Trigger value="history" class="group max-phone:!px-3" aria-label={t('detail.tabHistory')}><Icon name="history" /><span class="hidden group-data-[state=active]:inline lg:inline">{t('detail.tabHistory')}</span> <span class="f5-badge hidden lg:inline-flex">{b.history.length}</span></Tabs.Trigger>
+					<Tabs.Trigger value="activity" class="group max-phone:!px-3" aria-label={t('detail.tabActivity')}><Icon name="timeline" /><span class="hidden group-data-[state=active]:inline lg:inline">{t('detail.tabActivity')}</span> <span class="f5-badge hidden lg:inline-flex">{b.events.length}</span></Tabs.Trigger>
+					<Tabs.Trigger value="images" class="group max-phone:!px-3" aria-label={t('detail.tabImages')}><Icon name="image" /><span class="hidden group-data-[state=active]:inline lg:inline">{t('detail.tabImages')}</span> <span class="f5-badge hidden lg:inline-flex">{b.images.length}</span></Tabs.Trigger>
 				</Tabs.List>
 			</div>
 

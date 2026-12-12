@@ -104,11 +104,11 @@
 		<section id="bench-config" class="mx-auto mt-10 flex w-full max-w-[880px] scroll-mt-24 flex-col gap-[18px]" aria-labelledby="bench-config-heading">
 			{@render sectionHead('bench-config-heading', t('method.benchConfig.title'), t('method.benchConfig.intro'))}
 			{#each configGroups as [key, rows] (key)}
-				<Card.Root data-reveal title={t(`method.benchConfig.${key}`)}>
-					<Table>
+				<Card.Root data-reveal title={t(`method.benchConfig.${key}`)} bodyClass="max-phone:!px-1">
+					<Table class="max-phone:table-fixed max-phone:[&_td]:[overflow-wrap:break-word]">
 						<thead>
 							<tr>
-								<th>{t('method.benchConfig.setting')}</th>
+								<th class="max-phone:w-[40%]">{t('method.benchConfig.setting')}</th>
 								<th>{t('method.benchConfig.seriesS')}</th>
 								<th>{t('method.benchConfig.seriesX')}</th>
 							</tr>
@@ -117,8 +117,8 @@
 							{#each rows as r (r.setting)}
 								<tr>
 									<td>{r.setting}</td>
-									<td>{r.s}{#if r.console}<span class="text-text-3"> {t('method.benchConfig.console', { value: r.console })}</span>{/if}</td>
-									<td>{r.x}{#if r.console}<span class="text-text-3"> {t('method.benchConfig.console', { value: r.console })}</span>{/if}</td>
+									<td>{r.s}{#if r.console}{' '}<span class="text-text-3">{t('method.benchConfig.console', { value: r.console })}</span>{/if}</td>
+									<td>{r.x}{#if r.console}{' '}<span class="text-text-3">{t('method.benchConfig.console', { value: r.console })}</span>{/if}</td>
 								</tr>
 							{/each}
 						</tbody>

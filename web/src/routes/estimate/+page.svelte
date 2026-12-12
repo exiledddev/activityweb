@@ -79,7 +79,7 @@
 					<span class="f5-label">{t('estimate.ram')}</span>
 					<Tabs.Root bind:value={ram}>
 						<Tabs.List class="flex w-full">
-							{#each ['8', '16', '32', '64'] as r (r)}<Tabs.Trigger value={r} class="flex-1">{t('common.gb', { value: r })}</Tabs.Trigger>{/each}
+							{#each ['8', '16', '32', '64'] as r (r)}<Tabs.Trigger value={r} class="flex-1 max-phone:!px-2">{t('common.gb', { value: r })}</Tabs.Trigger>{/each}
 						</Tabs.List>
 					</Tabs.Root>
 				</div>
