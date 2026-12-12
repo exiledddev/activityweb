@@ -46,7 +46,8 @@
 
 	const rows = $derived.by(() => {
 		let list = [...(data.overview?.builds ?? []), ...(showRetired ? (retired ?? []) : [])];
-		if (vendor !== 'all') list = list.filter((b) => b.vendors.includes(vendor as 'nvidia' | 'amd'));
+		if (vendor === 'both') list = list.filter((b) => b.vendors.includes('nvidia') && b.vendors.includes('amd'));
+		else if (vendor !== 'all') list = list.filter((b) => b.vendors.includes(vendor as 'nvidia' | 'amd'));
 		const needle = q.trim().toLowerCase();
 		if (needle) list = list.filter((b) => `${b.name} ${b.author}`.toLowerCase().includes(needle));
 		return list.sort((a, b) => {
@@ -81,6 +82,7 @@
 				<Tabs.Trigger value="all" class="!h-10 !px-4 !text-[15px]">{t('common.all')}</Tabs.Trigger>
 				<Tabs.Trigger value="nvidia" class="!h-10 !px-4 !text-[15px]">NVIDIA</Tabs.Trigger>
 				<Tabs.Trigger value="amd" class="!h-10 !px-4 !text-[15px]">AMD</Tabs.Trigger>
+				<Tabs.Trigger value="both" class="!h-10 !px-4 !text-[15px]">NVIDIA + AMD</Tabs.Trigger>
 			</Tabs.List>
 		</Tabs.Root>
 		<Input bind:value={q} placeholder={t('builds.filter')} class="!min-h-[52px] w-[260px] !rounded-full !px-5" aria-label={t('builds.filterLabel')} />

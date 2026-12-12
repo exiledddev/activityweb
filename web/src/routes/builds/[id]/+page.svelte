@@ -20,33 +20,53 @@
 	import { isArchive, renderPenalty, ago, date, num, osLabel, vendorLabel, pct, fps, oldReportsText } from '#lib/format.js';
 	import { CHAOS_BUILD, startChaos } from '#lib/chaos.svelte.js';
 	import type { PageProps } from './$types';
-	import type { Benchmark } from '#lib/api.js';
+	import type { Benchmark, OtherRun } from '#lib/api.js';
 	import { t, i18n } from '#lib/i18n/index.svelte.js';
 
 	let { data }: PageProps = $props();
 	const b = $derived(data.build);
 	// Our run is PC 1; other testers' runs of the same bench (`detail.otherRuns`) are PC 2, PC 3... Only PC 1 is scored.
-	const runs = $derived.by((): Benchmark[] => {
+	// Each kit run has a Series S and a Series X pass: one is the run itself, the other its `pair` (shown only).
+	type Run = Benchmark & { pairRun: Benchmark | null };
+	const runs = $derived.by((): Run[] => {
 		const base = b.benchmarks[0];
 		if (!base) return [];
-		const others = (base.detail?.otherRuns ?? []).map((r, i): Benchmark => {
-			const empty = Object.fromEntries(Object.keys(base).map((k) => [k, null])) as unknown as Benchmark;
+		const empty = Object.fromEntries(Object.keys(base).map((k) => [k, null])) as unknown as Benchmark;
+		const fromFlat = (r: OtherRun, id: number, recordedAt: string): Benchmark => {
 			const frames = r.totalFrames ?? null;
 			return {
 				...empty,
 				...r,
-				id: -(i + 1),
+				id,
 				source: 'other-pc',
-				recordedAt: r.recordedAt ?? base.recordedAt,
+				recordedAt: r.recordedAt ?? recordedAt,
 				detail: { ...r.detail },
 				sample: frames === null ? 'none' : frames >= 1000 ? 'full' : 'small',
 				referenceRig: false
 			};
-		});
-		return [base, ...others];
+		};
+		const others = (base.detail?.otherRuns ?? []).map((r, i): Run => ({
+			...fromFlat(r, -(i + 1), base.recordedAt),
+			pairRun: r.pair ? fromFlat(r.pair, -(i + 1) - 1000, base.recordedAt) : null
+		}));
+		const pair = base.detail?.pair;
+		return [{ ...base, pairRun: pair ? fromFlat(pair, -1000, base.recordedAt) : null }, ...others];
 	});
+	const isX = (r: Benchmark | null | undefined) => !!r?.consoleProfile?.includes('Series X');
 	let pc = $state('0');
-	const bench = $derived(runs[Number(pc)] ?? runs[0] ?? null);
+	let consoleTab = $state('s');
+	const consoleTabs = $derived(runs.some((r) => r.pairRun || isX(r)));
+	const pcRun = $derived(runs[Number(pc)] ?? runs[0] ?? null);
+	// The selected PC's pass on the selected console; null when that PC has none.
+	const bench = $derived.by((): Benchmark | null => {
+		const r = pcRun;
+		if (!r) return null;
+		if (!consoleTabs) return r;
+		const want = consoleTab === 'x';
+		return isX(r) === want ? r : r.pairRun && isX(r.pairRun) === want ? r.pairRun : null;
+	});
+	// The RTX 5050 Laptop (8 GB) runs out of video memory on Series X: its Series X passes are shown, never used.
+	const lowEndX = $derived(isX(bench) && !!bench?.gpu?.includes('5050'));
 	const oldTestRun = $derived(pc !== '0' && !!(runs[Number(pc)] as { oldTest?: boolean } | undefined)?.oldTest);
 	let view = $state('overview');
 	let imageOpen = $state(false);
@@ -279,6 +299,28 @@
 
 			<!-- Benchmark -->
 			<Tabs.Content value="benchmark" class="flex flex-col gap-[18px]">
+				{#if consoleTabs}
+					<Tabs.Root bind:value={consoleTab} class="items-center gap-1.5" data-reveal>
+						<Tabs.List aria-label={t('detail.consoleSwitch')}>
+							<Tabs.Trigger value="s">{t('detail.seriesS')}</Tabs.Trigger>
+							<Tabs.Trigger value="x">{t('detail.seriesX')}</Tabs.Trigger>
+						</Tabs.List>
+					</Tabs.Root>
+				{/if}
+				{#if consoleTabs && runs.length > 1 && !bench}
+					<Tabs.Root bind:value={pc} class="items-center gap-1.5" data-reveal>
+						<Tabs.List aria-label={t('detail.pcSwitch')}>
+							{#each runs as r, i (r.id)}
+								<Tabs.Trigger value={String(i)} title={r.gpu ?? undefined}>{t('detail.pcN', { n: i + 1 })}</Tabs.Trigger>
+							{/each}
+						</Tabs.List>
+					</Tabs.Root>
+				{/if}
+				{#if consoleTabs && pcRun && !bench}
+					<Card.Root data-reveal>
+						<p class="m-0 text-[13px] text-text-2">{t(consoleTab === 'x' ? 'detail.noSeriesXPass' : 'detail.noSeriesSPass')}</p>
+					</Card.Root>
+				{/if}
 				{#if bench}
 					{#if runs.length > 1}
 						<Tabs.Root bind:value={pc} class="items-center gap-1.5" data-reveal>
@@ -289,6 +331,9 @@
 							</Tabs.List>
 							<p class="m-0 font-ui text-[13px] text-text-3">{t(oldTestRun ? 'detail.pcOldTest' : 'detail.pcRun')}</p>
 						</Tabs.Root>
+					{/if}
+					{#if lowEndX}
+						<div data-reveal><PenaltyTag text={t('detail.lowEndSeriesX')} wrap /></div>
 					{/if}
 					<Card.Root data-reveal title={bench.title ?? t('detail.benchmark')} subtitle={bench.verdict ? t('detail.verdict', { verdict: bench.verdict }) : undefined}>
 						<p class="m-0 text-[13px] text-text-2">
@@ -419,7 +464,7 @@
 							{/if}
 						</Card.Root>
 					</div>
-				{:else}
+				{:else if !pcRun}
 					<EmptyState
 						title={t('detail.noBenchmark')}
 						body={t('detail.noBenchmarkBody', { fps: fps(b.metrics?.fps) })}

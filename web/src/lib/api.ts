@@ -218,6 +218,8 @@ export interface Benchmark {
 		frameTimeSubtitle?: string;
 		/** The same bench run by other testers on their own PCs. Shown under "PC 2", "PC 3"...; never scored. */
 		otherRuns?: OtherRun[];
+		/** The same kit run's pass on the other console (Series X beside Series S). Shown only, never scored. */
+		pair?: OtherRun;
 	} | null;
 }
 
@@ -225,6 +227,8 @@ export interface Benchmark {
 export type OtherRun = Partial<Omit<Benchmark, 'id' | 'detail' | 'sample' | 'referenceRig'>> & {
 	/** A run from the old test (the build's own settings, before 11 Dec 2026), ours or a tester's. */
 	oldTest?: boolean;
+	/** The same kit run's pass on the other console. */
+	pair?: OtherRun;
 	detail?: Pick<NonNullable<Benchmark['detail']>, 'memory' | 'rayTracing' | 'frameTimeSubtitle'>;
 };
 

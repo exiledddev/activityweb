@@ -1,7 +1,6 @@
 <script lang="ts">
 	import LogoMark from './LogoMark.svelte';
 	import ChaosLayer from './ChaosLayer.svelte';
-	import Announcement from './Announcement.svelte';
 	import Icon from './Icon.svelte';
 
 	import type { Snippet } from 'svelte';
@@ -72,7 +71,6 @@
 </script>
 
 <ChaosLayer />
-<Announcement />
 
 <div class="flex min-h-[calc(100dvh-180px)] flex-col">
 	<!-- Corner row: in the flow, scrolls away (headless) -->

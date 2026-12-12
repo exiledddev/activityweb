@@ -593,7 +593,8 @@ async fn insert_snapshot(tx: &mut sqlx::SqliteConnection, build_id: &str, s: &Sn
 fn bench_detail(b: &Value) -> String {
     let mut detail = serde_json::Map::new();
     // `otherRuns`: the same bench run by other testers on their own PCs, shown beside ours, never scored.
-    for k in ["performance", "vramGrowth", "memory", "memoryTables", "memoryTimeline", "rayTracing", "otherRuns"] {
+    // `pair`: the same kit run's other console pass (Series X beside Series S), shown only, never scored.
+    for k in ["performance", "vramGrowth", "memory", "memoryTables", "memoryTimeline", "rayTracing", "otherRuns", "pair"] {
         if let Some(v) = b.get(k) {
             detail.insert(k.into(), v.clone());
         }

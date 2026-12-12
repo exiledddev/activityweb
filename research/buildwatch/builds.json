@@ -590,7 +590,6 @@
             "over50Ms": 2,
             "over100Ms": 2,
             "longestMs": 197.6,
-            "note": "Series X: 44.8 FPS.",
             "recordedAt": "2026-12-11T04:02:00Z",
             "detail": {
               "memory": {
@@ -616,9 +615,110 @@
                 "offVramMb": 9070
               },
               "frameTimeSubtitle": "Every frame of the open-world run, recorded with PresentMon."
+            },
+            "note": "Series X: 44.8 FPS.",
+            "pair": {
+              "title": "larpcity · fair run, 11 Dec 2026 (Series X)",
+              "gpu": "NVIDIA RTX 5090 32 GB",
+              "consoleProfile": "Xbox Series X",
+              "resolution": "3840 × 2160 output, 2560 × 1440 render",
+              "upscaling": "The game's own",
+              "frameGen": "Off",
+              "rayTracing": "Lowest (fair test)",
+              "targetFps": 30,
+              "avgFps": 44.8,
+              "medianFps": 45.0,
+              "low1Fps": 23.7,
+              "minFps": 18.0,
+              "maxFps": 54.0,
+              "duration": "300 s",
+              "totalFrames": 13450,
+              "medianMs": 21.9,
+              "p90Ms": 24.6,
+              "p95Ms": 25.4,
+              "p99Ms": 27.6,
+              "over50Ms": 15,
+              "over100Ms": 8,
+              "longestMs": 820.2,
+              "recordedAt": "2026-12-11T04:02:00Z",
+              "detail": {
+                "memory": {
+                  "peakVramMb": 11311,
+                  "avgVramMb": 11115,
+                  "budgetVramMb": 32607,
+                  "peakRamMb": 10868,
+                  "avgRamMb": 10414,
+                  "privateRamMb": 21272,
+                  "commitPeakMb": 38404,
+                  "minFreeRamMb": 25147,
+                  "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+                },
+                "rayTracing": {
+                  "mode": "On: series-x console settings; off: lowest (this build has no off switch)",
+                  "onFps": 43.6,
+                  "offFps": 44.8,
+                  "onMedianMs": 22.9,
+                  "offMedianMs": 21.9,
+                  "onP99Ms": 27.7,
+                  "offP99Ms": 27.6,
+                  "onVramMb": 11253,
+                  "offVramMb": 11311
+                },
+                "frameTimeSubtitle": "Every frame of the open-world run, recorded with PresentMon."
+              },
+              "cpu": "AMD Ryzen 7 9800X3D",
+              "ram": "47 GB"
             }
           }
-        ]
+        ],
+        "pair": {
+          "title": "larpcity · fair run, 11 Dec 2026 (Series X)",
+          "gpu": "NVIDIA RTX 5050 Laptop 8 GB",
+          "consoleProfile": "Xbox Series X",
+          "resolution": "3840 × 2160 output, 2560 × 1440 render",
+          "upscaling": "The game's own",
+          "frameGen": "Off",
+          "rayTracing": "Lowest (fair test)",
+          "targetFps": 30,
+          "avgFps": 10.2,
+          "medianFps": 10.0,
+          "low1Fps": 6.3,
+          "minFps": 3.0,
+          "maxFps": 16.0,
+          "duration": "300 s",
+          "totalFrames": 2725,
+          "medianMs": 100.0,
+          "p90Ms": 111.1,
+          "p95Ms": 111.1,
+          "p99Ms": 125.0,
+          "over50Ms": 2725,
+          "over100Ms": 737,
+          "longestMs": 333.3,
+          "recordedAt": "2026-12-11T12:00:00Z",
+          "detail": {
+            "memory": {
+              "peakVramMb": 7822,
+              "avgVramMb": 7684,
+              "budgetVramMb": 8151,
+              "peakRamMb": 11843,
+              "avgRamMb": 11284,
+              "privateRamMb": 20986,
+              "commitPeakMb": 49898,
+              "minFreeRamMb": 4916,
+              "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+            },
+            "rayTracing": {
+              "mode": "On: series-x console settings; off: lowest (this build has no off switch)",
+              "onFps": 10,
+              "offFps": 10.2,
+              "onVramMb": 7732,
+              "offVramMb": 7822
+            },
+            "frameTimeSubtitle": "Estimated from 266 per-second FPS samples (open world, ray tracing at its lowest, 300 s); this run has no per-frame log. Frames in seconds averaging under 20 FPS count as over 50 ms."
+          },
+          "cpu": null,
+          "ram": null
+        }
       },
       "derived": {
         "vendors": [
@@ -1429,7 +1529,6 @@
             "over50Ms": 3,
             "over100Ms": 1,
             "longestMs": 150.6,
-            "note": "Series X: 49.4 FPS.",
             "recordedAt": "2026-12-11T04:02:00Z",
             "detail": {
               "memory": {
@@ -1455,6 +1554,59 @@
                 "offVramMb": 9486
               },
               "frameTimeSubtitle": "Every frame of the open-world run, recorded with PresentMon."
+            },
+            "note": "Series X: 49.4 FPS.",
+            "pair": {
+              "title": "OceanDrive · fair run, 11 Dec 2026 (Series X)",
+              "gpu": "NVIDIA RTX 5090 32 GB",
+              "consoleProfile": "Xbox Series X",
+              "resolution": "3840 × 2160 output, 2560 × 1440 render",
+              "upscaling": "The game's own",
+              "frameGen": "Off",
+              "rayTracing": "Lowest (fair test)",
+              "targetFps": 30,
+              "avgFps": 49.4,
+              "medianFps": 49.0,
+              "low1Fps": 42.0,
+              "minFps": 42.0,
+              "maxFps": 60.0,
+              "duration": "300 s",
+              "totalFrames": 14820,
+              "medianMs": 20.3,
+              "p90Ms": 22.5,
+              "p95Ms": 23.1,
+              "p99Ms": 25.4,
+              "over50Ms": 3,
+              "over100Ms": 1,
+              "longestMs": 149.6,
+              "recordedAt": "2026-12-11T04:02:00Z",
+              "detail": {
+                "memory": {
+                  "peakVramMb": 12760,
+                  "avgVramMb": 12359,
+                  "budgetVramMb": 32607,
+                  "peakRamMb": 10032,
+                  "avgRamMb": 9647,
+                  "privateRamMb": 22656,
+                  "commitPeakMb": 40528,
+                  "minFreeRamMb": 25707,
+                  "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+                },
+                "rayTracing": {
+                  "mode": "On: series-x console settings; off: lowest (this build has no off switch)",
+                  "onFps": 49.4,
+                  "offFps": 49.4,
+                  "onMedianMs": 20.5,
+                  "offMedianMs": 20.3,
+                  "onP99Ms": 27.2,
+                  "offP99Ms": 25.4,
+                  "onVramMb": 12840,
+                  "offVramMb": 12760
+                },
+                "frameTimeSubtitle": "Every frame of the open-world run, recorded with PresentMon."
+              },
+              "cpu": "AMD Ryzen 7 9800X3D",
+              "ram": "47 GB"
             }
           },
           {
@@ -1482,7 +1634,6 @@
             "over50Ms": 2,
             "over100Ms": 1,
             "longestMs": 171.3,
-            "note": "Series X: 35.6 FPS.",
             "recordedAt": "2026-12-11T04:01:00Z",
             "detail": {
               "memory": {
@@ -1508,9 +1659,110 @@
                 "offVramMb": 8023
               },
               "frameTimeSubtitle": "Every frame of the open-world run, recorded with PresentMon."
+            },
+            "note": "Series X: 35.6 FPS.",
+            "pair": {
+              "title": "OceanDrive · fair run, 11 Dec 2026 (Series X)",
+              "gpu": "NVIDIA RTX 5080 16 GB",
+              "consoleProfile": "Xbox Series X",
+              "resolution": "3840 × 2160 output, 2560 × 1440 render",
+              "upscaling": "The game's own",
+              "frameGen": "Off",
+              "rayTracing": "Lowest (fair test)",
+              "targetFps": 30,
+              "avgFps": 35.6,
+              "medianFps": 34.0,
+              "low1Fps": 29.0,
+              "minFps": 29.0,
+              "maxFps": 47.0,
+              "duration": "300 s",
+              "totalFrames": 10710,
+              "medianMs": 28.4,
+              "p90Ms": 32,
+              "p95Ms": 33.3,
+              "p99Ms": 36.1,
+              "over50Ms": 9,
+              "over100Ms": 1,
+              "longestMs": 175.9,
+              "recordedAt": "2026-12-11T04:01:00Z",
+              "detail": {
+                "memory": {
+                  "peakVramMb": 10771,
+                  "avgVramMb": 10321,
+                  "budgetVramMb": 16303,
+                  "peakRamMb": 10631,
+                  "avgRamMb": 10156,
+                  "privateRamMb": 23494,
+                  "commitPeakMb": 37384,
+                  "minFreeRamMb": 12817,
+                  "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+                },
+                "rayTracing": {
+                  "mode": "On: series-x console settings; off: lowest (this build has no off switch)",
+                  "onFps": 34.5,
+                  "offFps": 35.6,
+                  "onMedianMs": 28.8,
+                  "offMedianMs": 28.4,
+                  "onP99Ms": 38.2,
+                  "offP99Ms": 36.1,
+                  "onVramMb": 10669,
+                  "offVramMb": 10771
+                },
+                "frameTimeSubtitle": "Every frame of the open-world run, recorded with PresentMon."
+              },
+              "cpu": "AMD Ryzen 7 5800X3D",
+              "ram": "32 GB"
             }
           }
-        ]
+        ],
+        "pair": {
+          "title": "OceanDrive · fair run, 11 Dec 2026 (Series X)",
+          "gpu": "NVIDIA RTX 5050 Laptop 8 GB",
+          "consoleProfile": "Xbox Series X",
+          "resolution": "3840 × 2160 output, 2560 × 1440 render",
+          "upscaling": "The game's own",
+          "frameGen": "Off",
+          "rayTracing": "Lowest (fair test)",
+          "targetFps": 30,
+          "avgFps": 3.0,
+          "medianFps": 3.0,
+          "low1Fps": 2.0,
+          "minFps": 2.0,
+          "maxFps": 4.0,
+          "duration": "300 s",
+          "totalFrames": 786,
+          "medianMs": 333.3,
+          "p90Ms": 333.3,
+          "p95Ms": 333.3,
+          "p99Ms": 500.0,
+          "over50Ms": 786,
+          "over100Ms": 786,
+          "longestMs": 500.0,
+          "recordedAt": "2026-12-11T12:00:00Z",
+          "detail": {
+            "memory": {
+              "peakVramMb": 7822,
+              "avgVramMb": 7772,
+              "budgetVramMb": 8151,
+              "peakRamMb": 11691,
+              "avgRamMb": 11295,
+              "privateRamMb": 20840,
+              "commitPeakMb": 50753,
+              "minFreeRamMb": 6223,
+              "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+            },
+            "rayTracing": {
+              "mode": "On: series-x console settings; off: lowest (this build has no off switch)",
+              "onFps": 2,
+              "offFps": 3,
+              "onVramMb": 7846,
+              "offVramMb": 7822
+            },
+            "frameTimeSubtitle": "Estimated from 263 per-second FPS samples (open world, ray tracing at its lowest, 300 s); this run has no per-frame log. Frames in seconds averaging under 20 FPS count as over 50 ms."
+          },
+          "cpu": null,
+          "ram": null
+        }
       },
       "derived": {
         "vendors": [
@@ -2084,6 +2336,54 @@
           "offFps": 17.6,
           "onVramMb": 7735,
           "offVramMb": 7774
+        },
+        "pair": {
+          "title": "GIMZZY (4.7 update) · fair run, 12 Dec 2026 (Series X)",
+          "gpu": "NVIDIA RTX 5050 Laptop 8 GB",
+          "consoleProfile": "Xbox Series X",
+          "resolution": "3840 × 2160 output, 2560 × 1440 render",
+          "upscaling": "The game's own",
+          "frameGen": "Off",
+          "rayTracing": "Lowest (fair test)",
+          "targetFps": 30,
+          "avgFps": 7.2,
+          "medianFps": 7.0,
+          "low1Fps": 4.7,
+          "minFps": 2.0,
+          "maxFps": 13.0,
+          "duration": "300 s",
+          "totalFrames": 1884,
+          "medianMs": 142.9,
+          "p90Ms": 142.9,
+          "p95Ms": 166.7,
+          "p99Ms": 166.7,
+          "over50Ms": 1884,
+          "over100Ms": 1828,
+          "longestMs": 500.0,
+          "recordedAt": "2026-12-11T12:00:00Z",
+          "detail": {
+            "memory": {
+              "peakVramMb": 7806,
+              "avgVramMb": 7784,
+              "budgetVramMb": 8151,
+              "peakRamMb": 15048,
+              "avgRamMb": 14128,
+              "privateRamMb": 24914,
+              "commitPeakMb": 53708,
+              "minFreeRamMb": 3838,
+              "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+            },
+            "rayTracing": {
+              "mode": "On: series-x console settings; off: lowest (this build has no off switch)",
+              "onFps": 4.1,
+              "offFps": 7.2,
+              "onVramMb": 7808,
+              "offVramMb": 7806
+            },
+            "frameTimeSubtitle": "Estimated from 261 per-second FPS samples (open world, ray tracing at its lowest, 300 s); this run has no per-frame log. Frames in seconds averaging under 20 FPS count as over 50 ms."
+          },
+          "cpu": null,
+          "ram": null
         }
       }
     },
@@ -4149,8 +4449,60 @@
           "onVramMb": 12572,
           "offVramMb": 12036
         },
-        "note": "Series X: 12.5 FPS.",
-        "otherRuns": []
+        "otherRuns": [],
+        "pair": {
+          "title": "foxhound · fair run, 11 Dec 2026 (Series X)",
+          "gpu": "NVIDIA RTX 5090 32 GB",
+          "consoleProfile": "Xbox Series X",
+          "resolution": "3840 × 2160 output, 2560 × 1440 render",
+          "upscaling": "The game's own",
+          "frameGen": "Off",
+          "rayTracing": "Lowest (fair test)",
+          "targetFps": 30,
+          "avgFps": 12.5,
+          "medianFps": 12.0,
+          "low1Fps": 11.0,
+          "minFps": 11.0,
+          "maxFps": 23.0,
+          "duration": "300 s",
+          "totalFrames": 3762,
+          "medianMs": 81.3,
+          "p90Ms": 86.9,
+          "p95Ms": 89,
+          "p99Ms": 95.6,
+          "over50Ms": 3707,
+          "over100Ms": 17,
+          "longestMs": 524.4,
+          "recordedAt": "2026-12-11T12:00:00Z",
+          "detail": {
+            "memory": {
+              "peakVramMb": 14011,
+              "avgVramMb": 13212,
+              "budgetVramMb": 32607,
+              "peakRamMb": 21559,
+              "avgRamMb": 19570,
+              "privateRamMb": 26546,
+              "commitPeakMb": 51708,
+              "minFreeRamMb": 15958,
+              "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+            },
+            "rayTracing": {
+              "mode": "On: series-x console settings; off: off",
+              "onFps": 12,
+              "offFps": 12.5,
+              "onMedianMs": 83,
+              "offMedianMs": 81.3,
+              "onP99Ms": 103.7,
+              "offP99Ms": 95.6,
+              "onVramMb": 14609,
+              "offVramMb": 14011
+            },
+            "frameTimeSubtitle": "Every frame of the open-world run, recorded with PresentMon."
+          },
+          "cpu": "AMD Ryzen 7 9800X3D",
+          "ram": "47 GB",
+          "source": "tester"
+        }
       }
     },
     {
@@ -4684,10 +5036,17 @@
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 21.8,
+          "fps": 38.3,
           "ours": false,
-          "estimated": true,
-          "note": "≈ RTX 4070 estimate: no fair run of this build yet, so this is worked out from its old-test FPS."
+          "averaged": true,
+          "note": "RTX 4070. Average of 1 fair run converted to an RTX 4070 (RTX 5090 57.6). Open world, the console's own settings, ray tracing at its lowest. Each run is on the build's Benchmark tab."
+        },
+        {
+          "console": "series-x",
+          "fps": 35.9,
+          "ours": false,
+          "averaged": true,
+          "note": "RTX 4070. Average of 1 fair run converted to an RTX 4070 (RTX 5090 54). Open world, the console's own settings, ray tracing at its lowest. Each run is on the build's Benchmark tab."
         }
       ],
       "fair": {
@@ -4698,7 +5057,444 @@
         "adjustments": [],
         "basis": "old FPS x 0.86 (no fair run yet); an estimate, so its confidence is low; no fair run: old graphics rating kept"
       },
-      "benchmark": null
+      "benchmark": {
+        "title": "VIctory-MA · fair run, 11 Dec 2026 (Series S)",
+        "specs": {
+          "consoleProfile": "Xbox Series S",
+          "gpu": "NVIDIA RTX 5090 32 GB",
+          "resolution": "1920 × 1080 output, 1280 × 720 render",
+          "upscaling": "The game's own",
+          "frameGen": "Off",
+          "rayTracing": "Lowest (fair test)",
+          "cpu": "AMD Ryzen 7 9800X3D",
+          "ram": "47 GB",
+          "source": "tester",
+          "scored": false,
+          "fair": true
+        },
+        "performance": {
+          "targetFps": 30,
+          "avgFps": 57.6,
+          "bars": [
+            {
+              "label": "Average",
+              "value": 57.6
+            },
+            {
+              "label": "Median",
+              "value": 60.0
+            },
+            {
+              "label": "1% low",
+              "value": 46.7
+            },
+            {
+              "label": "Lowest sample",
+              "value": 46.0
+            },
+            {
+              "label": "Highest sample",
+              "value": 61.0
+            }
+          ],
+          "footerLeft": "280 seconds in the open world, ray tracing at its lowest",
+          "duration": "300 s"
+        },
+        "frameTime": {
+          "totalFrames": 17259,
+          "medianMs": 16.7,
+          "p90Ms": 19.3,
+          "p95Ms": 20.1,
+          "p99Ms": 21.9,
+          "over50Ms": 1,
+          "over100Ms": 1,
+          "longestMs": 176.3,
+          "subtitle": "Every frame of the open-world run, recorded with PresentMon."
+        },
+        "memory": {
+          "peakVramMb": 9374,
+          "avgVramMb": 9268,
+          "budgetVramMb": 32607,
+          "peakRamMb": 12918,
+          "avgRamMb": 11695,
+          "privateRamMb": 17952,
+          "commitPeakMb": 39023,
+          "minFreeRamMb": 21752,
+          "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+        },
+        "memoryTimeline": {
+          "subtitle": "Video memory and the game's RAM (working set) every 5 s of the open-world run, ray tracing at its lowest.",
+          "budgetGb": 31.8,
+          "points": [
+            {
+              "label": "0:01",
+              "vramGb": 8.46,
+              "ramGb": 9.81
+            },
+            {
+              "label": "0:05",
+              "vramGb": 8.53,
+              "ramGb": 9.89
+            },
+            {
+              "label": "0:11",
+              "vramGb": 8.87,
+              "ramGb": 10.18
+            },
+            {
+              "label": "0:16",
+              "vramGb": 8.89,
+              "ramGb": 10.11
+            },
+            {
+              "label": "0:20",
+              "vramGb": 8.89,
+              "ramGb": 10.04
+            },
+            {
+              "label": "0:26",
+              "vramGb": 8.89,
+              "ramGb": 10.01
+            },
+            {
+              "label": "0:31",
+              "vramGb": 8.89,
+              "ramGb": 10.0
+            },
+            {
+              "label": "0:36",
+              "vramGb": 8.91,
+              "ramGb": 10.02
+            },
+            {
+              "label": "0:40",
+              "vramGb": 8.91,
+              "ramGb": 10.02
+            },
+            {
+              "label": "0:46",
+              "vramGb": 8.98,
+              "ramGb": 10.04
+            },
+            {
+              "label": "0:51",
+              "vramGb": 8.98,
+              "ramGb": 10.06
+            },
+            {
+              "label": "0:55",
+              "vramGb": 8.98,
+              "ramGb": 10.07
+            },
+            {
+              "label": "1:00",
+              "vramGb": 8.98,
+              "ramGb": 10.06
+            },
+            {
+              "label": "1:06",
+              "vramGb": 9.01,
+              "ramGb": 12.55
+            },
+            {
+              "label": "1:10",
+              "vramGb": 9.01,
+              "ramGb": 12.58
+            },
+            {
+              "label": "1:16",
+              "vramGb": 9.01,
+              "ramGb": 12.3
+            },
+            {
+              "label": "1:21",
+              "vramGb": 9.01,
+              "ramGb": 12.62
+            },
+            {
+              "label": "1:26",
+              "vramGb": 9.01,
+              "ramGb": 12.59
+            },
+            {
+              "label": "1:30",
+              "vramGb": 9.01,
+              "ramGb": 12.59
+            },
+            {
+              "label": "1:36",
+              "vramGb": 9.02,
+              "ramGb": 12.4
+            },
+            {
+              "label": "1:41",
+              "vramGb": 9.02,
+              "ramGb": 12.44
+            },
+            {
+              "label": "1:45",
+              "vramGb": 9.02,
+              "ramGb": 12.46
+            },
+            {
+              "label": "1:50",
+              "vramGb": 9.03,
+              "ramGb": 12.4
+            },
+            {
+              "label": "1:56",
+              "vramGb": 9.03,
+              "ramGb": 12.48
+            },
+            {
+              "label": "2:00",
+              "vramGb": 9.03,
+              "ramGb": 12.39
+            },
+            {
+              "label": "2:06",
+              "vramGb": 9.04,
+              "ramGb": 12.2
+            },
+            {
+              "label": "2:11",
+              "vramGb": 9.04,
+              "ramGb": 12.05
+            },
+            {
+              "label": "2:16",
+              "vramGb": 9.11,
+              "ramGb": 11.94
+            },
+            {
+              "label": "2:20",
+              "vramGb": 9.11,
+              "ramGb": 11.66
+            },
+            {
+              "label": "2:26",
+              "vramGb": 9.11,
+              "ramGb": 11.66
+            },
+            {
+              "label": "2:31",
+              "vramGb": 9.11,
+              "ramGb": 11.54
+            },
+            {
+              "label": "2:36",
+              "vramGb": 9.11,
+              "ramGb": 11.52
+            },
+            {
+              "label": "2:40",
+              "vramGb": 9.11,
+              "ramGb": 11.51
+            },
+            {
+              "label": "2:46",
+              "vramGb": 9.12,
+              "ramGb": 11.51
+            },
+            {
+              "label": "2:51",
+              "vramGb": 9.14,
+              "ramGb": 11.5
+            },
+            {
+              "label": "2:56",
+              "vramGb": 9.14,
+              "ramGb": 11.43
+            },
+            {
+              "label": "3:00",
+              "vramGb": 9.14,
+              "ramGb": 11.45
+            },
+            {
+              "label": "3:06",
+              "vramGb": 9.14,
+              "ramGb": 11.45
+            },
+            {
+              "label": "3:11",
+              "vramGb": 9.15,
+              "ramGb": 11.43
+            },
+            {
+              "label": "3:15",
+              "vramGb": 9.14,
+              "ramGb": 11.45
+            },
+            {
+              "label": "3:20",
+              "vramGb": 9.15,
+              "ramGb": 11.49
+            },
+            {
+              "label": "3:26",
+              "vramGb": 9.15,
+              "ramGb": 11.45
+            },
+            {
+              "label": "3:31",
+              "vramGb": 9.14,
+              "ramGb": 11.44
+            },
+            {
+              "label": "3:35",
+              "vramGb": 9.14,
+              "ramGb": 11.44
+            },
+            {
+              "label": "3:41",
+              "vramGb": 9.15,
+              "ramGb": 11.39
+            },
+            {
+              "label": "3:46",
+              "vramGb": 9.14,
+              "ramGb": 11.39
+            },
+            {
+              "label": "3:50",
+              "vramGb": 9.14,
+              "ramGb": 11.4
+            },
+            {
+              "label": "3:55",
+              "vramGb": 9.14,
+              "ramGb": 11.39
+            },
+            {
+              "label": "4:01",
+              "vramGb": 9.15,
+              "ramGb": 11.52
+            },
+            {
+              "label": "4:05",
+              "vramGb": 9.15,
+              "ramGb": 11.56
+            },
+            {
+              "label": "4:11",
+              "vramGb": 9.15,
+              "ramGb": 11.56
+            },
+            {
+              "label": "4:16",
+              "vramGb": 9.15,
+              "ramGb": 11.58
+            },
+            {
+              "label": "4:21",
+              "vramGb": 9.15,
+              "ramGb": 11.63
+            },
+            {
+              "label": "4:25",
+              "vramGb": 9.15,
+              "ramGb": 11.63
+            },
+            {
+              "label": "4:31",
+              "vramGb": 9.15,
+              "ramGb": 11.64
+            },
+            {
+              "label": "4:36",
+              "vramGb": 9.15,
+              "ramGb": 11.63
+            },
+            {
+              "label": "4:40",
+              "vramGb": 9.15,
+              "ramGb": 11.59
+            },
+            {
+              "label": "4:46",
+              "vramGb": 9.15,
+              "ramGb": 11.6
+            },
+            {
+              "label": "4:51",
+              "vramGb": 9.15,
+              "ramGb": 11.75
+            },
+            {
+              "label": "4:56",
+              "vramGb": 9.15,
+              "ramGb": 11.75
+            }
+          ]
+        },
+        "rayTracing": {
+          "mode": "On: series-s console settings; off: as the build ships (no switch known)",
+          "onFps": 57.3,
+          "offFps": 57.6,
+          "onMedianMs": 16.9,
+          "offMedianMs": 16.7,
+          "onP99Ms": 21.8,
+          "offP99Ms": 21.9,
+          "onVramMb": 9409,
+          "offVramMb": 9374
+        },
+        "note": "Shortcuts were active in this run (shader precision lowered).",
+        "pair": {
+          "title": "VIctory-MA · fair run, 11 Dec 2026 (Series X)",
+          "gpu": "NVIDIA RTX 5090 32 GB",
+          "consoleProfile": "Xbox Series X",
+          "resolution": "3840 × 2160 output, 2560 × 1440 render",
+          "upscaling": "The game's own",
+          "frameGen": "Off",
+          "rayTracing": "Lowest (fair test)",
+          "targetFps": 30,
+          "avgFps": 54.0,
+          "medianFps": 55.0,
+          "low1Fps": 44.0,
+          "minFps": 43.0,
+          "maxFps": 60.0,
+          "duration": "300 s",
+          "totalFrames": 16228,
+          "medianMs": 18.3,
+          "p90Ms": 20.4,
+          "p95Ms": 21.2,
+          "p99Ms": 23.6,
+          "over50Ms": 1,
+          "over100Ms": 1,
+          "longestMs": 106.1,
+          "recordedAt": "2026-12-11T12:00:00Z",
+          "detail": {
+            "memory": {
+              "peakVramMb": 12211,
+              "avgVramMb": 12061,
+              "budgetVramMb": 32607,
+              "peakRamMb": 12579,
+              "avgRamMb": 11383,
+              "privateRamMb": 22552,
+              "commitPeakMb": 43808,
+              "minFreeRamMb": 21761,
+              "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+            },
+            "rayTracing": {
+              "mode": "On: series-x console settings; off: as the build ships (no switch known)",
+              "onFps": 53.3,
+              "offFps": 54,
+              "onMedianMs": 18.5,
+              "offMedianMs": 18.3,
+              "onP99Ms": 23.7,
+              "offP99Ms": 23.6,
+              "onVramMb": 12308,
+              "offVramMb": 12211
+            },
+            "frameTimeSubtitle": "Every frame of the open-world run, recorded with PresentMon."
+          },
+          "cpu": "AMD Ryzen 7 9800X3D",
+          "ram": "47 GB",
+          "note": "Shortcuts were active in this run (shader precision lowered).",
+          "source": "tester"
+        }
+      }
     },
     {
       "id": "leila",
@@ -6774,12 +7570,455 @@
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 20.3,
+          "fps": 38.0,
           "ours": false,
-          "estimated": true,
-          "note": "≈ RTX 4070 estimate: no fair run of this build yet, so this is worked out from its old-test FPS."
+          "averaged": true,
+          "note": "RTX 4070. Average of 1 fair run converted to an RTX 4070 (RTX 5090 57.2). Open world, the console's own settings, ray tracing at its lowest. Each run is on the build's Benchmark tab."
+        },
+        {
+          "console": "series-x",
+          "fps": 35.2,
+          "ours": false,
+          "averaged": true,
+          "note": "RTX 4070. Average of 1 fair run converted to an RTX 4070 (RTX 5090 52.9). Open world, the console's own settings, ray tracing at its lowest. Each run is on the build's Benchmark tab."
         }
-      ]
+      ],
+      "benchmark": {
+        "title": "VIvidia · fair run, 11 Dec 2026 (Series S)",
+        "specs": {
+          "consoleProfile": "Xbox Series S",
+          "gpu": "NVIDIA RTX 5090 32 GB",
+          "resolution": "1920 × 1080 output, 1280 × 720 render",
+          "upscaling": "The game's own",
+          "frameGen": "Off",
+          "rayTracing": "Lowest (fair test)",
+          "cpu": "AMD Ryzen 7 9800X3D",
+          "ram": "47 GB",
+          "source": "tester",
+          "scored": false,
+          "fair": true
+        },
+        "performance": {
+          "targetFps": 30,
+          "avgFps": 57.2,
+          "bars": [
+            {
+              "label": "Average",
+              "value": 57.2
+            },
+            {
+              "label": "Median",
+              "value": 58.0
+            },
+            {
+              "label": "1% low",
+              "value": 49.3
+            },
+            {
+              "label": "Lowest sample",
+              "value": 48.0
+            },
+            {
+              "label": "Highest sample",
+              "value": 61.0
+            }
+          ],
+          "footerLeft": "280 seconds in the open world, ray tracing at its lowest",
+          "duration": "300 s"
+        },
+        "frameTime": {
+          "totalFrames": 17174,
+          "medianMs": 17.1,
+          "p90Ms": 19,
+          "p95Ms": 19.4,
+          "p99Ms": 20.5,
+          "over50Ms": 1,
+          "over100Ms": 1,
+          "longestMs": 127.3,
+          "subtitle": "Every frame of the open-world run, recorded with PresentMon."
+        },
+        "memory": {
+          "peakVramMb": 9314,
+          "avgVramMb": 9205,
+          "budgetVramMb": 32607,
+          "peakRamMb": 12801,
+          "avgRamMb": 12290,
+          "privateRamMb": 17521,
+          "commitPeakMb": 39339,
+          "minFreeRamMb": 21500,
+          "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+        },
+        "memoryTimeline": {
+          "subtitle": "Video memory and the game's RAM (working set) every 5 s of the open-world run, ray tracing at its lowest.",
+          "budgetGb": 31.8,
+          "points": [
+            {
+              "label": "0:01",
+              "vramGb": 8.28,
+              "ramGb": 8.96
+            },
+            {
+              "label": "0:05",
+              "vramGb": 8.44,
+              "ramGb": 9.21
+            },
+            {
+              "label": "0:11",
+              "vramGb": 8.66,
+              "ramGb": 9.12
+            },
+            {
+              "label": "0:16",
+              "vramGb": 8.67,
+              "ramGb": 12.5
+            },
+            {
+              "label": "0:20",
+              "vramGb": 8.74,
+              "ramGb": 12.46
+            },
+            {
+              "label": "0:25",
+              "vramGb": 8.75,
+              "ramGb": 12.38
+            },
+            {
+              "label": "0:31",
+              "vramGb": 8.75,
+              "ramGb": 12.39
+            },
+            {
+              "label": "0:35",
+              "vramGb": 8.83,
+              "ramGb": 12.43
+            },
+            {
+              "label": "0:41",
+              "vramGb": 8.9,
+              "ramGb": 12.15
+            },
+            {
+              "label": "0:46",
+              "vramGb": 8.96,
+              "ramGb": 12.14
+            },
+            {
+              "label": "0:51",
+              "vramGb": 8.97,
+              "ramGb": 12.21
+            },
+            {
+              "label": "0:55",
+              "vramGb": 8.97,
+              "ramGb": 12.21
+            },
+            {
+              "label": "1:00",
+              "vramGb": 8.97,
+              "ramGb": 12.25
+            },
+            {
+              "label": "1:06",
+              "vramGb": 8.97,
+              "ramGb": 12.23
+            },
+            {
+              "label": "1:10",
+              "vramGb": 8.97,
+              "ramGb": 12.23
+            },
+            {
+              "label": "1:16",
+              "vramGb": 8.97,
+              "ramGb": 12.2
+            },
+            {
+              "label": "1:21",
+              "vramGb": 8.97,
+              "ramGb": 12.2
+            },
+            {
+              "label": "1:26",
+              "vramGb": 8.97,
+              "ramGb": 12.2
+            },
+            {
+              "label": "1:30",
+              "vramGb": 8.97,
+              "ramGb": 12.19
+            },
+            {
+              "label": "1:35",
+              "vramGb": 8.97,
+              "ramGb": 12.21
+            },
+            {
+              "label": "1:40",
+              "vramGb": 8.98,
+              "ramGb": 12.31
+            },
+            {
+              "label": "1:45",
+              "vramGb": 8.99,
+              "ramGb": 12.35
+            },
+            {
+              "label": "1:51",
+              "vramGb": 9.0,
+              "ramGb": 12.33
+            },
+            {
+              "label": "1:56",
+              "vramGb": 9.0,
+              "ramGb": 12.26
+            },
+            {
+              "label": "2:00",
+              "vramGb": 9.0,
+              "ramGb": 12.14
+            },
+            {
+              "label": "2:06",
+              "vramGb": 9.01,
+              "ramGb": 12.2
+            },
+            {
+              "label": "2:11",
+              "vramGb": 9.01,
+              "ramGb": 12.26
+            },
+            {
+              "label": "2:15",
+              "vramGb": 9.01,
+              "ramGb": 12.2
+            },
+            {
+              "label": "2:20",
+              "vramGb": 9.07,
+              "ramGb": 12.14
+            },
+            {
+              "label": "2:26",
+              "vramGb": 9.07,
+              "ramGb": 12.13
+            },
+            {
+              "label": "2:31",
+              "vramGb": 9.07,
+              "ramGb": 12.12
+            },
+            {
+              "label": "2:35",
+              "vramGb": 9.07,
+              "ramGb": 12.1
+            },
+            {
+              "label": "2:41",
+              "vramGb": 9.07,
+              "ramGb": 12.07
+            },
+            {
+              "label": "2:46",
+              "vramGb": 9.09,
+              "ramGb": 12.09
+            },
+            {
+              "label": "2:50",
+              "vramGb": 9.09,
+              "ramGb": 12.18
+            },
+            {
+              "label": "2:55",
+              "vramGb": 9.09,
+              "ramGb": 12.19
+            },
+            {
+              "label": "3:01",
+              "vramGb": 9.09,
+              "ramGb": 12.2
+            },
+            {
+              "label": "3:06",
+              "vramGb": 9.09,
+              "ramGb": 12.18
+            },
+            {
+              "label": "3:10",
+              "vramGb": 9.09,
+              "ramGb": 12.18
+            },
+            {
+              "label": "3:16",
+              "vramGb": 9.09,
+              "ramGb": 12.19
+            },
+            {
+              "label": "3:21",
+              "vramGb": 9.09,
+              "ramGb": 12.18
+            },
+            {
+              "label": "3:26",
+              "vramGb": 9.09,
+              "ramGb": 12.17
+            },
+            {
+              "label": "3:30",
+              "vramGb": 9.09,
+              "ramGb": 11.93
+            },
+            {
+              "label": "3:35",
+              "vramGb": 9.09,
+              "ramGb": 11.94
+            },
+            {
+              "label": "3:40",
+              "vramGb": 9.09,
+              "ramGb": 11.94
+            },
+            {
+              "label": "3:45",
+              "vramGb": 9.09,
+              "ramGb": 11.92
+            },
+            {
+              "label": "3:51",
+              "vramGb": 9.09,
+              "ramGb": 11.93
+            },
+            {
+              "label": "3:55",
+              "vramGb": 9.09,
+              "ramGb": 11.93
+            },
+            {
+              "label": "4:00",
+              "vramGb": 9.09,
+              "ramGb": 11.93
+            },
+            {
+              "label": "4:06",
+              "vramGb": 9.09,
+              "ramGb": 11.94
+            },
+            {
+              "label": "4:10",
+              "vramGb": 9.1,
+              "ramGb": 11.97
+            },
+            {
+              "label": "4:16",
+              "vramGb": 9.1,
+              "ramGb": 11.98
+            },
+            {
+              "label": "4:21",
+              "vramGb": 9.09,
+              "ramGb": 12.08
+            },
+            {
+              "label": "4:26",
+              "vramGb": 9.1,
+              "ramGb": 12.08
+            },
+            {
+              "label": "4:31",
+              "vramGb": 9.1,
+              "ramGb": 12.08
+            },
+            {
+              "label": "4:35",
+              "vramGb": 9.1,
+              "ramGb": 12.08
+            },
+            {
+              "label": "4:41",
+              "vramGb": 9.1,
+              "ramGb": 12.1
+            },
+            {
+              "label": "4:46",
+              "vramGb": 9.06,
+              "ramGb": 12.11
+            },
+            {
+              "label": "4:51",
+              "vramGb": 9.06,
+              "ramGb": 12.09
+            },
+            {
+              "label": "4:55",
+              "vramGb": 9.06,
+              "ramGb": 12.09
+            }
+          ]
+        },
+        "rayTracing": {
+          "mode": "On: series-s console settings; off: as the build ships (no switch known)",
+          "onFps": 56.3,
+          "offFps": 57.2,
+          "onMedianMs": 17.1,
+          "offMedianMs": 17.1,
+          "onP99Ms": 22.3,
+          "offP99Ms": 20.5,
+          "onVramMb": 9445,
+          "offVramMb": 9314
+        },
+        "pair": {
+          "title": "VIvidia · fair run, 11 Dec 2026 (Series X)",
+          "gpu": "NVIDIA RTX 5090 32 GB",
+          "consoleProfile": "Xbox Series X",
+          "resolution": "3840 × 2160 output, 2560 × 1440 render",
+          "upscaling": "The game's own",
+          "frameGen": "Off",
+          "rayTracing": "Lowest (fair test)",
+          "targetFps": 30,
+          "avgFps": 52.9,
+          "medianFps": 53.0,
+          "low1Fps": 44.3,
+          "minFps": 44.0,
+          "maxFps": 61.0,
+          "duration": "300 s",
+          "totalFrames": 15881,
+          "medianMs": 18.9,
+          "p90Ms": 20.8,
+          "p95Ms": 21.4,
+          "p99Ms": 23.2,
+          "over50Ms": 2,
+          "over100Ms": 1,
+          "longestMs": 137.2,
+          "recordedAt": "2026-12-11T12:00:00Z",
+          "detail": {
+            "memory": {
+              "peakVramMb": 11987,
+              "avgVramMb": 11782,
+              "budgetVramMb": 32607,
+              "peakRamMb": 13729,
+              "avgRamMb": 13362,
+              "privateRamMb": 22658,
+              "commitPeakMb": 44268,
+              "minFreeRamMb": 20180,
+              "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+            },
+            "rayTracing": {
+              "mode": "On: series-x console settings; off: as the build ships (no switch known)",
+              "onFps": 52.8,
+              "offFps": 52.9,
+              "onMedianMs": 19,
+              "offMedianMs": 18.9,
+              "onP99Ms": 23.5,
+              "offP99Ms": 23.2,
+              "onVramMb": 11979,
+              "offVramMb": 11987
+            },
+            "frameTimeSubtitle": "Every frame of the open-world run, recorded with PresentMon."
+          },
+          "cpu": "AMD Ryzen 7 9800X3D",
+          "ram": "47 GB",
+          "source": "tester"
+        }
+      }
     },
     {
       "id": "victory-lowmem",
@@ -6797,7 +8036,7 @@
       "verified": false,
       "url": "https://github.com/lmaoroflexe/victory-lowmem",
       "updated": "2026-12-07T17:39:00Z",
-      "desc": "victory-lowmem: 9 FPS on Series S on an RTX 4070, from a fair run (open world, the console's own settings, ray tracing at its lowest).",
+      "desc": "victory-lowmem: 8.9 FPS on Series S on an RTX 4070, the average of 2 fair runs (open world, the console's own settings, ray tracing at its lowest).",
       "details": "Fork of VIctory-NVIDIA for PCs with a 6 GB card and 16 GB of RAM. The author built and tested it on an RTX 3050 6 GB with 16 GB of RAM (Series S profile, DLSS Ultra Performance) and reports about 9 fps there, with a large page file and background programs closed; the fork's README says 16 GB is what it was made and tested on. Tested here with its own Play-lowmem.cmd settings on the Series S profile, DLSS Quality and no frame generation, on the 8 GB test card with 32 GB of RAM. The game averaged 7 to 12 GB of RAM, with short peaks of about 19 GB: with 32 GB free RAM never got low, so the fork's memory trim (which hands memory back to Windows when free RAM falls below 1.2 GB) never had to step in. On a 16 GB PC that trim keeps the game's use down. Video memory peaked at 7.4 GB here; the fork keeps a 6 GB card at its budget.",
       "metrics": {
         "story": "20%",
@@ -7279,17 +8518,17 @@
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 9.0,
+          "fps": 8.9,
           "ours": false,
           "averaged": true,
-          "note": "RTX 4070. Average of 1 fair run converted to an RTX 4070 (RTX 5070 Ti 10.5). Open world, the console's own settings, ray tracing at its lowest. Each run is on the build's Benchmark tab."
+          "note": "RTX 4070. Average of 2 fair runs converted to an RTX 4070 (RTX 5070 Ti 10.5, RTX 5090 13.1). Open world, the console's own settings, ray tracing at its lowest. Each run is on the build's Benchmark tab."
         },
         {
           "console": "series-x",
-          "fps": 6.1,
+          "fps": 6.7,
           "ours": false,
           "averaged": true,
-          "note": "RTX 4070. Average of 1 fair run converted to an RTX 4070 (RTX 5070 Ti 7.1). Open world, the console's own settings, ray tracing at its lowest. Each run is on the build's Benchmark tab."
+          "note": "RTX 4070. Average of 2 fair runs converted to an RTX 4070 (RTX 5070 Ti 7.1, RTX 5090 11.1). Open world, the console's own settings, ray tracing at its lowest. Each run is on the build's Benchmark tab."
         }
       ],
       "fair": {
@@ -7683,8 +8922,165 @@
           "onVramMb": 13510,
           "offVramMb": 13813
         },
-        "note": "Series X: 7.1 FPS. Shortcuts were active in this run (shaders or draws left out).",
-        "otherRuns": []
+        "note": "Shortcuts were active in this run (shaders or draws left out).",
+        "otherRuns": [
+          {
+            "title": "victory-lowmem · fair run, 11 Dec 2026 (Series S)",
+            "gpu": "NVIDIA RTX 5090 32 GB",
+            "consoleProfile": "Xbox Series S",
+            "resolution": "1920 × 1080 output, 1280 × 720 render",
+            "upscaling": "The game's own",
+            "frameGen": "Off",
+            "rayTracing": "Lowest (fair test)",
+            "targetFps": 30,
+            "avgFps": 13.1,
+            "medianFps": 13.0,
+            "low1Fps": 3.0,
+            "minFps": 3.0,
+            "maxFps": 23.0,
+            "duration": "300 s",
+            "totalFrames": 3935,
+            "medianMs": 75,
+            "p90Ms": 81.1,
+            "p95Ms": 83.4,
+            "p99Ms": 92.2,
+            "over50Ms": 3877,
+            "over100Ms": 26,
+            "longestMs": 545.1,
+            "recordedAt": "2026-12-11T22:28:00Z",
+            "detail": {
+              "memory": {
+                "peakVramMb": 13628,
+                "avgVramMb": 13016,
+                "budgetVramMb": 32607,
+                "peakRamMb": 19296,
+                "avgRamMb": 18387,
+                "privateRamMb": 21503,
+                "commitPeakMb": 47088,
+                "minFreeRamMb": 16836,
+                "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+              },
+              "rayTracing": {
+                "mode": "On: series-s console settings; off: as the build ships (no switch known)",
+                "onFps": 12.9,
+                "offFps": 13.1,
+                "onMedianMs": 75,
+                "offMedianMs": 75,
+                "onP99Ms": 96.3,
+                "offP99Ms": 92.2,
+                "onVramMb": 13697,
+                "offVramMb": 13628
+              },
+              "frameTimeSubtitle": "Every frame of the open-world run, recorded with PresentMon."
+            },
+            "cpu": "AMD Ryzen 7 9800X3D",
+            "ram": "47 GB",
+            "note": "Shortcuts were active in this run (shaders or draws left out).",
+            "pair": {
+              "title": "victory-lowmem · fair run, 11 Dec 2026 (Series X)",
+              "gpu": "NVIDIA RTX 5090 32 GB",
+              "consoleProfile": "Xbox Series X",
+              "resolution": "3840 × 2160 output, 2560 × 1440 render",
+              "upscaling": "The game's own",
+              "frameGen": "Off",
+              "rayTracing": "Lowest (fair test)",
+              "targetFps": 30,
+              "avgFps": 11.1,
+              "medianFps": 11.0,
+              "low1Fps": 5.3,
+              "minFps": 2.0,
+              "maxFps": 15.0,
+              "duration": "300 s",
+              "totalFrames": 3345,
+              "medianMs": 88.4,
+              "p90Ms": 100,
+              "p95Ms": 103.2,
+              "p99Ms": 117.6,
+              "over50Ms": 3305,
+              "over100Ms": 335,
+              "longestMs": 547.7,
+              "recordedAt": "2026-12-11T22:28:00Z",
+              "detail": {
+                "memory": {
+                  "peakVramMb": 14440,
+                  "avgVramMb": 13567,
+                  "budgetVramMb": 32607,
+                  "peakRamMb": 21014,
+                  "avgRamMb": 18718,
+                  "privateRamMb": 24523,
+                  "commitPeakMb": 52492,
+                  "minFreeRamMb": 14787,
+                  "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+                },
+                "rayTracing": {
+                  "mode": "On: series-x console settings; off: as the build ships (no switch known)",
+                  "onFps": 10.8,
+                  "offFps": 11.1,
+                  "onMedianMs": 91.7,
+                  "offMedianMs": 88.4,
+                  "onP99Ms": 118.7,
+                  "offP99Ms": 117.6,
+                  "onVramMb": 15101,
+                  "offVramMb": 14440
+                },
+                "frameTimeSubtitle": "Every frame of the open-world run, recorded with PresentMon."
+              },
+              "cpu": "AMD Ryzen 7 9800X3D",
+              "ram": "47 GB",
+              "note": "Shortcuts were active in this run (shaders or draws left out)."
+            }
+          }
+        ],
+        "pair": {
+          "title": "victory-lowmem · fair run, 11 Dec 2026 (Series X)",
+          "gpu": "NVIDIA RTX 5070 Ti 16 GB",
+          "consoleProfile": "Xbox Series X",
+          "resolution": "3840 × 2160 output, 2560 × 1440 render",
+          "upscaling": "The game's own",
+          "frameGen": "Off",
+          "rayTracing": "Lowest (fair test)",
+          "targetFps": 30,
+          "avgFps": 7.1,
+          "medianFps": 7.0,
+          "low1Fps": 3.3,
+          "minFps": 2.0,
+          "maxFps": 9.0,
+          "duration": "300 s",
+          "totalFrames": 1856,
+          "medianMs": 142.9,
+          "p90Ms": 142.9,
+          "p95Ms": 166.7,
+          "p99Ms": 250.0,
+          "over50Ms": 1856,
+          "over100Ms": 1856,
+          "longestMs": 500.0,
+          "recordedAt": "2026-12-11T12:00:00Z",
+          "detail": {
+            "memory": {
+              "peakVramMb": 14936,
+              "avgVramMb": 13829,
+              "budgetVramMb": 16303,
+              "peakRamMb": 18459,
+              "avgRamMb": 16936,
+              "privateRamMb": 25705,
+              "commitPeakMb": 54717,
+              "minFreeRamMb": 4894,
+              "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+            },
+            "rayTracing": {
+              "mode": "On: series-x console settings; off: lowest (this build has no off switch)",
+              "onFps": 7.9,
+              "offFps": 7.1,
+              "onVramMb": 14815,
+              "offVramMb": 14936
+            },
+            "frameTimeSubtitle": "Estimated from 262 per-second FPS samples (open world, ray tracing at its lowest, 300 s); this run has no per-frame log. Frames in seconds averaging under 20 FPS count as over 50 ms."
+          },
+          "cpu": "AMD Ryzen 7 7800X3D",
+          "ram": "31 GB",
+          "note": "Shortcuts were active in this run (shaders or draws left out).",
+          "source": "tester"
+        }
       }
     },
     {
@@ -9081,7 +10477,55 @@
           "onVramMb": 7229,
           "offVramMb": 7201
         },
-        "otherRuns": []
+        "otherRuns": [],
+        "pair": {
+          "title": "VIctory Bogdy · fair run, 11 Dec 2026 (Series X)",
+          "gpu": "NVIDIA RTX 5050 Laptop 8 GB",
+          "consoleProfile": "Xbox Series X",
+          "resolution": "3840 × 2160 output, 2560 × 1440 render",
+          "upscaling": "The game's own",
+          "frameGen": "Off",
+          "rayTracing": "Lowest (fair test)",
+          "targetFps": 30,
+          "avgFps": 8.0,
+          "medianFps": 8.0,
+          "low1Fps": 3.7,
+          "minFps": 1.0,
+          "maxFps": 13.0,
+          "duration": "300 s",
+          "totalFrames": 2123,
+          "medianMs": 125.0,
+          "p90Ms": 142.9,
+          "p95Ms": 142.9,
+          "p99Ms": 200.0,
+          "over50Ms": 2123,
+          "over100Ms": 1729,
+          "longestMs": 1000.0,
+          "recordedAt": "2026-12-11T12:00:00Z",
+          "detail": {
+            "memory": {
+              "peakVramMb": 7867,
+              "avgVramMb": 7760,
+              "budgetVramMb": 8151,
+              "peakRamMb": 12346,
+              "avgRamMb": 11737,
+              "privateRamMb": 22540,
+              "commitPeakMb": 52484,
+              "minFreeRamMb": 4513,
+              "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+            },
+            "rayTracing": {
+              "mode": "On: series-x console settings; off: lowest (this build has no off switch)",
+              "onFps": 9.6,
+              "offFps": 8,
+              "onVramMb": 7867,
+              "offVramMb": 7867
+            },
+            "frameTimeSubtitle": "Estimated from 264 per-second FPS samples (open world, ray tracing at its lowest, 300 s); this run has no per-frame log. Frames in seconds averaging under 20 FPS count as over 50 ms."
+          },
+          "cpu": null,
+          "ram": null
+        }
       },
       "fair": {
         "defaultConfig": [
@@ -10417,12 +11861,403 @@
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 7.3,
+          "fps": 3.6,
+          "ours": false,
+          "averaged": true,
+          "note": "RTX 4070. Average of 1 fair run converted to an RTX 4070 (RTX 5090 5.4). Open world, the console's own settings, ray tracing at its lowest. Each run is on the build's Benchmark tab."
+        },
+        {
+          "console": "series-x",
+          "fps": 2.8,
           "ours": false,
           "estimated": true,
-          "note": "≈ RTX 4070 estimate: no fair run of this build yet, so this is worked out from its old-test FPS."
+          "note": "≈ RTX 4070 estimate. No usable Series X run: worked out from Series S x 0.78. Open world, the console's own settings, ray tracing at its lowest. Each run is on the build's Benchmark tab."
         }
-      ]
+      ],
+      "benchmark": {
+        "title": "VIctory-RTX3050-4gb · fair run, 11 Dec 2026 (Series S)",
+        "specs": {
+          "consoleProfile": "Xbox Series S",
+          "gpu": "NVIDIA RTX 5090 32 GB",
+          "resolution": "1920 × 1080 output, 1280 × 720 render",
+          "upscaling": "The game's own",
+          "frameGen": "Off",
+          "rayTracing": "Lowest (fair test)",
+          "cpu": "AMD Ryzen 7 9800X3D",
+          "ram": "47 GB",
+          "source": "tester",
+          "scored": false,
+          "fair": true
+        },
+        "performance": {
+          "targetFps": 30,
+          "avgFps": 5.4,
+          "bars": [
+            {
+              "label": "Average",
+              "value": 5.4
+            },
+            {
+              "label": "Median",
+              "value": 5.0
+            },
+            {
+              "label": "1% low",
+              "value": 4.0
+            },
+            {
+              "label": "Lowest sample",
+              "value": 4.0
+            },
+            {
+              "label": "Highest sample",
+              "value": 8.0
+            }
+          ],
+          "footerLeft": "282 seconds in the open world, ray tracing at its lowest",
+          "duration": "300 s"
+        },
+        "frameTime": {
+          "totalFrames": 1640,
+          "medianMs": 184.1,
+          "p90Ms": 226.8,
+          "p95Ms": 305,
+          "p99Ms": 374.8,
+          "over50Ms": 1537,
+          "over100Ms": 1462,
+          "longestMs": 525.3,
+          "subtitle": "Every frame of the open-world run, recorded with PresentMon."
+        },
+        "memory": {
+          "peakVramMb": 11517,
+          "avgVramMb": 10865,
+          "budgetVramMb": 32607,
+          "peakRamMb": 21523,
+          "avgRamMb": 20977,
+          "privateRamMb": 22093,
+          "commitPeakMb": 47296,
+          "minFreeRamMb": 15185,
+          "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+        },
+        "memoryTimeline": {
+          "subtitle": "Video memory and the game's RAM (working set) every 5 s of the open-world run, ray tracing at its lowest.",
+          "budgetGb": 31.8,
+          "points": [
+            {
+              "label": "0:01",
+              "vramGb": 9.18,
+              "ramGb": 18.18
+            },
+            {
+              "label": "0:05",
+              "vramGb": 9.42,
+              "ramGb": 18.85
+            },
+            {
+              "label": "0:11",
+              "vramGb": 9.76,
+              "ramGb": 19.54
+            },
+            {
+              "label": "0:16",
+              "vramGb": 9.86,
+              "ramGb": 19.69
+            },
+            {
+              "label": "0:20",
+              "vramGb": 9.94,
+              "ramGb": 19.71
+            },
+            {
+              "label": "0:25",
+              "vramGb": 9.97,
+              "ramGb": 19.63
+            },
+            {
+              "label": "0:31",
+              "vramGb": 10.07,
+              "ramGb": 19.55
+            },
+            {
+              "label": "0:36",
+              "vramGb": 10.1,
+              "ramGb": 19.7
+            },
+            {
+              "label": "0:40",
+              "vramGb": 10.26,
+              "ramGb": 19.86
+            },
+            {
+              "label": "0:46",
+              "vramGb": 10.33,
+              "ramGb": 19.97
+            },
+            {
+              "label": "0:51",
+              "vramGb": 10.36,
+              "ramGb": 20.11
+            },
+            {
+              "label": "0:56",
+              "vramGb": 10.38,
+              "ramGb": 20.18
+            },
+            {
+              "label": "1:01",
+              "vramGb": 10.39,
+              "ramGb": 20.15
+            },
+            {
+              "label": "1:05",
+              "vramGb": 10.46,
+              "ramGb": 20.36
+            },
+            {
+              "label": "1:11",
+              "vramGb": 10.6,
+              "ramGb": 20.65
+            },
+            {
+              "label": "1:16",
+              "vramGb": 10.67,
+              "ramGb": 20.4
+            },
+            {
+              "label": "1:21",
+              "vramGb": 10.74,
+              "ramGb": 20.34
+            },
+            {
+              "label": "1:25",
+              "vramGb": 10.74,
+              "ramGb": 20.4
+            },
+            {
+              "label": "1:30",
+              "vramGb": 10.75,
+              "ramGb": 20.44
+            },
+            {
+              "label": "1:36",
+              "vramGb": 10.94,
+              "ramGb": 20.7
+            },
+            {
+              "label": "1:40",
+              "vramGb": 10.94,
+              "ramGb": 20.8
+            },
+            {
+              "label": "1:46",
+              "vramGb": 11.01,
+              "ramGb": 20.94
+            },
+            {
+              "label": "1:51",
+              "vramGb": 11.08,
+              "ramGb": 20.9
+            },
+            {
+              "label": "1:56",
+              "vramGb": 11.08,
+              "ramGb": 20.94
+            },
+            {
+              "label": "2:01",
+              "vramGb": 11.08,
+              "ramGb": 20.92
+            },
+            {
+              "label": "2:05",
+              "vramGb": 11.08,
+              "ramGb": 20.9
+            },
+            {
+              "label": "2:11",
+              "vramGb": 11.1,
+              "ramGb": 20.97
+            },
+            {
+              "label": "2:16",
+              "vramGb": 11.12,
+              "ramGb": 20.98
+            },
+            {
+              "label": "2:21",
+              "vramGb": 11.13,
+              "ramGb": 20.99
+            },
+            {
+              "label": "2:26",
+              "vramGb": 9.45,
+              "ramGb": 20.55
+            },
+            {
+              "label": "2:30",
+              "vramGb": 9.47,
+              "ramGb": 20.55
+            },
+            {
+              "label": "2:35",
+              "vramGb": 9.46,
+              "ramGb": 20.63
+            },
+            {
+              "label": "2:40",
+              "vramGb": 10.5,
+              "ramGb": 20.94
+            },
+            {
+              "label": "2:45",
+              "vramGb": 10.51,
+              "ramGb": 21.01
+            },
+            {
+              "label": "2:51",
+              "vramGb": 10.58,
+              "ramGb": 20.88
+            },
+            {
+              "label": "2:56",
+              "vramGb": 10.58,
+              "ramGb": 20.86
+            },
+            {
+              "label": "3:00",
+              "vramGb": 10.58,
+              "ramGb": 20.83
+            },
+            {
+              "label": "3:05",
+              "vramGb": 10.65,
+              "ramGb": 20.91
+            },
+            {
+              "label": "3:11",
+              "vramGb": 10.65,
+              "ramGb": 20.79
+            },
+            {
+              "label": "3:15",
+              "vramGb": 10.71,
+              "ramGb": 20.72
+            },
+            {
+              "label": "3:20",
+              "vramGb": 10.71,
+              "ramGb": 20.58
+            },
+            {
+              "label": "3:26",
+              "vramGb": 10.78,
+              "ramGb": 20.42
+            },
+            {
+              "label": "3:31",
+              "vramGb": 10.78,
+              "ramGb": 20.39
+            },
+            {
+              "label": "3:35",
+              "vramGb": 10.78,
+              "ramGb": 20.37
+            },
+            {
+              "label": "3:41",
+              "vramGb": 10.79,
+              "ramGb": 20.43
+            },
+            {
+              "label": "3:46",
+              "vramGb": 10.79,
+              "ramGb": 20.55
+            },
+            {
+              "label": "3:51",
+              "vramGb": 10.8,
+              "ramGb": 20.5
+            },
+            {
+              "label": "3:56",
+              "vramGb": 10.8,
+              "ramGb": 20.46
+            },
+            {
+              "label": "4:00",
+              "vramGb": 10.8,
+              "ramGb": 20.47
+            },
+            {
+              "label": "4:05",
+              "vramGb": 10.87,
+              "ramGb": 20.76
+            },
+            {
+              "label": "4:10",
+              "vramGb": 10.93,
+              "ramGb": 21.02
+            },
+            {
+              "label": "4:15",
+              "vramGb": 11.0,
+              "ramGb": 20.92
+            },
+            {
+              "label": "4:21",
+              "vramGb": 11.06,
+              "ramGb": 20.95
+            },
+            {
+              "label": "4:26",
+              "vramGb": 11.06,
+              "ramGb": 20.97
+            },
+            {
+              "label": "4:30",
+              "vramGb": 11.07,
+              "ramGb": 21.0
+            },
+            {
+              "label": "4:35",
+              "vramGb": 11.13,
+              "ramGb": 20.96
+            },
+            {
+              "label": "4:41",
+              "vramGb": 11.13,
+              "ramGb": 20.81
+            },
+            {
+              "label": "4:45",
+              "vramGb": 11.13,
+              "ramGb": 20.72
+            },
+            {
+              "label": "4:50",
+              "vramGb": 11.25,
+              "ramGb": 20.69
+            },
+            {
+              "label": "4:56",
+              "vramGb": 11.25,
+              "ramGb": 20.73
+            }
+          ]
+        },
+        "rayTracing": {
+          "mode": "On: series-s console settings; off: as the build ships (no switch known)",
+          "onFps": 5.3,
+          "offFps": 5.4,
+          "onMedianMs": 185.8,
+          "offMedianMs": 184.1,
+          "onP99Ms": 377.8,
+          "offP99Ms": 374.8,
+          "onVramMb": 11343,
+          "offVramMb": 11517
+        },
+        "note": "No Series X pass in this dump."
+      }
     },
     {
       "id": "vodka",
@@ -10863,6 +12698,54 @@
           "offFps": 27.1,
           "onVramMb": 7030,
           "offVramMb": 7032
+        },
+        "pair": {
+          "title": "vodka · fair run, 11 Dec 2026 (Series X)",
+          "gpu": "NVIDIA RTX 5050 Laptop 8 GB",
+          "consoleProfile": "Xbox Series X",
+          "resolution": "3840 × 2160 output, 2560 × 1440 render",
+          "upscaling": "The game's own",
+          "frameGen": "Off",
+          "rayTracing": "Lowest (fair test)",
+          "targetFps": 30,
+          "avgFps": 5.5,
+          "medianFps": 5.0,
+          "low1Fps": 5.0,
+          "minFps": 5.0,
+          "maxFps": 10.0,
+          "duration": "300 s",
+          "totalFrames": 1447,
+          "medianMs": 200.0,
+          "p90Ms": 200.0,
+          "p95Ms": 200.0,
+          "p99Ms": 200.0,
+          "over50Ms": 1447,
+          "over100Ms": 1437,
+          "longestMs": 200.0,
+          "recordedAt": "2026-12-11T12:00:00Z",
+          "detail": {
+            "memory": {
+              "peakVramMb": 7855,
+              "avgVramMb": 7844,
+              "budgetVramMb": 8151,
+              "peakRamMb": 17005,
+              "avgRamMb": 15643,
+              "privateRamMb": 23110,
+              "commitPeakMb": 52959,
+              "minFreeRamMb": 2780,
+              "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+            },
+            "rayTracing": {
+              "mode": "On: series-x console settings; off: lowest (this build has no off switch)",
+              "onFps": 3.3,
+              "offFps": 5.5,
+              "onVramMb": 7790,
+              "offVramMb": 7855
+            },
+            "frameTimeSubtitle": "Estimated from 262 per-second FPS samples (open world, ray tracing at its lowest, 300 s); this run has no per-frame log. Frames in seconds averaging under 20 FPS count as over 50 ms."
+          },
+          "cpu": null,
+          "ram": null
         }
       },
       "scoreHistory": [],
@@ -11128,10 +13011,10 @@
         },
         {
           "console": "series-x",
-          "fps": 29.8,
+          "fps": 29.9,
           "ours": false,
           "averaged": true,
-          "note": "RTX 4070. Average of 2 fair runs converted to an RTX 4070 (RTX 5070 Ti 31.3, RTX 5090 49.2). Open world, the console's own settings, ray tracing at its lowest. Each run is on the build's Benchmark tab."
+          "note": "RTX 4070. Average of 3 fair runs converted to an RTX 4070 (RTX 5070 Ti 31.3, RTX 5090 49.2, RTX 5090 45.3). Open world, the console's own settings, ray tracing at its lowest. Each run is on the build's Benchmark tab."
         }
       ],
       "renderRes": "540p",
@@ -11539,7 +13422,7 @@
           "onVramMb": 8698,
           "offVramMb": 8698
         },
-        "note": "Series X: 31.3 FPS. It drew its picture only with its own upscaler, so the kit gave LARP_UPSCALER back.",
+        "note": "It drew its picture only with its own upscaler, so the kit gave LARP_UPSCALER back.",
         "otherRuns": [
           {
             "title": "SHADDER · fair run, 11 Dec 2026 (Series S)",
@@ -11566,7 +13449,7 @@
             "over50Ms": 2527,
             "over100Ms": 2209,
             "longestMs": 293.7,
-            "note": "Series X: 49.2 FPS. Its Series S run looks broken (8.8 FPS; Series X ran at 49.2).",
+            "note": "Its Series S run looks broken (8.8 FPS; Series X ran at 49.2).",
             "recordedAt": "2026-12-11T08:14:00Z",
             "detail": {
               "memory": {
@@ -11592,9 +13475,218 @@
                 "offVramMb": 9918
               },
               "frameTimeSubtitle": "Every frame of the open-world run, recorded with PresentMon."
+            },
+            "pair": {
+              "title": "SHADDER · fair run, 11 Dec 2026 (Series X)",
+              "gpu": "NVIDIA RTX 5090 32 GB",
+              "consoleProfile": "Xbox Series X",
+              "resolution": "3840 × 2160 output, 2560 × 1440 render",
+              "upscaling": "The game's own",
+              "frameGen": "Off",
+              "rayTracing": "Lowest (fair test)",
+              "targetFps": 30,
+              "avgFps": 49.2,
+              "medianFps": 49.0,
+              "low1Fps": 37.3,
+              "minFps": 37.0,
+              "maxFps": 58.0,
+              "duration": "300 s",
+              "totalFrames": 14753,
+              "medianMs": 20.4,
+              "p90Ms": 23.1,
+              "p95Ms": 24.1,
+              "p99Ms": 26.9,
+              "over50Ms": 12,
+              "over100Ms": 3,
+              "longestMs": 120.2,
+              "recordedAt": "2026-12-11T08:14:00Z",
+              "detail": {
+                "memory": {
+                  "peakVramMb": 11649,
+                  "avgVramMb": 11569,
+                  "budgetVramMb": 32607,
+                  "peakRamMb": 13271,
+                  "avgRamMb": 10881,
+                  "privateRamMb": 21405,
+                  "commitPeakMb": 39174,
+                  "minFreeRamMb": 23011,
+                  "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+                },
+                "rayTracing": {
+                  "mode": "On: series-x console settings; off: lowest (this build has no off switch)",
+                  "onFps": 44.9,
+                  "offFps": 49.2,
+                  "onMedianMs": 22.1,
+                  "offMedianMs": 20.4,
+                  "onP99Ms": 26.3,
+                  "offP99Ms": 26.9,
+                  "onVramMb": 11809,
+                  "offVramMb": 11649
+                },
+                "frameTimeSubtitle": "Every frame of the open-world run, recorded with PresentMon."
+              },
+              "cpu": "AMD Ryzen 7 9800X3D",
+              "ram": "47 GB",
+              "note": "Its Series S run looks broken (8.8 FPS; Series X ran at 49.2)."
+            }
+          },
+          {
+            "title": "SHADDER · fair run, 11 Dec 2026 (Series S)",
+            "gpu": "NVIDIA RTX 5090 32 GB",
+            "consoleProfile": "Xbox Series S",
+            "resolution": "1920 × 1080 output, 1280 × 720 render",
+            "upscaling": "The game's own",
+            "frameGen": "Off",
+            "rayTracing": "Lowest (fair test)",
+            "targetFps": 30,
+            "avgFps": 8.8,
+            "medianFps": 9.0,
+            "low1Fps": 6.7,
+            "minFps": 6.0,
+            "maxFps": 28.0,
+            "duration": "300 s",
+            "totalFrames": 2699,
+            "medianMs": 112.4,
+            "p90Ms": 137.9,
+            "p95Ms": 143.1,
+            "p99Ms": 217.9,
+            "over50Ms": 2551,
+            "over100Ms": 2241,
+            "longestMs": 275.1,
+            "recordedAt": "2026-12-11T22:28:00Z",
+            "detail": {
+              "memory": {
+                "peakVramMb": 9942,
+                "avgVramMb": 9779,
+                "budgetVramMb": 32607,
+                "peakRamMb": 12191,
+                "avgRamMb": 10278,
+                "privateRamMb": 17420,
+                "commitPeakMb": 37864,
+                "minFreeRamMb": 23529,
+                "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+              },
+              "rayTracing": {
+                "mode": "On: series-s console settings; off: lowest (this build has no off switch)",
+                "onFps": 8.6,
+                "offFps": 8.8,
+                "onMedianMs": 111.4,
+                "offMedianMs": 112.4,
+                "onP99Ms": 209.8,
+                "offP99Ms": 217.9,
+                "onVramMb": 9910,
+                "offVramMb": 9942
+              },
+              "frameTimeSubtitle": "Every frame of the open-world run, recorded with PresentMon."
+            },
+            "cpu": "AMD Ryzen 7 9800X3D",
+            "ram": "47 GB",
+            "note": "Looks broken: 8.8 FPS on Series S, slower than its Series X pass (45.3).",
+            "pair": {
+              "title": "SHADDER · fair run, 11 Dec 2026 (Series X)",
+              "gpu": "NVIDIA RTX 5090 32 GB",
+              "consoleProfile": "Xbox Series X",
+              "resolution": "3840 × 2160 output, 2560 × 1440 render",
+              "upscaling": "The game's own",
+              "frameGen": "Off",
+              "rayTracing": "Lowest (fair test)",
+              "targetFps": 30,
+              "avgFps": 45.3,
+              "medianFps": 45.0,
+              "low1Fps": 32.3,
+              "minFps": 18.0,
+              "maxFps": 57.0,
+              "duration": "300 s",
+              "totalFrames": 13649,
+              "medianMs": 21.6,
+              "p90Ms": 24.1,
+              "p95Ms": 24.4,
+              "p99Ms": 25.9,
+              "over50Ms": 12,
+              "over100Ms": 1,
+              "longestMs": 163.4,
+              "recordedAt": "2026-12-11T22:28:00Z",
+              "detail": {
+                "memory": {
+                  "peakVramMb": 11905,
+                  "avgVramMb": 11854,
+                  "budgetVramMb": 32607,
+                  "peakRamMb": 12643,
+                  "avgRamMb": 10523,
+                  "privateRamMb": 21352,
+                  "commitPeakMb": 41314,
+                  "minFreeRamMb": 22983,
+                  "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+                },
+                "rayTracing": {
+                  "mode": "On: series-x console settings; off: lowest (this build has no off switch)",
+                  "onFps": 42.1,
+                  "offFps": 45.3,
+                  "onMedianMs": 23.8,
+                  "offMedianMs": 21.6,
+                  "onP99Ms": 26.9,
+                  "offP99Ms": 25.9,
+                  "onVramMb": 12151,
+                  "offVramMb": 11905
+                },
+                "frameTimeSubtitle": "Every frame of the open-world run, recorded with PresentMon."
+              },
+              "cpu": "AMD Ryzen 7 9800X3D",
+              "ram": "47 GB",
+              "note": "Looks broken: 8.8 FPS on Series S, slower than its Series X pass (45.3)."
             }
           }
-        ]
+        ],
+        "pair": {
+          "title": "SHADDER · fair run, 11 Dec 2026 (Series X)",
+          "gpu": "NVIDIA RTX 5070 Ti 16 GB",
+          "consoleProfile": "Xbox Series X",
+          "resolution": "3840 × 2160 output, 2560 × 1440 render",
+          "upscaling": "The game's own",
+          "frameGen": "Off",
+          "rayTracing": "Lowest (fair test)",
+          "targetFps": 30,
+          "avgFps": 31.3,
+          "medianFps": 31.0,
+          "low1Fps": 28.3,
+          "minFps": 28.0,
+          "maxFps": 46.0,
+          "duration": "300 s",
+          "totalFrames": 8775,
+          "medianMs": 32.3,
+          "p90Ms": 33.3,
+          "p95Ms": 34.5,
+          "p99Ms": 34.5,
+          "over50Ms": 0,
+          "over100Ms": 0,
+          "longestMs": 35.7,
+          "recordedAt": "2026-12-11T12:00:00Z",
+          "detail": {
+            "memory": {
+              "peakVramMb": 10964,
+              "avgVramMb": 10922,
+              "budgetVramMb": 16303,
+              "peakRamMb": 13061,
+              "avgRamMb": 10146,
+              "privateRamMb": 21869,
+              "commitPeakMb": 38786,
+              "minFreeRamMb": 9801,
+              "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+            },
+            "rayTracing": {
+              "mode": "On: series-x console settings; off: lowest (this build has no off switch)",
+              "onFps": 32.3,
+              "offFps": 31.3,
+              "onVramMb": 11084,
+              "offVramMb": 10964
+            },
+            "frameTimeSubtitle": "Estimated from 280 per-second FPS samples (open world, ray tracing at its lowest, 300 s); this run has no per-frame log. Frames in seconds averaging under 20 FPS count as over 50 ms."
+          },
+          "cpu": "AMD Ryzen 7 7800X3D",
+          "ram": "31 GB",
+          "note": "It drew its picture only with its own upscaler, so the kit gave LARP_UPSCALER back.",
+          "source": "tester"
+        }
       }
     },
     {
@@ -11613,7 +13705,7 @@
       "url": "https://github.com/Androtim/MiniXS",
       "releasesUrl": "https://github.com/Androtim/MiniXS/releases",
       "updated": "2026-12-11T02:00:00Z",
-      "desc": "MiniXS: about 35.6 FPS on Series S on an RTX 4070, worked out from its Series X fair runs (open world, the console's own settings, ray tracing at its lowest).",
+      "desc": "MiniXS: about 36.8 FPS on Series S on an RTX 4070, worked out from its Series X fair runs (open world, the console's own settings, ray tracing at its lowest).",
       "details": "MiniXS v2.1.1-rc.4 (larp base, formerly MiniVI) benched on 9 Dec on a RTX 5050 Laptop GPU 8 GB, Ryzen 7 260, 31 GB RAM, on Series S and Series X. The old test used the Series S open world with ray tracing at its lowest (18.7 FPS; Series X 16.3 FPS). With ray tracing on high: prologue 16.7 FPS, open world 7.7 FPS (Series X 14.6 and 6.5), the best of the three larp builds with ray tracing on. Video memory peaked at 6.0 GB on Series S and 6.5 GB on Series X. No crashes or freezes in any pass. Tested by 4 testers: the other testers' results are under PC 2 to PC 4 in the Benchmark tab, for reference only (not scored). AMD: it also ran on an RX 9070 XT under Linux (Proton), with FSR; no Windows AMD run yet.",
       "metrics": {
         "story": "N/A",
@@ -11697,17 +13789,17 @@
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 35.6,
+          "fps": 36.8,
           "ours": false,
           "estimated": true,
           "note": "≈ RTX 4070 estimate. No usable Series S run: worked out from Series X / 0.78. Open world, the console's own settings, ray tracing at its lowest. Each run is on the build's Benchmark tab."
         },
         {
           "console": "series-x",
-          "fps": 27.8,
+          "fps": 28.7,
           "ours": false,
           "averaged": true,
-          "note": "RTX 4070. Average of 2 fair runs converted to an RTX 4070 (RX 9070 XT 35.4, RTX 5070 Ti 30.1). Open world, the console's own settings, ray tracing at its lowest. Each run is on the build's Benchmark tab."
+          "note": "RTX 4070. Average of 3 fair runs converted to an RTX 4070 (RX 9070 XT 35.4, RTX 5070 Ti 30.1, RTX 5090 46.1). Open world, the console's own settings, ray tracing at its lowest. Each run is on the build's Benchmark tab."
         }
       ],
       "renderRes": "540p",
@@ -12109,7 +14201,7 @@
           "onVramMb": 11665.0,
           "offVramMb": 11551.0
         },
-        "note": "Series S: 31.2 FPS. Its Series S pass ran on its own settings, so this is the Series X pass.",
+        "note": "Its Series S pass ran on its own settings, so this is the Series X pass.",
         "otherRuns": [
           {
             "title": "MiniXS · fair run, 11 Dec 2026 (Series S)",
@@ -12136,7 +14228,7 @@
             "over50Ms": 2711,
             "over100Ms": 1729,
             "longestMs": 257.3,
-            "note": "Series X: 30.1 FPS. Looks broken: 9.4 FPS on Series S, slower than its Series X pass (30.1).",
+            "note": "Looks broken: 9.4 FPS on Series S, slower than its Series X pass (30.1).",
             "recordedAt": "2026-12-11T05:54:00Z",
             "detail": {
               "memory": {
@@ -12162,9 +14254,222 @@
                 "offVramMb": 8754
               },
               "frameTimeSubtitle": "Every frame of the open-world run, recorded with PresentMon."
+            },
+            "pair": {
+              "title": "MiniXS · fair run, 11 Dec 2026 (Series X)",
+              "gpu": "NVIDIA RTX 5070 Ti 16 GB",
+              "consoleProfile": "Xbox Series X",
+              "resolution": "3840 × 2160 output, 2560 × 1440 render",
+              "upscaling": "The game's own",
+              "frameGen": "Off",
+              "rayTracing": "Lowest (fair test)",
+              "targetFps": 30,
+              "avgFps": 30.1,
+              "medianFps": 30.0,
+              "low1Fps": 26.0,
+              "minFps": 26.0,
+              "maxFps": 43.0,
+              "duration": "300 s",
+              "totalFrames": 9052,
+              "medianMs": 33.4,
+              "p90Ms": 36.9,
+              "p95Ms": 37.9,
+              "p99Ms": 39.8,
+              "over50Ms": 36,
+              "over100Ms": 1,
+              "longestMs": 119.4,
+              "recordedAt": "2026-12-11T05:54:00Z",
+              "detail": {
+                "memory": {
+                  "peakVramMb": 11573,
+                  "avgVramMb": 11473,
+                  "budgetVramMb": 16303,
+                  "peakRamMb": 10176,
+                  "avgRamMb": 9703,
+                  "privateRamMb": 22932,
+                  "commitPeakMb": 40480,
+                  "minFreeRamMb": 12812,
+                  "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+                },
+                "rayTracing": {
+                  "mode": "On: series-x console settings; off: lowest (this build has no off switch)",
+                  "onFps": 27.9,
+                  "offFps": 30.1,
+                  "onMedianMs": 35.8,
+                  "offMedianMs": 33.4,
+                  "onP99Ms": 42.1,
+                  "offP99Ms": 39.8,
+                  "onVramMb": 11722,
+                  "offVramMb": 11573
+                },
+                "frameTimeSubtitle": "Every frame of the open-world run, recorded with PresentMon."
+              },
+              "cpu": "AMD Ryzen 7 7800X3D",
+              "ram": "31 GB",
+              "note": "Looks broken: 9.4 FPS on Series S, slower than its Series X pass (30.1)."
+            }
+          },
+          {
+            "title": "MiniXS · fair run, 11 Dec 2026 (Series S)",
+            "gpu": "NVIDIA RTX 5090 32 GB",
+            "consoleProfile": "Xbox Series S",
+            "resolution": "1920 × 1080 output, 1280 × 720 render",
+            "upscaling": "The game's own",
+            "frameGen": "Off",
+            "rayTracing": "Lowest (fair test)",
+            "targetFps": 30,
+            "avgFps": 9.7,
+            "medianFps": 9.0,
+            "low1Fps": 7.0,
+            "minFps": 7.0,
+            "maxFps": 23.0,
+            "duration": "300 s",
+            "totalFrames": 2978,
+            "medianMs": 107.9,
+            "p90Ms": 130.5,
+            "p95Ms": 136.2,
+            "p99Ms": 198.2,
+            "over50Ms": 2817,
+            "over100Ms": 1835,
+            "longestMs": 274.7,
+            "recordedAt": "2026-12-11T22:28:00Z",
+            "detail": {
+              "memory": {
+                "peakVramMb": 9671,
+                "avgVramMb": 9520,
+                "budgetVramMb": 32607,
+                "peakRamMb": 11058,
+                "avgRamMb": 9780,
+                "privateRamMb": 18407,
+                "commitPeakMb": 39172,
+                "minFreeRamMb": 23580,
+                "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+              },
+              "rayTracing": {
+                "mode": "On: series-s console settings; off: lowest (this build has no off switch)",
+                "onFps": 9.6,
+                "offFps": 9.7,
+                "onMedianMs": 96.3,
+                "offMedianMs": 107.9,
+                "onP99Ms": 184.6,
+                "offP99Ms": 198.2,
+                "onVramMb": 9668,
+                "offVramMb": 9671
+              },
+              "frameTimeSubtitle": "Every frame of the open-world run, recorded with PresentMon."
+            },
+            "cpu": "AMD Ryzen 7 9800X3D",
+            "ram": "47 GB",
+            "note": "Looks broken: 9.7 FPS on Series S, slower than its Series X pass (46.1).",
+            "pair": {
+              "title": "MiniXS · fair run, 11 Dec 2026 (Series X)",
+              "gpu": "NVIDIA RTX 5090 32 GB",
+              "consoleProfile": "Xbox Series X",
+              "resolution": "3840 × 2160 output, 2560 × 1440 render",
+              "upscaling": "The game's own",
+              "frameGen": "Off",
+              "rayTracing": "Lowest (fair test)",
+              "targetFps": 30,
+              "avgFps": 46.1,
+              "medianFps": 46.0,
+              "low1Fps": 39.0,
+              "minFps": 38.0,
+              "maxFps": 55.0,
+              "duration": "300 s",
+              "totalFrames": 13839,
+              "medianMs": 21.6,
+              "p90Ms": 24,
+              "p95Ms": 24.6,
+              "p99Ms": 26.2,
+              "over50Ms": 3,
+              "over100Ms": 1,
+              "longestMs": 124.8,
+              "recordedAt": "2026-12-11T22:28:00Z",
+              "detail": {
+                "memory": {
+                  "peakVramMb": 11868,
+                  "avgVramMb": 11755,
+                  "budgetVramMb": 32607,
+                  "peakRamMb": 9714,
+                  "avgRamMb": 9487,
+                  "privateRamMb": 21861,
+                  "commitPeakMb": 42526,
+                  "minFreeRamMb": 24975,
+                  "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+                },
+                "rayTracing": {
+                  "mode": "On: series-x console settings; off: lowest (this build has no off switch)",
+                  "onFps": 47.1,
+                  "offFps": 46.1,
+                  "onMedianMs": 21.1,
+                  "offMedianMs": 21.6,
+                  "onP99Ms": 25.9,
+                  "offP99Ms": 26.2,
+                  "onVramMb": 11962,
+                  "offVramMb": 11868
+                },
+                "frameTimeSubtitle": "Every frame of the open-world run, recorded with PresentMon."
+              },
+              "cpu": "AMD Ryzen 7 9800X3D",
+              "ram": "47 GB",
+              "note": "Looks broken: 9.7 FPS on Series S, slower than its Series X pass (46.1)."
             }
           }
-        ]
+        ],
+        "pair": {
+          "title": "MiniXS · fair run, 11 Dec 2026 (Series S)",
+          "gpu": "AMD Radeon RX 9070 XT",
+          "consoleProfile": "Xbox Series S",
+          "resolution": "1920 × 1080 output, 1280 × 720 render",
+          "upscaling": "The game's own",
+          "frameGen": "Off",
+          "rayTracing": "Lowest (fair test)",
+          "targetFps": 30,
+          "avgFps": 31.2,
+          "medianFps": 31.0,
+          "low1Fps": 26.0,
+          "minFps": 26.0,
+          "maxFps": 42.0,
+          "duration": "300 s",
+          "totalFrames": 9426,
+          "medianMs": 31.9,
+          "p90Ms": 38.0,
+          "p95Ms": 40.0,
+          "p99Ms": 44.5,
+          "over50Ms": 8,
+          "over100Ms": 1,
+          "longestMs": 193.7,
+          "recordedAt": "2026-12-11T12:00:00Z",
+          "detail": {
+            "memory": {
+              "peakVramMb": 9518.0,
+              "avgVramMb": 9371,
+              "budgetVramMb": -1,
+              "peakRamMb": 8936.0,
+              "avgRamMb": 8742,
+              "privateRamMb": 17495.0,
+              "commitPeakMb": 36431.0,
+              "minFreeRamMb": 12127.0,
+              "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+            },
+            "rayTracing": {
+              "mode": "On: the build's own settings; off: lowest (this build has no off switch)",
+              "onFps": 30.7,
+              "offFps": 31.2,
+              "onMedianMs": 32.3,
+              "offMedianMs": 31.9,
+              "onP99Ms": 45.5,
+              "offP99Ms": 44.5,
+              "onVramMb": 9416.0,
+              "offVramMb": 9518.0
+            },
+            "frameTimeSubtitle": "Every frame of the open-world run, recorded with PresentMon."
+          },
+          "cpu": "AMD Ryzen 7 5800X3D",
+          "ram": "32 GB",
+          "note": "Its Series S pass ran on its own settings, so this is the Series X pass.",
+          "source": "tester"
+        }
       }
     },
     {
@@ -12360,7 +14665,7 @@
       "url": "https://github.com/BvtterFvcker/VIcious-Cycle",
       "releasesUrl": "https://github.com/BvtterFvcker/VIcious-Cycle/releases",
       "updated": "2026-12-11T05:53:00Z",
-      "desc": "VIcious Cycle: 21.7 FPS on Series S on an RTX 4070, from a fair run (open world, the console's own settings, ray tracing at its lowest).",
+      "desc": "VIcious Cycle: 21.1 FPS on Series S on an RTX 4070, the average of 2 fair runs (open world, the console's own settings, ray tracing at its lowest).",
       "details": "VIcious Cycle v1.0 was run in the old test by two testers with the actiVIty bench kit (RTX 5070 and RTX 5070 Ti desktops). With ray tracing on it was the fastest build on those PCs (Series S open world 20.2 and 17.4 FPS, against about 9 for MiniXS and SHADDER). It uses a lot of memory: up to 21 GB of game RAM, and on Series X the 12 GB card ran out (prologue 2.6 FPS, 2 freezes). No crashes. Frame pacing is not measured (no per-frame log).",
       "metrics": {
         "story": "N/A",
@@ -12442,10 +14747,10 @@
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 21.7,
+          "fps": 21.1,
           "ours": false,
           "averaged": true,
-          "note": "RTX 4070. Average of 1 fair run converted to an RTX 4070 (RTX 5070 Ti 25.3). Open world, the console's own settings, ray tracing at its lowest. Each run is on the build's Benchmark tab."
+          "note": "RTX 4070. Average of 2 fair runs converted to an RTX 4070 (RTX 5070 Ti 25.3, RTX 5090 30.8). Open world, the console's own settings, ray tracing at its lowest. Each run is on the build's Benchmark tab."
         },
         {
           "console": "series-x",
@@ -12850,7 +15155,6 @@
           "onVramMb": 12660,
           "offVramMb": 12413
         },
-        "note": "Series X: 15.5 FPS.",
         "otherRuns": [
           {
             "title": "VIcious Cycle · fair run, 11 Dec 2026 (Series S)",
@@ -12903,9 +15207,211 @@
                 "offVramMb": 3915
               },
               "frameTimeSubtitle": "Every frame of the open-world run, recorded with PresentMon."
+            },
+            "pair": {
+              "title": "VIcious Cycle · fair run, 11 Dec 2026 (Series X)",
+              "gpu": "AMD Radeon(TM) 890M Graphics",
+              "consoleProfile": "Xbox Series X",
+              "resolution": "3840 × 2160 output, 2560 × 1440 render",
+              "upscaling": "The game's own",
+              "frameGen": "Off",
+              "rayTracing": "Lowest (fair test)",
+              "targetFps": 30,
+              "avgFps": 4.7,
+              "medianFps": 4.8,
+              "low1Fps": 3.1,
+              "minFps": 3.0,
+              "maxFps": 5.8,
+              "duration": "300 s",
+              "totalFrames": 988,
+              "medianMs": 208.3,
+              "p90Ms": 277.8,
+              "p95Ms": 294.1,
+              "p99Ms": 322.6,
+              "over50Ms": 988,
+              "over100Ms": 988,
+              "longestMs": 333.3,
+              "recordedAt": "2026-12-11T16:37:00Z",
+              "detail": {
+                "memory": {
+                  "peakVramMb": 3917,
+                  "avgVramMb": 3876,
+                  "budgetVramMb": -1,
+                  "peakRamMb": 20183,
+                  "avgRamMb": 18579,
+                  "privateRamMb": 21944,
+                  "commitPeakMb": 45211,
+                  "minFreeRamMb": 490,
+                  "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+                },
+                "rayTracing": {
+                  "mode": "On: the build's own settings; off: off",
+                  "onFps": 2.7,
+                  "offFps": 4.7,
+                  "onVramMb": 3915,
+                  "offVramMb": 3917
+                },
+                "frameTimeSubtitle": "Estimated from 212 per-second FPS samples (open world, ray tracing at its lowest, 300 s); this run has no per-frame log. Frames in seconds averaging under 20 FPS count as over 50 ms."
+              },
+              "cpu": "AMD Ryzen AI 9 HX PRO 370 w/ Radeon 890M",
+              "ram": "28 GB",
+              "note": "On a Radeon 890M laptop chip. The kit gave its own frame-rate cap back; its Series X pass ran on its own settings, so it is not shown."
+            }
+          },
+          {
+            "title": "VIcious Cycle · fair run, 11 Dec 2026 (Series S)",
+            "gpu": "NVIDIA RTX 5090 32 GB",
+            "consoleProfile": "Xbox Series S",
+            "resolution": "1920 × 1080 output, 1280 × 720 render",
+            "upscaling": "The game's own",
+            "frameGen": "Off",
+            "rayTracing": "Lowest (fair test)",
+            "targetFps": 30,
+            "avgFps": 30.8,
+            "medianFps": 28.0,
+            "low1Fps": 24.0,
+            "minFps": 24.0,
+            "maxFps": 41.0,
+            "duration": "300 s",
+            "totalFrames": 9325,
+            "medianMs": 32.8,
+            "p90Ms": 39.7,
+            "p95Ms": 42,
+            "p99Ms": 45.2,
+            "over50Ms": 8,
+            "over100Ms": 1,
+            "longestMs": 154.4,
+            "recordedAt": "2026-12-11T22:28:00Z",
+            "detail": {
+              "memory": {
+                "peakVramMb": 12184,
+                "avgVramMb": 11435,
+                "budgetVramMb": 32607,
+                "peakRamMb": 17446,
+                "avgRamMb": 16546,
+                "privateRamMb": 21252,
+                "commitPeakMb": 45176,
+                "minFreeRamMb": 18752,
+                "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+              },
+              "rayTracing": {
+                "mode": "On: series-s console settings; off: off",
+                "onFps": 18.9,
+                "offFps": 30.8,
+                "onMedianMs": 38.9,
+                "offMedianMs": 32.8,
+                "onP99Ms": 263.9,
+                "offP99Ms": 45.2,
+                "onVramMb": 12295,
+                "offVramMb": 12184
+              },
+              "frameTimeSubtitle": "Every frame of the open-world run, recorded with PresentMon."
+            },
+            "cpu": "AMD Ryzen 7 9800X3D",
+            "ram": "47 GB",
+            "note": "Its Series X pass crashed and then ran on the build's own settings, so it is left out.",
+            "pair": {
+              "title": "VIcious Cycle · fair run, 11 Dec 2026 (Series X)",
+              "gpu": "NVIDIA RTX 5090 32 GB",
+              "consoleProfile": "Xbox Series X",
+              "resolution": "3840 × 2160 output, 2560 × 1440 render",
+              "upscaling": "The game's own",
+              "frameGen": "Off",
+              "rayTracing": "Lowest (fair test)",
+              "targetFps": 30,
+              "avgFps": 24.1,
+              "medianFps": 24.0,
+              "low1Fps": 22.0,
+              "minFps": 22.0,
+              "maxFps": 28.0,
+              "duration": "300 s",
+              "totalFrames": 578,
+              "medianMs": 41.7,
+              "p90Ms": 45.5,
+              "p95Ms": 45.5,
+              "p99Ms": 45.5,
+              "over50Ms": 0,
+              "over100Ms": 0,
+              "longestMs": 45.5,
+              "recordedAt": "2026-12-11T22:28:00Z",
+              "detail": {
+                "memory": {
+                  "peakVramMb": 12561,
+                  "avgVramMb": 12077,
+                  "budgetVramMb": 32607,
+                  "peakRamMb": 20859,
+                  "avgRamMb": 19655,
+                  "privateRamMb": 24099,
+                  "commitPeakMb": 51224,
+                  "minFreeRamMb": 15473,
+                  "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+                },
+                "rayTracing": {
+                  "mode": "On: the build's own settings; off: off",
+                  "offFps": 24.1,
+                  "offVramMb": 12561
+                },
+                "frameTimeSubtitle": "Estimated from 24 per-second FPS samples (open world, ray tracing at its lowest, 300 s); this run has no per-frame log. Frames in seconds averaging under 20 FPS count as over 50 ms."
+              },
+              "cpu": "AMD Ryzen 7 9800X3D",
+              "ram": "47 GB",
+              "note": "Its Series X pass crashed and then ran on the build's own settings, so it is left out."
             }
           }
-        ]
+        ],
+        "pair": {
+          "title": "VIcious Cycle · fair run, 11 Dec 2026 (Series X)",
+          "gpu": "NVIDIA RTX 5070 Ti 16 GB",
+          "consoleProfile": "Xbox Series X",
+          "resolution": "3840 × 2160 output, 2560 × 1440 render",
+          "upscaling": "The game's own",
+          "frameGen": "Off",
+          "rayTracing": "Lowest (fair test)",
+          "targetFps": 30,
+          "avgFps": 15.5,
+          "medianFps": 15.4,
+          "low1Fps": 11.5,
+          "minFps": 9.8,
+          "maxFps": 21.4,
+          "duration": "300 s",
+          "totalFrames": 4737,
+          "medianMs": 62.9,
+          "p90Ms": 76.8,
+          "p95Ms": 81.2,
+          "p99Ms": 120,
+          "over50Ms": 4155,
+          "over100Ms": 149,
+          "longestMs": 225.3,
+          "recordedAt": "2026-12-11T12:00:00Z",
+          "detail": {
+            "memory": {
+              "peakVramMb": 13391,
+              "avgVramMb": 13197,
+              "budgetVramMb": 16303,
+              "peakRamMb": 19052,
+              "avgRamMb": 17682,
+              "privateRamMb": 25605,
+              "commitPeakMb": 51160,
+              "minFreeRamMb": 4690,
+              "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+            },
+            "rayTracing": {
+              "mode": "On: series-x console settings; off: off",
+              "onFps": 6.2,
+              "offFps": 15.5,
+              "onMedianMs": 133.4,
+              "offMedianMs": 62.9,
+              "onP99Ms": 600.4,
+              "offP99Ms": 120,
+              "onVramMb": 14142,
+              "offVramMb": 13391
+            },
+            "frameTimeSubtitle": "Every frame of the open-world run, recorded with PresentMon."
+          },
+          "cpu": "AMD Ryzen 7 7800X3D",
+          "ram": "31 GB",
+          "source": "tester"
+        }
       }
     },
     {
@@ -13015,7 +15521,7 @@
       "url": "https://github.com/funkyraptorzz/funk-larp",
       "releasesUrl": "https://github.com/funkyraptorzz/funk-larp/releases",
       "updated": "2026-12-10T06:11:00Z",
-      "desc": "funk-larp: 38.4 FPS on Series S on an RTX 4070, the average of 4 fair runs (open world, the console's own settings, ray tracing at its lowest).",
+      "desc": "funk-larp: 40.5 FPS on Series S on an RTX 4070, the average of 6 fair runs (open world, the console's own settings, ray tracing at its lowest).",
       "details": "funk-larp v1.4.1 (4cb7d48, larp base) benched on 10 Dec on a RTX 5050 Laptop GPU 8 GB, Ryzen 7 260, 31 GB RAM, on Series S and Series X. The old test used the Series S open world with ray tracing at its lowest (20.2 FPS; Series X 18). With ray tracing on high: prologue 23.9 FPS, open world 19.7 FPS (Series X 23.3 and 15.6). No crashes or freezes in any pass. It is the only one of the 10 Dec builds that defaults to a 0.667 render scale; the others default to 0.5. Tested by 3 testers: the other testers' results are under PC 2 and PC 3 in the Benchmark tab, for reference only (not scored).",
       "metrics": {
         "story": "N/A",
@@ -13434,7 +15940,6 @@
             "over50Ms": 0,
             "over100Ms": 0,
             "longestMs": 27.0,
-            "note": "Series X: 29.6 FPS.",
             "recordedAt": "2026-12-11T08:54:00Z",
             "detail": {
               "memory": {
@@ -13456,6 +15961,55 @@
                 "offVramMb": 7883
               },
               "frameTimeSubtitle": "Estimated from 278 per-second FPS samples (open world, ray tracing at its lowest, 300 s); this run has no per-frame log. Frames in seconds averaging under 20 FPS count as over 50 ms."
+            },
+            "note": "Series X: 29.6 FPS.",
+            "pair": {
+              "title": "funk-larp · fair run, 11 Dec 2026 (Series X)",
+              "gpu": "NVIDIA RTX 5070 Ti 16 GB",
+              "consoleProfile": "Xbox Series X",
+              "resolution": "3840 × 2160 output, 2560 × 1440 render",
+              "upscaling": "The game's own",
+              "frameGen": "Off",
+              "rayTracing": "Lowest (fair test)",
+              "targetFps": 30,
+              "avgFps": 29.6,
+              "medianFps": 30.0,
+              "low1Fps": 24.0,
+              "minFps": 24.0,
+              "maxFps": 44.0,
+              "duration": "300 s",
+              "totalFrames": 8175,
+              "medianMs": 33.3,
+              "p90Ms": 38.5,
+              "p95Ms": 40.0,
+              "p99Ms": 41.7,
+              "over50Ms": 0,
+              "over100Ms": 0,
+              "longestMs": 41.7,
+              "recordedAt": "2026-12-11T08:54:00Z",
+              "detail": {
+                "memory": {
+                  "peakVramMb": 10313,
+                  "avgVramMb": 10203,
+                  "budgetVramMb": 16303,
+                  "peakRamMb": 16447,
+                  "avgRamMb": 14772,
+                  "privateRamMb": 27337,
+                  "commitPeakMb": 42781,
+                  "minFreeRamMb": 5821,
+                  "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+                },
+                "rayTracing": {
+                  "mode": "On: series-x console settings; off: lowest (this build has no off switch)",
+                  "onFps": 29.9,
+                  "offFps": 29.6,
+                  "onVramMb": 10503,
+                  "offVramMb": 10313
+                },
+                "frameTimeSubtitle": "Estimated from 276 per-second FPS samples (open world, ray tracing at its lowest, 300 s); this run has no per-frame log. Frames in seconds averaging under 20 FPS count as over 50 ms."
+              },
+              "cpu": "Intel(R) Core(TM) Ultra 7 265KF",
+              "ram": "32 GB"
             }
           },
           {
@@ -13483,7 +16037,6 @@
             "over50Ms": 0,
             "over100Ms": 0,
             "longestMs": 26.3,
-            "note": "Series X: 30.1 FPS.",
             "recordedAt": "2026-12-10T23:14:00Z",
             "detail": {
               "memory": {
@@ -13505,6 +16058,55 @@
                 "offVramMb": 7709
               },
               "frameTimeSubtitle": "Estimated from 277 per-second FPS samples (open world, ray tracing at its lowest, 300 s); this run has no per-frame log. Frames in seconds averaging under 20 FPS count as over 50 ms."
+            },
+            "note": "Series X: 30.1 FPS.",
+            "pair": {
+              "title": "funk-larp · fair run, 10 Dec 2026 (Series X)",
+              "gpu": "NVIDIA RTX 5070 Ti 16 GB",
+              "consoleProfile": "Xbox Series X",
+              "resolution": "3840 × 2160 output, 2560 × 1440 render",
+              "upscaling": "The game's own",
+              "frameGen": "Off",
+              "rayTracing": "Lowest (fair test)",
+              "targetFps": 30,
+              "avgFps": 30.1,
+              "medianFps": 30.0,
+              "low1Fps": 23.7,
+              "minFps": 21.0,
+              "maxFps": 45.0,
+              "duration": "300 s",
+              "totalFrames": 8401,
+              "medianMs": 33.3,
+              "p90Ms": 37.0,
+              "p95Ms": 38.5,
+              "p99Ms": 40.0,
+              "over50Ms": 0,
+              "over100Ms": 0,
+              "longestMs": 47.6,
+              "recordedAt": "2026-12-10T23:14:00Z",
+              "detail": {
+                "memory": {
+                  "peakVramMb": 10147,
+                  "avgVramMb": 10044,
+                  "budgetVramMb": 16303,
+                  "peakRamMb": 14722,
+                  "avgRamMb": 14487,
+                  "privateRamMb": 27296,
+                  "commitPeakMb": 42561,
+                  "minFreeRamMb": 7613,
+                  "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+                },
+                "rayTracing": {
+                  "mode": "On: series-x console settings; off: lowest (this build has no off switch)",
+                  "onFps": 29.3,
+                  "offFps": 30.1,
+                  "onVramMb": 10353,
+                  "offVramMb": 10147
+                },
+                "frameTimeSubtitle": "Estimated from 279 per-second FPS samples (open world, ray tracing at its lowest, 300 s); this run has no per-frame log. Frames in seconds averaging under 20 FPS count as over 50 ms."
+              },
+              "cpu": "Intel(R) Core(TM) Ultra 7 265KF",
+              "ram": "32 GB"
             }
           },
           {
@@ -13532,7 +16134,6 @@
             "over50Ms": 0,
             "over100Ms": 0,
             "longestMs": 23.3,
-            "note": "Series X: 32.7 FPS.",
             "recordedAt": "2026-12-11T17:24:00Z",
             "detail": {
               "memory": {
@@ -13554,25 +16155,325 @@
                 "offVramMb": 9384
               },
               "frameTimeSubtitle": "Estimated from 278 per-second FPS samples (open world, ray tracing at its lowest, 300 s); this run has no per-frame log. Frames in seconds averaging under 20 FPS count as over 50 ms."
+            },
+            "note": "Series X: 32.7 FPS.",
+            "pair": {
+              "title": "funk-larp · fair run, 11 Dec 2026 (Series X)",
+              "gpu": "NVIDIA RTX 5070 Ti 16 GB",
+              "consoleProfile": "Xbox Series X",
+              "resolution": "3840 × 2160 output, 2560 × 1440 render",
+              "upscaling": "The game's own",
+              "frameGen": "Off",
+              "rayTracing": "Lowest (fair test)",
+              "targetFps": 30,
+              "avgFps": 32.7,
+              "medianFps": 32.0,
+              "low1Fps": 26.0,
+              "minFps": 26.0,
+              "maxFps": 43.0,
+              "duration": "300 s",
+              "totalFrames": 9123,
+              "medianMs": 31.2,
+              "p90Ms": 35.7,
+              "p95Ms": 37.0,
+              "p99Ms": 38.5,
+              "over50Ms": 0,
+              "over100Ms": 0,
+              "longestMs": 38.5,
+              "recordedAt": "2026-12-11T17:24:00Z",
+              "detail": {
+                "memory": {
+                  "peakVramMb": 12474,
+                  "avgVramMb": 12261,
+                  "budgetVramMb": 16303,
+                  "peakRamMb": 14522,
+                  "avgRamMb": 13714,
+                  "privateRamMb": 27298,
+                  "commitPeakMb": 48157,
+                  "minFreeRamMb": 6351,
+                  "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+                },
+                "rayTracing": {
+                  "mode": "On: series-x console settings; off: lowest (this build has no off switch)",
+                  "onFps": 32,
+                  "offFps": 32.7,
+                  "onVramMb": 12361,
+                  "offVramMb": 12474
+                },
+                "frameTimeSubtitle": "Estimated from 279 per-second FPS samples (open world, ray tracing at its lowest, 300 s); this run has no per-frame log. Frames in seconds averaging under 20 FPS count as over 50 ms."
+              },
+              "cpu": "AMD Ryzen 7 7800X3D",
+              "ram": "31 GB"
+            }
+          },
+          {
+            "title": "funk-larp · fair run, 11 Dec 2026 (Series S)",
+            "gpu": "NVIDIA RTX 5070 Ti 16 GB",
+            "consoleProfile": "Xbox Series S",
+            "resolution": "1920 × 1080 output, 1280 × 720 render",
+            "upscaling": "The game's own",
+            "frameGen": "Off",
+            "rayTracing": "Lowest (fair test)",
+            "targetFps": 30,
+            "avgFps": 52.1,
+            "medianFps": 50.0,
+            "low1Fps": 42.0,
+            "minFps": 41.0,
+            "maxFps": 61.0,
+            "duration": "300 s",
+            "totalFrames": 14422,
+            "medianMs": 20.0,
+            "p90Ms": 22.7,
+            "p95Ms": 23.3,
+            "p99Ms": 23.3,
+            "over50Ms": 0,
+            "over100Ms": 0,
+            "longestMs": 24.4,
+            "recordedAt": "2026-12-11T23:27:00Z",
+            "detail": {
+              "memory": {
+                "peakVramMb": 10802,
+                "avgVramMb": 10666,
+                "budgetVramMb": 16303,
+                "peakRamMb": 13657,
+                "avgRamMb": 13107,
+                "privateRamMb": 22390,
+                "commitPeakMb": 48770,
+                "minFreeRamMb": 5875,
+                "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+              },
+              "rayTracing": {
+                "mode": "On: series-s console settings; off: lowest (this build has no off switch)",
+                "onFps": 48.4,
+                "offFps": 52.1,
+                "onVramMb": 10570,
+                "offVramMb": 10802
+              },
+              "frameTimeSubtitle": "Estimated from 277 per-second FPS samples (open world, ray tracing at its lowest, 300 s); this run has no per-frame log. Frames in seconds averaging under 20 FPS count as over 50 ms."
+            },
+            "cpu": "AMD Ryzen 7 7800X3D",
+            "ram": "31 GB",
+            "note": "Series X: 32.2 FPS.",
+            "pair": {
+              "title": "funk-larp · fair run, 11 Dec 2026 (Series X)",
+              "gpu": "NVIDIA RTX 5070 Ti 16 GB",
+              "consoleProfile": "Xbox Series X",
+              "resolution": "3840 × 2160 output, 2560 × 1440 render",
+              "upscaling": "The game's own",
+              "frameGen": "Off",
+              "rayTracing": "Lowest (fair test)",
+              "targetFps": 30,
+              "avgFps": 32.2,
+              "medianFps": 32.0,
+              "low1Fps": 26.7,
+              "minFps": 26.0,
+              "maxFps": 44.0,
+              "duration": "300 s",
+              "totalFrames": 8978,
+              "medianMs": 31.2,
+              "p90Ms": 35.7,
+              "p95Ms": 35.7,
+              "p99Ms": 37.0,
+              "over50Ms": 0,
+              "over100Ms": 0,
+              "longestMs": 38.5,
+              "recordedAt": "2026-12-11T23:27:00Z",
+              "detail": {
+                "memory": {
+                  "peakVramMb": 13022,
+                  "avgVramMb": 12889,
+                  "budgetVramMb": 16303,
+                  "peakRamMb": 13918,
+                  "avgRamMb": 13519,
+                  "privateRamMb": 27244,
+                  "commitPeakMb": 52895,
+                  "minFreeRamMb": 6245,
+                  "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+                },
+                "rayTracing": {
+                  "mode": "On: series-x console settings; off: lowest (this build has no off switch)",
+                  "onFps": 33.2,
+                  "offFps": 32.2,
+                  "onVramMb": 13456,
+                  "offVramMb": 13022
+                },
+                "frameTimeSubtitle": "Estimated from 279 per-second FPS samples (open world, ray tracing at its lowest, 300 s); this run has no per-frame log. Frames in seconds averaging under 20 FPS count as over 50 ms."
+              },
+              "cpu": "AMD Ryzen 7 7800X3D",
+              "ram": "31 GB"
+            }
+          },
+          {
+            "title": "funk-larp · fair run, 12 Dec 2026 (Series S)",
+            "gpu": "NVIDIA RTX 5070 Ti 16 GB",
+            "consoleProfile": "Xbox Series S",
+            "resolution": "1920 × 1080 output, 1280 × 720 render",
+            "upscaling": "The game's own",
+            "frameGen": "Off",
+            "rayTracing": "Lowest (fair test)",
+            "targetFps": 30,
+            "avgFps": 52.5,
+            "medianFps": 52.0,
+            "low1Fps": 45.3,
+            "minFps": 45.0,
+            "maxFps": 61.0,
+            "duration": "300 s",
+            "totalFrames": 15769,
+            "medianMs": 19.2,
+            "p90Ms": 21.1,
+            "p95Ms": 21.5,
+            "p99Ms": 22.8,
+            "over50Ms": 4,
+            "over100Ms": 0,
+            "longestMs": 73,
+            "recordedAt": "2026-12-12T12:17:00Z",
+            "detail": {
+              "memory": {
+                "peakVramMb": 7879,
+                "avgVramMb": 7704,
+                "budgetVramMb": 16303,
+                "peakRamMb": 23953,
+                "avgRamMb": 18882,
+                "privateRamMb": 19559,
+                "commitPeakMb": 32142,
+                "minFreeRamMb": 491,
+                "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+              },
+              "rayTracing": {
+                "mode": "On: series-s console settings; off: lowest (this build has no off switch)",
+                "onFps": 52.8,
+                "offFps": 52.5,
+                "onMedianMs": 19.1,
+                "offMedianMs": 19.2,
+                "onP99Ms": 22.8,
+                "offP99Ms": 22.8,
+                "onVramMb": 8142,
+                "offVramMb": 7879
+              },
+              "frameTimeSubtitle": "Every frame of the open-world run, recorded with PresentMon."
+            },
+            "cpu": "Intel(R) Core(TM) Ultra 7 265KF",
+            "ram": "32 GB",
+            "note": "A newer version (v1.5.0), run by its author.",
+            "pair": {
+              "title": "funk-larp · fair run, 12 Dec 2026 (Series X)",
+              "gpu": "NVIDIA RTX 5070 Ti 16 GB",
+              "consoleProfile": "Xbox Series X",
+              "resolution": "3840 × 2160 output, 2560 × 1440 render",
+              "upscaling": "The game's own",
+              "frameGen": "Off",
+              "rayTracing": "Lowest (fair test)",
+              "targetFps": 30,
+              "avgFps": 36.5,
+              "medianFps": 36.0,
+              "low1Fps": 30.0,
+              "minFps": 30.0,
+              "maxFps": 45.0,
+              "duration": "300 s",
+              "totalFrames": 10956,
+              "medianMs": 27.5,
+              "p90Ms": 31.1,
+              "p95Ms": 32.3,
+              "p99Ms": 33.7,
+              "over50Ms": 5,
+              "over100Ms": 0,
+              "longestMs": 74.9,
+              "recordedAt": "2026-12-12T12:17:00Z",
+              "detail": {
+                "memory": {
+                  "peakVramMb": 10463,
+                  "avgVramMb": 10365,
+                  "budgetVramMb": 16303,
+                  "peakRamMb": 11978,
+                  "avgRamMb": 11823,
+                  "privateRamMb": 24120,
+                  "commitPeakMb": 36614,
+                  "minFreeRamMb": 12445,
+                  "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+                },
+                "rayTracing": {
+                  "mode": "On: series-x console settings; off: lowest (this build has no off switch)",
+                  "onFps": 34,
+                  "offFps": 36.5,
+                  "onMedianMs": 29.3,
+                  "offMedianMs": 27.5,
+                  "onP99Ms": 35.8,
+                  "offP99Ms": 33.7,
+                  "onVramMb": 10245,
+                  "offVramMb": 10463
+                },
+                "frameTimeSubtitle": "Every frame of the open-world run, recorded with PresentMon."
+              },
+              "cpu": "Intel(R) Core(TM) Ultra 7 265KF",
+              "ram": "32 GB",
+              "note": "A newer version (v1.5.0), run by its author."
             }
           }
-        ]
+        ],
+        "pair": {
+          "title": "funk-larp · fair run, 11 Dec 2026 (Series X)",
+          "gpu": "NVIDIA RTX 5050 Laptop 8 GB",
+          "consoleProfile": "Xbox Series X",
+          "resolution": "3840 × 2160 output, 2560 × 1440 render",
+          "upscaling": "The game's own",
+          "frameGen": "Off",
+          "rayTracing": "Lowest (fair test)",
+          "targetFps": 30,
+          "avgFps": 5.7,
+          "medianFps": 6.0,
+          "low1Fps": 4.7,
+          "minFps": 4.0,
+          "maxFps": 8.0,
+          "duration": "300 s",
+          "totalFrames": 1503,
+          "medianMs": 166.7,
+          "p90Ms": 200.0,
+          "p95Ms": 200.0,
+          "p99Ms": 200.0,
+          "over50Ms": 1503,
+          "over100Ms": 1503,
+          "longestMs": 250.0,
+          "recordedAt": "2026-12-11T12:00:00Z",
+          "detail": {
+            "memory": {
+              "peakVramMb": 7824,
+              "avgVramMb": 7805,
+              "budgetVramMb": 8151,
+              "peakRamMb": 15803,
+              "avgRamMb": 14517,
+              "privateRamMb": 25251,
+              "commitPeakMb": 54724,
+              "minFreeRamMb": 2530,
+              "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+            },
+            "rayTracing": {
+              "mode": "On: series-x console settings; off: lowest (this build has no off switch)",
+              "onFps": 3.1,
+              "offFps": 5.7,
+              "onVramMb": 7813,
+              "offVramMb": 7824
+            },
+            "frameTimeSubtitle": "Estimated from 266 per-second FPS samples (open world, ray tracing at its lowest, 300 s); this run has no per-frame log. Frames in seconds averaging under 20 FPS count as over 50 ms."
+          },
+          "cpu": null,
+          "ram": null
+        }
       },
       "scoreHistory": [],
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 38.4,
+          "fps": 40.5,
           "ours": false,
           "averaged": true,
-          "note": "RTX 4070. Average of 4 fair runs converted to an RTX 4070 (RTX 5050 Laptop 19.4, RTX 5070 Ti 46.2, RTX 5070 Ti 44.2, RTX 5070 Ti 50.4). Open world, the console's own settings, ray tracing at its lowest. Each run is on the build's Benchmark tab."
+          "note": "RTX 4070. Average of 6 fair runs converted to an RTX 4070 (RTX 5050 Laptop 19.4, RTX 5070 Ti 46.2, RTX 5070 Ti 44.2, RTX 5070 Ti 50.4, RTX 5070 Ti 52.1, RTX 5070 Ti 52.5). Open world, the console's own settings, ray tracing at its lowest. Each run is on the build's Benchmark tab."
         },
         {
           "console": "series-x",
-          "fps": 26.4,
+          "fps": 27.6,
           "ours": false,
           "averaged": true,
-          "note": "RTX 4070. Average of 3 fair runs converted to an RTX 4070 (RTX 5070 Ti 30.1, RTX 5070 Ti 29.6, RTX 5070 Ti 32.7). Open world, the console's own settings, ray tracing at its lowest. Each run is on the build's Benchmark tab."
+          "note": "RTX 4070. Average of 5 fair runs converted to an RTX 4070 (RTX 5070 Ti 30.1, RTX 5070 Ti 29.6, RTX 5070 Ti 32.7, RTX 5070 Ti 32.2, RTX 5070 Ti 36.5). Open world, the console's own settings, ray tracing at its lowest. Each run is on the build's Benchmark tab."
         }
       ],
       "fair": {
@@ -13761,6 +16662,579 @@
         "basis": "old FPS x 0.86 (no fair run yet); an estimate, so its confidence is low; no fair run: old graphics rating kept"
       },
       "benchmark": null
+    },
+    {
+      "id": "clancy-larp",
+      "name": "clancy-larp",
+      "author": "ka1qux",
+      "avatar": "https://github.com/ka1qux.png?size=88",
+      "status": "Playable",
+      "vendor": [
+        "nvidia",
+        "amd"
+      ],
+      "os": "windows",
+      "verified": true,
+      "url": "https://github.com/ka1qux/clancy-larp",
+      "updated": "2026-12-12T16:50:00Z",
+      "desc": "clancy-larp: 40.0 FPS on Series S on an RTX 4070, from fair runs (open world, the console's own settings, ray tracing at its lowest).",
+      "details": "clancy-larp v1.7.8 by ka1qux, a larp-family build with its own settings names. Fair run on 12 Dec 2026: Series S with the console's own settings at 60 FPS, ray tracing at its lowest. Open world 20.9 FPS (1% low 15.7), prologue 29.9 FPS, no crashes or freezes. It renders at two thirds of the output (1280 × 720 at 1080p), as the console does.",
+      "metrics": {
+        "story": "N/A",
+        "stability": "80%",
+        "graphics": "92%",
+        "fps": "20.9"
+      },
+      "pros": [
+        "Renders at the console's own size (two thirds of the output), not lower",
+        "No crashes or freezes in any pass, and every console value held",
+        "Frame generation off and full textures by default"
+      ],
+      "cons": [
+        "Uses its own replacement shaders for 87 of the game's shaders"
+      ],
+      "images": [
+        {
+          "src": "research/buildwatch/images/clancy-larp/prologue-01.jpg",
+          "caption": "Prologue, 0:05 into the run",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/179cf8140e853d5a5fe5d9396222633e5ca0ae19/research/buildwatch/images/clancy-larp/prologue-01.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/clancy-larp/prologue-02.jpg",
+          "caption": "Prologue, 0:45 into the run",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/179cf8140e853d5a5fe5d9396222633e5ca0ae19/research/buildwatch/images/clancy-larp/prologue-02.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/clancy-larp/prologue-03.jpg",
+          "caption": "Prologue, 2:35 into the run",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/179cf8140e853d5a5fe5d9396222633e5ca0ae19/research/buildwatch/images/clancy-larp/prologue-03.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/clancy-larp/prologue-04.jpg",
+          "caption": "Prologue, 3:25 into the run",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/179cf8140e853d5a5fe5d9396222633e5ca0ae19/research/buildwatch/images/clancy-larp/prologue-04.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/clancy-larp/open-world-01.jpg",
+          "caption": "Open world, 0:05 into the run",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/179cf8140e853d5a5fe5d9396222633e5ca0ae19/research/buildwatch/images/clancy-larp/open-world-01.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/clancy-larp/open-world-02.jpg",
+          "caption": "Open world, 0:25 into the run",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/179cf8140e853d5a5fe5d9396222633e5ca0ae19/research/buildwatch/images/clancy-larp/open-world-02.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/clancy-larp/open-world-03.jpg",
+          "caption": "Open world, 1:35 into the run",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/179cf8140e853d5a5fe5d9396222633e5ca0ae19/research/buildwatch/images/clancy-larp/open-world-03.jpg"
+        },
+        {
+          "src": "research/buildwatch/images/clancy-larp/open-world-04.jpg",
+          "caption": "Open world, 3:45 into the run",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/179cf8140e853d5a5fe5d9396222633e5ca0ae19/research/buildwatch/images/clancy-larp/open-world-04.jpg"
+        }
+      ],
+      "scoreHistory": [],
+      "consoleFps": [
+        {
+          "console": "series-s",
+          "fps": 40.0,
+          "ours": false,
+          "averaged": true,
+          "note": "RTX 4070. Average of 2 fair runs converted to an RTX 4070 (RTX 5050 Laptop 20.9, RTX 5070 Ti 52.1). Open world, the console's own settings, ray tracing at its lowest. Each run is on the build's Benchmark tab."
+        },
+        {
+          "console": "series-x",
+          "fps": 27.3,
+          "ours": false,
+          "averaged": true,
+          "note": "RTX 4070. Average of 1 fair run converted to an RTX 4070 (RTX 5070 Ti 31.8). Open world, the console's own settings, ray tracing at its lowest. Each run is on the build's Benchmark tab."
+        }
+      ],
+      "benchmark": {
+        "title": "clancy-larp · fair run, 12 Dec 2026 (Series S)",
+        "specs": {
+          "consoleProfile": "Xbox Series S",
+          "gpu": "NVIDIA RTX 5050 Laptop 8 GB",
+          "resolution": "1920 × 1080 output, 1280 × 720 render",
+          "upscaling": "The game's own (two thirds of the output)",
+          "frameGen": "Off",
+          "rayTracing": "Lowest (fair test)"
+        },
+        "performance": {
+          "targetFps": 30,
+          "avgFps": 20.9,
+          "bars": [
+            {
+              "label": "Average",
+              "value": 20.9
+            },
+            {
+              "label": "Median",
+              "value": 20.0
+            },
+            {
+              "label": "1% low",
+              "value": 15.7
+            },
+            {
+              "label": "Lowest sample",
+              "value": 15.0
+            },
+            {
+              "label": "Highest sample",
+              "value": 30.0
+            }
+          ],
+          "footerLeft": "258 seconds in the open world, ray tracing at its lowest",
+          "duration": "300 s"
+        },
+        "frameTime": {
+          "medianMs": 50.0,
+          "p90Ms": 55.6,
+          "p95Ms": 58.8,
+          "p99Ms": 62.5,
+          "longestMs": 66.7,
+          "subtitle": "Estimated from the per-second FPS samples of the open-world run (ray tracing at its lowest): this run has no per-frame log, so frame pacing is not part of its score."
+        },
+        "memory": {
+          "peakVramMb": 6884,
+          "avgVramMb": 6756,
+          "budgetVramMb": 8151,
+          "peakRamMb": 9335,
+          "avgRamMb": 8828,
+          "privateRamMb": 16247,
+          "commitPeakMb": 43912,
+          "minFreeRamMb": 6968,
+          "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+        },
+        "memoryTimeline": {
+          "subtitle": "Video memory and the game's RAM (working set) every 5 s of the open-world run, ray tracing at its lowest.",
+          "budgetGb": 8.0,
+          "points": [
+            {
+              "label": "0:01",
+              "vramGb": 6.09,
+              "ramGb": 6.99
+            },
+            {
+              "label": "0:06",
+              "vramGb": 6.14,
+              "ramGb": 7.39
+            },
+            {
+              "label": "0:10",
+              "vramGb": 6.32,
+              "ramGb": 7.47
+            },
+            {
+              "label": "0:15",
+              "vramGb": 6.39,
+              "ramGb": 8.49
+            },
+            {
+              "label": "0:21",
+              "vramGb": 6.43,
+              "ramGb": 8.53
+            },
+            {
+              "label": "0:25",
+              "vramGb": 6.43,
+              "ramGb": 8.58
+            },
+            {
+              "label": "0:30",
+              "vramGb": 6.45,
+              "ramGb": 8.64
+            },
+            {
+              "label": "0:36",
+              "vramGb": 6.48,
+              "ramGb": 8.77
+            },
+            {
+              "label": "0:41",
+              "vramGb": 6.51,
+              "ramGb": 8.85
+            },
+            {
+              "label": "0:45",
+              "vramGb": 6.52,
+              "ramGb": 8.87
+            },
+            {
+              "label": "0:50",
+              "vramGb": 6.53,
+              "ramGb": 8.91
+            },
+            {
+              "label": "0:56",
+              "vramGb": 6.53,
+              "ramGb": 8.98
+            },
+            {
+              "label": "1:00",
+              "vramGb": 6.54,
+              "ramGb": 8.99
+            },
+            {
+              "label": "1:05",
+              "vramGb": 6.52,
+              "ramGb": 9.03
+            },
+            {
+              "label": "1:11",
+              "vramGb": 6.51,
+              "ramGb": 9.07
+            },
+            {
+              "label": "1:15",
+              "vramGb": 6.53,
+              "ramGb": 9.12
+            },
+            {
+              "label": "1:20",
+              "vramGb": 6.55,
+              "ramGb": 9.1
+            },
+            {
+              "label": "1:26",
+              "vramGb": 6.55,
+              "ramGb": 8.92
+            },
+            {
+              "label": "1:30",
+              "vramGb": 6.55,
+              "ramGb": 8.97
+            },
+            {
+              "label": "1:36",
+              "vramGb": 6.56,
+              "ramGb": 8.94
+            },
+            {
+              "label": "1:41",
+              "vramGb": 6.55,
+              "ramGb": 8.8
+            },
+            {
+              "label": "1:45",
+              "vramGb": 6.55,
+              "ramGb": 8.75
+            },
+            {
+              "label": "1:51",
+              "vramGb": 6.57,
+              "ramGb": 8.82
+            },
+            {
+              "label": "1:55",
+              "vramGb": 6.57,
+              "ramGb": 8.68
+            },
+            {
+              "label": "2:00",
+              "vramGb": 6.6,
+              "ramGb": 8.6
+            },
+            {
+              "label": "2:06",
+              "vramGb": 6.6,
+              "ramGb": 8.62
+            },
+            {
+              "label": "2:10",
+              "vramGb": 6.62,
+              "ramGb": 8.68
+            },
+            {
+              "label": "2:15",
+              "vramGb": 6.62,
+              "ramGb": 8.74
+            },
+            {
+              "label": "2:21",
+              "vramGb": 6.63,
+              "ramGb": 8.76
+            },
+            {
+              "label": "2:25",
+              "vramGb": 6.65,
+              "ramGb": 8.75
+            },
+            {
+              "label": "2:30",
+              "vramGb": 6.65,
+              "ramGb": 8.5
+            },
+            {
+              "label": "2:36",
+              "vramGb": 6.65,
+              "ramGb": 8.58
+            },
+            {
+              "label": "2:40",
+              "vramGb": 6.67,
+              "ramGb": 8.5
+            },
+            {
+              "label": "2:45",
+              "vramGb": 6.67,
+              "ramGb": 8.6
+            },
+            {
+              "label": "2:51",
+              "vramGb": 6.67,
+              "ramGb": 8.72
+            },
+            {
+              "label": "2:55",
+              "vramGb": 6.67,
+              "ramGb": 8.72
+            },
+            {
+              "label": "3:00",
+              "vramGb": 6.67,
+              "ramGb": 8.8
+            },
+            {
+              "label": "3:06",
+              "vramGb": 6.67,
+              "ramGb": 8.8
+            },
+            {
+              "label": "3:11",
+              "vramGb": 6.67,
+              "ramGb": 8.78
+            },
+            {
+              "label": "3:16",
+              "vramGb": 6.67,
+              "ramGb": 8.76
+            },
+            {
+              "label": "3:20",
+              "vramGb": 6.69,
+              "ramGb": 8.75
+            },
+            {
+              "label": "3:25",
+              "vramGb": 6.7,
+              "ramGb": 8.76
+            },
+            {
+              "label": "3:31",
+              "vramGb": 6.7,
+              "ramGb": 8.77
+            },
+            {
+              "label": "3:35",
+              "vramGb": 6.7,
+              "ramGb": 8.73
+            },
+            {
+              "label": "3:40",
+              "vramGb": 6.7,
+              "ramGb": 8.7
+            },
+            {
+              "label": "3:45",
+              "vramGb": 6.69,
+              "ramGb": 8.6
+            },
+            {
+              "label": "3:51",
+              "vramGb": 6.7,
+              "ramGb": 8.6
+            },
+            {
+              "label": "3:55",
+              "vramGb": 6.7,
+              "ramGb": 8.6
+            },
+            {
+              "label": "4:01",
+              "vramGb": 6.71,
+              "ramGb": 8.54
+            },
+            {
+              "label": "4:05",
+              "vramGb": 6.71,
+              "ramGb": 8.55
+            },
+            {
+              "label": "4:10",
+              "vramGb": 6.71,
+              "ramGb": 8.55
+            },
+            {
+              "label": "4:15",
+              "vramGb": 6.72,
+              "ramGb": 8.69
+            },
+            {
+              "label": "4:21",
+              "vramGb": 6.72,
+              "ramGb": 8.65
+            },
+            {
+              "label": "4:25",
+              "vramGb": 6.69,
+              "ramGb": 8.13
+            },
+            {
+              "label": "4:30",
+              "vramGb": 6.69,
+              "ramGb": 8.11
+            },
+            {
+              "label": "4:36",
+              "vramGb": 6.69,
+              "ramGb": 8.29
+            },
+            {
+              "label": "4:40",
+              "vramGb": 6.7,
+              "ramGb": 8.39
+            },
+            {
+              "label": "4:45",
+              "vramGb": 6.7,
+              "ramGb": 8.29
+            },
+            {
+              "label": "4:51",
+              "vramGb": 6.71,
+              "ramGb": 8.51
+            },
+            {
+              "label": "4:55",
+              "vramGb": 6.7,
+              "ramGb": 8.45
+            }
+          ]
+        },
+        "rayTracing": {
+          "mode": "On: series-s console settings; off: lowest (this build has no off switch)",
+          "onFps": 22,
+          "offFps": 20.9,
+          "onVramMb": 6719,
+          "offVramMb": 6884
+        },
+        "otherRuns": [
+          {
+            "title": "clancy-larp · fair run, 12 Dec 2026 (Series S)",
+            "gpu": "NVIDIA RTX 5070 Ti 16 GB",
+            "consoleProfile": "Xbox Series S",
+            "resolution": "1920 × 1080 output, 1280 × 720 render",
+            "upscaling": "The game's own",
+            "frameGen": "Off",
+            "rayTracing": "Lowest (fair test)",
+            "targetFps": 30,
+            "avgFps": 52.1,
+            "medianFps": 53.0,
+            "low1Fps": 42.0,
+            "minFps": 42.0,
+            "maxFps": 59.0,
+            "duration": "300 s",
+            "totalFrames": 14576,
+            "medianMs": 18.9,
+            "p90Ms": 21.3,
+            "p95Ms": 22.2,
+            "p99Ms": 23.8,
+            "over50Ms": 0,
+            "over100Ms": 0,
+            "longestMs": 23.8,
+            "recordedAt": "2026-12-12T08:40:00Z",
+            "detail": {
+              "memory": {
+                "peakVramMb": 10580,
+                "avgVramMb": 10449,
+                "budgetVramMb": 16303,
+                "peakRamMb": 9458,
+                "avgRamMb": 9106,
+                "privateRamMb": 17857,
+                "commitPeakMb": 45002,
+                "minFreeRamMb": 9607,
+                "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+              },
+              "rayTracing": {
+                "mode": "On: series-s console settings; off: lowest (this build has no off switch)",
+                "onFps": 50.8,
+                "offFps": 52.1,
+                "onVramMb": 10525,
+                "offVramMb": 10580
+              },
+              "frameTimeSubtitle": "Estimated from 280 per-second FPS samples (open world, ray tracing at its lowest, 300 s); this run has no per-frame log. Frames in seconds averaging under 20 FPS count as over 50 ms."
+            },
+            "cpu": "AMD Ryzen 7 7800X3D",
+            "ram": "31 GB",
+            "note": "Series X: 31.8 FPS.",
+            "pair": {
+              "title": "clancy-larp · fair run, 12 Dec 2026 (Series X)",
+              "gpu": "NVIDIA RTX 5070 Ti 16 GB",
+              "consoleProfile": "Xbox Series X",
+              "resolution": "3840 × 2160 output, 3840 × 2160 render (FSR native)",
+              "upscaling": "The game's own",
+              "frameGen": "Off",
+              "rayTracing": "Lowest (fair test)",
+              "targetFps": 30,
+              "avgFps": 31.8,
+              "medianFps": 32.0,
+              "low1Fps": 25.0,
+              "minFps": 25.0,
+              "maxFps": 41.0,
+              "duration": "300 s",
+              "totalFrames": 8867,
+              "medianMs": 31.2,
+              "p90Ms": 37.0,
+              "p95Ms": 40.0,
+              "p99Ms": 40.0,
+              "over50Ms": 0,
+              "over100Ms": 0,
+              "longestMs": 40.0,
+              "recordedAt": "2026-12-12T08:40:00Z",
+              "detail": {
+                "memory": {
+                  "peakVramMb": 13526,
+                  "avgVramMb": 13388,
+                  "budgetVramMb": 16303,
+                  "peakRamMb": 9724,
+                  "avgRamMb": 8993,
+                  "privateRamMb": 22397,
+                  "commitPeakMb": 49510,
+                  "minFreeRamMb": 9541,
+                  "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+                },
+                "rayTracing": {
+                  "mode": "On: series-x console settings; off: lowest (this build has no off switch)",
+                  "onFps": 33.2,
+                  "offFps": 31.8,
+                  "onVramMb": 13671,
+                  "offVramMb": 13526
+                },
+                "frameTimeSubtitle": "Estimated from 279 per-second FPS samples (open world, ray tracing at its lowest, 300 s); this run has no per-frame log. Frames in seconds averaging under 20 FPS count as over 50 ms."
+              },
+              "cpu": "AMD Ryzen 7 7800X3D",
+              "ram": "31 GB"
+            }
+          }
+        ]
+      },
+      "fair": {
+        "defaultConfig": [
+          "Upscales with AMD FSR: native on Series X, \"quality\" (two thirds of the output) on Series S.",
+          "Frame generation is off and textures are at full detail by default."
+        ],
+        "points": [
+          "Fair run: -2 replacement shaders on (87 of the game's shaders, compiled from its own source)"
+        ],
+        "adjustments": [
+          "Fidelity 92 instead of 98 (our call, 12 Dec): scored at 80."
+        ],
+        "basis": "fair run (Series S open world, ray tracing lowest)"
+      }
     }
   ],
   "removedBuilds": {
