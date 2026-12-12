@@ -43,6 +43,7 @@
 			all: b,
 			nvidia: b.filter((x) => x.vendors.includes('nvidia')),
 			amd: b.filter((x) => x.vendors.includes('amd')),
+			both: b.filter((x) => x.vendors.includes('nvidia') && x.vendors.includes('amd')),
 			lowend: b.filter((x) => x.lowEnd).sort((a, z) => (a.lowEnd!.rank ?? 99) - (z.lowEnd!.rank ?? 99))
 		};
 	});
@@ -113,6 +114,7 @@
 					<Tabs.Trigger value="all" class="group h-auto min-h-7 flex-1 flex-col gap-0.5 px-2 py-1 phone:flex-none phone:flex-row phone:gap-1.5 phone:px-[11px] phone:py-0" aria-label={t('common.allBuilds')}><LayoutGridIcon class="!size-4 phone:!size-3.5" aria-hidden="true" /><span class="hidden text-[10px] leading-none group-data-[state=active]:inline phone:inline phone:text-[13px] phone:leading-normal">{t('common.all')}</span> <span class="hidden text-text-3 phone:inline">{lists.all.length}</span></Tabs.Trigger>
 					<Tabs.Trigger value="nvidia" class="group h-auto min-h-7 flex-1 flex-col gap-0.5 px-2 py-1 phone:flex-none phone:flex-row phone:gap-1.5 phone:px-[11px] phone:py-0 data-[state=active]:[&_svg]:text-[#76B900]" aria-label="NVIDIA"><VendorIcon vendor="nvidia" /><span class="hidden text-[10px] leading-none group-data-[state=active]:inline phone:inline phone:text-[13px] phone:leading-normal">NVIDIA</span> <span class="hidden text-text-3 phone:inline">{lists.nvidia.length}</span></Tabs.Trigger>
 					<Tabs.Trigger value="amd" class="group h-auto min-h-7 flex-1 flex-col gap-0.5 px-2 py-1 phone:flex-none phone:flex-row phone:gap-1.5 phone:px-[11px] phone:py-0 data-[state=active]:[&_svg]:text-[#ED1C24]" aria-label="AMD"><VendorIcon vendor="amd" /><span class="hidden text-[10px] leading-none group-data-[state=active]:inline phone:inline phone:text-[13px] phone:leading-normal phone:!hidden">AMD</span> <span class="hidden text-text-3 phone:inline">{lists.amd.length}</span></Tabs.Trigger>
+					<Tabs.Trigger value="both" class="group h-auto min-h-7 flex-1 flex-col gap-0.5 px-2 py-1 phone:flex-none phone:flex-row phone:gap-1.5 phone:px-[11px] phone:py-0" aria-label="NVIDIA + AMD"><span class="inline-flex items-center gap-0.5"><VendorIcon vendor="nvidia" /><VendorIcon vendor="amd" /></span><span class="hidden text-[10px] leading-none group-data-[state=active]:inline phone:inline phone:text-[13px] phone:leading-normal phone:!hidden">NVIDIA + AMD</span> <span class="hidden text-text-3 phone:inline">{lists.both.length}</span></Tabs.Trigger>
 					<Tabs.Trigger value="lowend" class="group h-auto min-h-7 flex-1 flex-col gap-0.5 px-2 py-1 phone:flex-none phone:flex-row phone:gap-1.5 phone:px-[11px] phone:py-0" aria-label={t('home.lowEnd')}><GaugeIcon class="!size-4 phone:!size-3.5" aria-hidden="true" /><span class="hidden text-[10px] leading-none group-data-[state=active]:inline phone:inline phone:text-[13px] phone:leading-normal">{t('home.lowEnd')}</span> <span class="hidden text-text-3 phone:inline">{lists.lowend.length}</span></Tabs.Trigger>
 				</Tabs.List>
 			</div>
