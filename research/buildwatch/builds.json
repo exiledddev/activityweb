@@ -1754,15 +1754,12 @@
           "duration": "300 s"
         },
         "frameTime": {
-          "totalFrames": 4395,
           "medianMs": 58.8,
           "p90Ms": 66.7,
           "p95Ms": 66.7,
           "p99Ms": 66.7,
-          "over50Ms": 3752,
-          "over100Ms": 0,
           "longestMs": 71.4,
-          "subtitle": "Estimated from 250 per-second FPS samples (open world, ray tracing at its lowest, 300 s); this run has no per-frame log. Frames in seconds averaging under 20 FPS count as over 50 ms."
+          "subtitle": "Estimated from the per-second FPS samples of the open-world run (ray tracing at its lowest): this run has no per-frame log, so frame pacing is not part of its score."
         },
         "memory": {
           "peakVramMb": 7774,
@@ -10444,7 +10441,7 @@
       "metrics": {
         "story": "N/A",
         "stability": "72%",
-        "graphics": "62%",
+        "graphics": "70%",
         "fps": "27.1"
       },
       "pros": [
@@ -10536,15 +10533,12 @@
           "duration": "300 s"
         },
         "frameTime": {
-          "totalFrames": 6783,
           "medianMs": 37.0,
           "p90Ms": 47.6,
           "p95Ms": 50.0,
           "p99Ms": 55.6,
-          "over50Ms": 77,
-          "over100Ms": 3,
           "longestMs": 333.3,
-          "subtitle": "Estimated from 250 per-second FPS samples (open world, ray tracing at its lowest, 300 s); this run has no per-frame log. Frames in seconds averaging under 20 FPS count as over 50 ms."
+          "subtitle": "Estimated from the per-second FPS samples of the open-world run (ray tracing at its lowest): this run has no per-frame log, so frame pacing is not part of its score."
         },
         "memory": {
           "peakVramMb": 7032,
@@ -10908,7 +10902,7 @@
           "Default config: -3 lets draws go ahead without their pipeline"
         ],
         "adjustments": [
-          "Fidelity 62 instead of 78 (our call, 12 Dec): players were unhappy with its picture resolution (it renders 540p by default)."
+          "Fidelity 70 instead of 78 (our call, 12 Dec): players were unhappy with its picture resolution (it renders 540p by default)."
         ],
         "basis": "fair run (Series S open world, ray tracing lowest)"
       }
