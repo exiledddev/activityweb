@@ -11,8 +11,11 @@ html.chaos {
 	--chaos-night: #0d0420;
 }
 
-/* Page: deep purple night with aurora glows. */
-html.chaos .bg-stage {
+/* Page: deep purple night with aurora glows, the Framework5 waves tinted pink. position: relative
+   makes the body the sticker layer's box, so stickers further down the page are not cut off. */
+html.chaos body {
+	--f5-bg-ink: var(--chaos-pink);
+	--f5-bg-boost: 1.6;
 	background:
 		radial-gradient(ellipse 60% 40% at 15% 8%, rgba(163, 230, 53, 0.18), transparent 70%),
 		radial-gradient(ellipse 60% 45% at 85% 12%, rgba(217, 70, 239, 0.35), transparent 70%),
@@ -22,11 +25,7 @@ html.chaos .bg-stage {
 	position: relative;
 }
 
-/* Header: neon underline, rainbow wordmark. */
-html.chaos header {
-	border-bottom: 2px solid var(--chaos-magenta);
-	box-shadow: 0 0 18px var(--chaos-magenta);
-}
+/* Corner row: rainbow wordmark. */
 html.chaos .wordmark {
 	background: linear-gradient(90deg, var(--chaos-cyan), var(--chaos-pink), var(--chaos-lime));
 	-webkit-background-clip: text;
@@ -37,13 +36,9 @@ html.chaos .wordmark {
 	filter: drop-shadow(0 0 6px var(--chaos-magenta));
 }
 
-/* Hero: thumbnail-style title. */
-html.chaos .mesh-hero {
-	box-shadow:
-		0 0 0 2px var(--chaos-magenta),
-		0 0 40px var(--chaos-violet);
-}
-html.chaos .type-hero {
+/* Hero and page titles: thumbnail-style. */
+html.chaos .type-hero,
+html.chaos .f5-h1 {
 	font-style: italic;
 	font-weight: 900;
 	text-transform: uppercase;
@@ -55,7 +50,8 @@ html.chaos .type-hero {
 	filter: drop-shadow(0 0 14px var(--chaos-magenta)) drop-shadow(4px 5px 0 #3b0764);
 	transform: rotate(-2deg);
 }
-html.chaos .hero-eyebrow {
+html.chaos .type-eyebrow:has(+ .type-hero),
+html.chaos .type-eyebrow:has(+ .f5-h1) {
 	display: inline-block;
 	padding: 4px 14px;
 	border: 2px solid var(--chaos-magenta);
@@ -64,19 +60,9 @@ html.chaos .hero-eyebrow {
 	color: #fff !important;
 	box-shadow: 0 0 14px var(--chaos-magenta);
 }
-html.chaos .hero-primary,
-html.chaos .hero-secondary {
-	border: 2px solid var(--chaos-cyan) !important;
-	border-radius: 14px !important;
-	background: #1e1b4b !important;
-	color: #fff !important;
-	box-shadow:
-		0 0 14px var(--chaos-violet),
-		0 0 28px rgba(34, 211, 238, 0.45),
-		inset 0 0 12px rgba(139, 92, 246, 0.6);
-}
-html.chaos .hero-primary {
-	border-color: var(--chaos-pink) !important;
+/* Buttons under the hero and page titles: neon glow that follows the carved pill shape. */
+html.chaos .f5-btn-group .f5-btn {
+	filter: drop-shadow(0 0 6px var(--chaos-magenta)) drop-shadow(0 0 14px rgba(34, 211, 238, 0.55));
 }
 
 /* Cards and rows: glowing neon frames that cycle colour. */
@@ -150,9 +136,10 @@ html.chaos footer {
 html.chaos footer::before {
 	content: '';
 	position: absolute;
-	left: 0;
-	right: 0;
-	top: 0;
+	left: var(--f5-gutter);
+	right: var(--f5-gutter);
+	top: -3px;
+	z-index: 2;
 	height: 46px;
 	background: linear-gradient(90deg, var(--chaos-cyan), var(--chaos-lime), var(--chaos-pink), var(--chaos-violet), var(--chaos-cyan));
 	-webkit-mask:
@@ -201,6 +188,10 @@ html.chaos footer::before {
 @media (width < 641px) {
 	.chaos-sticker {
 		scale: 0.72;
+	}
+	/* The navbar spans the width on phones: sit above it. */
+	.chaos-subscribe {
+		bottom: calc(var(--f5-navbar-clearance, 96px) + env(safe-area-inset-bottom, 0px));
 	}
 }
 
