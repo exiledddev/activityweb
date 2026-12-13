@@ -18415,7 +18415,7 @@
       "metrics": {
         "story": "N/A",
         "stability": "80%",
-        "graphics": "95%",
+        "graphics": "93%",
         "fps": "20.2"
       },
       "pros": [
@@ -18976,7 +18976,9 @@
         "points": [
           "Fair run: -5 gamma not held at the console's value"
         ],
-        "adjustments": [],
+        "adjustments": [
+          "Fidelity 93 instead of 95, set by hand on 13 Dec 2026: held at 79 until its default settings and render size are checked."
+        ],
         "basis": "fair run (Series S open world, ray tracing lowest)"
       }
     }
