@@ -329,7 +329,7 @@
 			"other": "actiVIty / {count} builds"
 		},
 		"heading": "Every build",
-		"intro": "Ranked by the actiVIty score. The old score column is the score from the old BuildWatch ranking, before the fair test, kept so you can see where the two disagree.",
+		"intro": "Ranked by the actiVIty score. The old score column is the score from the old bench reports, before the fair test, kept so you can see where the two disagree.",
 		"filter": "Filter by name or author",
 		"filterLabel": "Filter builds",
 		"hideRetired": "Hide retired builds",
@@ -470,7 +470,7 @@
 	"method": {
 		"title": "How scoring works",
 		"eyebrow": "actiVIty / method",
-		"intro": "The old BuildWatch ranking gave each build one score from default-config runs. actiVIty now works it out from parts, says where each part came from, and leaves out what nobody measured instead of guessing.",
+		"intro": "The old bench reports gave each build one score from default-config runs. actiVIty now works it out from parts, says where each part came from, and leaves out what nobody measured instead of guessing.",
 		"partsTitle": "The five parts",
 		"partsIntro": "Each build is scored on five things in the fair test: it runs with the console's own settings, with its frame-rate cap raised to 60 and its shortcuts switched off. Performance is measured against the console's 30 FPS. The share of the score each one carries is fixed and published.",
 		"weightLabel": "{label} weight",
@@ -502,7 +502,7 @@
 		},
 		"pacingNote": "Frame pacing needs at least {minFrames} logged frames.",
 		"disagreeTitle": "Where we disagree with the old bench reports most",
-		"disagreeIntro": "Fair-test scores against the old BuildWatch scores, which mostly came from default-config runs on faster PCs.",
+		"disagreeIntro": "Fair-test scores against the scores from the old bench reports, which mostly came from default-config runs on faster PCs.",
 		"disagreeRow": "{here} here · {old} in the old reports · {diff}",
 		"sourcesTitle": "Where the data comes from",
 		"sourcesIntro": "Imported history, then live sources.",
@@ -615,7 +615,7 @@
 				},
 				"score": {
 					"label": "Score",
-					"old": "The old BuildWatch ranking, from default-config runs",
+					"old": "The old bench reports, from default-config runs",
 					"new": "Worked out from the five parts"
 				}
 			},
@@ -768,7 +768,7 @@
 			"one": "{count} recorded change since {date}",
 			"other": "{count} recorded changes since {date}"
 		},
-		"oldScoreSeries": "Old score (BuildWatch)",
+		"oldScoreSeries": "Old score (old bench reports)",
 		"historyAria": "actiVIty score and old score for {name} over time",
 		"oneRecord": "Only one record so far. The chart appears after the first change.",
 		"everyChangeKept": "Every change is kept. Nothing is overwritten.",

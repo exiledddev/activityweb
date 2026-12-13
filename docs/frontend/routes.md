@@ -80,7 +80,7 @@ Data: `data.overview.builds`; no `+page.ts`.
 - Controls: vendor `Tabs` (`all` / `nvidia` / `amd`), `Input` text filter on `name author`, button "Show retired builds (N)".
 - `toggleRetired()` fetches `api(fetch, '/builds?removed=true')` once and keeps builds with `removedAt`, appended to the list.
 - Sort keys (`SortKey`): `score`, `reported` (old score), `fps` (`benchmark.avgFps ?? metrics.fps`), `stability`, `graphics`, `activity` (`repo.lastEventAt`), `name`. Numeric sorts are descending, missing values as -1; `name` ascending. Clicking a column header sets the sort; there is no ascending/descending toggle. Columns drop out as the screen narrows: stability, graphics and last change show from `xl`, FPS from `lg`, old score from `phone`; phones show rank, name and score in a fixed-layout table.
-- Table (`ui/table`): rank, `Cover` + name + meta, score + `Confidence`, then (from `phone:` up) v1, FPS (the Series S `consoleFps` tag, an RTX 4070 average, with "≈"), stability, graphics, last change.
+- Table (`ui/table`): rank, `Cover` + name + meta (Whiplash, `CHAOS_BUILD`, also gets a fake "Source" button under its name that starts chaos mode), score + `Confidence`, then (from `phone:` up) v1, FPS (the Series S `consoleFps` tag, an RTX 4070 average, with "≈"), stability, graphics, last change.
 - Whole row is clickable via `navigate('/builds/' + id)`; the name link stops propagation.
 - All filter/sort state is local, not in the URL.
 

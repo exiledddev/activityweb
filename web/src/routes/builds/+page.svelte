@@ -12,6 +12,8 @@
 	import { api, type BuildSummary } from '#lib/api.js';
 	import { ago, osLabel, vendorLabel, num, buildIcons } from '#lib/format.js';
 	import { navigate } from '#lib/nav.js';
+	import Icon from '#lib/components/app/Icon.svelte';
+	import { CHAOS_BUILD, startChaos } from '#lib/chaos.svelte.js';
 	import type { PageProps } from './$types';
 	import { t } from '#lib/i18n/index.svelte.js';
 
@@ -121,6 +123,10 @@
 									<ConsoleFps list={b.consoleFps} />
 								</span>
 							</a>
+							{#if b.id === CHAOS_BUILD}
+								<!-- Whiplash has no public source: this "Source" button starts chaos mode (#lib/chaos.svelte.ts). -->
+								<button type="button" class="f5-btn f5-btn--sm mt-2" onclick={(e) => { e.stopPropagation(); startChaos(); }}><span class="f5-btn__icon"><Icon name="code" /></span><span class="f5-btn__label">{t('format.link.source')}</span></button>
+							{/if}
 						</td>
 						<td class="num">
 							<span class="flex flex-col items-end">
