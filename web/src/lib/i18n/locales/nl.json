@@ -39,6 +39,23 @@
 		"change": "Taal wijzigen",
 		"current": "Taal: {name}"
 	},
+	"accent": {
+		"label": "Accentkleur",
+		"change": "Accentkleur wijzigen",
+		"current": "Accentkleur: {name}",
+		"name": {
+			"pink": "Roze",
+			"purple": "Paars",
+			"violet": "Violet",
+			"blue": "Blauw",
+			"cyan": "Cyaan",
+			"green": "Groen",
+			"lime": "Limoen",
+			"yellow": "Geel",
+			"orange": "Oranje",
+			"white": "Wit"
+		}
+	},
 	"nav": {
 		"main": "Hoofdmenu",
 		"overview": "Overzicht",

@@ -40,6 +40,23 @@
 		"change": "Cambiar idioma",
 		"current": "Idioma: {name}"
 	},
+	"accent": {
+		"label": "Color de acento",
+		"change": "Cambiar color de acento",
+		"current": "Color de acento: {name}",
+		"name": {
+			"pink": "Rosa",
+			"purple": "Morado",
+			"violet": "Violeta",
+			"blue": "Azul",
+			"cyan": "Cian",
+			"green": "Verde",
+			"lime": "Lima",
+			"yellow": "Amarillo",
+			"orange": "Naranja",
+			"white": "Blanco"
+		}
+	},
 	"nav": {
 		"main": "Principal",
 		"overview": "Resumen",

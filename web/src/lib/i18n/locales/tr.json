@@ -39,6 +39,23 @@
 		"change": "Dili değiştir",
 		"current": "Dil: {name}"
 	},
+	"accent": {
+		"label": "Vurgu rengi",
+		"change": "Vurgu rengini değiştir",
+		"current": "Vurgu rengi: {name}",
+		"name": {
+			"pink": "Pembe",
+			"purple": "Mor",
+			"violet": "Menekşe",
+			"blue": "Mavi",
+			"cyan": "Camgöbeği",
+			"green": "Yeşil",
+			"lime": "Limon yeşili",
+			"yellow": "Sarı",
+			"orange": "Turuncu",
+			"white": "Beyaz"
+		}
+	},
 	"nav": {
 		"main": "Ana menü",
 		"overview": "Genel bakış",

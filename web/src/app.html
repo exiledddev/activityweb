@@ -19,6 +19,13 @@
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:image" content="/og/og-home.jpg" />
 		<!-- og:end -->
+		<script>
+			// Saved accent colour (#lib/accent.svelte.ts), applied before first paint.
+			try {
+				var a = localStorage.getItem('activity:accent');
+				if (a && /^(purple|violet|blue|cyan|green|lime|yellow|orange|white)$/.test(a)) document.documentElement.dataset.f5Accent = a;
+			} catch (e) {}
+		</script>
 		%sveltekit.head%
 	</head>
 	<body class="f5-page" data-f5-bg="waves" data-sveltekit-preload-data="hover">

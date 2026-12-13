@@ -39,6 +39,23 @@
 		"change": "Sprache ändern",
 		"current": "Sprache: {name}"
 	},
+	"accent": {
+		"label": "Akzentfarbe",
+		"change": "Akzentfarbe ändern",
+		"current": "Akzentfarbe: {name}",
+		"name": {
+			"pink": "Pink",
+			"purple": "Lila",
+			"violet": "Violett",
+			"blue": "Blau",
+			"cyan": "Cyan",
+			"green": "Grün",
+			"lime": "Limette",
+			"yellow": "Gelb",
+			"orange": "Orange",
+			"white": "Weiß"
+		}
+	},
 	"nav": {
 		"main": "Hauptmenü",
 		"overview": "Übersicht",

@@ -40,6 +40,23 @@
 		"change": "Mudar idioma",
 		"current": "Idioma: {name}"
 	},
+	"accent": {
+		"label": "Cor de destaque",
+		"change": "Mudar cor de destaque",
+		"current": "Cor de destaque: {name}",
+		"name": {
+			"pink": "Rosa",
+			"purple": "Roxo",
+			"violet": "Violeta",
+			"blue": "Azul",
+			"cyan": "Ciano",
+			"green": "Verde",
+			"lime": "Lima",
+			"yellow": "Amarelo",
+			"orange": "Laranja",
+			"white": "Branco"
+		}
+	},
 	"nav": {
 		"main": "Principal",
 		"overview": "Visão geral",

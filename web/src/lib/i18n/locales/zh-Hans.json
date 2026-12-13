@@ -38,6 +38,23 @@
 		"change": "切换语言",
 		"current": "语言：{name}"
 	},
+	"accent": {
+		"label": "强调色",
+		"change": "更改强调色",
+		"current": "强调色：{name}",
+		"name": {
+			"pink": "粉色",
+			"purple": "紫色",
+			"violet": "紫罗兰",
+			"blue": "蓝色",
+			"cyan": "青色",
+			"green": "绿色",
+			"lime": "青柠",
+			"yellow": "黄色",
+			"orange": "橙色",
+			"white": "白色"
+		}
+	},
 	"nav": {
 		"main": "主导航",
 		"overview": "概览",

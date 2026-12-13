@@ -38,6 +38,23 @@
 		"change": "언어 변경",
 		"current": "언어: {name}"
 	},
+	"accent": {
+		"label": "강조 색상",
+		"change": "강조 색상 변경",
+		"current": "강조 색상: {name}",
+		"name": {
+			"pink": "핑크",
+			"purple": "퍼플",
+			"violet": "바이올렛",
+			"blue": "블루",
+			"cyan": "시안",
+			"green": "그린",
+			"lime": "라임",
+			"yellow": "옐로",
+			"orange": "오렌지",
+			"white": "화이트"
+		}
+	},
 	"nav": {
 		"main": "메인",
 		"overview": "개요",

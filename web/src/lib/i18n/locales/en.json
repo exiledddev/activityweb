@@ -39,6 +39,23 @@
 		"change": "Change language",
 		"current": "Language: {name}"
 	},
+	"accent": {
+		"label": "Accent colour",
+		"change": "Change accent colour",
+		"current": "Accent colour: {name}",
+		"name": {
+			"pink": "Pink",
+			"purple": "Purple",
+			"violet": "Violet",
+			"blue": "Blue",
+			"cyan": "Cyan",
+			"green": "Green",
+			"lime": "Lime",
+			"yellow": "Yellow",
+			"orange": "Orange",
+			"white": "White"
+		}
+	},
 	"nav": {
 		"main": "Main",
 		"overview": "Overview",

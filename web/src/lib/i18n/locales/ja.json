@@ -38,6 +38,23 @@
 		"change": "言語を変更",
 		"current": "言語：{name}"
 	},
+	"accent": {
+		"label": "アクセントカラー",
+		"change": "アクセントカラーを変更",
+		"current": "アクセントカラー: {name}",
+		"name": {
+			"pink": "ピンク",
+			"purple": "パープル",
+			"violet": "バイオレット",
+			"blue": "ブルー",
+			"cyan": "シアン",
+			"green": "グリーン",
+			"lime": "ライム",
+			"yellow": "イエロー",
+			"orange": "オレンジ",
+			"white": "ホワイト"
+		}
+	},
 	"nav": {
 		"main": "メイン",
 		"overview": "概要",

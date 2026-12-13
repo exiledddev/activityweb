@@ -13,6 +13,7 @@
 	import { t } from '#lib/i18n/index.svelte.js';
 	import Rich from '#lib/i18n/Rich.svelte';
 	import LanguageSwitcher from './LanguageSwitcher.svelte';
+	import AccentSwitcher from './AccentSwitcher.svelte';
 
 	// Headless Framework5 shell: nothing pinned to the top. The page opens with a corner
 	// row in the flow (wordmark left, breadcrumbs right); the floating glass navbar at the
@@ -81,6 +82,7 @@
 		</a>
 		<div class="ml-auto flex min-w-0 items-center gap-2">
 			<LanguageSwitcher />
+			<AccentSwitcher />
 			<nav class="f5-crumbs hidden phone:inline-flex" aria-label={t('shell.breadcrumb')}>
 				<ol class="f5-crumbs__list">
 					{#each crumbs.list as c, i (i)}

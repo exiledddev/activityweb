@@ -41,6 +41,23 @@
 		"change": "Zmień język",
 		"current": "Język: {name}"
 	},
+	"accent": {
+		"label": "Kolor akcentu",
+		"change": "Zmień kolor akcentu",
+		"current": "Kolor akcentu: {name}",
+		"name": {
+			"pink": "Różowy",
+			"purple": "Purpurowy",
+			"violet": "Fioletowy",
+			"blue": "Niebieski",
+			"cyan": "Cyjan",
+			"green": "Zielony",
+			"lime": "Limonkowy",
+			"yellow": "Żółty",
+			"orange": "Pomarańczowy",
+			"white": "Biały"
+		}
+	},
 	"nav": {
 		"main": "Główne",
 		"overview": "Przegląd",

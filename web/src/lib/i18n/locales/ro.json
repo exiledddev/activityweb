@@ -40,6 +40,23 @@
 		"change": "Schimbă limba",
 		"current": "Limbă: {name}"
 	},
+	"accent": {
+		"label": "Culoare de accent",
+		"change": "Schimbă culoarea de accent",
+		"current": "Culoare de accent: {name}",
+		"name": {
+			"pink": "Roz",
+			"purple": "Mov",
+			"violet": "Violet",
+			"blue": "Albastru",
+			"cyan": "Cyan",
+			"green": "Verde",
+			"lime": "Lime",
+			"yellow": "Galben",
+			"orange": "Portocaliu",
+			"white": "Alb"
+		}
+	},
 	"nav": {
 		"main": "Principal",
 		"overview": "Prezentare",

@@ -14,6 +14,7 @@ The client-side data layer: the API helper and types, the hardware estimator, fo
 | `web/src/lib/nav.ts` | `navigate()`: `goto()` normally, `location.hash` in the preview build. |
 | `web/src/lib/components/app/nav.ts` | Menu data: `home`, `nav`, `allPages`, `isActive()`. |
 | `web/src/lib/prefs.svelte.ts` | `prefs.raceLayout` (home list layout) persisted in `localStorage`. |
+| `web/src/lib/accent.svelte.ts` | `accent.value` / `accent.set()`: the accent colour, `ACCENTS`, persisted in `localStorage['activity:accent']` and applied as `data-f5-accent` on `<html>`. The inline script in `app.html` applies it before first paint and must list the same names. |
 | `web/src/lib/utils.ts` | `cn()` and shadcn helper types. |
 | `web/src/lib/ncf-mesh/mesh.ts` | `coverFor`/`coverClass`, `MOTION` constants, `reducedMotion()` (design kit). |
 | `web/src/lib/components/app/CommandPalette.svelte` | Palette items (builds, pages, appearance). |
