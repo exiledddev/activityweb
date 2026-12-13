@@ -288,7 +288,8 @@ a.f5-widget:hover { box-shadow: inset 0 0 0 1px var(--f5-line-strong); backgroun
 	background: var(--swatch);
 	box-shadow: 0 0 0 1px rgb(255 255 255 / 0.18);
 }
-/* The checked row is filled with the accent, so ring its own dot to keep it visible. */
+/* The checked row is filled with the accent, so its dot turns solid dark (like the text). */
 [data-state='checked'] .accent-swatch {
-	box-shadow: 0 0 0 2px var(--f5-on-accent);
+	background: var(--f5-on-accent);
+	box-shadow: none;
 }
