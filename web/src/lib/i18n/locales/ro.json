@@ -46,10 +46,12 @@
 		"current": "Culoare de accent: {name}",
 		"name": {
 			"pink": "Roz",
+			"red": "Roșu",
 			"purple": "Mov",
 			"violet": "Violet",
 			"blue": "Albastru",
 			"cyan": "Cyan",
+			"teal": "Turcoaz închis",
 			"green": "Verde",
 			"lime": "Lime",
 			"yellow": "Galben",

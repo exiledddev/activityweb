@@ -44,10 +44,12 @@
 		"current": "강조 색상: {name}",
 		"name": {
 			"pink": "핑크",
+			"red": "레드",
 			"purple": "퍼플",
 			"violet": "바이올렛",
 			"blue": "블루",
 			"cyan": "시안",
+			"teal": "틸",
 			"green": "그린",
 			"lime": "라임",
 			"yellow": "옐로",

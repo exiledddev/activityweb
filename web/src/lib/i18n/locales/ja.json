@@ -44,10 +44,12 @@
 		"current": "アクセントカラー: {name}",
 		"name": {
 			"pink": "ピンク",
+			"red": "レッド",
 			"purple": "パープル",
 			"violet": "バイオレット",
 			"blue": "ブルー",
 			"cyan": "シアン",
+			"teal": "ティール",
 			"green": "グリーン",
 			"lime": "ライム",
 			"yellow": "イエロー",

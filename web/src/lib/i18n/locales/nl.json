@@ -45,10 +45,12 @@
 		"current": "Accentkleur: {name}",
 		"name": {
 			"pink": "Roze",
+			"red": "Rood",
 			"purple": "Paars",
 			"violet": "Violet",
 			"blue": "Blauw",
 			"cyan": "Cyaan",
+			"teal": "Petrol",
 			"green": "Groen",
 			"lime": "Limoen",
 			"yellow": "Geel",

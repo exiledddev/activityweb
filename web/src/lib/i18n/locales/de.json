@@ -45,10 +45,12 @@
 		"current": "Akzentfarbe: {name}",
 		"name": {
 			"pink": "Pink",
+			"red": "Rot",
 			"purple": "Lila",
 			"violet": "Violett",
 			"blue": "Blau",
 			"cyan": "Cyan",
+			"teal": "Petrol",
 			"green": "Grün",
 			"lime": "Limette",
 			"yellow": "Gelb",

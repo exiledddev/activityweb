@@ -23,7 +23,7 @@
 			// Saved accent colour (#lib/accent.svelte.ts), applied before first paint.
 			try {
 				var a = localStorage.getItem('activity:accent');
-				if (a && /^(purple|violet|blue|cyan|green|lime|yellow|orange|white)$/.test(a)) document.documentElement.dataset.f5Accent = a;
+				if (a && /^(red|purple|violet|blue|cyan|teal|green|lime|yellow|orange|white)$/.test(a)) document.documentElement.dataset.f5Accent = a;
 			} catch (e) {}
 		</script>
 		%sveltekit.head%

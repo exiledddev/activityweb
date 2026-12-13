@@ -46,10 +46,12 @@
 		"current": "Color de acento: {name}",
 		"name": {
 			"pink": "Rosa",
+			"red": "Rojo",
 			"purple": "Morado",
 			"violet": "Violeta",
 			"blue": "Azul",
 			"cyan": "Cian",
+			"teal": "Verde azulado",
 			"green": "Verde",
 			"lime": "Lima",
 			"yellow": "Amarillo",

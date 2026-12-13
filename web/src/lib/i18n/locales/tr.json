@@ -45,10 +45,12 @@
 		"current": "Vurgu rengi: {name}",
 		"name": {
 			"pink": "Pembe",
+			"red": "Kırmızı",
 			"purple": "Mor",
 			"violet": "Menekşe",
 			"blue": "Mavi",
 			"cyan": "Camgöbeği",
+			"teal": "Deniz mavisi",
 			"green": "Yeşil",
 			"lime": "Limon yeşili",
 			"yellow": "Sarı",

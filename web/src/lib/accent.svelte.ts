@@ -2,7 +2,7 @@
 // data-f5-accent on <html> (Framework5 accents + the extras in framework5/site.css).
 // app.html applies the saved value before first paint, so there is no flash of pink.
 
-export const ACCENTS = ['pink', 'purple', 'violet', 'blue', 'cyan', 'green', 'lime', 'yellow', 'orange', 'white'] as const;
+export const ACCENTS = ['pink', 'red', 'purple', 'violet', 'blue', 'cyan', 'teal', 'green', 'lime', 'yellow', 'orange', 'white'] as const;
 export type Accent = (typeof ACCENTS)[number];
 export const DEFAULT_ACCENT: Accent = 'pink';
 

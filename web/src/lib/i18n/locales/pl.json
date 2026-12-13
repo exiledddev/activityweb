@@ -47,10 +47,12 @@
 		"current": "Kolor akcentu: {name}",
 		"name": {
 			"pink": "Różowy",
+			"red": "Czerwony",
 			"purple": "Purpurowy",
 			"violet": "Fioletowy",
 			"blue": "Niebieski",
 			"cyan": "Cyjan",
+			"teal": "Morski",
 			"green": "Zielony",
 			"lime": "Limonkowy",
 			"yellow": "Żółty",

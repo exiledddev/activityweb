@@ -44,10 +44,12 @@
 		"current": "强调色：{name}",
 		"name": {
 			"pink": "粉色",
+			"red": "红色",
 			"purple": "紫色",
 			"violet": "紫罗兰",
 			"blue": "蓝色",
 			"cyan": "青色",
+			"teal": "蓝绿色",
 			"green": "绿色",
 			"lime": "青柠",
 			"yellow": "黄色",

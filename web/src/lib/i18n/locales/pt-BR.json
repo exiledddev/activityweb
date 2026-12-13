@@ -46,10 +46,12 @@
 		"current": "Cor de destaque: {name}",
 		"name": {
 			"pink": "Rosa",
+			"red": "Vermelho",
 			"purple": "Roxo",
 			"violet": "Violeta",
 			"blue": "Azul",
 			"cyan": "Ciano",
+			"teal": "Verde-azulado",
 			"green": "Verde",
 			"lime": "Lima",
 			"yellow": "Amarelo",

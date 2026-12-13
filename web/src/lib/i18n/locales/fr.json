@@ -46,10 +46,12 @@
 		"current": "Couleur d'accent : {name}",
 		"name": {
 			"pink": "Rose",
+			"red": "Rouge",
 			"purple": "Pourpre",
 			"violet": "Violet",
 			"blue": "Bleu",
 			"cyan": "Cyan",
+			"teal": "Sarcelle",
 			"green": "Vert",
 			"lime": "Citron vert",
 			"yellow": "Jaune",
