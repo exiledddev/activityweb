@@ -12266,7 +12266,10 @@
       "avatar": "https://github.com/skuza-oss.png?size=88",
       "score": 84,
       "status": "Playable",
-      "vendor": "nvidia",
+      "vendor": [
+        "nvidia",
+        "amd"
+      ],
       "os": "windows",
       "verified": true,
       "url": "https://github.com/skuza-oss/vodka",
