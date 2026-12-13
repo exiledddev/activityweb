@@ -18405,7 +18405,10 @@
       "author": "motherforge",
       "avatar": "https://github.com/motherforge.png?size=88",
       "status": "Playable",
-      "vendor": "nvidia",
+      "vendor": [
+        "nvidia",
+        "amd"
+      ],
       "os": "windows",
       "verified": true,
       "url": "https://github.com/motherforge/mothercore",
