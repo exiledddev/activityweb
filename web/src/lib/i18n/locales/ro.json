@@ -228,9 +228,13 @@
 		"sec": "sec"
 	},
 	"progress": {
-		"barLabel": "Progres general {vendor}",
-		"phoneNote": "Cel mai bun scor <b>verificat</b> pe producător. Marcajele sunt build-uri verificate.",
-		"note": "Fiecare bară este cel mai bun scor actiVIty <b>verificat</b> pentru acel producător. Fiecare marcaj este un build verificat. Build-urile estimate nu mișcă niciodată o bară."
+		"chartLabel": "{vendor}: cel mai bun scor verificat al fiecărei zile, de la {from} la {to}, acum {value}%.",
+		"fairTest": "Test corect",
+		"oldTest": "Testul vechi",
+		"rescored": "Rescorat",
+		"none": "Niciun build verificat",
+		"note": "Fiecare punct este cel mai bun scor <b>verificat</b> la sfârșitul acelei zile (UTC). Build-urile estimate nu contează niciodată.",
+		"noteRescore": "Fiecare punct este cel mai bun scor <b>verificat</b> la sfârșitul acelei zile (UTC). Build-urile estimate nu contează niciodată. Pe {date} fiecare build a fost punctat din nou cu testul corect, așa că linia se întrerupe acolo: punctele anterioare provin din testul vechi."
 	},
 	"discord": {
 		"title": "Intră pe Discordul {name}",
@@ -266,7 +270,7 @@
 		"seeEveryBuild": "Vezi toate build-urile",
 		"howScoring": "Cum calculăm scorul",
 		"overallTitle": "Progres general",
-		"overallIntro": "Cât de aproape e cel mai bun build verificat de a fi complet jucabil, pe fiecare producător de GPU.",
+		"overallIntro": "Cel mai bun scor verificat pentru fiecare producător de GPU la sfârșitul fiecărei zile, în ultimele 14 zile.",
 		"raceTitle": "Urmărește progresul",
 		"raceIntro": "Clasat după scorul actiVIty. Actualizat {ago}.",
 		"layout": "Aspectul listei",

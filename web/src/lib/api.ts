@@ -129,9 +129,21 @@ export interface Overview {
 		reposActiveLast7d: number;
 	};
 	bestVerified: Record<'nvidia' | 'amd', { id: string; name: string; score: number | null } | null>;
+	progress: Progress;
 	builds: BuildSummary[];
 	recentActivity: ActivityEvent[];
 	sync: SyncState;
+}
+
+export interface ProgressDay {
+	date: string;
+	nvidia: { score: number; id: string; name: string } | null;
+	amd: { score: number; id: string; name: string } | null;
+}
+
+export interface Progress {
+	days: ProgressDay[];
+	rescores: { date: string; key: string }[];
 }
 
 export interface Snapshot {

@@ -133,11 +133,11 @@ async fn unpin_post(State(st): State<AppState>, h: HeaderMap, Path(id): Path<Str
 
 #[derive(sqlx::FromRow, Clone)]
 pub(crate) struct BuildRow {
-    id: String,
-    name: String,
+    pub(crate) id: String,
+    pub(crate) name: String,
     author: String,
     avatar_url: Option<String>,
-    vendors: String,
+    pub(crate) vendors: String,
     os: String,
     repo_url: Option<String>,
     releases_url: Option<String>,
@@ -153,7 +153,7 @@ pub(crate) struct BuildRow {
     fair: Option<String>,
     created_at: String,
     updated_at: String,
-    removed_at: Option<String>,
+    pub(crate) removed_at: Option<String>,
     removed_note: Option<String>,
 }
 
@@ -174,6 +174,9 @@ pub(crate) struct SnapRow {
     pub(crate) stability: Option<f64>,
     pub(crate) graphics: Option<f64>,
     pub(crate) story: Option<f64>,
+    /// When the row went live, if later than `recorded_at` (migration 0010).
+    #[serde(skip)]
+    pub(crate) added_at: Option<String>,
 }
 
 #[derive(sqlx::FromRow, Clone, Serialize)]
@@ -212,6 +215,8 @@ pub(crate) struct BenchRow {
     pub(crate) note: Option<String>,
     #[serde(skip)]
     pub(crate) detail: String,
+    #[serde(skip)]
+    pub(crate) added_at: Option<String>,
 }
 
 #[derive(sqlx::FromRow, Clone, Serialize)]
@@ -451,6 +456,7 @@ async fn overview(State(st): State<AppState>) -> ApiResult<Value> {
             "reposActiveLast7d": active_7d,
         },
         "bestVerified": { "nvidia": best("nvidia"), "amd": best("amd") },
+        "progress": crate::progress::daily(&st.pool, &w).await?,
         "builds": builds,
         "recentActivity": recent,
         "sync": sync_state(&st.pool, &st).await?,

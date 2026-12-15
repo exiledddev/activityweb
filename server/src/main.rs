@@ -5,6 +5,7 @@ mod discord;
 mod embed;
 mod news;
 mod og;
+mod progress;
 mod public_api;
 mod review;
 mod score;

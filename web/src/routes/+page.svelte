@@ -78,7 +78,7 @@
 
 		<!-- Overall progress and time since release -->
 		<Card.Root class="mx-auto w-full max-w-[1000px] gap-6" title={t('home.overallTitle')} subtitle={t('home.overallIntro')} data-reveal>
-			<OverallProgress builds={o.builds} />
+			{#if o.progress}<OverallProgress progress={o.progress} />{/if}
 			<SinceRelease />
 		</Card.Root>
 

@@ -224,9 +224,13 @@
 		"sec": "sec"
 	},
 	"progress": {
-		"barLabel": "Totale voortgang {vendor}",
-		"phoneNote": "Beste <b>geverifieerde</b> score per fabrikant. Streepjes zijn geverifieerde builds.",
-		"note": "Elke balk is de beste <b>geverifieerde</b> actiVIty-score voor die fabrikant. Elk streepje is een geverifieerde build. Geschatte builds verschuiven nooit een balk."
+		"chartLabel": "{vendor}: beste geverifieerde score per dag van {from} tot {to}, nu {value}%.",
+		"fairTest": "Eerlijke test",
+		"oldTest": "Oude test",
+		"rescored": "Herberekend",
+		"none": "Geen geverifieerde build",
+		"note": "Elk punt is de beste <b>geverifieerde</b> score aan het eind van die dag (UTC). Geschatte builds tellen nooit mee.",
+		"noteRescore": "Elk punt is de beste <b>geverifieerde</b> score aan het eind van die dag (UTC). Geschatte builds tellen nooit mee. Op {date} kreeg elke build een nieuwe score met de eerlijke test, dus de lijn breekt daar: eerdere punten komen uit de oude test."
 	},
 	"discord": {
 		"title": "Join de {name}-Discord",
@@ -261,7 +265,7 @@
 		"seeEveryBuild": "Bekijk alle builds",
 		"howScoring": "Zo werkt de score",
 		"overallTitle": "Totale voortgang",
-		"overallIntro": "Hoe dicht de beste geverifieerde build bij volledig speelbaar zit, per GPU-fabrikant.",
+		"overallIntro": "De beste geverifieerde score per GPU-fabrikant aan het eind van elke dag, over de laatste 14 dagen.",
 		"raceTitle": "Volg de voortgang",
 		"raceIntro": "Gerangschikt op actiVIty-score. Bijgewerkt {ago}.",
 		"layout": "Lijstweergave",
