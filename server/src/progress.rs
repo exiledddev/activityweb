@@ -26,6 +26,7 @@ pub(crate) async fn daily(pool: &SqlitePool, w: &World) -> Result<Value, sqlx::E
         .fetch_all(pool).await?.into_iter().collect();
     let mut bench: HashMap<&str, Vec<(&BenchRow, Option<&String>)>> = HashMap::new();
     for b in &rows {
+        b.parsed();
         bench.entry(b.build_id.as_str()).or_default().push((b, retired.get(&b.id)));
     }
     let days: Vec<NaiveDate> = (0..DAYS).rev().map(|k| today - Duration::days(k)).collect();

@@ -20,7 +20,7 @@ Every route registered in `server/src/api.rs` (`router()`), with parameters, res
 - All JSON keys are camelCase (`#[serde(rename_all = "camelCase")]` or literal keys in `json!`).
 - Timestamps are strings. DB-sourced ones are UTC RFC 3339 with second precision and `Z` (e.g. `2026-12-07T17:39:00Z`); `news`/`discord` use `chrono::Utc::now().to_rfc3339()` (sub-second, `+00:00`).
 - Errors: `{"error": "<sentence for the user>"}` with the status code. Any internal error becomes 500 with a fixed message. Exception: Axum extractor rejections (bad query string, bad/missing JSON body fields) return Axum's plain-text body with 400/415/422, not `{"error"}`.
-- No caching headers on `/api/*` (the `/api/v1` routes do set them, see [public-api.md](public-api.md)). The API sets no `Cache-Control` or `ETag`; every request recomputes from the DB. Responses are gzip-compressed by the global `CompressionLayer` when the client sends `Accept-Encoding: gzip`.
+- `/api/overview` and `/api/builds` are cached in memory (`JsonCache` in `AppState`, `CACHE_TTL` 10 s) and sent with `Cache-Control: public, max-age=10`. One request computes a key at a time; the others wait on the lock and get its answer, so a burst never starts a second computation. There is no invalidation: database changes (seed sync, tracker run, editor writes) show within 10 s. Other `/api/*` routes set no `Cache-Control` or `ETag` and recompute from the DB every request (the `/api/v1` routes set their own headers, see [public-api.md](public-api.md)). Responses are gzip-compressed by the global `CompressionLayer` when the client sends `Accept-Encoding: gzip`.
 - No CORS headers on `/api/*` (`/api/v1` allows `GET` from any origin). Front end and API are same-origin (dev uses the Vite proxy in `web/vite.config.ts`).
 - Front-end callers pass the path without `/api`: `api<T>(fetch, '/overview')` fetches `/api/overview`. In the static preview build (`__PREVIEW__`) the same helper reads `./data/*.json` instead.
 - Scores are never stored. Every read endpoint that shows a score calls `score::compute` on the latest snapshot plus the latest benchmark of each build.
@@ -70,7 +70,7 @@ Reads, per request:
 |---|---|---|
 | `builds` | all rows | `builds: Vec<BuildRow>` |
 | `snapshots` | all rows ordered by `recorded_at, id` | grouped per build; last = current state |
-| `benchmarks` | latest per build (`recorded_at DESC, id DESC`), skipping ids in `benchmark_retirements` | `bench` |
+| `benchmarks` | latest per build (`recorded_at DESC, id DESC`), skipping ids in `benchmark_retirements` | `bench`; each row's `detail` JSON is parsed once on load (`BenchRow::parsed`, giving `scored`, `fair_run`, `pacing_runs`) |
 | `repos` | all rows with a `build_id` | keyed by `build_id` (one repo per build) |
 | `repo_stats` | latest row per repo (`MAX(observed_at)`) | `stats` |
 | `events` | `MAX(created_at)` per repo where `baseline=0` | `last_event` |
@@ -306,7 +306,8 @@ Header `Authorization: Bearer <EDITOR_TOKEN>`. Deletes the pin with that post id
 - `README.md`'s API table does not list `/api/health`, `/api/news` or `/api/discord` (it does list the two `editor/news` routes).
 - Unknown `/api/...` paths return the HTML shell with 200, not a JSON 404.
 - `minimumCoverage: 0.5` in `/api/method` is a literal, not shared with the `0.5` threshold inside `score::compute`; change both together.
-- `/api/overview`, `/api/builds` and `/api/builds/{id}` read every row of `snapshots` on each request (`load_world`). Fine at current size; a cache or "latest snapshot" query would be needed if history grows a lot.
+- `/api/builds/{id}` and the `/api/v1` routes read every row of `snapshots` on each request (`load_world`), uncached. `/api/overview` and `/api/builds` do too, at most once per 10 s. Never call `serde_json::from_str` on `BenchRow::detail` in a scoring path: read `BenchRow::parsed()` (15 Dec 2026 outage: parsing `detail` inside every `score::compute` call pushed `/api/overview` past the server's single core).
+- `api::tests::overview_from_real_seed_is_fast` times `overview_value` on the real `builds.json` seed and fails above 100 ms in release mode (`cargo test --release overview -- --nocapture` prints the time).
 
 ## Related
 
