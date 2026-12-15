@@ -78,7 +78,46 @@ fn fair(p: &Value) -> Option<String> {
     if let Some(s) = f.get("basis").and_then(Value::as_str).map(str::trim).filter(|s| !s.is_empty()) {
         out.insert("basis".into(), Value::from(s));
     }
+    if let Some(i) = integrity(f.get("integrity")) {
+        out.insert("integrity".into(), i);
+    }
     (!out.is_empty()).then(|| Value::Object(out).to_string())
+}
+
+/// `fair.integrity`: the 4-gate runtime-integrity check (15 Dec 2026). `gates` maps g1..g4 to "pass", "fail" or
+/// "hold" (not verified yet); `overall` is "pass", "reject" or "hold"; `version`, `checkedBy` and `notes` say what was
+/// checked and how. Unknown gate names or values are dropped; with no gate and no overall left it is left out.
+fn integrity(v: Option<&Value>) -> Option<Value> {
+    let i = v?.as_object()?;
+    let mut gates = serde_json::Map::new();
+    if let Some(g) = i.get("gates").and_then(Value::as_object) {
+        for k in ["g1", "g2", "g3", "g4"] {
+            if let Some(s) = g.get(k).and_then(Value::as_str).filter(|s| matches!(*s, "pass" | "fail" | "hold")) {
+                gates.insert(k.into(), Value::from(s));
+            }
+        }
+    }
+    let overall = i.get("overall").and_then(Value::as_str).filter(|s| matches!(*s, "pass" | "reject" | "hold"));
+    if gates.is_empty() && overall.is_none() {
+        return None;
+    }
+    let mut out = serde_json::Map::new();
+    out.insert("gates".into(), Value::Object(gates));
+    if let Some(o) = overall {
+        out.insert("overall".into(), Value::from(o));
+    }
+    for k in ["version", "checkedBy"] {
+        if let Some(s) = i.get(k).and_then(Value::as_str).map(str::trim).filter(|s| !s.is_empty()) {
+            out.insert(k.into(), Value::from(s));
+        }
+    }
+    if let Some(list) = i.get("notes").and_then(Value::as_array) {
+        let items: Vec<Value> = list.iter().filter_map(Value::as_str).map(str::trim).filter(|s| !s.is_empty()).map(Value::from).collect();
+        if !items.is_empty() {
+            out.insert("notes".into(), Value::Array(items));
+        }
+    }
+    Some(Value::Object(out))
 }
 
 /// `consoleFps`: average FPS per console profile, kept as its JSON text. Entries without a known console or a
@@ -662,6 +701,15 @@ mod tests {
         assert_eq!(metric(Some(&Value::String("85%".into()))), Some(85.0));
         assert_eq!(metric(Some(&Value::String("N/A".into()))), None);
         assert_eq!(metric(Some(&Value::String("27.3".into()))), Some(27.3));
+    }
+
+    #[test]
+    fn keeps_integrity_gates() {
+        let p = serde_json::json!({"fair": {"integrity": {"gates": {"g1": "fail", "g2": "maybe", "g5": "pass", "g4": "pass"},
+            "overall": "reject", "version": " v1 ", "notes": ["x", 2], "other": 1}}});
+        let kept: Value = serde_json::from_str(&fair(&p).unwrap()).unwrap();
+        assert_eq!(kept, serde_json::json!({"integrity": {"gates": {"g1": "fail", "g4": "pass"}, "overall": "reject", "version": "v1", "notes": ["x"]}}));
+        assert_eq!(fair(&serde_json::json!({"fair": {"integrity": {"gates": {"g1": "nope"}}}})), None);
     }
 
     #[test]

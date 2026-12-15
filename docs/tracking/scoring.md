@@ -41,11 +41,14 @@ Since 11 Dec 2026 the inputs come from the fair test: every build runs with the 
 
 | # | `key` | Label | Weight | Value (0-100, clamped) | `basis` | When `None` (not measured) |
 |---|---|---|---|---|---|---|
-| 1 | `performance` | Performance | 0.30 | `bench.avg_fps / 30 * 100` if a benchmark with `avg_fps` exists; else `fps / 30 * 100` | `measured` (benchmark) or `reported` (snapshot fps) | no benchmark `avg_fps` and no snapshot `fps` |
-| 2 | `pacing` | Frame pacing | 0.10 | `(1 - over50_ms / total_frames) * 100` | `measured` | no benchmark, `total_frames` or `over50_ms` missing, or `total_frames < 1000` |
-| 3 | `stability` | Stability | 0.25 | `stability`: the testers' rating; a crash or freeze in the fair runs lowers it | `rated` | `stability` is NULL |
-| 4 | `graphics` | Fidelity | 0.25 | `graphics`: 100 less the build's default-config penalties (-10 for rendering 540p where the console renders 720p, -3 for each other unfair default) and the fair test's (settings not held -5 each, switches given back -10 each, dropped draws up to -10, replacement shaders still on -2, the build's own picture switches left on -2 each). Estimated builds start from their old graphics rating. | `rated` | `graphics` is NULL |
-| 5 | `story` | Story progress | 0.10 | `story` | `reported` | `story` is NULL (BuildWatch "N/A") |
+| 1 | `performance` | Performance | 0.325 | `bench.avg_fps / 30 * 100` if a benchmark with `avg_fps` exists; else `fps / 30 * 100` | `measured` (benchmark) or `reported` (snapshot fps) | no benchmark `avg_fps` and no snapshot `fps` |
+| 2 | `pacing` | Frame pacing | 0.125 | `(1 - over50_ms / total_frames) * 100` | `measured` | no benchmark, `total_frames` or `over50_ms` missing, or `total_frames < 1000` |
+| 3 | `stability` | Stability | 0.275 | `stability`: the testers' rating; a crash or freeze in the fair runs lowers it | `rated` | `stability` is NULL |
+| 4 | `graphics` | Fidelity | 0.275 | `graphics`: 100 less the build's default-config penalties (-10 for rendering 540p where the console renders 720p, -3 for each other unfair default) and the fair test's (settings not held -5 each, switches given back -10 each, dropped draws up to -10, replacement shaders still on -2, the build's own picture switches left on -2 each). Estimated builds start from their old graphics rating. | `rated` | `graphics` is NULL |
+
+Story progress was a fifth part (0.10) until 15 Dec 2026. It is still stored and shown, but no longer scored; its 0.10 went to the four parts above equally (+0.025 each).
+
+Runtime integrity (15 Dec 2026): `fair.integrity` in builds.json holds the 4-gate check (G1 pipelines, G2 ray-tracing geometry, G3 present sync, G4 loops and mesh) as pass / fail / hold. A failed G1 or G2 takes 3 points off fidelity each (in `metrics.graphics`, listed in `fair.points`); G3 and G4 failures and a rejection show a red tag on the build page but cost no points. A G1 failure replaces the older dropped-draws and "lets draws go ahead without their pipeline" points.
 
 Details:
 

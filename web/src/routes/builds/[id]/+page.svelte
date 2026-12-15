@@ -25,6 +25,11 @@
 
 	let { data }: PageProps = $props();
 	const b = $derived(data.build);
+	// The 4-gate runtime-integrity check: a red tag when a gate failed or the build was rejected.
+	const GATES = ['g1', 'g2', 'g3', 'g4'] as const;
+	const integ = $derived(b.fair?.integrity ?? null);
+	const failedGates = $derived(integ ? GATES.filter((g) => integ.gates[g] === 'fail').map((g) => g.toUpperCase()) : []);
+	const integrityRed = $derived(!!integ && (failedGates.length > 0 || integ.overall === 'reject'));
 	// Our run is PC 1; other testers' runs of the same bench (`detail.otherRuns`) are PC 2, PC 3... Only PC 1 is scored.
 	// Each kit run has a Series S and a Series X pass: one is the run itself, the other its `pair` (shown only).
 	type Run = Benchmark & { pairRun: Benchmark | null };
@@ -181,6 +186,11 @@
 			<Badge variant="tag">{osLabel(b.os)}</Badge>
 			<Badge variant="tag">{b.status ?? t('common.unknown')}</Badge>
 			<Badge variant={b.verified ? 'tag-1' : 'tag-2'}>{t(b.verified ? 'common.verifiedByTester' : 'detail.estimatedNotTested')}</Badge>
+			{#if integrityRed}
+				<Badge variant="tag-danger" title={t('detail.integrityTagHint')}>{failedGates.length ? t('detail.integrityFailed', { gates: failedGates.join(', ') }) : t('detail.integrityRejected')}</Badge>
+			{:else if integ?.overall === 'pass'}
+				<Badge variant="tag-1">{t('detail.integrityPassed')}</Badge>
+			{/if}
 			{#if bench}<Badge variant="tag">{t('detail.benchmarked')}</Badge>{/if}
 			{#if b.lowEnd}<Badge variant="tag">{t('detail.lowEndRank', { rank: b.lowEnd.rank ?? '' })}</Badge>{/if}
 		</div>
@@ -254,6 +264,29 @@
 									{#each b.fair.adjustments as item, i (i)}<li>{item}</li>{/each}
 								</ul>
 							{/if}
+						</Card.Root>
+					{/if}
+					{#if integ}
+						<Card.Root data-reveal title={t('detail.integrityTitle')}>
+							<p class="m-0 text-text-2">
+								{integ.version ? t('detail.integrityVersion', { version: integ.version }) : ''}
+								{#if integ.checkedBy}{t('detail.integrityCheckedBy', { by: integ.checkedBy })}{/if}
+							</p>
+							<ul class="m-0 flex list-none flex-col gap-1.5 p-0 text-text-2">
+								{#each GATES as g (g)}
+									{@const r = integ.gates[g] ?? 'hold'}
+									<li class="flex items-center justify-between gap-3">
+										<span>{t(`detail.gate.${g}`)}</span>
+										<Badge variant={r === 'fail' ? 'tag-danger' : r === 'pass' ? 'tag-1' : 'tag-2'}>{t(`detail.gateResult.${r}`)}</Badge>
+									</li>
+								{/each}
+							</ul>
+							{#if integ.notes?.length}
+								<ul class="m-0 flex list-disc flex-col gap-1.5 pl-5 text-text-3">
+									{#each integ.notes as item, i (i)}<li>{item}</li>{/each}
+								</ul>
+							{/if}
+							<p class="m-0 text-[13px] text-text-3">{t('detail.integrityRule')}</p>
 						</Card.Root>
 					{/if}
 				</div>

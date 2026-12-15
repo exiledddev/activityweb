@@ -23,18 +23,18 @@ pub struct Weight {
     pub how: &'static str,
 }
 
-pub const WEIGHTS: [Weight; 5] = [
-    Weight { key: "performance", label: "Performance", weight: 0.30,
+/// Story progress was a fifth part (0.10) until 15 Dec 2026; its share went to the other four equally (+0.025 each).
+/// `Inputs::story` is still read from the data and shown on build pages, but no longer scored.
+pub const WEIGHTS: [Weight; 4] = [
+    Weight { key: "performance", label: "Performance", weight: 0.325,
         how: "Average FPS in the fair test (Series S open world, the console's own settings, ray tracing at its lowest) against a 30 FPS target (the console's), capped at 100. From the benchmark log when there is one, otherwise an estimate." },
-    Weight { key: "pacing", label: "Frame pacing", weight: 0.10,
+    Weight { key: "pacing", label: "Frame pacing", weight: 0.125,
         how: "Share of frames delivered in under 50 ms. Needs a frame-time log with at least 1,000 frames." },
-    Weight { key: "stability", label: "Stability", weight: 0.25,
+    Weight { key: "stability", label: "Stability", weight: 0.275,
         how: "Tester rating of crashes, freezes and hitches over longer play. A crash or freeze in the fair test's runs lowers it." },
     // Key kept as "graphics" (the database column and API field); what it holds is now fidelity.
-    Weight { key: "graphics", label: "Fidelity", weight: 0.25,
-        how: "How faithfully the build draws what the console's settings ask for: 100, less points for every shortcut. Its default config costs points even where the fair test switches it off (-10 for rendering below the console's 720p, -3 for each other unfair default), and so does what the fair test found (settings not held, switches given back, dropped draws, replacement shaders, its own picture changes left on)." },
-    Weight { key: "story", label: "Story progress", weight: 0.10,
-        how: "How much of the story can be played through, as reported." },
+    Weight { key: "graphics", label: "Fidelity", weight: 0.275,
+        how: "How faithfully the build draws what the console's settings ask for: 100, less points for every shortcut. Its default config costs points even where the fair test switches it off (-10 for rendering below the console's 720p, -3 for each other unfair default), and so does what the fair test found (settings not held, switches given back, dropped draws, replacement shaders, its own picture changes left on). A failed runtime-integrity gate costs -3 each for G1 (geometry skipped while pipelines compile) and G2 (ray-tracing geometry missed); G3 and G4 are shown but cost no points." },
 ];
 
 #[derive(Default, Clone)]
@@ -50,6 +50,8 @@ pub struct Inputs {
     pub fps: Option<f64>,
     pub stability: Option<f64>,
     pub graphics: Option<f64>,
+    /// Still read and shown on build pages; not scored since 15 Dec 2026.
+    #[allow(dead_code)]
     pub story: Option<f64>,
     pub verified: bool,
     pub bench: Option<BenchInput>,
@@ -81,7 +83,7 @@ fn clamp100(v: f64) -> f64 {
 }
 
 pub fn compute(i: &Inputs) -> Score {
-    let mut parts = Vec::with_capacity(5);
+    let mut parts = Vec::with_capacity(4);
 
     // Performance
     let (perf, perf_basis, perf_note) = match (&i.bench, i.fps) {
@@ -126,10 +128,6 @@ pub fn compute(i: &Inputs) -> Score {
     };
     parts.push(rated(i.stability, "stability rating from the tester"));
     parts.push(rated(i.graphics, "fidelity in the fair test"));
-    parts.push(match i.story {
-        Some(v) => (Some(clamp100(v)), Some("reported"), format!("{v}% of the story reported playable.")),
-        None => (None, None, "Not measured: story progress was not reported.".to_string()),
-    });
 
     let mut sum = 0.0;
     let mut wsum = 0.0;
@@ -177,9 +175,9 @@ mod tests {
     #[test]
     fn leaves_out_unmeasured_parts() {
         let s = compute(&Inputs { fps: Some(15.0), stability: Some(80.0), graphics: Some(90.0), story: None, verified: true, bench: None });
-        // perf 50*.3 + stab 80*.25 + fidelity 90*.25 = 15 + 20 + 22.5 = 57.5 over .8
+        // perf 50*.325 + stab 80*.275 + fidelity 90*.275 = 16.25 + 22 + 24.75 = 63 over .875
         assert_eq!(s.value, Some(72));
-        assert_eq!(s.coverage, 0.8);
+        assert_eq!(s.coverage, 0.88);
         assert_eq!(s.confidence, "medium");
     }
 

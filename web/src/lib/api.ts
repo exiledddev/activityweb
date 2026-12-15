@@ -4,7 +4,7 @@ export type Basis = 'measured' | 'rated' | 'reported';
 export type Confidence = 'high' | 'medium' | 'low';
 
 export interface ScorePart {
-	key: 'performance' | 'pacing' | 'stability' | 'graphics' | 'story';
+	key: 'performance' | 'pacing' | 'stability' | 'graphics';
 	label: string;
 	weight: number;
 	value: number | null;
@@ -298,6 +298,19 @@ export interface FairNotes {
 	/** Parts of the score we set by hand, and why. */
 	adjustments?: string[];
 	basis?: string;
+	/** The 4-gate runtime-integrity check: G1 pipelines, G2 ray-tracing geometry, G3 present sync, G4 loops and mesh. */
+	integrity?: Integrity;
+}
+
+export type GateResult = 'pass' | 'fail' | 'hold';
+
+export interface Integrity {
+	gates: Partial<Record<'g1' | 'g2' | 'g3' | 'g4', GateResult>>;
+	overall?: 'pass' | 'reject' | 'hold';
+	/** The version or commit the gates were checked on. */
+	version?: string;
+	checkedBy?: string;
+	notes?: string[];
 }
 
 export interface Method {

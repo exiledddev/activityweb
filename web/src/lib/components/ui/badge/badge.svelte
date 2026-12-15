@@ -11,7 +11,8 @@
 				tag: 'f5-badge',
 				'tag-1': 'f5-badge f5-badge--success',
 				'tag-2': 'f5-badge !bg-tag-soft-3 !text-tag-text-3',
-				'tag-3': 'f5-badge !bg-tag-soft-3 !text-tag-text-3'
+				'tag-3': 'f5-badge !bg-tag-soft-3 !text-tag-text-3',
+				'tag-danger': 'f5-badge f5-badge--danger'
 			}
 		},
 		defaultVariants: { variant: 'tag' }
