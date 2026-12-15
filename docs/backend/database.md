@@ -1,6 +1,6 @@
 # Database
 
-The SQLite schema in `server/migrations/` (`0001_init.sql` through `0008_review_queue.sql`), table by table, with which code writes and reads each table.
+The SQLite schema in `server/migrations/` (`0001_init.sql` through `0010_added_at.sql`), table by table, with which code writes and reads each table.
 
 > Read this when: you query or change the schema, add a migration, debug data on a live server, or set up backups.
 
@@ -16,6 +16,7 @@ The SQLite schema in `server/migrations/` (`0001_init.sql` through `0008_review_
 | `server/migrations/0006_api_keys.sql` | Adds `api_keys` (keys for the public `/api/v1`). |
 | `server/migrations/0007_first_partner_key.sql` | Inserts one `api_keys` row (hash only) for the first partner key, handed out before the server could mint keys. An ordinary migration: it runs when the server starts, like the others. |
 | `server/migrations/0008_review_queue.sql` | Adds `review_queue` and `review_sync` (repos under review, sent by the Discord bot). |
+| `server/migrations/0010_added_at.sql` | Adds `snapshots.added_at` and `benchmarks.added_at`: when a row went live, when that is later than its `recorded_at`. `seed::sync` sets it on rows it appends; the migration backfills rows synced since 9 Dec 2026 from the builds.json git history, matched by content. Read by `server/src/progress.rs`. |
 | `server/src/main.rs` | Opens the DB (WAL, foreign keys, busy timeout) and runs `sqlx::migrate!`. |
 | `server/src/seed.rs` | Fills `builds`, `snapshots`, `benchmarks`, `images`, `repos`, `meta` on first start; `sync` adds rows (and `benchmark_retirements`) when `builds.json` changes. |
 | `server/src/tracker.rs` | Writes `repos` status, `repo_stats`, `events`, `http_cache`, `tracker_runs`. |

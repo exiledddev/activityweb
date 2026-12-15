@@ -228,9 +228,13 @@
 		"sec": "sec"
 	},
 	"progress": {
-		"barLabel": "Progresso complessivo {vendor}",
-		"phoneNote": "Miglior punteggio <b>verificato</b> per produttore. Le tacche sono build verificate.",
-		"note": "Ogni barra è il miglior punteggio actiVIty <b>verificato</b> per quel produttore. Ogni tacca è una build verificata. Le build stimate non spostano mai una barra."
+		"chartLabel": "{vendor}: miglior punteggio verificato di ogni giorno dal {from} al {to}, ora {value}%.",
+		"fairTest": "Test equo",
+		"oldTest": "Vecchio test",
+		"rescored": "Ricalcolato",
+		"none": "Nessuna build verificata",
+		"note": "Ogni punto è il miglior punteggio <b>verificato</b> alla fine di quel giorno (UTC). Le build stimate non contano mai.",
+		"noteRescore": "Ogni punto è il miglior punteggio <b>verificato</b> alla fine di quel giorno (UTC). Le build stimate non contano mai. Il {date} ogni build è stata ricalcolata con il test equo, quindi la linea si interrompe lì: i punti precedenti vengono dal vecchio test."
 	},
 	"discord": {
 		"title": "Entra nel Discord di {name}",
@@ -266,7 +270,7 @@
 		"seeEveryBuild": "Vedi tutte le build",
 		"howScoring": "Come funziona il punteggio",
 		"overallTitle": "Progresso complessivo",
-		"overallIntro": "Quanto la miglior build verificata è vicina all'essere giocabile del tutto, per produttore di GPU.",
+		"overallIntro": "Il miglior punteggio verificato per produttore di GPU alla fine di ogni giorno, negli ultimi 14 giorni.",
 		"raceTitle": "Segui i progressi",
 		"raceIntro": "In ordine di punteggio actiVIty. Aggiornato {ago}.",
 		"layout": "Layout della lista",

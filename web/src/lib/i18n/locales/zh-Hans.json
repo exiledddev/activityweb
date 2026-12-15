@@ -220,9 +220,13 @@
 		"sec": "秒"
 	},
 	"progress": {
-		"barLabel": "{vendor} 总体进度",
-		"phoneNote": "每个厂商的最佳<b>已验证</b>评分。刻度为已验证的构建版。",
-		"note": "每条进度条是该厂商最佳的<b>已验证</b> actiVIty 评分。每个刻度都是一个已验证的构建版。估算的构建版不会影响进度条。"
+		"chartLabel": "{vendor}：{from} 至 {to} 每天最佳的已验证评分，当前为 {value}%。",
+		"fairTest": "公平测试",
+		"oldTest": "旧测试",
+		"rescored": "重新评分",
+		"none": "没有已验证的构建版",
+		"note": "每个点是当天结束时（UTC）最佳的<b>已验证</b>评分。估算的构建版从不计入。",
+		"noteRescore": "每个点是当天结束时（UTC）最佳的<b>已验证</b>评分。估算的构建版从不计入。{date}所有构建版都按公平测试重新评分，因此折线在此断开：之前的点来自旧测试。"
 	},
 	"discord": {
 		"title": "加入 {name} 的 Discord",
@@ -256,7 +260,7 @@
 		"seeEveryBuild": "查看全部构建版",
 		"howScoring": "评分方式",
 		"overallTitle": "总体进度",
-		"overallIntro": "按 GPU 厂商划分，最佳已验证构建版离完全可玩还有多远。",
+		"overallIntro": "过去 14 天里，每天结束时各 GPU 厂商最佳的已验证评分。",
 		"raceTitle": "进度追踪",
 		"raceIntro": "按 actiVIty 评分排名。{ago}更新。",
 		"layout": "列表布局",

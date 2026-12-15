@@ -232,9 +232,13 @@
 		"sec": "sec"
 	},
 	"progress": {
-		"barLabel": "{vendor} overall progress",
-		"phoneNote": "Best <b>verified</b> score per vendor. Ticks are verified builds.",
-		"note": "Each bar is the best <b>verified</b> actiVIty score for that vendor. Every tick is a verified build. Estimated builds never move a bar."
+		"chartLabel": "{vendor}: best verified score each day from {from} to {to}, now {value}%.",
+		"fairTest": "Fair test",
+		"oldTest": "Old test",
+		"rescored": "Rescored",
+		"none": "No verified build",
+		"note": "Each point is the best <b>verified</b> score at the end of that day (UTC). Estimated builds never count.",
+		"noteRescore": "Each point is the best <b>verified</b> score at the end of that day (UTC). Estimated builds never count. On {date} every build was rescored with the fair test, so the line breaks there: earlier points come from the old test."
 	},
 	"discord": {
 		"title": "Join the {name} Discord",
@@ -269,7 +273,7 @@
 		"seeEveryBuild": "See every build",
 		"howScoring": "How scoring works",
 		"overallTitle": "Overall progress",
-		"overallIntro": "How close the best verified build is to fully playable, per GPU vendor.",
+		"overallIntro": "The best verified score per GPU vendor at the end of each day, over the last 14 days.",
 		"raceTitle": "Track Progress",
 		"raceIntro": "Ranked by actiVIty score. Updated {ago}.",
 		"layout": "List layout",

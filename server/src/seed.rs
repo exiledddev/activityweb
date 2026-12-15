@@ -385,6 +385,7 @@ pub async fn sync(pool: &SqlitePool, json: &str) -> Result<SyncReport> {
         };
         if differs {
             insert_snapshot(&mut tx, &id, &current, &format!("Updated from the actiVIty data file (builds.json) at {}.", current.at)).await?;
+            sqlx::query("UPDATE snapshots SET added_at=? WHERE id=last_insert_rowid()").bind(&ctx.now).execute(&mut *tx).await?;
             changed = true;
         }
 
@@ -399,6 +400,7 @@ pub async fn sync(pool: &SqlitePool, json: &str) -> Result<SyncReport> {
                 let fresh = (b["title"].as_str().map(String::from), b["note"].as_str().map(String::from), b["frameTime"]["totalFrames"].as_i64(), bench_detail(b));
                 if newest.as_ref() != Some(&fresh) {
                     insert_benchmark(&mut tx, &id, b, &updated).await?;
+                    sqlx::query("UPDATE benchmarks SET added_at=? WHERE id=last_insert_rowid()").bind(&ctx.now).execute(&mut *tx).await?;
                     changed = true;
                 }
             }
@@ -762,6 +764,7 @@ mod tests {
         assert_eq!(count(&pool, "SELECT COUNT(*) FROM benchmarks").await, 1, "the old benchmark row stays");
         assert_eq!(count(&pool, "SELECT COUNT(*) FROM snapshots WHERE build_id='alpha'").await, 2);
         assert_eq!(count(&pool, "SELECT COUNT(*) FROM snapshots WHERE build_id='alpha' AND fps=23").await, 1);
+        assert_eq!(count(&pool, "SELECT COUNT(*) FROM snapshots WHERE build_id='alpha' AND fps=23 AND added_at IS NOT NULL").await, 1, "appended rows say when they went live");
         // beta's record did not change, so the editor's snapshot stays the newest one.
         assert_eq!(count(&pool, "SELECT COUNT(*) FROM snapshots WHERE build_id='beta'").await, 2);
         assert_eq!(count(&pool, "SELECT COUNT(*) FROM builds WHERE id='beta' AND vendors='[\"nvidia\",\"amd\"]'").await, 1);

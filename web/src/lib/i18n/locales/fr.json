@@ -228,9 +228,13 @@
 		"sec": "s"
 	},
 	"progress": {
-		"barLabel": "Progression globale {vendor}",
-		"phoneNote": "Meilleur score <b>vérifié</b> par constructeur. Les repères sont des builds vérifiées.",
-		"note": "Chaque barre montre le meilleur score actiVIty <b>vérifié</b> pour ce constructeur. Chaque repère est une build vérifiée. Les builds estimées ne font jamais bouger une barre."
+		"chartLabel": "{vendor} : meilleur score vérifié chaque jour du {from} au {to}, actuellement {value} %.",
+		"fairTest": "Test équitable",
+		"oldTest": "Ancien test",
+		"rescored": "Recalculé",
+		"none": "Aucun build vérifié",
+		"note": "Chaque point est le meilleur score <b>vérifié</b> à la fin de la journée (UTC). Les builds estimés ne comptent jamais.",
+		"noteRescore": "Chaque point est le meilleur score <b>vérifié</b> à la fin de la journée (UTC). Les builds estimés ne comptent jamais. Le {date}, tous les builds ont été recalculés avec le test équitable : la ligne s'interrompt donc à cet endroit, et les points précédents viennent de l'ancien test."
 	},
 	"discord": {
 		"title": "Rejoins le Discord {name}",
@@ -266,7 +270,7 @@
 		"seeEveryBuild": "Voir toutes les builds",
 		"howScoring": "Comment marche le score",
 		"overallTitle": "Progression globale",
-		"overallIntro": "À quel point la meilleure build vérifiée est proche d'être entièrement jouable, par constructeur de GPU.",
+		"overallIntro": "Le meilleur score vérifié par constructeur de GPU à la fin de chaque jour, sur les 14 derniers jours.",
 		"raceTitle": "Suivi de la progression",
 		"raceIntro": "Classées par score actiVIty. Mis à jour {ago}.",
 		"layout": "Affichage de la liste",

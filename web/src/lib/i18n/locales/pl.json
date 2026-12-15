@@ -232,9 +232,13 @@
 		"sec": "sek."
 	},
 	"progress": {
-		"barLabel": "Ogólny postęp: {vendor}",
-		"phoneNote": "Najlepszy <b>zweryfikowany</b> wynik dla każdego producenta. Kreski to zweryfikowane buildy.",
-		"note": "Każdy pasek to najlepszy <b>zweryfikowany</b> wynik actiVIty dla danego producenta. Każda kreska to zweryfikowany build. Szacunkowe buildy nigdy nie przesuwają paska."
+		"chartLabel": "{vendor}: najlepszy zweryfikowany wynik każdego dnia od {from} do {to}, teraz {value}%.",
+		"fairTest": "Uczciwy test",
+		"oldTest": "Stary test",
+		"rescored": "Przeliczono",
+		"none": "Brak zweryfikowanej wersji",
+		"note": "Każdy punkt to najlepszy <b>zweryfikowany</b> wynik na koniec danego dnia (UTC). Wersje szacowane nigdy się nie liczą.",
+		"noteRescore": "Każdy punkt to najlepszy <b>zweryfikowany</b> wynik na koniec danego dnia (UTC). Wersje szacowane nigdy się nie liczą. {date} każda wersja została przeliczona uczciwym testem, więc linia się tam urywa: wcześniejsze punkty pochodzą ze starego testu."
 	},
 	"discord": {
 		"title": "Dołącz do Discorda {name}",
@@ -271,7 +275,7 @@
 		"seeEveryBuild": "Zobacz wszystkie buildy",
 		"howScoring": "Jak liczymy wynik",
 		"overallTitle": "Ogólny postęp",
-		"overallIntro": "Jak blisko pełnej grywalności jest najlepszy zweryfikowany build, dla każdego producenta GPU.",
+		"overallIntro": "Najlepszy zweryfikowany wynik dla każdego producenta GPU na koniec każdego dnia, z ostatnich 14 dni.",
 		"raceTitle": "Śledź postępy",
 		"raceIntro": "Ranking według wyniku actiVIty. Zaktualizowano {ago}.",
 		"layout": "Układ listy",

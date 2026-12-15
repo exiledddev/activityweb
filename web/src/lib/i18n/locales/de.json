@@ -224,9 +224,13 @@
 		"sec": "Sek."
 	},
 	"progress": {
-		"barLabel": "Gesamtfortschritt {vendor}",
-		"phoneNote": "Bester <b>verifizierter</b> Score pro Hersteller. Striche sind verifizierte Builds.",
-		"note": "Jeder Balken ist der beste <b>verifizierte</b> actiVIty-Score für diesen Hersteller. Jeder Strich ist ein verifizierter Build. Geschätzte Builds bewegen nie einen Balken."
+		"chartLabel": "{vendor}: bester verifizierter Score pro Tag vom {from} bis {to}, jetzt {value} %.",
+		"fairTest": "Fairer Test",
+		"oldTest": "Alter Test",
+		"rescored": "Neu bewertet",
+		"none": "Kein verifizierter Build",
+		"note": "Jeder Punkt ist der beste <b>verifizierte</b> Score am Ende des Tages (UTC). Geschätzte Builds zählen nie.",
+		"noteRescore": "Jeder Punkt ist der beste <b>verifizierte</b> Score am Ende des Tages (UTC). Geschätzte Builds zählen nie. Am {date} wurde jeder Build mit dem fairen Test neu bewertet, daher bricht die Linie dort ab: frühere Punkte stammen aus dem alten Test."
 	},
 	"discord": {
 		"title": "Tritt dem {name}-Discord bei",
@@ -261,7 +265,7 @@
 		"seeEveryBuild": "Alle Builds ansehen",
 		"howScoring": "So funktioniert der Score",
 		"overallTitle": "Gesamtfortschritt",
-		"overallIntro": "Wie nah der beste verifizierte Build an voller Spielbarkeit ist, pro GPU-Hersteller.",
+		"overallIntro": "Der beste verifizierte Score pro GPU-Hersteller am Ende jedes Tages, über die letzten 14 Tage.",
 		"raceTitle": "Fortschritt verfolgen",
 		"raceIntro": "Nach actiVIty-Score sortiert. Aktualisiert {ago}.",
 		"layout": "Listenansicht",
