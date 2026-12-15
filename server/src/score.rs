@@ -29,7 +29,7 @@ pub const WEIGHTS: [Weight; 4] = [
     Weight { key: "performance", label: "Performance", weight: 0.325,
         how: "Average FPS in the fair test (Series S open world, the console's own settings, ray tracing at its lowest) against a 30 FPS target (the console's), capped at 100. From the benchmark log when there is one, otherwise an estimate." },
     Weight { key: "pacing", label: "Frame pacing", weight: 0.125,
-        how: "Share of frames delivered in under 50 ms. Needs a frame-time log with at least 1,000 frames." },
+        how: "Share of frames delivered in under 50 ms, averaged over every Series S open-world frame-time log of the build (ours and testers'), each with at least 1,000 frames." },
     Weight { key: "stability", label: "Stability", weight: 0.275,
         how: "Tester rating of crashes, freezes and hitches over longer play. A crash or freeze in the fair test's runs lowers it." },
     // Key kept as "graphics" (the database column and API field); what it holds is now fidelity.
@@ -55,6 +55,9 @@ pub struct Inputs {
     pub story: Option<f64>,
     pub verified: bool,
     pub bench: Option<BenchInput>,
+    /// Frame-time logs of the build's Series S open-world runs, ours and testers' (total frames, frames over 50 ms):
+    /// only real per-frame logs of at least [`MIN_FRAMES_FOR_PACING`] frames. Pacing is their average (15 Dec 2026).
+    pub pacing_runs: Vec<(i64, i64)>,
 }
 
 #[derive(Serialize, Clone)]
@@ -73,6 +76,8 @@ pub struct Part {
 pub struct Score {
     /// None when less than half of the weight could be measured.
     pub value: Option<i64>,
+    /// The unrounded score (two decimals): breaks ties between builds on the same whole score.
+    pub exact: Option<f64>,
     pub coverage: f64,
     pub confidence: &'static str,
     pub parts: Vec<Part>,
@@ -106,8 +111,22 @@ pub fn compute(i: &Inputs) -> Score {
     };
     parts.push((perf, perf_basis, perf_note));
 
-    // Frame pacing
-    let pacing = match &i.bench {
+    // Frame pacing: the average of every usable frame-time log, ours and testers'.
+    let logs: Vec<(i64, i64)> = i.pacing_runs.iter().copied().filter(|(t, o)| *t >= MIN_FRAMES_FOR_PACING && *o >= 0 && o <= t).collect();
+    let pacing = if !logs.is_empty() {
+        let avg = logs.iter().map(|(t, o)| (1.0 - *o as f64 / *t as f64) * 100.0).sum::<f64>() / logs.len() as f64;
+        let frames: i64 = logs.iter().map(|(t, _)| t).sum();
+        let over: i64 = logs.iter().map(|(_, o)| o).sum();
+        (
+            Some(clamp100(avg)),
+            Some("measured"),
+            if logs.len() == 1 {
+                format!("{} of {} frames took longer than 50 ms.", fmt_int(over), fmt_int(frames))
+            } else {
+                format!("Average of {} frame-time logs: {} of {} frames took longer than 50 ms.", logs.len(), fmt_int(over), fmt_int(frames))
+            },
+        )
+    } else { match &i.bench {
         Some(BenchInput { total_frames: Some(t), over50_ms: Some(o), .. }) if *t >= MIN_FRAMES_FOR_PACING => (
             Some(clamp100((1.0 - *o as f64 / *t as f64) * 100.0)),
             Some("measured"),
@@ -119,7 +138,7 @@ pub fn compute(i: &Inputs) -> Score {
             format!("Not measured: the log has {} frames, fewer than {}.", fmt_int(*t), fmt_int(MIN_FRAMES_FOR_PACING)),
         ),
         _ => (None, None, "Not measured: no frame-time log.".to_string()),
-    };
+    } };
     parts.push(pacing);
 
     let rated = |v: Option<f64>, what: &str| match v {
@@ -144,7 +163,8 @@ pub fn compute(i: &Inputs) -> Score {
         .collect();
 
     let coverage = (wsum * 100.0).round() / 100.0;
-    let value = if wsum >= 0.5 { Some((sum / wsum).round() as i64) } else { None };
+    let exact = if wsum >= 0.5 { Some((sum / wsum * 100.0).round() / 100.0) } else { None };
+    let value = exact.map(|e| e.round() as i64);
     let pacing_measured = parts[1].value.is_some();
     let confidence = if i.verified && pacing_measured && coverage >= 0.9 {
         "high"
@@ -153,7 +173,7 @@ pub fn compute(i: &Inputs) -> Score {
     } else {
         "low"
     };
-    Score { value, coverage, confidence, parts }
+    Score { value, exact, coverage, confidence, parts }
 }
 
 pub fn fmt_int(n: i64) -> String {
@@ -174,7 +194,7 @@ mod tests {
 
     #[test]
     fn leaves_out_unmeasured_parts() {
-        let s = compute(&Inputs { fps: Some(15.0), stability: Some(80.0), graphics: Some(90.0), story: None, verified: true, bench: None });
+        let s = compute(&Inputs { fps: Some(15.0), stability: Some(80.0), graphics: Some(90.0), story: None, verified: true, bench: None, pacing_runs: vec![] });
         // perf 50*.325 + stab 80*.275 + fidelity 90*.275 = 16.25 + 22 + 24.75 = 63 over .875
         assert_eq!(s.value, Some(72));
         assert_eq!(s.coverage, 0.88);
@@ -183,7 +203,7 @@ mod tests {
 
     #[test]
     fn no_cap_below_100() {
-        let s = compute(&Inputs { fps: Some(30.0), stability: Some(95.0), graphics: Some(100.0), story: None, verified: true, bench: None });
+        let s = compute(&Inputs { fps: Some(30.0), stability: Some(95.0), graphics: Some(100.0), story: None, verified: true, bench: None, pacing_runs: vec![] });
         assert_eq!(s.value, Some(98));
     }
 
@@ -192,15 +212,27 @@ mod tests {
         let s = compute(&Inputs {
             fps: Some(21.0), stability: Some(80.0), graphics: Some(92.0), story: None, verified: true,
             bench: Some(BenchInput { avg_fps: Some(21.0), total_frames: Some(8), over50_ms: Some(4), gpu: None }),
+            pacing_runs: vec![(8, 4)],
         });
         assert!(s.parts[1].value.is_none());
     }
 
     #[test]
     fn too_little_data_gives_no_score() {
-        let s = compute(&Inputs { fps: None, stability: Some(50.0), graphics: None, story: Some(10.0), verified: false, bench: None });
+        let s = compute(&Inputs { fps: None, stability: Some(50.0), graphics: None, story: Some(10.0), verified: false, bench: None, pacing_runs: vec![] });
         assert_eq!(s.value, None);
         assert_eq!(s.confidence, "low");
+    }
+
+    #[test]
+    fn averages_testers_frame_time_logs() {
+        let s = compute(&Inputs {
+            fps: Some(15.0), stability: Some(80.0), graphics: Some(90.0), story: None, verified: false, bench: None,
+            pacing_runs: vec![(10_000, 100), (20_000, 2_000), (900, 0)],
+        });
+        // (99 + 90) / 2; the 900-frame log is too small
+        assert_eq!(s.parts[1].value, Some(94.5));
+        assert_eq!(s.coverage, 1.0);
     }
 
     #[test]

@@ -165,7 +165,7 @@
 			},
 			"pacing": {
 				"label": "Frame pacing",
-				"how": "Share of frames delivered in under 50 ms. Needs a frame-time log with at least {minFrames} frames."
+				"how": "Share of frames delivered in under 50 ms, averaged over every Series S open-world frame-time log of the build (ours and testers'), each with at least {minFrames} frames."
 			},
 			"stability": {
 				"label": "Stability",

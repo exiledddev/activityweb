@@ -17578,7 +17578,7 @@
       "details": "funk-larp v1.4.1 (4cb7d48, larp base) benched on 10 Dec on a RTX 5050 Laptop GPU 8 GB, Ryzen 7 260, 31 GB RAM, on Series S and Series X. The old test used the Series S open world with ray tracing at its lowest (20.2 FPS; Series X 18). With ray tracing on high: prologue 23.9 FPS, open world 19.7 FPS (Series X 23.3 and 15.6). No crashes or freezes in any pass. It is the only one of the 10 Dec builds that defaults to a 0.667 render scale; the others default to 0.5. Tested by 3 testers: the other testers' results are under PC 2 and PC 3 in the Benchmark tab, for reference only (not scored).",
       "metrics": {
         "story": "N/A",
-        "stability": "92%",
+        "stability": "86%",
         "graphics": "86%",
         "fps": "19.4"
       },
@@ -17591,7 +17591,8 @@
       "cons": [
         "Series X open world drops to 15.6 FPS with ray tracing on high",
         "Frame pacing is estimated only (no per-frame log)",
-        "Ships an optional Defender-exclusion .bat (not run automatically)"
+        "Ships an optional Defender-exclusion .bat (not run automatically)",
+        "Plays worse than its benchmark numbers (the actiVIty owner's play test, 15 Dec 2026)"
       ],
       "images": [],
       "benchmark": {
@@ -18545,7 +18546,9 @@
           "Default config: -3 simplifies shader float math on NVIDIA",
           "Default config: -3 86 replacement shaders by default"
         ],
-        "adjustments": [],
+        "adjustments": [
+          "Stability 92 -> 86: the actiVIty owner played it on 15 Dec 2026 and it plays worse than its benchmark numbers show."
+        ],
         "basis": "fair run (Series S open world, ray tracing lowest)",
         "integrity": {
           "gates": {

@@ -281,7 +281,31 @@ pub(crate) fn fair_run(b: &BenchRow) -> bool {
     serde_json::from_str::<Value>(&b.detail).ok().and_then(|d| d["specs"]["fair"].as_bool()) == Some(true)
 }
 
+/// Real per-frame logs (not estimated from per-second samples) of a benchmark's Series S open-world
+/// runs: its own run and the testers' runs beside it, as (total frames, frames over 50 ms).
+pub(crate) fn pacing_runs(b: &BenchRow) -> Vec<(i64, i64)> {
+    let d: Value = serde_json::from_str(&b.detail).unwrap_or(Value::Null);
+    // A frame-time block worked out from per-second FPS samples says so ("Estimated ..."); everything else is a log.
+    let real = |sub: &Value| !sub.as_str().is_some_and(|s| s.starts_with("Estimated"));
+    let mut out = Vec::new();
+    if real(&d["frameTimeSubtitle"]) {
+        if let (Some(t), Some(o)) = (b.total_frames, b.over50_ms) {
+            out.push((t, o));
+        }
+    }
+    for r in d["otherRuns"].as_array().into_iter().flatten() {
+        let series_s = r["title"].as_str().is_some_and(|t| t.contains("(Series S)"));
+        if series_s && real(&r["detail"]["frameTimeSubtitle"]) {
+            if let (Some(t), Some(o)) = (r["totalFrames"].as_i64(), r["over50Ms"].as_i64()) {
+                out.push((t, o));
+            }
+        }
+    }
+    out
+}
+
 pub(crate) fn inputs(s: &SnapRow, b: Option<&BenchRow>) -> Inputs {
+    let pacing_runs = b.map(pacing_runs).unwrap_or_default();
     let b = b.filter(|b| scored(b));
     Inputs {
         fps: s.fps,
@@ -290,6 +314,7 @@ pub(crate) fn inputs(s: &SnapRow, b: Option<&BenchRow>) -> Inputs {
         story: s.story,
         verified: s.verified,
         bench: b.map(|b| BenchInput { avg_fps: b.avg_fps, total_frames: b.total_frames, over50_ms: b.over50_ms, gpu: b.gpu.clone() }),
+        pacing_runs,
     }
 }
 
@@ -387,7 +412,8 @@ pub(crate) fn ranked(w: &World, include_removed: bool) -> Vec<Value> {
     let mut list: Vec<Value> = w.builds.iter().filter(|b| include_removed || b.removed_at.is_none()).map(|b| summary(w, b)).collect();
     list.sort_by(|a, b| {
         let key = |v: &Value| (v["removedAt"].is_null(), v["score"]["value"].as_i64().unwrap_or(-1), (v["score"]["coverage"].as_f64().unwrap_or(0.0) * 100.0) as i64);
-        key(b).cmp(&key(a)).then_with(|| a["name"].as_str().cmp(&b["name"].as_str()))
+        let exact = |v: &Value| v["score"]["exact"].as_f64().unwrap_or(-1.0);
+        key(b).cmp(&key(a)).then_with(|| exact(b).total_cmp(&exact(a))).then_with(|| a["name"].as_str().cmp(&b["name"].as_str()))
     });
     let mut rank = 0;
     for v in list.iter_mut() {
