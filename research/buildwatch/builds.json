@@ -13617,7 +13617,7 @@
       "details": "vodka v0.7.0 by skuza-oss, fair run on 13 Dec 2026 on an RTX 5050 Laptop GPU 8 GB: Series S with the console's own settings at 60 FPS, ray tracing at its lowest. Open world 24.3 FPS (1% low 19), prologue 36.9 FPS, no crashes or freezes, and no draws dropped. Series X was not run for this version. Earlier versions' runs (v0.2.2 to v0.6.3) are on the Benchmark tab.",
       "metrics": {
         "story": "N/A",
-        "stability": "72%",
+        "stability": "73%",
         "graphics": "83%",
         "fps": "24.3"
       },
@@ -14781,7 +14781,8 @@
           "Integrity: -3 G1, geometry can be skipped while pipelines compile (replaces the older -3 for the same shortcut)"
         ],
         "adjustments": [
-          "Fidelity 83 instead of 79 (our call, 13 Dec): scored at 79, level with clancy-larp."
+          "Fidelity 83 instead of 79 (our call, 13 Dec): scored at 79, level with clancy-larp.",
+          "Stability 72 -> 73: the actiVIty owner's call on 15 Dec 2026, so it ranks first beside clancy-larp, which it was within half a point of."
         ],
         "basis": "fair run (Series S open world, ray tracing lowest)",
         "integrity": {
