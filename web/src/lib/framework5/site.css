@@ -294,32 +294,68 @@ a.f5-widget:hover { box-shadow: inset 0 0 0 1px var(--f5-line-strong); backgroun
 	box-shadow: none;
 }
 
-/* Error / 404 page (routes/+error.svelte): the status code set huge, middle digit in the accent. */
+/* Error / 404 page (routes/+error.svelte, ErrorArt.svelte): a line-art monitor with the status
+   code on its screen in the accent, centred above the title, line and actions. */
 .error-page {
 	display: flex;
 	flex-direction: column;
-	align-items: flex-start;
+	align-items: center;
 	justify-content: center;
+	text-align: center;
 	min-height: calc(100dvh - 160px);
-	padding-block: 48px 64px;
+	padding-block: 40px 64px;
 }
-.error-page__code {
-	margin: 0 0 8px;
+.error-art {
+	display: block;
+	width: min(100%, 440px);
+	height: auto;
+	overflow: visible;
+	fill: none;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+@media (max-width: 640px) {
+	.error-art { width: min(100%, 280px); }
+	.error-page { padding-block: 24px 48px; }
+}
+.error-art__shell {
+	fill: var(--f5-surface-2);
+	stroke: var(--f5-text-2);
+	stroke-width: 3;
+}
+.error-art__screen {
+	fill: var(--f5-surface-inset);
+	stroke: var(--f5-line-strong);
+	stroke-width: 2;
+}
+.error-art__stroke {
+	stroke: var(--f5-text-2);
+	stroke-width: 3;
+}
+.error-art__mark {
+	stroke: var(--f5-text-3);
+	stroke-width: 2.5;
+}
+.error-art__spark {
+	stroke: var(--f5-accent);
+	stroke-width: 3;
+}
+.error-art__led,
+.error-art__cursor {
+	fill: var(--f5-accent);
+}
+.error-art__line {
+	fill: var(--f5-surface-4);
+}
+.error-art__code {
+	fill: var(--f5-accent);
 	font-family: var(--f5-font-display);
 	font-weight: var(--f5-fw-black);
-	font-size: clamp(160px, 34vw, 440px);
-	line-height: 0.78;
-	letter-spacing: -0.06em;
-	color: var(--f5-text);
-	font-variant-numeric: tabular-nums;
-	margin-left: -0.05em;
-	user-select: none;
-}
-.error-page__mid {
-	color: var(--f5-accent);
+	font-size: 116px;
+	letter-spacing: -0.04em;
 }
 .error-page .f5-eyebrow {
-	margin: 24px 0 10px;
+	margin: 28px 0 10px;
 }
 .error-page__title {
 	margin: 0;
@@ -342,6 +378,7 @@ a.f5-widget:hover { box-shadow: inset 0 0 0 1px var(--f5-line-strong); backgroun
 .error-page__actions {
 	display: flex;
 	flex-wrap: wrap;
+	justify-content: center;
 	gap: 10px;
 	margin-top: 28px;
 }
@@ -353,7 +390,20 @@ a.f5-widget:hover { box-shadow: inset 0 0 0 1px var(--f5-line-strong); backgroun
 	.error-page > :nth-child(3) { animation-delay: 80ms; }
 	.error-page > :nth-child(4) { animation-delay: 120ms; }
 	.error-page > :nth-child(5) { animation-delay: 160ms; }
+	.error-art__cursor {
+		animation: error-art-blink 1.1s steps(1) infinite;
+	}
+	.error-art__spark {
+		animation: error-art-spark 1.6s ease-out infinite;
+	}
 }
 @keyframes error-page-in {
 	from { opacity: 0; transform: translateY(8px); }
+}
+@keyframes error-art-blink {
+	50% { opacity: 0; }
+}
+@keyframes error-art-spark {
+	0%, 60%, 100% { opacity: 1; }
+	30% { opacity: 0.25; }
 }
