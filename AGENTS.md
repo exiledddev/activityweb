@@ -9,7 +9,7 @@ Start here, then open the one doc for the area you are touching. Full index: [`d
 | Path | What it is | Docs |
 |---|---|---|
 | `web/` | SvelteKit (Svelte 5 runes) + TypeScript + Tailwind v4 + shadcn-svelte/bits-ui. Client-only static app (`ssr = false`), built to `web/build`. Motion + GSAP for animation. | [`docs/frontend/`](docs/frontend/README.md) |
-| `web/src/lib/framework5/`, `web/src/app.css` | Vendored Framework5 CSS + fonts, the "Built on Framework5 Alpha" credit override, the Tailwind bridge and site classes. | [`docs/design/`](docs/design/README.md) |
+| `web/src/lib/framework5/`, `web/src/app.css` | Framework5 setup (the CSS and fonts come from the `framework5` npm package), the "Built on Framework5 Alpha" credit override, the Tailwind bridge and site classes. | [`docs/design/`](docs/design/README.md) |
 | `design/ncf-mesh/`, `web/src/lib/ncf-mesh/` | The previous NCF Mesh & Grain system, no longer imported. **Read only.** | [`docs/design/ncf-mesh-reference.md`](docs/design/ncf-mesh-reference.md) |
 | `server/` | Rust + Axum + sqlx + SQLite (WAL). One binary: API, tracker, X/Discord pollers, and serves `web/build`. | [`docs/backend/`](docs/backend/README.md) |
 | `server/src/score.rs`, `tracker.rs`, `seed.rs`, `news.rs`, `discord.rs` | Scoring formula, GitHub/Gitea tracker, seed import, X feed (API posts or editor pins), Discord banner. | [`docs/tracking/`](docs/tracking/README.md) |
@@ -55,7 +55,7 @@ Start here, then open the one doc for the area you are touching. Full index: [`d
 ## Rules that bite if you skip them
 
 - **The name is `actiVIty`**, capital VI, everywhere visible. The wordmark is live text in `LogoMark.svelte`, not an image. The imported data is "old bench reports" in UI text: never name the old site, "actiVIty v1" or its repo.
-- **Never edit `design/ncf-mesh/` or `web/src/lib/framework5/framework5.css`**. Both are vendored. Update Framework5 as `web/src/lib/framework5/README.md` says; the credit pill must stay on and read "Built on Framework5 Alpha".
+- **Never edit `design/ncf-mesh/` (vendored) or patch Framework5 locally.** Framework5 is the `framework5` npm package; update it as `web/src/lib/framework5/README.md` says; the credit pill must stay on and read "Built on Framework5 Alpha".
 - **Use Framework5 classes and tokens** (`Card` = `.f5-widget`, `Button` = `.f5-btn` with carved `icon`, `Icon` for Material Symbols, `var(--f5-*)`, `bg-panel`, `text-text-2`). No hex, no Tailwind palette colours, no gradients. One accent per page, opaque colour, concentric corners, no top bar (the bottom navbar is the only nav). Dark only. Sentence case. Motion 100-300 ms, ease-out, respects reduced motion. Details: [`docs/design/README.md`](docs/design/README.md).
 - **Svelte 5 runes only** (`$props`, `$state`, `$derived`, `$effect`, snippets, `onclick=`). Imports use the `#lib/...` alias with `.js` extensions on `.ts` files, not `$lib`.
 - **No literal UI text.** Visible strings go in `web/src/lib/i18n/locales/en.json` and render with `t()` from `#lib/i18n/index.svelte.js` (other languages are `locales/<code>.json`). Score part labels/`how` texts there mirror `score.rs`.

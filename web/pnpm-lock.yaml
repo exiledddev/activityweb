@@ -8,6 +8,9 @@ importers:
 
   .:
     dependencies:
+      framework5:
+        specifier: 0.1.0
+        version: 0.1.0
       gsap:
         specifier: ^3.15.1
         version: 3.15.1
@@ -417,6 +420,11 @@ packages:
         optional: true
       remix:
         optional: true
+
+  framework5@0.1.0:
+    resolution: {integrity: sha512-xSN/Ae2dunfHzvwTiTqWPjXBG7p8fO1RmHBAWW8S/i3VgHzuQRtU7VSB3IzC8Y+k12Epa9gyn6IhqP2VTZT9LQ==}
+    engines: {node: '>=20'}
+    hasBin: true
 
   fsevents@2.3.3:
     resolution: {integrity: sha512-5xoDfX+fL7faATnagmWPpbFtwh/R77WmMMqqHGS65C3vvB0YHrgF+B1YmZ3441tMj5n63k0212XNoJwzlhffQw==}
@@ -978,6 +986,8 @@ snapshots:
     dependencies:
       motion-dom: 15.0.1
       motion-utils: 15.0.0
+
+  framework5@0.1.0: {}
 
   fsevents@2.3.3:
     optional: true
