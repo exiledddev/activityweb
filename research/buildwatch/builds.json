@@ -11435,35 +11435,43 @@
       "images": [
         {
           "src": "research/buildwatch/images/victory-bogdy/prologue-01.jpg",
-          "caption": "Prologue, 0:00 into the run"
+          "caption": "Prologue, 0:00 into the run",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/bfdf7a712bdd5a7fc247acae01f81e4255a6324a/research/buildwatch/images/victory-bogdy/prologue-01.jpg"
         },
         {
           "src": "research/buildwatch/images/victory-bogdy/prologue-02.jpg",
-          "caption": "Prologue, 1:20 into the run"
+          "caption": "Prologue, 1:20 into the run",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/bfdf7a712bdd5a7fc247acae01f81e4255a6324a/research/buildwatch/images/victory-bogdy/prologue-02.jpg"
         },
         {
           "src": "research/buildwatch/images/victory-bogdy/prologue-03.jpg",
-          "caption": "Prologue, 2:40 into the run"
+          "caption": "Prologue, 2:40 into the run",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/bfdf7a712bdd5a7fc247acae01f81e4255a6324a/research/buildwatch/images/victory-bogdy/prologue-03.jpg"
         },
         {
           "src": "research/buildwatch/images/victory-bogdy/prologue-04.jpg",
-          "caption": "Prologue, 4:50 into the run"
+          "caption": "Prologue, 4:50 into the run",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/bfdf7a712bdd5a7fc247acae01f81e4255a6324a/research/buildwatch/images/victory-bogdy/prologue-04.jpg"
         },
         {
           "src": "research/buildwatch/images/victory-bogdy/open-world-01.jpg",
-          "caption": "Open world, 0:10 into the run"
+          "caption": "Open world, 0:10 into the run",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/bfdf7a712bdd5a7fc247acae01f81e4255a6324a/research/buildwatch/images/victory-bogdy/open-world-01.jpg"
         },
         {
           "src": "research/buildwatch/images/victory-bogdy/open-world-02.jpg",
-          "caption": "Open world, 1:00 into the run"
+          "caption": "Open world, 1:00 into the run",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/bfdf7a712bdd5a7fc247acae01f81e4255a6324a/research/buildwatch/images/victory-bogdy/open-world-02.jpg"
         },
         {
           "src": "research/buildwatch/images/victory-bogdy/open-world-03.jpg",
-          "caption": "Open world, 1:40 into the run"
+          "caption": "Open world, 1:40 into the run",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/bfdf7a712bdd5a7fc247acae01f81e4255a6324a/research/buildwatch/images/victory-bogdy/open-world-03.jpg"
         },
         {
           "src": "research/buildwatch/images/victory-bogdy/open-world-04.jpg",
-          "caption": "Open world, 3:00 into the run"
+          "caption": "Open world, 3:00 into the run",
+          "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/bfdf7a712bdd5a7fc247acae01f81e4255a6324a/research/buildwatch/images/victory-bogdy/open-world-04.jpg"
         }
       ],
       "benchmark": {
