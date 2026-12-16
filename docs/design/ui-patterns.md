@@ -140,7 +140,7 @@ Real use: `routes/builds/[id]/+page.svelte` (vendor, OS, status, verified/estima
 
 - `EmptyState.svelte` props: `title`, `body`, optional `icon` and `action` snippets. Icon goes in the 46px `.mesh-empty-icon` chip (radius 14, `signal-soft`); pass a Lucide icon with `class="size-[22px]" strokeWidth={1.8}`.
 - Copy pattern (R-083): title states the state, one line on how to change it, one button. Examples in the code:
-  - `routes/+error.svelte`: "Page not found" / "Could not load this page" under the monitor drawing, actions "Go to the overview" and "See every build".
+  - `routes/+error.svelte`: "Page not found" / "Could not load this page" under the monitor widget, actions "Go to the overview" and "See every build".
   - `routes/+page.svelte`: "Could not reach the server" / "Reload the page to try again."
   - `routes/activity/+page.svelte`: "No activity to show" / "Nothing matches these filters yet. Try All."
 - Inline errors: a paragraph in `text-danger-hi` (e.g. `routes/method/+page.svelte`, `routes/estimate/+page.svelte`).
