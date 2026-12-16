@@ -293,3 +293,67 @@ a.f5-widget:hover { box-shadow: inset 0 0 0 1px var(--f5-line-strong); backgroun
 	background: var(--f5-on-accent);
 	box-shadow: none;
 }
+
+/* Error / 404 page (routes/+error.svelte): the status code set huge, middle digit in the accent. */
+.error-page {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	justify-content: center;
+	min-height: calc(100dvh - 160px);
+	padding-block: 48px 64px;
+}
+.error-page__code {
+	margin: 0 0 8px;
+	font-family: var(--f5-font-display);
+	font-weight: var(--f5-fw-black);
+	font-size: clamp(160px, 34vw, 440px);
+	line-height: 0.78;
+	letter-spacing: -0.06em;
+	color: var(--f5-text);
+	font-variant-numeric: tabular-nums;
+	margin-left: -0.05em;
+	user-select: none;
+}
+.error-page__mid {
+	color: var(--f5-accent);
+}
+.error-page .f5-eyebrow {
+	margin: 24px 0 10px;
+}
+.error-page__title {
+	margin: 0;
+	font-family: var(--f5-font-display);
+	font-weight: var(--f5-fw-black);
+	font-size: var(--f5-fs-4xl);
+	line-height: 1.05;
+	letter-spacing: var(--f5-tracking-tight);
+	color: var(--f5-text);
+	text-wrap: balance;
+}
+.error-page__body {
+	margin: 14px 0 0;
+	max-width: 46ch;
+	font-size: var(--f5-fs-md);
+	line-height: 1.5;
+	color: var(--f5-text-2);
+	text-wrap: pretty;
+}
+.error-page__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin-top: 28px;
+}
+@media (prefers-reduced-motion: no-preference) {
+	.error-page > * {
+		animation: error-page-in 300ms ease-out both;
+	}
+	.error-page > :nth-child(2) { animation-delay: 40ms; }
+	.error-page > :nth-child(3) { animation-delay: 80ms; }
+	.error-page > :nth-child(4) { animation-delay: 120ms; }
+	.error-page > :nth-child(5) { animation-delay: 160ms; }
+}
+@keyframes error-page-in {
+	from { opacity: 0; transform: translateY(8px); }
+}
