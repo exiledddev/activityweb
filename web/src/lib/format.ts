@@ -65,7 +65,7 @@ export function confidenceLabel(c: string | undefined): string {
 }
 
 export function basisLabel(b: string | null): string {
-	return b === 'measured' || b === 'rated' || b === 'reported' ? t(`format.basis.${b}`) : t('common.notMeasured');
+	return b === 'measured' || b === 'rated' || b === 'reported' || b === 'estimated' ? t(`format.basis.${b}`) : t('common.notMeasured');
 }
 
 export function initials(name: string): string {

@@ -136,7 +136,8 @@
 		"basis": {
 			"measured": "実測",
 			"rated": "テスター評価",
-			"reported": "申告値"
+			"reported": "申告値",
+			"estimated": "推定値"
 		},
 		"link": {
 			"download": "ダウンロード",

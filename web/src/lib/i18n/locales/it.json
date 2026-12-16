@@ -144,7 +144,8 @@
 		"basis": {
 			"measured": "Misurato",
 			"rated": "Voto del tester",
-			"reported": "Dichiarato"
+			"reported": "Dichiarato",
+			"estimated": "Stimato"
 		},
 		"link": {
 			"download": "Download",

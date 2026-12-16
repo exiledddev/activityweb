@@ -148,7 +148,8 @@
 		"basis": {
 			"measured": "Измерено",
 			"rated": "Оценка тестера",
-			"reported": "Заявлено"
+			"reported": "Заявлено",
+			"estimated": "Оценка"
 		},
 		"link": {
 			"download": "Скачать",

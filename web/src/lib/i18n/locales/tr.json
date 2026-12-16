@@ -140,7 +140,8 @@
 		"basis": {
 			"measured": "Ölçüldü",
 			"rated": "Test eden puanı",
-			"reported": "Bildirildi"
+			"reported": "Bildirildi",
+			"estimated": "Tahmini"
 		},
 		"link": {
 			"download": "İndir",

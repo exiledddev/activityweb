@@ -148,7 +148,8 @@
 		"basis": {
 			"measured": "Zmierzone",
 			"rated": "Ocena testera",
-			"reported": "Zgłoszone"
+			"reported": "Zgłoszone",
+			"estimated": "Szacowane"
 		},
 		"link": {
 			"download": "Pobierz",

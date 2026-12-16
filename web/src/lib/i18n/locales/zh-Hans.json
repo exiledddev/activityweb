@@ -136,7 +136,8 @@
 		"basis": {
 			"measured": "实测",
 			"rated": "测试员评分",
-			"reported": "自报"
+			"reported": "自报",
+			"estimated": "估算"
 		},
 		"link": {
 			"download": "下载",

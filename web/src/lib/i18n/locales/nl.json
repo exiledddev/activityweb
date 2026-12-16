@@ -140,7 +140,8 @@
 		"basis": {
 			"measured": "Gemeten",
 			"rated": "Testerscore",
-			"reported": "Opgegeven"
+			"reported": "Opgegeven",
+			"estimated": "Geschat"
 		},
 		"link": {
 			"download": "Download",

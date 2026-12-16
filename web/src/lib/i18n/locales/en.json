@@ -140,7 +140,8 @@
 		"basis": {
 			"measured": "Measured",
 			"rated": "Tester rating",
-			"reported": "Reported"
+			"reported": "Reported",
+			"estimated": "Estimated"
 		},
 		"renderPenalty": "By default it renders {res} and upscales it; the console renders 720p",
 		"link": {

@@ -136,7 +136,8 @@
 		"basis": {
 			"measured": "측정됨",
 			"rated": "테스터 평가",
-			"reported": "보고됨"
+			"reported": "보고됨",
+			"estimated": "추정치"
 		},
 		"link": {
 			"download": "다운로드",

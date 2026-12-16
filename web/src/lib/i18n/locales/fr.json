@@ -144,7 +144,8 @@
 		"basis": {
 			"measured": "Mesuré",
 			"rated": "Note du testeur",
-			"reported": "Déclaré"
+			"reported": "Déclaré",
+			"estimated": "Estimé"
 		},
 		"link": {
 			"download": "Télécharger",

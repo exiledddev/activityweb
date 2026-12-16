@@ -1,6 +1,6 @@
 // Types and fetch helpers for the Rust API (server/src/api.rs).
 
-export type Basis = 'measured' | 'rated' | 'reported';
+export type Basis = 'measured' | 'rated' | 'reported' | 'estimated';
 export type Confidence = 'high' | 'medium' | 'low';
 
 export interface ScorePart {

@@ -144,7 +144,8 @@
 		"basis": {
 			"measured": "Măsurat",
 			"rated": "Nota testerului",
-			"reported": "Raportat"
+			"reported": "Raportat",
+			"estimated": "Estimat"
 		},
 		"link": {
 			"download": "Descarcă",

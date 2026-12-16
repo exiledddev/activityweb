@@ -311,6 +311,7 @@ pub(crate) struct Parsed {
     scored: bool,
     fair_run: bool,
     pacing_runs: Vec<(i64, i64)>,
+    pacing_estimate: Option<f64>,
 }
 
 impl BenchRow {
@@ -341,6 +342,7 @@ fn parse_detail(b: &BenchRow) -> Parsed {
         scored: d["specs"]["scored"].as_bool() != Some(false),
         fair_run: d["specs"]["fair"].as_bool() == Some(true),
         pacing_runs,
+        pacing_estimate: d["pacingEstimate"].as_f64(),
     }
 }
 
@@ -364,6 +366,7 @@ pub(crate) fn pacing_runs(b: &BenchRow) -> Vec<(i64, i64)> {
 pub(crate) fn inputs(s: &SnapRow, b: Option<&BenchRow>) -> Inputs {
     let pacing_runs = b.map(pacing_runs).unwrap_or_default();
     let b = b.filter(|b| scored(b));
+    let pacing_estimate = b.and_then(|b| b.parsed().pacing_estimate);
     Inputs {
         fps: s.fps,
         stability: s.stability,
@@ -372,6 +375,7 @@ pub(crate) fn inputs(s: &SnapRow, b: Option<&BenchRow>) -> Inputs {
         verified: s.verified,
         bench: b.map(|b| BenchInput { avg_fps: b.avg_fps, total_frames: b.total_frames, over50_ms: b.over50_ms, gpu: b.gpu.clone() }),
         pacing_runs,
+        pacing_estimate,
     }
 }
 
@@ -779,6 +783,7 @@ mod tests {
             fps: s.fps, stability: s.stability, graphics: s.graphics, story: s.story, verified: s.verified,
             bench: b.map(|b| BenchInput { avg_fps: b.avg_fps, total_frames: b.total_frames, over50_ms: b.over50_ms, gpu: b.gpu.clone() }),
             pacing_runs,
+            pacing_estimate: b.and_then(|b| serde_json::from_str::<Value>(&b.detail).ok()?["pacingEstimate"].as_f64()),
         }
     }
 

@@ -140,7 +140,8 @@
 		"basis": {
 			"measured": "Gemessen",
 			"rated": "Testerwertung",
-			"reported": "Angegeben"
+			"reported": "Angegeben",
+			"estimated": "Geschätzt"
 		},
 		"link": {
 			"download": "Download",

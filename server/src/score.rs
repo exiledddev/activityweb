@@ -58,6 +58,8 @@ pub struct Inputs {
     /// Frame-time logs of the build's Series S open-world runs, ours and testers' (total frames, frames over 50 ms):
     /// only real per-frame logs of at least [`MIN_FRAMES_FOR_PACING`] frames. Pacing is their average (15 Dec 2026).
     pub pacing_runs: Vec<(i64, i64)>,
+    /// The scored run's `pacingEstimate` (0-100): used only when there is no usable frame-time log.
+    pub pacing_estimate: Option<f64>,
 }
 
 #[derive(Serialize, Clone)]
@@ -126,6 +128,8 @@ pub fn compute(i: &Inputs) -> Score {
                 format!("Average of {} frame-time logs: {} of {} frames took longer than 50 ms.", logs.len(), fmt_int(over), fmt_int(frames))
             },
         )
+    } else if let (Some(e), Some(_)) = (i.pacing_estimate, &i.bench) {
+        (Some(clamp100(e)), Some("estimated"), "Estimated: this run has no per-frame log.".to_string())
     } else { match &i.bench {
         Some(BenchInput { total_frames: Some(t), over50_ms: Some(o), .. }) if *t >= MIN_FRAMES_FOR_PACING => (
             Some(clamp100((1.0 - *o as f64 / *t as f64) * 100.0)),
@@ -194,7 +198,7 @@ mod tests {
 
     #[test]
     fn leaves_out_unmeasured_parts() {
-        let s = compute(&Inputs { fps: Some(15.0), stability: Some(80.0), graphics: Some(90.0), story: None, verified: true, bench: None, pacing_runs: vec![] });
+        let s = compute(&Inputs { fps: Some(15.0), stability: Some(80.0), graphics: Some(90.0), story: None, verified: true, bench: None, pacing_runs: vec![], pacing_estimate: None });
         // perf 50*.325 + stab 80*.275 + fidelity 90*.275 = 16.25 + 22 + 24.75 = 63 over .875
         assert_eq!(s.value, Some(72));
         assert_eq!(s.coverage, 0.88);
@@ -203,7 +207,7 @@ mod tests {
 
     #[test]
     fn no_cap_below_100() {
-        let s = compute(&Inputs { fps: Some(30.0), stability: Some(95.0), graphics: Some(100.0), story: None, verified: true, bench: None, pacing_runs: vec![] });
+        let s = compute(&Inputs { fps: Some(30.0), stability: Some(95.0), graphics: Some(100.0), story: None, verified: true, bench: None, pacing_runs: vec![], pacing_estimate: None });
         assert_eq!(s.value, Some(98));
     }
 
@@ -213,13 +217,14 @@ mod tests {
             fps: Some(21.0), stability: Some(80.0), graphics: Some(92.0), story: None, verified: true,
             bench: Some(BenchInput { avg_fps: Some(21.0), total_frames: Some(8), over50_ms: Some(4), gpu: None }),
             pacing_runs: vec![(8, 4)],
+            pacing_estimate: None,
         });
         assert!(s.parts[1].value.is_none());
     }
 
     #[test]
     fn too_little_data_gives_no_score() {
-        let s = compute(&Inputs { fps: None, stability: Some(50.0), graphics: None, story: Some(10.0), verified: false, bench: None, pacing_runs: vec![] });
+        let s = compute(&Inputs { fps: None, stability: Some(50.0), graphics: None, story: Some(10.0), verified: false, bench: None, pacing_runs: vec![], pacing_estimate: None });
         assert_eq!(s.value, None);
         assert_eq!(s.confidence, "low");
     }
@@ -229,10 +234,23 @@ mod tests {
         let s = compute(&Inputs {
             fps: Some(15.0), stability: Some(80.0), graphics: Some(90.0), story: None, verified: false, bench: None,
             pacing_runs: vec![(10_000, 100), (20_000, 2_000), (900, 0)],
+            pacing_estimate: None,
         });
         // (99 + 90) / 2; the 900-frame log is too small
         assert_eq!(s.parts[1].value, Some(94.5));
         assert_eq!(s.coverage, 1.0);
+    }
+
+    #[test]
+    fn uses_an_estimate_only_without_a_log() {
+        let bench = || Some(BenchInput { avg_fps: Some(21.6), total_frames: None, over50_ms: None, gpu: None });
+        let est = compute(&Inputs { fps: None, stability: Some(90.0), graphics: Some(80.0), story: None, verified: false,
+            bench: bench(), pacing_runs: vec![], pacing_estimate: Some(91.0) });
+        assert_eq!(est.parts[1].value, Some(91.0));
+        assert_eq!(est.parts[1].basis, Some("estimated"));
+        let log = compute(&Inputs { fps: None, stability: Some(90.0), graphics: Some(80.0), story: None, verified: false,
+            bench: bench(), pacing_runs: vec![(10_000, 100)], pacing_estimate: Some(50.0) });
+        assert_eq!(log.parts[1].value, Some(99.0));
     }
 
     #[test]
