@@ -3,7 +3,7 @@
 "Built on [Framework5 lockup] Alpha".
 
 Framework5's credit notice (credit.css) has no option for custom text, so this
-script takes its lockup out of the vendored framework5.css, sets "Alpha" after
+script takes its lockup out of the installed framework5 package's dist/framework5.css, sets "Alpha" after
 the wordmark in the same face (Urbanist 600, same cap height), and writes a
 small override of --f5-credit-logo and the pill's padding.
 Needs fonttools and brotli:  pip install fonttools brotli
@@ -15,19 +15,23 @@ from fontTools.varLib import instancer
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 
-LIB = pathlib.Path(__file__).resolve().parent.parent / 'src/lib/framework5'
-css = (LIB / 'framework5.css').read_text()
+WEB = pathlib.Path(__file__).resolve().parent.parent
+LIB = WEB / 'src/lib/framework5'
+F5 = WEB / 'node_modules/framework5/dist'     # the npm package (pnpm install first)
+css = (F5 / 'framework5.css').read_text()
 uri = re.search(r'--f5-credit-logo:\s*url\("([^"]+)"\)', css).group(1)
 svg = urllib.parse.unquote(uri[len('data:image/svg+xml,'):]).replace("'", '"')
 
 vb = [float(v) for v in re.search(r'viewBox="([^"]+)"', svg).group(1).split()]
-# The wordmark group: translate(x y), cap height 46 units (see Framework5 tools/build-logo-type.py).
-gx, gy = (float(v) for v in re.search(r'<g transform="translate\(([-\d.]+) ([-\d.]+)\)">', svg).groups())
+# The wordmark group: translate(x y) and, since 0.1.0, scale(k); cap height 46 units before scaling
+# (see Framework5 tools/build-logo-type.py). It is the last <g> in the lockup.
+gx, gy, k = re.findall(r'<g transform="translate\(([-\d.]+) ([-\d.]+)\)(?: scale\(([\d.]+)\))?">', svg)[-1]
+gx, gy, k = float(gx), float(gy), float(k or 1)
 WORD_END = vb[0] + vb[2]          # right edge of the "5"
 
-font = instancer.instantiateVariableFont(TTFont(LIB / 'fonts/urbanist-latin.woff2'), {'wght': 600})
+font = instancer.instantiateVariableFont(TTFont(F5 / 'fonts/urbanist-latin.woff2'), {'wght': 600})
 upm, capH = font['head'].unitsPerEm, font['OS/2'].sCapHeight
-s = 46 / capH                      # font units -> lockup units
+s = 46 * k / capH                     # font units -> lockup units
 cmap, gs, hmtx = font.getBestCmap(), font.getGlyphSet(), font['hmtx']
 
 x = WORD_END + hmtx[cmap[ord(' ')]][0] * s
@@ -37,14 +41,14 @@ for i, ch in enumerate('Alpha'):
     pen = SVGPathPen(gs, lambda v: ('%.2f' % v).rstrip('0').rstrip('.'))
     gs[name].draw(TransformPen(pen, (s, 0, 0, -s, x, gy)))
     paths.append(pen.getCommands())
-    x += hmtx[name][0] * s - (0.01 * 46 * upm / capH if i < 4 else 0)
+    x += hmtx[name][0] * s - (0.01 * 46 * k * upm / capH if i < 4 else 0)
 
 # Text-2 grey: "Alpha" reads as a qualifier of the wordmark, not part of the brand.
 alpha = ''.join(f'<path fill="#a3a3ab" d="{d}"/>' for d in paths)
 right = x                          # end of the last advance
 nvb = [vb[0], vb[1], right - vb[0], vb[3]]
 svg = re.sub(r'viewBox="[^"]+"', 'viewBox="%s"' % ' '.join('%.2f' % v for v in nvb), svg)
-svg = re.sub(r' width="\d+"', ' width="%d"' % round(nvb[2]), svg, count=1)
+svg = re.sub(r' width="[\d.]+"', ' width="%.2f"' % nvb[2], svg, count=1)
 svg = svg.replace('</svg>', alpha + '</svg>')
 ratio = nvb[2] / nvb[3]
 out = 'data:image/svg+xml,' + urllib.parse.quote(svg.strip(), safe=" =:/'.,-").replace('"', "'")

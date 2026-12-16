@@ -1,9 +1,9 @@
 @layer theme, base, f5, components, utilities;
 @import "tailwindcss";
 @import "tw-animate-css";
-/* Framework5 (vendored dist, see lib/framework5/README.md) in its own layer, so
+/* Framework5 (npm package `framework5`, see lib/framework5/README.md) in its own layer, so
    Tailwind utilities still win over its base styles. */
-@import "./lib/framework5/framework5.css" layer(f5);
+@import "framework5/css" layer(f5);
 @import "./lib/framework5/credit-alpha.css" layer(f5);
 @import "./lib/framework5/tailwind.css";
 @import "./lib/framework5/site.css";

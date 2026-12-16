@@ -43,7 +43,7 @@ Versions are the ranges in `web/package.json`, with the resolved version from `w
 | `bits-ui` | ^2.24.0 | Headless primitives behind shadcn-svelte. |
 | `tailwind-variants`, `tailwind-merge`, `clsx` | ^4.1.0, ^3.7.3, ^2.1.1 | `tv()` variants and `cn()`. |
 | `svelte-sonner` | ^1.2.3 | Toaster (mounted, currently unused). |
-| Material Symbols Rounded | vendored font | Icons via `Icon.svelte` (`<Icon name="home" />`), from `web/src/lib/framework5/fonts/`. |
+| Material Symbols Rounded | font from the `framework5` package | Icons via `Icon.svelte` (`<Icon name="home" />`), from `framework5/fonts/`. |
 | `motion` | ^15.0.1 | Page-load reveal (`dependencies`). |
 | `gsap` | ^3.15.1 | Number count-up (`dependencies`). |
 

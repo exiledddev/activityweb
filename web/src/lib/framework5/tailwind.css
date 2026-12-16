@@ -1,7 +1,7 @@
 /*
   Framework5 for actiVIty: SvelteKit + Tailwind CSS v4 + shadcn-svelte bridge.
 
-  framework5.css (vendored from NativeCompute/Framework5 dist/, see README.md) is
+  framework5.css (the `framework5` npm package, see README.md) is
   imported by app.css into the `f5` cascade layer, below Tailwind's utilities.
   This file keeps the role names the app was written against (bg-panel, text-text-2,
   border-line, bg-signal ...) and points every one of them at a Framework5 token,

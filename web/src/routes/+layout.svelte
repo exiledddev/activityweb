@@ -1,6 +1,8 @@
 <script lang="ts">
 	import '../app.css';
-	import fontUrl from '#lib/framework5/fonts/urbanist-latin.woff2?url';
+	import fontUrl from 'framework5/fonts/urbanist-latin.woff2?url';
+	// Framework5's shape() polyfill: redraws carved outlines in browsers without CSS shape(); no-op elsewhere.
+	import 'framework5/components/shape.min.js';
 	import { invalidate } from '$app/navigation';
 	import * as Tooltip from '#lib/components/ui/tooltip/index.js';
 	import { Toaster } from '#lib/components/ui/sonner/index.js';
