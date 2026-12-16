@@ -324,7 +324,10 @@
 		"notFound": "Page not found",
 		"couldNotLoad": "Could not load this page",
 		"body": "Something went wrong. Reload to try again.",
-		"goHome": "Go to the overview"
+		"goHome": "Go to the overview",
+		"eyebrow": "Error {status}",
+		"notFoundBody": "This page doesn't exist, or it moved. Check the address, or start again from the overview.",
+		"seeBuilds": "See every build"
 	},
 	"builds": {
 		"title": "Builds",

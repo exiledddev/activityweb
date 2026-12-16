@@ -324,7 +324,10 @@
 		"notFound": "Pagina nu a fost găsită",
 		"couldNotLoad": "Pagina nu a putut fi încărcată",
 		"body": "Ceva n-a mers bine. Reîncarcă pentru a încerca din nou.",
-		"goHome": "Mergi la prezentare"
+		"goHome": "Mergi la prezentare",
+		"eyebrow": "Eroare {status}",
+		"notFoundBody": "Pagina nu există sau a fost mutată. Verifică adresa sau începe din nou de la prezentare.",
+		"seeBuilds": "Vezi toate build-urile"
 	},
 	"builds": {
 		"title": "Build-uri",
