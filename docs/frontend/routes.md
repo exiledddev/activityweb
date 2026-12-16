@@ -52,7 +52,7 @@ All routes are client-rendered (`ssr = false`). All loaders call `api()` from `w
 ## `+error.svelte`
 
 - Uses `page.status` and `page.error?.message` from `$app/state`.
-- Illustrated page (classes `.error-page*` and `.error-art*` in `web/src/lib/framework5/site.css`): `ErrorArt.svelte` draws a line-art monitor with the status code on its screen in the page accent and its cable unplugged, then eyebrow "Error {status}", title "Page not found" (404) or "Could not load this page", one line (`error.notFoundBody` for 404, otherwise `page.error?.message`), then `Button href="/"` "Go to the overview" and a ghost `Button href="/builds"` "See every build", all centred. The drawing is `aria-hidden`; the title is the `h1`.
+- Illustrated page (classes `.error-page*` and `.error-screen*` in `web/src/lib/framework5/site.css`): a plain `.f5-widget` shaped like a monitor (rounded shell, inset `f5-widget__body` screen) with the status code on the screen in the page accent, then eyebrow "Error {status}", title "Page not found" (404) or "Could not load this page", one line (`error.notFoundBody` for 404, otherwise `page.error?.message`), then `Button href="/"` "Go to the overview" and a ghost `Button href="/builds"` "See every build", all centred. The drawing is `aria-hidden`; the title is the `h1`.
 - Reached when `/builds/[id]` throws, or for unknown paths.
 
 ## `/` Overview (`+page.svelte`)
