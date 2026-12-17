@@ -23827,35 +23827,33 @@
           "onVramMb": 6036,
           "offVramMb": 5980
         },
-        "otherRuns": [
-          {
-            "title": "tequila v0.3.0 · fair run, 17 Dec 2026 (Series X)",
-            "gpu": "NVIDIA RTX 5050 Laptop 8 GB",
-            "consoleProfile": "Xbox Series X",
-            "resolution": "1920 × 1080 output",
-            "upscaling": "The game's own",
-            "frameGen": "Off",
-            "rayTracing": "Lowest (fair test)",
-            "targetFps": 30,
-            "avgFps": 16.8,
-            "medianFps": 16.0,
-            "low1Fps": 14,
-            "minFps": 14.0,
-            "maxFps": 27.0,
-            "duration": "300 s",
-            "recordedAt": "2026-12-17T12:56:34Z",
-            "detail": {
-              "memory": {
-                "peakVramMb": 7360,
-                "budgetVramMb": 8151,
-                "peakRamMb": 11056,
-                "privateRamMb": 20702,
-                "minFreeRamMb": 8241,
-                "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
-              }
+        "pair": {
+          "title": "tequila v0.3.0 · fair run, 17 Dec 2026 (Series X)",
+          "gpu": "NVIDIA RTX 5050 Laptop 8 GB",
+          "consoleProfile": "Xbox Series X",
+          "resolution": "1920 × 1080 output",
+          "upscaling": "The game's own",
+          "frameGen": "Off",
+          "rayTracing": "Lowest (fair test)",
+          "targetFps": 30,
+          "avgFps": 16.8,
+          "medianFps": 16.0,
+          "low1Fps": 14,
+          "minFps": 14.0,
+          "maxFps": 27.0,
+          "duration": "300 s",
+          "recordedAt": "2026-12-17T12:56:34Z",
+          "detail": {
+            "memory": {
+              "peakVramMb": 7360,
+              "budgetVramMb": 8151,
+              "peakRamMb": 11056,
+              "privateRamMb": 20702,
+              "minFreeRamMb": 8241,
+              "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
             }
           }
-        ]
+        }
       },
       "consoleFps": [
         {
@@ -24320,35 +24318,33 @@
           "onVramMb": 5524,
           "offVramMb": 5446
         },
-        "otherRuns": [
-          {
-            "title": "larp-more-better v0.6.3 · fair run, 17 Dec 2026 (Series X)",
-            "gpu": "NVIDIA RTX 5050 Laptop 8 GB",
-            "consoleProfile": "Xbox Series X",
-            "resolution": "1920 × 1080 output",
-            "upscaling": "The game's own",
-            "frameGen": "Off",
-            "rayTracing": "Lowest (fair test)",
-            "targetFps": 30,
-            "avgFps": 14.5,
-            "medianFps": 14.0,
-            "low1Fps": 12,
-            "minFps": 12.0,
-            "maxFps": 34.0,
-            "duration": "300 s",
-            "recordedAt": "2026-12-17T10:50:23Z",
-            "detail": {
-              "memory": {
-                "peakVramMb": 7116,
-                "budgetVramMb": 8151,
-                "peakRamMb": 9524,
-                "privateRamMb": 18498,
-                "minFreeRamMb": 8858,
-                "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
-              }
+        "pair": {
+          "title": "larp-more-better v0.6.3 · fair run, 17 Dec 2026 (Series X)",
+          "gpu": "NVIDIA RTX 5050 Laptop 8 GB",
+          "consoleProfile": "Xbox Series X",
+          "resolution": "1920 × 1080 output",
+          "upscaling": "The game's own",
+          "frameGen": "Off",
+          "rayTracing": "Lowest (fair test)",
+          "targetFps": 30,
+          "avgFps": 14.5,
+          "medianFps": 14.0,
+          "low1Fps": 12,
+          "minFps": 12.0,
+          "maxFps": 34.0,
+          "duration": "300 s",
+          "recordedAt": "2026-12-17T10:50:23Z",
+          "detail": {
+            "memory": {
+              "peakVramMb": 7116,
+              "budgetVramMb": 8151,
+              "peakRamMb": 9524,
+              "privateRamMb": 18498,
+              "minFreeRamMb": 8858,
+              "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
             }
           }
-        ]
+        }
       },
       "consoleFps": [
         {
