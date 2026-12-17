@@ -1063,7 +1063,19 @@
         ],
         "points": [],
         "adjustments": [],
-        "basis": "old FPS x 0.86 (no fair run yet); an estimate, so its confidence is low; no fair run: old graphics rating kept"
+        "basis": "old FPS x 0.86 (no fair run yet); an estimate, so its confidence is low; no fair run: old graphics rating kept",
+        "integrity": {
+          "gates": {
+            "g1": "hold",
+            "g2": "hold",
+            "g3": "hold",
+            "g4": "hold"
+          },
+          "overall": "hold",
+          "notes": [
+            "Not checked: its source is only shared as a file-host download, which we do not use."
+          ]
+        }
       },
       "benchmark": null
     },
@@ -1991,7 +2003,19 @@
           "Default config: -10 renders 540p by default (the console renders 720p)"
         ],
         "adjustments": [],
-        "basis": "fair run (Series S open world, ray tracing lowest)"
+        "basis": "fair run (Series S open world, ray tracing lowest)",
+        "integrity": {
+          "gates": {
+            "g1": "hold",
+            "g2": "hold",
+            "g3": "hold",
+            "g4": "hold"
+          },
+          "overall": "hold",
+          "notes": [
+            "Not checked: its source is only shared as a file-host download, which we do not use."
+          ]
+        }
       },
       "benchmark": {
         "title": "GIMZZY (4.7 update) · fair run, 12 Dec 2026 (Series S)",
@@ -2639,7 +2663,10 @@
           },
           "overall": "reject",
           "checkedBy": "the actiVIty verification table (15 Dec 2026)",
-          "version": "267a2c3"
+          "version": "267a2c3",
+          "notes": [
+            "G2 not checked: its repository is private or gone (access refused, 17 Dec 2026); G1, G3 and G4 are from the actiVIty verification table."
+          ]
         }
       },
       "benchmark": null
@@ -2665,7 +2692,7 @@
       "metrics": {
         "story": "N/A",
         "stability": "80%",
-        "graphics": "85%",
+        "graphics": "78%",
         "fps": "14.6"
       },
       "pros": [
@@ -2894,9 +2921,30 @@
         "defaultConfig": [
           "Not checked yet: we have not read its source or launcher for the fair test."
         ],
-        "points": [],
+        "points": [
+          "Integrity: -3 G2, ray-tracing geometry can be missed",
+          "Integrity: -2 G3, Present runs held work past unmet waits",
+          "Integrity: -2 G4, mesh dispatches cut short or loop caps"
+        ],
         "adjustments": [],
-        "basis": "old FPS x 0.86 (no fair run yet); an estimate, so its confidence is low; no fair run: old graphics rating kept"
+        "basis": "old FPS x 0.86 (no fair run yet); an estimate, so its confidence is low; no fair run: old graphics rating kept",
+        "integrity": {
+          "gates": {
+            "g1": "hold",
+            "g2": "fail",
+            "g3": "fail",
+            "g4": "fail"
+          },
+          "overall": "reject",
+          "version": "738af60",
+          "checkedBy": "our source check (17 Dec 2026)",
+          "notes": [
+            "G1: waits for a pipeline only within a 500 ms budget a frame unless the title's watchdog is found; only a fair-run log shows whether draws are dropped, and we have none for this build yet.",
+            "G2: a ray-tracing dispatch that reaches a top level the title has not built yet gets an empty one, so its rays miss every object (rt.rs structure).",
+            "G3: everything held is forced through at Present (drain_held(true) at Present).",
+            "G4: mesh dispatches run their x groups only, and its loop limits are 128/256/4096 caps."
+          ]
+        }
       },
       "benchmark": null
     },
@@ -3467,7 +3515,19 @@
         ],
         "points": [],
         "adjustments": [],
-        "basis": "old FPS x 0.86 (no fair run yet); an estimate, so its confidence is low; no fair run: old graphics rating kept"
+        "basis": "old FPS x 0.86 (no fair run yet); an estimate, so its confidence is low; no fair run: old graphics rating kept",
+        "integrity": {
+          "gates": {
+            "g1": "hold",
+            "g2": "hold",
+            "g3": "hold",
+            "g4": "hold"
+          },
+          "overall": "hold",
+          "notes": [
+            "Not checked: its repository is private or gone (access refused, 17 Dec 2026)."
+          ]
+        }
       },
       "benchmark": null
     },
@@ -3492,7 +3552,7 @@
       "metrics": {
         "story": "20%",
         "stability": "69%",
-        "graphics": "83%",
+        "graphics": "76%",
         "fps": "12.9"
       },
       "pros": [
@@ -3767,9 +3827,30 @@
         "defaultConfig": [
           "Not checked yet: we have not read its source or launcher for the fair test."
         ],
-        "points": [],
+        "points": [
+          "Integrity: -3 G2, ray-tracing geometry can be missed",
+          "Integrity: -2 G3, Present runs held work past unmet waits",
+          "Integrity: -2 G4, mesh dispatches cut short or loop caps"
+        ],
         "adjustments": [],
-        "basis": "old FPS x 0.86 (no fair run yet); an estimate, so its confidence is low; no fair run: old graphics rating kept"
+        "basis": "old FPS x 0.86 (no fair run yet); an estimate, so its confidence is low; no fair run: old graphics rating kept",
+        "integrity": {
+          "gates": {
+            "g1": "hold",
+            "g2": "fail",
+            "g3": "fail",
+            "g4": "fail"
+          },
+          "overall": "reject",
+          "version": "652a389",
+          "checkedBy": "our source check (17 Dec 2026)",
+          "notes": [
+            "G1: waits for a pipeline only within a 500 ms budget a frame unless the title's watchdog is found; only a fair-run log shows whether draws are dropped, and we have none for this build yet.",
+            "G2: a ray-tracing dispatch that reaches a top level the title has not built yet gets an empty one on NVIDIA (rays miss every object) and is dropped on AMD (rt.rs structure).",
+            "G3: everything held is forced through at Present (drain_held(true) at Present).",
+            "G4: mesh dispatches run their x groups only, and its loop limits are 128/256/4096 caps."
+          ]
+        }
       },
       "benchmark": null
     },
@@ -4114,15 +4195,16 @@
         "integrity": {
           "gates": {
             "g1": "fail",
-            "g2": "hold",
+            "g2": "pass",
             "g3": "fail",
             "g4": "fail"
           },
           "overall": "reject",
-          "checkedBy": "our source check (15 Dec 2026)",
+          "checkedBy": "our source check (15 Dec 2026); remaining gates from our source check (17 Dec 2026)",
           "version": "5e44415",
           "notes": [
             "G1: the fair runs found shaders or draws left out.",
+            "G2: ray tracing is off by default (VICTORY_BVH_BUILDER and VICTORY_HW_RT unset): no ray-tracing structures are built or bound, so none are used before they are built.",
             "G3: waits are forced through at Present by default (release_held(forces()), VICTORY_WAIT_FORCE).",
             "G4: mesh dispatches run as DispatchMesh(x, 1, 1), y and z dropped."
           ]
@@ -4694,7 +4776,7 @@
       "metrics": {
         "story": "20%",
         "stability": "80%",
-        "graphics": "78%",
+        "graphics": "75%",
         "fps": "12.9"
       },
       "pros": [
@@ -5222,6 +5304,7 @@
           "Not checked yet: we have not read its source or launcher for the fair test."
         ],
         "points": [
+          "Integrity: -3 G2, ray-tracing geometry can be missed",
           "Integrity: -2 G3, Present runs held work past unmet waits",
           "Integrity: -2 G4, mesh dispatches cut short or loop caps"
         ],
@@ -5230,14 +5313,16 @@
         "integrity": {
           "gates": {
             "g1": "hold",
-            "g2": "hold",
+            "g2": "fail",
             "g3": "fail",
             "g4": "fail"
           },
           "overall": "reject",
-          "checkedBy": "our source check (15 Dec 2026)",
+          "checkedBy": "our source check (15 Dec 2026); remaining gates from our source check (17 Dec 2026)",
           "version": "598581a (main, 15 Dec)",
           "notes": [
+            "G1: waits for a pipeline only within a 500 ms budget a frame unless the title's watchdog is found; only a fair-run log shows whether draws are dropped, and we have none for this build yet.",
+            "G2: a ray-tracing dispatch that reaches a top level the title has not built yet gets an empty one on NVIDIA (rays miss every object) and is dropped on AMD (rt.rs structure).",
             "G3: everything held is forced through at Present (release_held(true) at Present).",
             "G4: mesh dispatches run their x groups only and indirect DispatchMeshX calls are dropped."
           ]
@@ -6352,7 +6437,19 @@
         ],
         "points": [],
         "adjustments": [],
-        "basis": "old FPS x 0.86 (no fair run yet); an estimate, so its confidence is low; no fair run: old graphics rating kept"
+        "basis": "old FPS x 0.86 (no fair run yet); an estimate, so its confidence is low; no fair run: old graphics rating kept",
+        "integrity": {
+          "gates": {
+            "g1": "hold",
+            "g2": "hold",
+            "g3": "hold",
+            "g4": "hold"
+          },
+          "overall": "hold",
+          "notes": [
+            "Not checked: it is a set of patches on larpcity/larp, which was taken down (DMCA), so the code they apply to is not available."
+          ]
+        }
       },
       "benchmark": null
     },
@@ -6381,7 +6478,7 @@
       "metrics": {
         "story": "N/A",
         "stability": "76%",
-        "graphics": "74%",
+        "graphics": "67%",
         "fps": "15.8"
       },
       "pros": [
@@ -6919,10 +7016,30 @@
           "Fair run: -10 frame-rate cap given back (crashed at 60 FPS)",
           "Fair run: -10 ran on its own settings on Series X",
           "Default config: -3 turns off vignette and depth of field",
-          "Default config: -3 16-bit shader translation"
+          "Default config: -3 16-bit shader translation",
+          "Integrity: -3 G2, ray-tracing geometry can be missed",
+          "Integrity: -2 G3, Present runs held work past unmet waits",
+          "Integrity: -2 G4, mesh dispatches cut short or loop caps"
         ],
         "adjustments": [],
-        "basis": "fair run converted between cards (Series S open world, ray tracing lowest); an estimate, so its confidence is low"
+        "basis": "fair run converted between cards (Series S open world, ray tracing lowest); an estimate, so its confidence is low",
+        "integrity": {
+          "gates": {
+            "g1": "hold",
+            "g2": "fail",
+            "g3": "fail",
+            "g4": "fail"
+          },
+          "overall": "reject",
+          "version": "22318a8",
+          "checkedBy": "our source check (17 Dec 2026)",
+          "notes": [
+            "G1: waits for a pipeline only within a 500 ms budget a frame unless the title's watchdog is found; only a fair-run log shows whether draws are dropped, and we have none for this build yet.",
+            "G2: a ray-tracing dispatch that reaches a top level the title has not built yet gets an empty one on NVIDIA (rays miss every object) and is dropped on AMD (rt.rs structure).",
+            "G3: everything held is forced through at Present (release_held(true) at Present).",
+            "G4: mesh dispatches run their x groups only, and its loop limits are 128/256/4096 caps."
+          ]
+        }
       },
       "benchmark": {
         "title": "JAXE · fair run, 11 Dec 2026 (Series S)",
@@ -7327,7 +7444,7 @@
       "metrics": {
         "story": "20%",
         "stability": "80%",
-        "graphics": "85%",
+        "graphics": "78%",
         "fps": "12"
       },
       "pros": [
@@ -7857,9 +7974,30 @@
         "defaultConfig": [
           "Not checked yet: we have not read its source or launcher for the fair test."
         ],
-        "points": [],
+        "points": [
+          "Integrity: -3 G2, ray-tracing geometry can be missed",
+          "Integrity: -2 G3, Present runs held work past unmet waits",
+          "Integrity: -2 G4, mesh dispatches cut short or loop caps"
+        ],
         "adjustments": [],
-        "basis": "old FPS x 0.86 (no fair run yet); an estimate, so its confidence is low; no fair run: old graphics rating kept"
+        "basis": "old FPS x 0.86 (no fair run yet); an estimate, so its confidence is low; no fair run: old graphics rating kept",
+        "integrity": {
+          "gates": {
+            "g1": "hold",
+            "g2": "fail",
+            "g3": "fail",
+            "g4": "fail"
+          },
+          "overall": "reject",
+          "version": "9660ec8",
+          "checkedBy": "our source check (17 Dec 2026)",
+          "notes": [
+            "G1: waits for a pipeline only within a 500 ms budget a frame unless the title's watchdog is found; only a fair-run log shows whether draws are dropped, and we have none for this build yet.",
+            "G2: a ray-tracing dispatch that reaches a top level the title has not built yet gets an empty one, so its rays miss every object (rt.rs structure).",
+            "G3: everything held is forced through at Present (drain_held(true) at Present).",
+            "G4: mesh dispatches run their x groups only, and its loop limits are 128/256/4096 caps."
+          ]
+        }
       },
       "consoleFps": [
         {
@@ -9786,15 +9924,16 @@
         "integrity": {
           "gates": {
             "g1": "fail",
-            "g2": "hold",
+            "g2": "pass",
             "g3": "fail",
             "g4": "fail"
           },
           "overall": "reject",
-          "checkedBy": "our source check (15 Dec 2026)",
+          "checkedBy": "our source check (15 Dec 2026); remaining gates from our source check (17 Dec 2026)",
           "version": "ddc4c07",
           "notes": [
             "G1: the fair run found shaders or draws left out.",
+            "G2: ray tracing is off by default (MIRANDA_BVH_BUILDER unset): no ray-tracing structures are built or bound, so none are used before they are built.",
             "G3: waits are forced through at Present by default (release_held(forces()), MIRANDA_WAIT_FORCE).",
             "G4: mesh dispatches run as DispatchMesh(x, 1, 1), y and z dropped."
           ]
@@ -10781,14 +10920,16 @@
         "integrity": {
           "gates": {
             "g1": "hold",
-            "g2": "hold",
+            "g2": "pass",
             "g3": "fail",
             "g4": "fail"
           },
           "overall": "reject",
-          "checkedBy": "our source check (15 Dec 2026)",
+          "checkedBy": "our source check (15 Dec 2026); remaining gates from our source check (17 Dec 2026)",
           "version": "f360d50",
           "notes": [
+            "G1: only a fair-run log shows whether draws are dropped while pipelines are made; its run kept no such counter.",
+            "G2: ray tracing is off by default (LEONIDA_BVH_BUILDER unset): no ray-tracing structures are built or bound, so none are used before they are built.",
             "G3: waits are forced through at Present by default (release_held(forces()), LEONIDA_WAIT_FORCE).",
             "G4: mesh dispatches run as DispatchMesh(x, 1, 1), y and z dropped."
           ]
@@ -12523,7 +12664,19 @@
         ],
         "points": [],
         "adjustments": [],
-        "basis": "old FPS x 0.86 (no fair run yet); an estimate, so its confidence is low; no fair run: old graphics rating kept"
+        "basis": "old FPS x 0.86 (no fair run yet); an estimate, so its confidence is low; no fair run: old graphics rating kept",
+        "integrity": {
+          "gates": {
+            "g1": "hold",
+            "g2": "hold",
+            "g3": "hold",
+            "g4": "hold"
+          },
+          "overall": "hold",
+          "notes": [
+            "Not checked: its repository is private or gone (access refused, 17 Dec 2026)."
+          ]
+        }
       },
       "consoleFps": [
         {
@@ -12748,7 +12901,19 @@
         ],
         "points": [],
         "adjustments": [],
-        "basis": "old FPS x 0.86 (no fair run yet); an estimate, so its confidence is low; no fair run: old graphics rating kept"
+        "basis": "old FPS x 0.86 (no fair run yet); an estimate, so its confidence is low; no fair run: old graphics rating kept",
+        "integrity": {
+          "gates": {
+            "g1": "hold",
+            "g2": "hold",
+            "g3": "hold",
+            "g4": "hold"
+          },
+          "overall": "hold",
+          "notes": [
+            "Not checked: no source link has been given."
+          ]
+        }
       },
       "consoleFps": [
         {
@@ -12781,7 +12946,7 @@
       "metrics": {
         "story": "20%",
         "stability": "80%",
-        "graphics": "70%",
+        "graphics": "63%",
         "fps": "4.3"
       },
       "pros": [
@@ -13259,9 +13424,30 @@
         "defaultConfig": [
           "Not checked yet: we have not read its source or launcher for the fair test."
         ],
-        "points": [],
+        "points": [
+          "Integrity: -3 G1, geometry can be skipped while pipelines compile",
+          "Integrity: -2 G3, Present runs held work past unmet waits",
+          "Integrity: -2 G4, mesh dispatches cut short or loop caps"
+        ],
         "adjustments": [],
-        "basis": "old FPS x 0.86 (no fair run yet); an estimate, so its confidence is low; no fair run: old graphics rating kept"
+        "basis": "old FPS x 0.86 (no fair run yet); an estimate, so its confidence is low; no fair run: old graphics rating kept",
+        "integrity": {
+          "gates": {
+            "g1": "fail",
+            "g2": "pass",
+            "g3": "fail",
+            "g4": "fail"
+          },
+          "overall": "reject",
+          "version": "af3cbfa",
+          "checkedBy": "our source check (17 Dec 2026)",
+          "notes": [
+            "G1: its launchers wait at most 500 ms a frame for a pipeline, then drop the draw (VICTORY_PIPELINE_WAIT_MS=500).",
+            "G2: ray tracing is off by default (VICTORY_BVH_BUILDER unset): no ray-tracing structures are built or bound, so none are used before they are built.",
+            "G3: waits are forced through at Present by default (release_held(forces()), VICTORY_WAIT_FORCE).",
+            "G4: indirect mesh dispatches are dropped, and its loop limits are 128/256/4096 caps."
+          ]
+        }
       },
       "consoleFps": [
         {
@@ -15061,7 +15247,7 @@
       "metrics": {
         "story": "N/A",
         "stability": "92%",
-        "graphics": "74%",
+        "graphics": "71%",
         "fps": "23.4"
       },
       "pros": [
@@ -15174,6 +15360,7 @@
           "Default config: -3 reduced and faster ray tracing",
           "Default config: -3 turns off the water clear pass",
           "Integrity: -3 G1, geometry can be skipped while pipelines compile (replaces the older dropped-draws points)",
+          "Integrity: -3 G2, ray-tracing geometry can be missed",
           "Integrity: -2 G3, Present runs held work past unmet waits",
           "Integrity: -2 G4, mesh dispatches cut short or loop caps"
         ],
@@ -15182,15 +15369,16 @@
         "integrity": {
           "gates": {
             "g1": "fail",
-            "g2": "hold",
+            "g2": "fail",
             "g3": "fail",
             "g4": "fail"
           },
           "overall": "reject",
-          "checkedBy": "the actiVIty verification table (15 Dec 2026) (rejected, no integrity log sent) and our source check (15 Dec 2026)",
+          "checkedBy": "the actiVIty verification table (15 Dec 2026) (rejected, no integrity log sent) and our source check (15 Dec 2026); remaining gates from our source check (17 Dec 2026)",
           "version": "e138276 (main, 13 Dec)",
           "notes": [
             "G1: draws dropped while pipelines were made in the v10.0 fair run (0.13 a frame in the prologue warm-up).",
+            "G2: a ray-tracing dispatch that reaches a top level the title has not built yet gets an empty one on NVIDIA (rays miss every object) and is dropped on AMD (rt.rs structure).",
             "G3: everything held is forced through at Present (release_held(true) at Present).",
             "G4: mesh dispatches run their x groups only and indirect DispatchMeshX calls are dropped."
           ]
@@ -16397,7 +16585,7 @@
       "metrics": {
         "story": "N/A",
         "stability": "92%",
-        "graphics": "75%",
+        "graphics": "65%",
         "fps": "14.3"
       },
       "pros": [
@@ -16489,10 +16677,31 @@
           "Upscales with DLSS (FSR on AMD) from half the output size (\"performance\", 960x540 at 1080p)."
         ],
         "points": [
-          "Default config: -10 renders 540p by default (the console renders 720p)"
+          "Default config: -10 renders 540p by default (the console renders 720p)",
+          "Integrity: -3 G1, geometry can be skipped while pipelines compile",
+          "Integrity: -3 G2, ray-tracing geometry can be missed",
+          "Integrity: -2 G3, Present runs held work past unmet waits",
+          "Integrity: -2 G4, mesh dispatches cut short or loop caps"
         ],
         "adjustments": [],
-        "basis": "old FPS x 0.86 (no fair run yet); an estimate, so its confidence is low; no fair run: old graphics rating kept"
+        "basis": "old FPS x 0.86 (no fair run yet); an estimate, so its confidence is low; no fair run: old graphics rating kept",
+        "integrity": {
+          "gates": {
+            "g1": "fail",
+            "g2": "fail",
+            "g3": "fail",
+            "g4": "fail"
+          },
+          "overall": "reject",
+          "version": "3cce948",
+          "checkedBy": "our source check (17 Dec 2026)",
+          "notes": [
+            "G1: a draw whose pipeline is not made yet is skipped while the workers make it, on by default (LARP_COMPILE_ASYNC).",
+            "G2: a ray-tracing dispatch that reaches a top level the title has not built yet gets an empty one, so its rays miss every object (rt.rs structure).",
+            "G3: everything held is forced through at Present (drain_held(true) at Present).",
+            "G4: mesh dispatches run their x groups only, and its loop limits are 128/256/4096 caps."
+          ]
+        }
       },
       "benchmark": null
     },
@@ -16516,7 +16725,7 @@
       "metrics": {
         "story": "N/A",
         "stability": "92%",
-        "graphics": "70%",
+        "graphics": "60%",
         "fps": "13.7"
       },
       "pros": [
@@ -16547,10 +16756,31 @@
           "Upscales with DLSS (FSR on AMD) from half the output size (\"performance\", 960x540 at 1080p)."
         ],
         "points": [
-          "Default config: -10 renders 540p by default (the console renders 720p)"
+          "Default config: -10 renders 540p by default (the console renders 720p)",
+          "Integrity: -3 G1, geometry can be skipped while pipelines compile",
+          "Integrity: -3 G2, ray-tracing geometry can be missed",
+          "Integrity: -2 G3, Present runs held work past unmet waits",
+          "Integrity: -2 G4, mesh dispatches cut short or loop caps"
         ],
         "adjustments": [],
-        "basis": "old FPS x 0.86 (no fair run yet); an estimate, so its confidence is low; no fair run: old graphics rating kept"
+        "basis": "old FPS x 0.86 (no fair run yet); an estimate, so its confidence is low; no fair run: old graphics rating kept",
+        "integrity": {
+          "gates": {
+            "g1": "fail",
+            "g2": "fail",
+            "g3": "fail",
+            "g4": "fail"
+          },
+          "overall": "reject",
+          "version": "efa018b",
+          "checkedBy": "our source check (17 Dec 2026)",
+          "notes": [
+            "G1: its launcher skips draws while their pipeline is made (LARP_COMPILE_ASYNC=1, LARP_PIPE_SKIP=wide).",
+            "G2: a ray-tracing dispatch that reaches a top level the title has not built yet gets an empty one, so its rays miss every object (rt.rs structure).",
+            "G3: everything held is forced through at Present (release_held(true) at Present).",
+            "G4: mesh dispatches run their x groups only, and its loop limits are 128/256/4096 caps."
+          ]
+        }
       },
       "benchmark": null
     },
@@ -16574,7 +16804,7 @@
       "metrics": {
         "story": "N/A",
         "stability": "75%",
-        "graphics": "80%",
+        "graphics": "76%",
         "fps": "10.9"
       },
       "pros": [
@@ -16673,9 +16903,29 @@
           "Leaves out 2 of the game's water shaders (VICTORY_SKIP_PIPELINES).",
           "Draws textures before they finish loading (VICTORY_TEXTURE_NO_WAIT)."
         ],
-        "points": [],
+        "points": [
+          "Integrity: -2 G3, Present runs held work past unmet waits",
+          "Integrity: -2 G4, mesh dispatches cut short or loop caps"
+        ],
         "adjustments": [],
-        "basis": "fair run converted between cards (Series S open world, ray tracing lowest); an estimate, so its confidence is low; no read-back (VIctory family): console values not verified; graphics kept at the old rating"
+        "basis": "fair run converted between cards (Series S open world, ray tracing lowest); an estimate, so its confidence is low; no read-back (VIctory family): console values not verified; graphics kept at the old rating",
+        "integrity": {
+          "gates": {
+            "g1": "hold",
+            "g2": "pass",
+            "g3": "fail",
+            "g4": "fail"
+          },
+          "overall": "reject",
+          "version": "f3fdae0",
+          "checkedBy": "our source check (17 Dec 2026)",
+          "notes": [
+            "G1: no draw-skipping default found in its source or launcher; only a fair-run log shows whether draws are dropped, and we have none for this build yet.",
+            "G2: ray tracing is off by default (VICTORY_BVH_BUILDER, unless ticked in its launcher unset): no ray-tracing structures are built or bound, so none are used before they are built.",
+            "G3: waits are forced through at Present by default (release_held(forces()), VICTORY_WAIT_FORCE).",
+            "G4: indirect mesh dispatches are dropped, and its loop limits are 256/4096 caps."
+          ]
+        }
       },
       "benchmark": {
         "title": "VIcious Cycle · fair run, 11 Dec 2026 (Series S)",
@@ -17336,7 +17586,7 @@
       "metrics": {
         "story": "N/A",
         "stability": "80%",
-        "graphics": "70%",
+        "graphics": "63%",
         "fps": "11.4"
       },
       "pros": [
@@ -17404,9 +17654,30 @@
         "defaultConfig": [
           "Not checked yet: we have not read its source or launcher for the fair test."
         ],
-        "points": [],
+        "points": [
+          "Integrity: -3 G1, geometry can be skipped while pipelines compile",
+          "Integrity: -2 G3, Present runs held work past unmet waits",
+          "Integrity: -2 G4, mesh dispatches cut short or loop caps"
+        ],
         "adjustments": [],
-        "basis": "old FPS x 0.86 (no fair run yet); an estimate, so its confidence is low; no fair run: old graphics rating kept"
+        "basis": "old FPS x 0.86 (no fair run yet); an estimate, so its confidence is low; no fair run: old graphics rating kept",
+        "integrity": {
+          "gates": {
+            "g1": "fail",
+            "g2": "pass",
+            "g3": "fail",
+            "g4": "fail"
+          },
+          "overall": "reject",
+          "version": "7ca8046",
+          "checkedBy": "our source check (17 Dec 2026)",
+          "notes": [
+            "G1: its default config waits at most 10 ms a frame for a pipeline, then skips the draw (LARP_PIPELINE_WAIT_MS=10 in revive-defaults.toml).",
+            "G2: native ray tracing on by default; each top level keeps a stable slot that its build fills, and no dispatch is dropped or given an empty one for an unbuilt top level. Full rebuilds over 4 a frame wait for a later frame (the object keeps its last built shape).",
+            "G3: waits are forced through at Present by default (release_held(forces()), VICTORY_WAIT_FORCE).",
+            "G4: indirect mesh dispatches are dropped, and its loop limits are 128/256/4096 caps."
+          ]
+        }
       },
       "benchmark": null
     },
@@ -18499,14 +18770,17 @@
         "basis": "fair run (Series S open world, ray tracing lowest)",
         "integrity": {
           "gates": {
-            "g1": "hold",
+            "g1": "pass",
             "g2": "pass",
             "g3": "fail",
             "g4": "fail"
           },
           "overall": "reject",
-          "checkedBy": "the actiVIty verification table (15 Dec 2026)",
-          "version": "v1.5.5"
+          "checkedBy": "the actiVIty verification table (15 Dec 2026); remaining gates from our source check (17 Dec 2026)",
+          "version": "v1.5.5",
+          "notes": [
+            "G1: draws wait for their pipelines by default (LARP_WAIT_PIPELINES); the tester v1.6.1.4 run dropped none in all 635 readings."
+          ]
         }
       }
     },
@@ -18530,7 +18804,7 @@
       "metrics": {
         "story": "N/A",
         "stability": "60%",
-        "graphics": "79%",
+        "graphics": "72%",
         "fps": "16.5"
       },
       "pros": [
@@ -18561,10 +18835,30 @@
         ],
         "points": [
           "Default config: -3 loads the Series X settings on Series S",
-          "Default config: -3 faster shader math and 16-bit shader options"
+          "Default config: -3 faster shader math and 16-bit shader options",
+          "Integrity: -3 G2, ray-tracing geometry can be missed",
+          "Integrity: -2 G3, Present runs held work past unmet waits",
+          "Integrity: -2 G4, mesh dispatches cut short or loop caps"
         ],
         "adjustments": [],
-        "basis": "old FPS x 0.86 (no fair run yet); an estimate, so its confidence is low; no fair run: old graphics rating kept"
+        "basis": "old FPS x 0.86 (no fair run yet); an estimate, so its confidence is low; no fair run: old graphics rating kept",
+        "integrity": {
+          "gates": {
+            "g1": "hold",
+            "g2": "fail",
+            "g3": "fail",
+            "g4": "fail"
+          },
+          "overall": "reject",
+          "version": "cbce8c0",
+          "checkedBy": "our source check (17 Dec 2026)",
+          "notes": [
+            "G1: waits for a pipeline only within a 500 ms budget a frame unless the title's watchdog is found; only a fair-run log shows whether draws are dropped, and we have none for this build yet.",
+            "G2: a ray-tracing dispatch that reaches a top level the title has not built yet gets an empty one, so its rays miss every object (rt.rs structure).",
+            "G3: everything held is forced through at Present (release_held(true) at Present).",
+            "G4: mesh dispatches run their x groups only, and its loop limits are 128/256/4096 caps."
+          ]
+        }
       },
       "benchmark": null
     },
@@ -18617,7 +18911,19 @@
         ],
         "points": [],
         "adjustments": [],
-        "basis": "old FPS x 0.86 (no fair run yet); an estimate, so its confidence is low; no fair run: old graphics rating kept"
+        "basis": "old FPS x 0.86 (no fair run yet); an estimate, so its confidence is low; no fair run: old graphics rating kept",
+        "integrity": {
+          "gates": {
+            "g1": "hold",
+            "g2": "hold",
+            "g3": "hold",
+            "g4": "hold"
+          },
+          "overall": "hold",
+          "notes": [
+            "Not checked: its source is on Radicle, which we cannot fetch here yet."
+          ]
+        }
       },
       "benchmark": null
     },
@@ -18641,7 +18947,7 @@
       "metrics": {
         "story": "N/A",
         "stability": "92%",
-        "graphics": "71%",
+        "graphics": "64%",
         "fps": "15.3"
       },
       "pros": [
@@ -18671,9 +18977,30 @@
           "Renders at half the output size (960x544 at 1080p, measured) and upscales with DLSS (FSR on AMD).",
           "Replaces the game's shaders from its bin\\shader-replace folder."
         ],
-        "points": [],
+        "points": [
+          "Integrity: -3 G2, ray-tracing geometry can be missed",
+          "Integrity: -2 G3, Present runs held work past unmet waits",
+          "Integrity: -2 G4, mesh dispatches cut short or loop caps"
+        ],
         "adjustments": [],
-        "basis": "old FPS x 0.86 (no fair run yet); an estimate, so its confidence is low; no fair run: old graphics rating kept"
+        "basis": "old FPS x 0.86 (no fair run yet); an estimate, so its confidence is low; no fair run: old graphics rating kept",
+        "integrity": {
+          "gates": {
+            "g1": "hold",
+            "g2": "fail",
+            "g3": "fail",
+            "g4": "fail"
+          },
+          "overall": "reject",
+          "version": "a521335",
+          "checkedBy": "our source check (17 Dec 2026)",
+          "notes": [
+            "G1: waits for a pipeline only within a 500 ms budget a frame unless the title's watchdog is found; only a fair-run log shows whether draws are dropped, and we have none for this build yet.",
+            "G2: a ray-tracing dispatch that reaches a top level the title has not built yet gets an empty one, so its rays miss every object (rt.rs structure).",
+            "G3: everything held is forced through at Present (drain_held(true) at Present).",
+            "G4: mesh dispatches run their x groups only, and its loop limits are 128/256/4096 caps."
+          ]
+        }
       },
       "benchmark": null
     },
@@ -18696,7 +19023,7 @@
       "metrics": {
         "story": "N/A",
         "stability": "80%",
-        "graphics": "85%",
+        "graphics": "82%",
         "fps": "21.5"
       },
       "pros": [
@@ -19397,6 +19724,7 @@
           "Default config: -3 FSR/DLSS in place of the game's own upscaler",
           "Default config: -3 87 replacement shaders by default",
           "Integrity: -3 G1, geometry can be skipped while pipelines compile (replaces the older -3 for the same shortcut)",
+          "Integrity: -3 G2, ray-tracing geometry can be missed",
           "Integrity: -2 G3, Present runs held work past unmet waits",
           "Integrity: -2 G4, mesh dispatches cut short or loop caps"
         ],
@@ -19405,15 +19733,16 @@
         "integrity": {
           "gates": {
             "g1": "fail",
-            "g2": "hold",
+            "g2": "fail",
             "g3": "fail",
             "g4": "fail"
           },
           "overall": "reject",
-          "checkedBy": "the actiVIty verification table (15 Dec 2026) (rejected, no integrity log sent) and our source check (15 Dec 2026)",
+          "checkedBy": "the actiVIty verification table (15 Dec 2026) (rejected, no integrity log sent) and our source check (15 Dec 2026); remaining gates from our source check (17 Dec 2026)",
           "version": "0d66ded (main, 14 Dec)",
           "notes": [
             "G1: its pipeline wait is off by default, so draws go ahead without their pipeline while it is being made (none were missing in the fair runs, which turn the wait on).",
+            "G2: a ray-tracing dispatch that reaches a top level the title has not built yet gets an empty one, or is dropped on cards where it skips unbuilt ones (rt.rs structure).",
             "G3: everything held is forced through at Present (drain_held(true)).",
             "G4: mesh dispatches run their x groups only and indirect DispatchMeshX calls are dropped."
           ]
