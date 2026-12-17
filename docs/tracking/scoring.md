@@ -48,7 +48,7 @@ Since 11 Dec 2026 the inputs come from the fair test: every build runs with the 
 
 Story progress was a fifth part (0.10) until 15 Dec 2026. It is still stored and shown, but no longer scored; its 0.10 went to the four parts above equally (+0.025 each).
 
-Runtime integrity (15 Dec 2026): `fair.integrity` in builds.json holds the 4-gate check (G1 pipelines, G2 ray-tracing geometry, G3 present sync, G4 loops and mesh) as pass / fail / hold. A failed G1 or G2 takes 3 points off fidelity each (in `metrics.graphics`, listed in `fair.points`); G3 and G4 failures and a rejection show a red tag on the build page but cost no points. A G1 failure replaces the older dropped-draws and "lets draws go ahead without their pipeline" points.
+Runtime integrity (15 Dec 2026): `fair.integrity` in builds.json holds the 4-gate check (G1 pipelines, G2 ray-tracing geometry, G3 present sync, G4 loops and mesh) as pass / fail / hold. A failed G1 or G2 takes 3 points off fidelity each and, since 17 Dec 2026, a failed G3 or G4 takes 2 points off each (in `metrics.graphics`, listed in `fair.points`); a rejection also shows a red tag on the build page. Before 17 Dec G3 and G4 cost no points. A G1 failure replaces the older dropped-draws and "lets draws go ahead without their pipeline" points.
 
 Details:
 

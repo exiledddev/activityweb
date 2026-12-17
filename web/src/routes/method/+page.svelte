@@ -91,7 +91,7 @@
 		<section class="mx-auto mt-10 flex w-full max-w-[880px] flex-col gap-[18px]" aria-labelledby="fair-heading">
 			{@render sectionHead('fair-heading', t('method.fair.title'), t('method.fair.intro'))}
 			<div class="grid grid-cols-1 gap-[18px] md:grid-cols-2">
-				{#each [['run', 6], ['penalties', 8], ['stability', 3], ['estimates', 5]] as [key, n] (key)}
+				{#each [['run', 6], ['penalties', 9], ['stability', 3], ['estimates', 5]] as [key, n] (key)}
 					<Card.Root data-reveal title={t(`method.fair.${key}.title`)}>
 						<ul class="m-0 flex list-disc flex-col gap-1.5 pl-5 text-text-2">
 							{#each Array.from({ length: Number(n) }, (_, i) => i + 1) as i (i)}<li>{t(`method.fair.${key}.${i}`)}</li>{/each}

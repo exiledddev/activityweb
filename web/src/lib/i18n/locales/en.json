@@ -175,7 +175,7 @@
 			},
 			"graphics": {
 				"label": "Fidelity",
-				"how": "How faithfully the build draws what the console's settings ask for: 100, less points for every shortcut. Its default config costs points even where the fair test switches it off (-10 for rendering below the console's 720p, -3 for each other unfair default), and so does what the fair test found (settings not held, switches given back, dropped draws, replacement shaders, its own picture changes left on)."
+				"how": "How faithfully the build draws what the console's settings ask for: 100, less points for every shortcut. Its default config costs points even where the fair test switches it off (-10 for rendering below the console's 720p, -3 for each other unfair default), and so does what the fair test found (settings not held, switches given back, dropped draws, replacement shaders, its own picture changes left on). A failed runtime-integrity gate costs -3 each for G1 (geometry skipped while pipelines compile) and G2 (ray-tracing geometry missed), and -2 each for G3 (Present runs held work past unmet waits) and G4 (mesh dispatches cut short or loop caps)."
 			},
 			"story": {
 				"label": "Story progress",
@@ -547,7 +547,8 @@
 				"5": "Fair run, -10: each shortcut it had to be given back to run or to draw a picture.",
 				"6": "Fair run, -1 to -10: draws left out while pipelines are made (-2 per average draw a frame).",
 				"7": "Fair run, -2: replacement shaders still on; -2 each: its own picture switches the kit cannot turn off.",
-				"8": "Builds without a fair run start from their old graphics rating instead of 100."
+				"8": "Builds without a fair run start from their old graphics rating instead of 100.",
+				"9": "Runtime integrity, -3 each: a failed G1 (geometry skipped while pipelines compile) or G2 (ray-tracing geometry missed); -2 each: a failed G3 (Present runs held work past unmet waits) or G4 (mesh dispatches cut short or loop caps). G3 and G4 cost points since 17 Dec 2026."
 			},
 			"stability": {
 				"title": "Stability",
@@ -830,7 +831,7 @@
 		"integrityRejected": "Integrity: rejected",
 		"integrityPassed": "Integrity: all 4 gates passed",
 		"integrityTagHint": "This build takes runtime shortcuts the benchmark rules do not allow. See Runtime integrity on its Overview tab.",
-		"integrityRule": "G1 and G2 failures cost 3 fidelity points each; G3 and G4 failures are shown here and cost no points. Not checked yet: no penalty until it is.",
+		"integrityRule": "Each failed gate costs fidelity points: -3 for G1 or G2, -2 for G3 or G4 (since 17 Dec 2026). Not checked yet: no penalty until it is.",
 		"gate": {
 			"g1": "G1 · Waits for pipelines (no geometry skipped while compiling)",
 			"g2": "G2 · Ray-tracing geometry built before rays use it",
