@@ -69,6 +69,7 @@
 		"review": "검토 중"
 	},
 	"shell": {
+		"builtOn": "Framework5로 제작",
 		"home": "actiVIty 홈",
 		"search": "검색",
 		"searchTip": "검색 · {shortcut}",

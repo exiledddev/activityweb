@@ -71,6 +71,7 @@
 		"review": "În verificare"
 	},
 	"shell": {
+		"builtOn": "Construit cu Framework5",
 		"home": "Pagina principală actiVIty",
 		"search": "Caută",
 		"searchTip": "Caută · {shortcut}",

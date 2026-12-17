@@ -72,6 +72,7 @@
 		"review": "На перевірці"
 	},
 	"shell": {
+		"builtOn": "Зроблено на Framework5",
 		"home": "Головна actiVIty",
 		"search": "Пошук",
 		"searchTip": "Пошук · {shortcut}",

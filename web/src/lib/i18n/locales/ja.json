@@ -69,6 +69,7 @@
 		"review": "審査中"
 	},
 	"shell": {
+		"builtOn": "Framework5 で構築",
 		"home": "actiVIty ホーム",
 		"search": "検索",
 		"searchTip": "検索 · {shortcut}",

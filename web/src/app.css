@@ -4,7 +4,6 @@
 /* Framework5 (npm package `framework5`, see lib/framework5/README.md) in its own layer, so
    Tailwind utilities still win over its base styles. */
 @import "framework5/css" layer(f5);
-@import "./lib/framework5/credit-alpha.css" layer(f5);
 @import "./lib/framework5/tailwind.css";
 @import "./lib/framework5/site.css";
 

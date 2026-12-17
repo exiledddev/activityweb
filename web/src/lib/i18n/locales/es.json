@@ -71,6 +71,7 @@
 		"review": "En revisión"
 	},
 	"shell": {
+		"builtOn": "Creado con Framework5",
 		"home": "Inicio de actiVIty",
 		"search": "Buscar",
 		"searchTip": "Buscar · {shortcut}",

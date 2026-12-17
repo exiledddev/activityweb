@@ -72,6 +72,7 @@
 		"review": "W weryfikacji"
 	},
 	"shell": {
+		"builtOn": "Zbudowano na Framework5",
 		"home": "Strona główna actiVIty",
 		"search": "Szukaj",
 		"searchTip": "Szukaj · {shortcut}",

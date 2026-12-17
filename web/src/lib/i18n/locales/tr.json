@@ -70,6 +70,7 @@
 		"review": "İncelemede"
 	},
 	"shell": {
+		"builtOn": "Framework5 ile yapıldı",
 		"home": "actiVIty ana sayfa",
 		"search": "Ara",
 		"searchTip": "Ara · {shortcut}",
