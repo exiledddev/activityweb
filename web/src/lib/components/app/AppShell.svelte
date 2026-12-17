@@ -64,6 +64,8 @@
 		return { list, icon: section?.icon ?? home.icon };
 	});
 
+	const credit = $derived(t('shell.builtOn').split('Framework5'));
+
 	// Titles and labels are i18n keys.
 	const footer = [
 		{ title: 'shell.footer.buildsTitle', links: [{ href: '/', label: 'nav.overview' }, { href: '/builds', label: 'shell.footer.everyBuild' }, { href: '/review', label: 'nav.review' }, { href: '/activity', label: 'nav.activity' }] },
@@ -76,7 +78,7 @@
 
 <div class="flex min-h-[calc(100dvh-180px)] flex-col">
 	<div class="-mt-4 flex justify-center px-4 pb-4">
-		<Button href="https://nativecompute.net/framework5" target="_blank" rel="noopener" variant="secondary" size="sm" icon="open_in_new" iconEnd>{t('shell.builtOn')}</Button>
+		<Button href="https://nativecompute.net/framework5" target="_blank" rel="noopener" variant="secondary" size="sm" icon="open_in_new" iconEnd class="credit-btn" aria-label={t('shell.builtOn')}>{#each credit as part, i (i)}{#if i}<span class="credit-logo"></span>{/if}{#if part.trim()}<span>{part.trim()}</span>{/if}{/each}</Button>
 	</div>
 
 	<!-- Corner row: in the flow, scrolls away (headless) -->

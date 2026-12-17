@@ -32,7 +32,7 @@ Dark only (`#0F0F11` page, lighter gray surfaces, near-white text). Content sits
 - **No top bar, ever.** New page actions go in the page body or the navbar, not in a sticky header.
 - **Space to breathe**: keep F5's spacing (`--f5-space-*`); don't squeeze text against borders or pad things out to fill width.
 - **Icons**: `Icon` with a Material Symbols name. No inline SVG icon sets (brand marks in `brand/VendorIcon.svelte` and the Discord mark are the exceptions).
-- **Framework5 credit stays.** F5's pill is turned off with `data-f5-credit="off"` in `app.html` (it is a CSS pseudo-element and cannot be a link); `AppShell.svelte` shows a secondary `Button` (`icon="open_in_new"`, `iconEnd`) labelled `shell.builtOn` ("Built on Framework5") at the top of every page, opening https://nativecompute.net/framework5 in a new tab.
+- **Framework5 credit stays.** F5's pill is turned off with `data-f5-credit="off"` in `app.html` (it is a CSS pseudo-element and cannot be a link); `AppShell.svelte` shows a secondary `Button` (`icon="open_in_new"`, `iconEnd`) labelled `shell.builtOn` ("Built on Framework5", with "Framework5" swapped for F5's logo + wordmark from `--f5-credit-logo`, `.credit-logo` in `site.css`) at the top of every page, opening https://nativecompute.net/framework5 in a new tab.
 - **Motion**: F5's durations (100–300 ms, ease-out); everything respects `prefers-reduced-motion`.
 - **Sentence case**, tabular figures, CSS truncation (unchanged from before).
 
