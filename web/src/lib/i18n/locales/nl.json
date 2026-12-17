@@ -70,6 +70,7 @@
 		"review": "In review"
 	},
 	"shell": {
+		"builtOn": "Gebouwd met Framework5",
 		"home": "actiVIty-home",
 		"search": "Zoeken",
 		"searchTip": "Zoeken · {shortcut}",

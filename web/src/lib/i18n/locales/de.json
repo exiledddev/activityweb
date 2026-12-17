@@ -70,6 +70,7 @@
 		"review": "In Prüfung"
 	},
 	"shell": {
+		"builtOn": "Erstellt mit Framework5",
 		"home": "actiVIty-Startseite",
 		"search": "Suche",
 		"searchTip": "Suche · {shortcut}",

@@ -2,6 +2,7 @@
 	import LogoMark from './LogoMark.svelte';
 	import ChaosLayer from './ChaosLayer.svelte';
 	import Icon from './Icon.svelte';
+	import { Button } from '#lib/components/ui/button/index.js';
 
 	import type { Snippet } from 'svelte';
 	import { page } from '$app/state';
@@ -74,6 +75,10 @@
 <ChaosLayer />
 
 <div class="flex min-h-[calc(100dvh-180px)] flex-col">
+	<div class="-mt-4 flex justify-center px-4 pb-4">
+		<Button href="https://nativecompute.net/framework5" target="_blank" rel="noopener" variant="secondary" size="sm" icon="open_in_new" iconEnd>{t('shell.builtOn')}</Button>
+	</div>
+
 	<!-- Corner row: in the flow, scrolls away (headless) -->
 	<div class="site-container f5-corners !pt-0">
 		<a href="/" class="flex shrink-0 items-center gap-2.5 rounded-full py-2 pr-2" aria-label={t('shell.home')}>

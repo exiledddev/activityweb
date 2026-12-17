@@ -70,6 +70,7 @@
 		"review": "In review"
 	},
 	"shell": {
+		"builtOn": "Built on Framework5",
 		"home": "actiVIty home",
 		"search": "Search",
 		"searchTip": "Search · {shortcut}",

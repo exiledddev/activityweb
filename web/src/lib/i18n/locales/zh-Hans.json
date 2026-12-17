@@ -69,6 +69,7 @@
 		"review": "审核中"
 	},
 	"shell": {
+		"builtOn": "基于 Framework5 构建",
 		"home": "actiVIty 首页",
 		"search": "搜索",
 		"searchTip": "搜索 · {shortcut}",
