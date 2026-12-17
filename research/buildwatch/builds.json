@@ -13684,7 +13684,7 @@
       "metrics": {
         "story": "N/A",
         "stability": "72%",
-        "graphics": "82%",
+        "graphics": "79%",
         "fps": "29.6"
       },
       "pros": [
@@ -13693,9 +13693,9 @@
         "No crashes or freezes on Series S"
       ],
       "cons": [
-        "Fails G1, G3 and G4 of the runtime-integrity check",
+        "Fails all four gates (G1 to G4) of the runtime-integrity check",
         "Series X used more memory than the 32 GB PC had free (stopped at 24.8 GB)",
-        "RCAS sharpening and 113 replacement shaders on by default"
+        "RCAS sharpening and 95 replacement shaders on by default"
       ],
       "images": [
         {
@@ -14877,18 +14877,19 @@
         "defaultConfig": [
           "Upscales with DLSS (FSR on AMD) in place of the game's own upscaler: at two thirds of the output on Series S (1280x720 at 1080p, the console's own size, new in v0.7.6), at half the output on Series X (960x540 at 1080p).",
           "Adds RCAS sharpening at 0.2; the console has none.",
-          "Replaces 113 of the game's shaders with hand-written ones (its shader-replace folder; it will not start without it). Still on in the fair run.",
+          "Replaces 95 of the game's shaders with hand-written ones (its shader-replace folder; it will not start without it). Still on in the fair run.",
           "Lets draws go ahead without their pipeline while it is still being made. In the v0.7.6 fair run 0.71 draws a frame were dropped in 1 of 69 readings.",
           "Has no setting for 21 texture-distance, texture-limit and detail options, so the game keeps its own values for them.",
           "Uses a shorter form of the console's 16-bit float math (LARP_F16_NATIVE) that gives the same bits: not a cut.",
           "Keeps the game's 30 FPS cap, the console's own rate (the bench runs every build at 60)."
         ],
         "points": [
-          "Fair run: -2 113 replacement shaders",
+          "Fair run: -2 95 replacement shaders",
           "Default config: -3 renders at half the output on Series X by default (Series S now renders at the console's 720p, so the -10 is gone)",
           "Default config: -3 adds RCAS sharpening",
-          "Default config: -3 113 replacement shaders by default",
+          "Default config: -3 95 replacement shaders by default",
           "Integrity: -3 G1, geometry can be skipped while pipelines compile (replaces the older -3 for the same shortcut)",
+          "Integrity: -3 G2, ray-tracing geometry can be missed",
           "Integrity: -2 G3, Present runs held work past unmet waits",
           "Integrity: -2 G4, mesh dispatches cut short or loop caps"
         ],
@@ -14897,7 +14898,7 @@
         "integrity": {
           "gates": {
             "g1": "fail",
-            "g2": "hold",
+            "g2": "fail",
             "g3": "fail",
             "g4": "fail"
           },
@@ -14906,6 +14907,7 @@
           "version": "v0.7.6 (0f331e0)",
           "notes": [
             "G1: lets draws go ahead without their pipeline by default; the v0.7.6 fair run dropped 0.71 draws a frame in 1 of 69 readings.",
+            "G2: on NVIDIA, a ray-tracing dispatch that reaches a top level the title has not built yet gets an empty one of ours, so its rays miss every object (on AMD the dispatch is dropped) (rt.rs structure, LARP_DROP_UNBUILT_RT).",
             "G3: everything held is forced through at Present (release_held(true) at Present).",
             "G4: mesh dispatches run their x groups only, indirect DispatchMeshX calls are dropped, and its loop limits are 128/256/4096 caps."
           ]
@@ -23107,7 +23109,7 @@
       "metrics": {
         "story": "N/A",
         "stability": "80%",
-        "graphics": "80%",
+        "graphics": "77%",
         "fps": "29.9"
       },
       "pros": [
@@ -23116,7 +23118,7 @@
         "Renders at the console's 720p by default"
       ],
       "cons": [
-        "Fails G1, G3 and G4 of the runtime-integrity check",
+        "Fails all four gates (G1 to G4) of the runtime-integrity check",
         "Grass drawn farther than the console asks (draw distance 150% by default)",
         "RCAS sharpening and replacement shaders on by default"
       ],
@@ -23544,16 +23546,17 @@
           "Upscales with DLSS (FSR on AMD) in place of the game's own upscaler, at two thirds of the output on both consoles (the console's own 720p at 1080p).",
           "Adds RCAS sharpening at 0.2; the console has none.",
           "Draws objects and grass 1.5 times farther than the game does (draw distance 150% by default). The fair run could not set the console's grass distance (want 0.8, got 1.2).",
-          "Replaces 109 of the game's shaders with hand-written ones (its shader-replace folder). Still on in the fair run.",
+          "Replaces 95 of the game's shaders with hand-written ones (its shader-replace folder). Still on in the fair run.",
           "Lets draws go ahead without their pipeline while it is still being made: up to 19 draws a frame were dropped in the prologue warm-up.",
           "Has no setting for 21 texture-distance, texture-limit and detail options, so the game keeps its own values for them."
         ],
         "points": [
-          "Fair run: -2 109 replacement shaders",
+          "Fair run: -2 95 replacement shaders",
           "Fair run: -5 grass distance not held at the console's value",
           "Default config: -3 adds RCAS sharpening",
-          "Default config: -3 109 replacement shaders by default",
+          "Default config: -3 95 replacement shaders by default",
           "Integrity: -3 G1, geometry can be skipped while pipelines compile",
+          "Integrity: -3 G2, ray-tracing geometry can be missed",
           "Integrity: -2 G3, Present runs held work past unmet waits",
           "Integrity: -2 G4, mesh dispatches cut short or loop caps"
         ],
@@ -23562,7 +23565,7 @@
         "integrity": {
           "gates": {
             "g1": "fail",
-            "g2": "hold",
+            "g2": "fail",
             "g3": "fail",
             "g4": "fail"
           },
@@ -23571,6 +23574,7 @@
           "version": "v0.3.0 (18c679d)",
           "notes": [
             "G1: draws dropped while pipelines were made (up to 19 a frame in the prologue warm-up, 1-2 later).",
+            "G2: as vodka, a ray-tracing dispatch that reaches a top level not built yet gets an empty one on NVIDIA (rays miss every object) and is dropped on AMD (rt.rs structure).",
             "G3: everything held is forced through at Present (release_held(true) at Present).",
             "G4: mesh dispatches run their x groups only, indirect DispatchMeshX calls are dropped, and its loop limits are 128/256/4096 caps."
           ]
@@ -23598,7 +23602,7 @@
       "metrics": {
         "story": "N/A",
         "stability": "80%",
-        "graphics": "77%",
+        "graphics": "74%",
         "fps": "26.2"
       },
       "pros": [
@@ -23607,7 +23611,7 @@
         "No crashes or freezes on either console"
       ],
       "cons": [
-        "Fails G1, G3 and G4 of the runtime-integrity check",
+        "Fails all four gates (G1 to G4) of the runtime-integrity check",
         "Renders 540p by default; frame generation on by default on 8 GB cards",
         "New: repository created 16 Dec 2026"
       ],
@@ -24043,6 +24047,7 @@
           "Default config: -3 turns on 2x frame generation on cards with 8.5 GB or less (its first-start preset)",
           "Default config: -3 adds sharpening on cards with 8.5 GB or less (its first-start preset)",
           "Integrity: -3 G1, geometry can be skipped while pipelines compile",
+          "Integrity: -3 G2, ray-tracing geometry can be missed",
           "Integrity: -2 G3, Present runs held work past unmet waits",
           "Integrity: -2 G4, mesh dispatches cut short or loop caps"
         ],
@@ -24051,7 +24056,7 @@
         "integrity": {
           "gates": {
             "g1": "fail",
-            "g2": "hold",
+            "g2": "fail",
             "g3": "fail",
             "g4": "fail"
           },
@@ -24060,6 +24065,7 @@
           "version": "v0.6.3 (5c6340cd)",
           "notes": [
             "G1: draws dropped while pipelines were made (2 a frame in the prologue warm-up).",
+            "G2: a ray-tracing dispatch that reaches a top level not built yet gets an empty one, so its rays miss every object (rt.rs structure).",
             "G3: everything held is forced through at Present (drain_held(true) in release_held_at_present).",
             "G4: mesh dispatches run their x groups only, indirect DispatchMeshX calls are dropped, and its loop limits are 128/256/4096 caps."
           ]
