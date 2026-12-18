@@ -137,7 +137,7 @@
       "metrics": {
         "story": "N/A",
         "stability": "85%",
-        "graphics": "85%",
+        "graphics": "79%",
         "fps": "19.5"
       },
       "pros": [
@@ -800,7 +800,9 @@
         "points": [
           "Fair run: -2 86 replacement shaders",
           "Default config: -10 renders 540p by default (the console renders 720p)",
-          "Default config: -3 86 replacement shaders by default"
+          "Default config: -3 86 replacement shaders by default",
+          "Integrity: -3 G1 not checked, counted as failed: its repository is no longer on GitHub",
+          "Integrity: -3 G2 not checked, counted as failed: its repository is no longer on GitHub"
         ],
         "adjustments": [],
         "basis": "fair run (Series S open world, ray tracing lowest)",
@@ -1100,7 +1102,7 @@
       "metrics": {
         "story": "N/A",
         "stability": "83%",
-        "graphics": "69%",
+        "graphics": "63%",
         "fps": "20.9"
       },
       "pros": [
@@ -1868,7 +1870,9 @@
           "Default config: -3 leaves out 2 of the game's shaders",
           "Default config: -3 its own ambient light",
           "Default config: -3 draws textures before they finish loading",
-          "Default config: -3 111 replacement shaders by default"
+          "Default config: -3 111 replacement shaders by default",
+          "Integrity: -3 G1 not checked, counted as failed: its source host refused access",
+          "Integrity: -3 G2 not checked, counted as failed: its source host refused access"
         ],
         "adjustments": [],
         "basis": "fair run (Series S open world, ray tracing lowest)",
@@ -1908,7 +1912,7 @@
       "metrics": {
         "story": "N/A",
         "stability": "80%",
-        "graphics": "75%",
+        "graphics": "69%",
         "fps": "17.6"
       },
       "pros": [
@@ -2000,7 +2004,9 @@
         "points": [
           "Fair run: -10 needs its own upscaler (it crashed with the game's)",
           "Fair run: -5 ray-traced sun shadows medium instead of low",
-          "Default config: -10 renders 540p by default (the console renders 720p)"
+          "Default config: -10 renders 540p by default (the console renders 720p)",
+          "Integrity: -3 G1 not checked, counted as failed: its source is only shared as a file-host download",
+          "Integrity: -3 G2 not checked, counted as failed: its source is only shared as a file-host download"
         ],
         "adjustments": [],
         "basis": "fair run (Series S open world, ray tracing lowest)",
@@ -15053,7 +15059,7 @@
       "metrics": {
         "story": "N/A",
         "stability": "92%",
-        "graphics": "72%",
+        "graphics": "66%",
         "fps": "18.3"
       },
       "pros": [
@@ -15157,7 +15163,9 @@
         "points": [
           "Fair run: -10 frame-rate cap given back on Series X (crashed at 60 FPS)",
           "Default config: -10 renders 540p by default (the console renders 720p)",
-          "Default config: -3 skips one pipeline on RX 9000 cards"
+          "Default config: -3 skips one pipeline on RX 9000 cards",
+          "Integrity: -3 G1 not checked, counted as failed: its repository is no longer on GitHub",
+          "Integrity: -3 G2 not checked, counted as failed: its repository is no longer on GitHub"
         ],
         "adjustments": [],
         "basis": "fair run converted between cards (Series S open world, ray tracing lowest); an estimate, so its confidence is low",

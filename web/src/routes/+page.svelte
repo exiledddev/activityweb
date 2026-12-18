@@ -37,11 +37,14 @@
 	const part = (b: BuildSummary, k: 'performance' | 'graphics') => b.score?.parts.find((p) => p.key === k)?.value ?? -1;
 	const seriesS = (b: BuildSummary) => b.consoleFps?.find((c) => c.console === 'series-s')?.fps ?? -1;
 	const total = (b: BuildSummary) => b.score?.value ?? -1;
+	// Builds with no fair run still carry the old imported graphics rating: they rank under every fair-tested build.
+	const oldRating = (b: BuildSummary) => !!b.fair?.basis?.includes('no fair run');
+	const fidelity = (b: BuildSummary) => part(b, 'graphics') - (oldRating(b) ? 1000 : 0);
 	const sorted = $derived.by(() => {
 		const b: BuildSummary[] = o?.builds ?? [];
 		if (sortBy === 'score') return b;
 		// Ties on the part go to the faster build, then to the overall rank.
-		const keyed = b.map((x, i) => ({ x, i, k: [part(x, sortBy as 'performance' | 'graphics'), sortBy === 'performance' ? seriesS(x) : total(x)] }));
+		const keyed = b.map((x, i) => ({ x, i, k: sortBy === 'performance' ? [part(x, 'performance'), seriesS(x)] : [fidelity(x), total(x)] }));
 		keyed.sort((a, z) => z.k[0] - a.k[0] || z.k[1] - a.k[1] || a.i - z.i);
 		return keyed.map(({ x }, i) => ({ ...x, rank: i + 1 }));
 	});
