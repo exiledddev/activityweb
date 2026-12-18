@@ -105,7 +105,7 @@
 		<Card.Root class="mx-auto w-full max-w-[1000px]" tight title={t('home.raceTitle')} subtitle={sortBy === 'score' ? t('home.raceIntro', { ago: ago(o.builds[0]?.updatedAt) }) : t('home.raceIntroBy', { by: t(sortLabels[sortBy]), ago: ago(o.builds[0]?.updatedAt) })} data-reveal>
 			{#snippet actions()}
 				{#if tab !== 'lowend'}
-					<div class="f5-segmented f5-segmented--sm" role="group" aria-label={t('home.sortBy')}>
+					<div class="race-sort f5-segmented f5-segmented--sm" role="group" aria-label={t('home.sortBy')}>
 						{#each ['score', 'performance', 'graphics'] as const as k (k)}
 							<button type="button" class="f5-segmented__item !px-3" aria-pressed={sortBy === k} onclick={() => (sortBy = k)}>{t(sortLabels[k])}</button>
 						{/each}
@@ -246,4 +246,15 @@
 		</section>
 	</div>
 {/if}
+
+<style>
+	/* Phones: the sort and layout switches don't fit side by side, so they wrap instead of sticking out of the card. */
+	@media (max-width: 640px) {
+		:global(.f5-widget__actions:has(> .race-sort)) {
+			flex-wrap: wrap;
+			justify-content: flex-end;
+			max-width: 100%;
+		}
+	}
+</style>
 
