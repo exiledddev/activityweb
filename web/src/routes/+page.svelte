@@ -29,14 +29,30 @@
 
 	let tab = $state('all');
 	const expanded = $derived(prefs.raceLayout === 'expanded');
-	const lists = $derived.by(() => {
+
+	// The race is ranked by score; visitors can re-rank it by one of the score's parts.
+	type RaceSort = 'score' | 'performance' | 'graphics';
+	let sortBy = $state<RaceSort>('score');
+	const sortLabels: Record<RaceSort, string> = { score: 'common.score', performance: 'score.parts.performance.label', graphics: 'score.parts.graphics.label' };
+	const part = (b: BuildSummary, k: 'performance' | 'graphics') => b.score?.parts.find((p) => p.key === k)?.value ?? -1;
+	const seriesS = (b: BuildSummary) => b.consoleFps?.find((c) => c.console === 'series-s')?.fps ?? -1;
+	const total = (b: BuildSummary) => b.score?.value ?? -1;
+	const sorted = $derived.by(() => {
 		const b: BuildSummary[] = o?.builds ?? [];
+		if (sortBy === 'score') return b;
+		// Ties on the part go to the faster build, then to the overall rank.
+		const keyed = b.map((x, i) => ({ x, i, k: [part(x, sortBy as 'performance' | 'graphics'), sortBy === 'performance' ? seriesS(x) : total(x)] }));
+		keyed.sort((a, z) => z.k[0] - a.k[0] || z.k[1] - a.k[1] || a.i - z.i);
+		return keyed.map(({ x }, i) => ({ ...x, rank: i + 1 }));
+	});
+	const lists = $derived.by(() => {
+		const b: BuildSummary[] = sorted;
 		return {
 			all: b,
 			nvidia: b.filter((x) => x.vendors.includes('nvidia')),
 			amd: b.filter((x) => x.vendors.includes('amd')),
 			both: b.filter((x) => x.vendors.includes('nvidia') && x.vendors.includes('amd')),
-			lowend: b.filter((x) => x.lowEnd).sort((a, z) => (a.lowEnd!.rank ?? 99) - (z.lowEnd!.rank ?? 99))
+			lowend: (o?.builds ?? []).filter((x) => x.lowEnd).sort((a, z) => (a.lowEnd!.rank ?? 99) - (z.lowEnd!.rank ?? 99))
 		};
 	});
 	const top = $derived(o?.builds[0]);
@@ -83,8 +99,15 @@
 		</Card.Root>
 
 		<!-- The race -->
-		<Card.Root class="mx-auto w-full max-w-[1000px]" tight title={t('home.raceTitle')} subtitle={t('home.raceIntro', { ago: ago(o.builds[0]?.updatedAt) })} data-reveal>
+		<Card.Root class="mx-auto w-full max-w-[1000px]" tight title={t('home.raceTitle')} subtitle={sortBy === 'score' ? t('home.raceIntro', { ago: ago(o.builds[0]?.updatedAt) }) : t('home.raceIntroBy', { by: t(sortLabels[sortBy]), ago: ago(o.builds[0]?.updatedAt) })} data-reveal>
 			{#snippet actions()}
+				{#if tab !== 'lowend'}
+					<div class="f5-segmented f5-segmented--sm" role="group" aria-label={t('home.sortBy')}>
+						{#each ['score', 'performance', 'graphics'] as const as k (k)}
+							<button type="button" class="f5-segmented__item !px-3" aria-pressed={sortBy === k} onclick={() => (sortBy = k)}>{t(sortLabels[k])}</button>
+						{/each}
+					</div>
+				{/if}
 				<div class="f5-segmented f5-segmented--sm" role="group" aria-label={t('home.layout')}>
 					<button type="button" class="f5-segmented__item !px-3" aria-pressed={prefs.raceLayout === 'expanded'} data-f5-tooltip={t('home.expandedTip')} title={t('home.expandedTip')} onclick={() => (prefs.raceLayout = 'expanded')}><Icon name="view_agenda" /><span class="sr-only">{t('home.expanded')}</span></button>
 					<button type="button" class="f5-segmented__item !px-3" aria-pressed={prefs.raceLayout === 'compact'} title={t('home.compactTip')} onclick={() => (prefs.raceLayout = 'compact')}><Icon name="table_rows" /><span class="sr-only">{t('home.compact')}</span></button>

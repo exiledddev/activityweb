@@ -275,6 +275,8 @@
 		"overallIntro": "Cel mai bun scor verificat pentru fiecare producător de GPU la sfârșitul fiecărei zile, în ultimele 14 zile.",
 		"raceTitle": "Urmărește progresul",
 		"raceIntro": "Clasat după scorul actiVIty. Actualizat {ago}.",
+		"raceIntroBy": "Clasament după {by}. Actualizat {ago}.",
+		"sortBy": "Sortează după",
 		"layout": "Aspectul listei",
 		"expanded": "Extins",
 		"expandedTip": "Extins: arată butoanele de descărcare și sursă",

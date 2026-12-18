@@ -265,6 +265,8 @@
 		"overallIntro": "지난 14일 동안 매일 마감 시점의 GPU 제조사별 최고 검증 점수예요.",
 		"raceTitle": "진행 상황 추적",
 		"raceIntro": "actiVIty 점수 순위예요. {ago} 업데이트됨.",
+		"raceIntroBy": "{by} 순위. {ago} 업데이트됨.",
+		"sortBy": "정렬 기준",
 		"layout": "목록 레이아웃",
 		"expanded": "펼침",
 		"expandedTip": "펼침: 다운로드 및 소스 버튼 표시",

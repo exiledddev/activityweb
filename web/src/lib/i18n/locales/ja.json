@@ -265,6 +265,8 @@
 		"overallIntro": "過去14日間、各日の終わり時点でのGPUメーカーごとの検証済み最高スコア。",
 		"raceTitle": "進捗を追跡",
 		"raceIntro": "actiVIty スコア順。{ago}に更新。",
+		"raceIntroBy": "{by}順。{ago}更新。",
+		"sortBy": "並べ替え",
 		"layout": "リスト表示",
 		"expanded": "詳細",
 		"expandedTip": "詳細：ダウンロードとソースのボタンを表示",

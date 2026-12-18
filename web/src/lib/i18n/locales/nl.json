@@ -270,6 +270,8 @@
 		"overallIntro": "De beste geverifieerde score per GPU-fabrikant aan het eind van elke dag, over de laatste 14 dagen.",
 		"raceTitle": "Volg de voortgang",
 		"raceIntro": "Gerangschikt op actiVIty-score. Bijgewerkt {ago}.",
+		"raceIntroBy": "Gerangschikt op {by}. Bijgewerkt {ago}.",
+		"sortBy": "Sorteren op",
 		"layout": "Lijstweergave",
 		"expanded": "Uitgebreid",
 		"expandedTip": "Uitgebreid: toon download- en broncodeknoppen",

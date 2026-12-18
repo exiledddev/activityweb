@@ -275,6 +275,8 @@
 		"overallIntro": "Il miglior punteggio verificato per produttore di GPU alla fine di ogni giorno, negli ultimi 14 giorni.",
 		"raceTitle": "Segui i progressi",
 		"raceIntro": "In ordine di punteggio actiVIty. Aggiornato {ago}.",
+		"raceIntroBy": "Classificato per {by}. Aggiornato {ago}.",
+		"sortBy": "Ordina per",
 		"layout": "Layout della lista",
 		"expanded": "Estesa",
 		"expandedTip": "Estesa: mostra i pulsanti di download e sorgente",

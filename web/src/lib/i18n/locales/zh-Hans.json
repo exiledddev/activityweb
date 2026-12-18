@@ -265,6 +265,8 @@
 		"overallIntro": "过去 14 天里，每天结束时各 GPU 厂商最佳的已验证评分。",
 		"raceTitle": "进度追踪",
 		"raceIntro": "按 actiVIty 评分排名。{ago}更新。",
+		"raceIntroBy": "按{by}排名。更新于{ago}。",
+		"sortBy": "排序方式",
 		"layout": "列表布局",
 		"expanded": "展开",
 		"expandedTip": "展开：显示下载和源码按钮",

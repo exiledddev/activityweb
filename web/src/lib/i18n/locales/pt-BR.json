@@ -275,6 +275,8 @@
 		"overallIntro": "A melhor pontuação verificada por fabricante de GPU no fim de cada dia, nos últimos 14 dias.",
 		"raceTitle": "Acompanhe o progresso",
 		"raceIntro": "Ordenado pela pontuação actiVIty. Atualizado {ago}.",
+		"raceIntroBy": "Classificado por {by}. Atualizado {ago}.",
+		"sortBy": "Ordenar por",
 		"layout": "Layout da lista",
 		"expanded": "Expandido",
 		"expandedTip": "Expandido: mostra os botões de download e código",

@@ -280,6 +280,8 @@
 		"overallIntro": "Najlepszy zweryfikowany wynik dla każdego producenta GPU na koniec każdego dnia, z ostatnich 14 dni.",
 		"raceTitle": "Śledź postępy",
 		"raceIntro": "Ranking według wyniku actiVIty. Zaktualizowano {ago}.",
+		"raceIntroBy": "Ranking według: {by}. Zaktualizowano {ago}.",
+		"sortBy": "Sortuj według",
 		"layout": "Układ listy",
 		"expanded": "Rozszerzony",
 		"expandedTip": "Rozszerzony: pokaż przyciski pobierania i źródła",

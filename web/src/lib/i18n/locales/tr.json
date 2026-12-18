@@ -270,6 +270,8 @@
 		"overallIntro": "Son 14 günde, her günün sonunda GPU üreticisi başına en iyi doğrulanmış puan.",
 		"raceTitle": "İlerlemeyi takip et",
 		"raceIntro": "actiVIty puanına göre sıralı. Güncelleme: {ago}.",
+		"raceIntroBy": "{by} sırasına göre. {ago} güncellendi.",
+		"sortBy": "Sırala",
 		"layout": "Liste düzeni",
 		"expanded": "Geniş",
 		"expandedTip": "Geniş: indirme ve kaynak düğmelerini göster",

@@ -278,6 +278,8 @@
 		"overallIntro": "The best verified score per GPU vendor at the end of each day, over the last 14 days.",
 		"raceTitle": "Track Progress",
 		"raceIntro": "Ranked by actiVIty score. Updated {ago}.",
+		"raceIntroBy": "Ranked by {by}. Updated {ago}.",
+		"sortBy": "Sort by",
 		"layout": "List layout",
 		"expanded": "Expanded",
 		"expandedTip": "Expanded: show download and source buttons",

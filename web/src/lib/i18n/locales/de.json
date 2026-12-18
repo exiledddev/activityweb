@@ -270,6 +270,8 @@
 		"overallIntro": "Der beste verifizierte Score pro GPU-Hersteller am Ende jedes Tages, über die letzten 14 Tage.",
 		"raceTitle": "Fortschritt verfolgen",
 		"raceIntro": "Nach actiVIty-Score sortiert. Aktualisiert {ago}.",
+		"raceIntroBy": "Nach {by} sortiert. Aktualisiert {ago}.",
+		"sortBy": "Sortieren nach",
 		"layout": "Listenansicht",
 		"expanded": "Erweitert",
 		"expandedTip": "Erweitert: Download- und Quellcode-Buttons anzeigen",
