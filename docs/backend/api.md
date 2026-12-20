@@ -41,6 +41,9 @@ Every route registered in `server/src/api.rs` (`router()`), with parameters, res
 | GET | `/api/review` | `review::list` | none | `web/src/routes/review/+page.ts`, `web/src/routes/+page.ts` |
 | PUT | `/api/editor/review` | `review::replace` | review or editor token | the Discord bot on the server, see [../tracking/under-review.md](../tracking/under-review.md) |
 | POST | `/api/editor/builds/{id}/snapshots` | `add_snapshot` | editor token | none (curl / scripts) |
+| POST | `/api/editor/builds` | `bot_publish::create_build` | bot or editor token | the tester bot, see [bot-publish.md](bot-publish.md) |
+| POST | `/api/editor/builds/{id}/benchmarks` | `bot_publish::add_benchmarks` | bot or editor token | the tester bot |
+| PUT | `/api/editor/builds/{id}/integrity` | `bot_publish::set_integrity` | bot or editor token | the tester bot |
 | POST | `/api/editor/sync` | `sync_now` | editor token | none |
 | POST | `/api/editor/news` | `pin_post` | editor token | none (curl) |
 | DELETE | `/api/editor/news/{id}` | `unpin_post` | editor token | none (curl) |

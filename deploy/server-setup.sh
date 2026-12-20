@@ -56,6 +56,7 @@ SITE_URL=https://your-domain.example
 GITHUB_TOKEN=
 POLL_SECONDS=300
 EDITOR_TOKEN=
+BOT_TOKEN=
 TRACKER=on
 # X_BEARER_TOKEN=
 # X_HANDLES=nathanRdev,tlafinas

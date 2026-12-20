@@ -229,7 +229,9 @@
 				<div class="flex min-w-0 flex-col gap-[18px]">
 					<Card.Root data-reveal title={t('detail.about')}>
 						<p class="m-0 whitespace-pre-line text-text-2"><Metrics text={b.details || b.summary} /></p>
-						<p class="m-0 font-ui text-[13px] text-text-3">{t('detail.importedNote', { date: date(b.updatedAt) })}</p>
+						{#if b.history.some((h) => h.source === 'buildwatch-import')}
+							<p class="m-0 font-ui text-[13px] text-text-3">{t('detail.importedNote', { date: date(b.updatedAt) })}</p>
+						{/if}
 					</Card.Root>
 					{#if b.pros.length || b.cons.length}
 						<div class="grid grid-cols-1 gap-[18px] lg:grid-cols-2">

@@ -63,6 +63,7 @@ All settings are environment variables; see `server/.env.example`.
 | `DISCORD_INVITE` | `V3PH3NQwAy` | Invite code for the "Join our Discord" banner. The server icon and member count come from Discord's public invite endpoint. |
 | `TRACKER` | `on` | `off` turns the tracker off. |
 | `EDITOR_TOKEN` | none | Turns on the editor API. |
+| `BOT_TOKEN` | none | Lets the tester bot publish results, nothing else. |
 
 ## API
 
@@ -75,6 +76,7 @@ All settings are environment variables; see `server/.env.example`.
 | `GET /api/method` | Weights, thresholds and test rigs. |
 | `GET /api/estimator` | The hardware estimator model. |
 | `POST /api/editor/builds/{id}/snapshots` | Record a new state for a build. Needs `Authorization: Bearer $EDITOR_TOKEN` and a `reason`. |
+| `POST /api/editor/builds`, `POST .../{id}/benchmarks`, `PUT .../{id}/integrity` | Results the tester bot publishes. See [docs/backend/bot-publish.md](docs/backend/bot-publish.md). |
 | `POST /api/editor/sync` | Start a tracker run now. Needs the editor token. |
 | `POST /api/editor/news` | Pin a creator post to "Latest on X": `{"url":"https://x.com/<handle>/status/<id>"}`. Needs the editor token. |
 | `DELETE /api/editor/news/{id}` | Unpin a post by its id. Needs the editor token. |

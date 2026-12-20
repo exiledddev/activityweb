@@ -15,6 +15,7 @@ Start here, then open the one doc for the area you are touching. Full index: [`d
 | `server/src/score.rs`, `tracker.rs`, `seed.rs`, `news.rs`, `discord.rs` | Scoring formula, GitHub/Gitea tracker, seed import, X feed (API posts or editor pins), Discord banner. | [`docs/tracking/`](docs/tracking/README.md) |
 | `server/src/review.rs` | Repos under review (`/review`), list sent by the Discord bot on the server. | [`docs/tracking/under-review.md`](docs/tracking/under-review.md) |
 | `server/src/public_api.rs`, `embed.rs` | Key-protected public data API (`/api/v1`), embeddable cards, API keys. | [`docs/backend/public-api.md`](docs/backend/public-api.md) |
+| `server/src/bot_publish.rs` | Results the tester bot publishes: new builds, testers' runs, integrity checks. Shown, never scored. | [`docs/backend/bot-publish.md`](docs/backend/bot-publish.md) |
 | `server/src/og.rs` | Serves the HTML shell with per-route Open Graph / Twitter tags (link previews). | [`docs/ops/brand-assets.md`](docs/ops/brand-assets.md#open-graph-link-preview-images) |
 | `research/buildwatch/` | Seed data (`builds.json`) and estimator model (`estimator-model.json`). Compiled into the binary. | [`docs/tracking/seed-data.md`](docs/tracking/seed-data.md) |
 | `brand/` | Discord icon (SVG/PNG), PNG masters of the link-preview cards (`brand/og/`). | [`docs/ops/brand-assets.md`](docs/ops/brand-assets.md) |
@@ -62,7 +63,7 @@ Start here, then open the one doc for the area you are touching. Full index: [`d
 - **Navigate with `navigate()` from `#lib/nav.js`, never `goto()`**, or the hash-routed preview build breaks. All fetches go through `api()` in `web/src/lib/api.ts`.
 - **Scores are never stored.** `api.rs` calls `score::compute` on every request from the newest snapshot + newest non-retired benchmark. Changing `score.rs` changes every current and historical score. Keep `/method` page text in step with `score.rs`.
 - **History is append-only.** Insert new `snapshots`/`events`/`repo_stats` rows; never update or delete. Retire builds via `removed_at`.
-- **Never edit an existing migration** (`server/migrations/0001_init.sql` ... `0010_added_at.sql`). Add the next number; sqlx checksums applied migrations.
+- **Never edit an existing migration** (`server/migrations/0001_init.sql` ... `0011_bot_bundles.sql`). Add the next number; sqlx checksums applied migrations.
 - **Keep `web/src/app.html`'s `<!-- og:start` / `<!-- og:end -->` markers and literal `<title>actiVIty</title>`**: `server/src/og.rs` rewrites them per route for link previews.
 - **`builds.json` and `estimator-model.json` are compiled in** (`include_str!`). Edits need a rebuild. An empty DB is seeded from `builds.json`; an existing one is synced on the next start after the file changes (`seed::sync_if_changed`: new builds added, changed records appended, dropped benchmarks retired; image lists mirror the file, the only rows sync deletes).
 - **No `.env` loading.** Set env vars in the shell / systemd unit. `TRACKER=off` also stops the X and Discord pollers.

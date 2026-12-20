@@ -19,6 +19,7 @@ One Rust binary (`activity-server`) that serves the JSON API under `/api` (plus 
 | `server/src/news.rs` | X (Twitter) creator posts, in memory only (`News`). |
 | `server/src/discord.rs` | Discord invite info for the banner, in memory only (`Discord`). |
 | `server/src/public_api.rs` | Public data API `/api/v1`, embeds, API keys and `/api/editor/keys`, per-key rate limit. Unit tests. See [public-api.md](public-api.md). |
+| `server/src/bot_publish.rs` | Results the tester bot publishes (`/api/editor/builds...`), shown but never scored. HTTP tests. See [bot-publish.md](bot-publish.md). |
 | `server/src/embed.rs` | Renders the embed cards (SVG leaderboard, SVG build card, iframe HTML). Unit tests. |
 | `server/src/og.rs` | Link previews: serves the SPA shell (`index.html`) with Open Graph / Twitter tags rewritten per route (`og::shell`). Unit test. |
 | `server/migrations/0001_init.sql` ... `0008_review_queue.sql` | The schema (see [database.md](database.md)). |
@@ -49,6 +50,7 @@ One Rust binary (`activity-server`) that serves the JSON API under `/api` (plus 
 | `news.rs` | Polls X API v2 for a few handles, keeps the newest 12 posts in memory. Off without `X_BEARER_TOKEN`. | `News::new`, `spawn`, `snapshot`, `Post`. Details: [../tracking/x-feed.md](../tracking/x-feed.md) |
 | `discord.rs` | Polls Discord's public invite endpoint every 30 min, in memory. | `Discord::new`, `spawn`, `snapshot`. Details: [../tracking/discord-banner.md](../tracking/discord-banner.md) |
 | `public_api.rs` | Read-only, key-protected `/api/v1` (summary, builds, build, activity) and embeds; every item carries `url` back to the site. Keys stored as SHA-256 in `api_keys`. Own router merged by `api::router`, with a `CorsLayer` (GET, any origin) on the `/api/v1` routes. | `router`, `Public` (`hit`, embed cache, `EMBED_TTL`), `authorize`, `given_key`, `hash_key`, `generate_key`, `create`, `list`, `revoke`, `public_build`, `public_event`, `origin`, handlers `index`, `summary`, `builds`, `build`, `activity`, `embed_top_svg`, `embed_top_html`, `embed_build_svg`, `create_key`, `list_keys`, `revoke_key`. Details: [public-api.md](public-api.md) |
+| `bot_publish.rs` | Stores the tester bot's bundles and adds their runs and integrity check to the build page. Own router merged by `api::router`, 16 MB body limit. | `router`, `create_build`, `add_benchmarks`, `set_integrity`, `add_to_detail`. Details: [bot-publish.md](bot-publish.md) |
 | `embed.rs` | Pure card rendering, no I/O. | `top_svg`, `build_svg`, `top_html`, `Theme`, `CardRow` |
 | `og.rs` | HTML shell with per-route link-preview tags. Reads `WEB_DIR/index.html` on every request, picks `Meta` per path (`route_meta`: `/`, `/builds`, `/builds/{id}` from `builds.name/summary`, `/activity`, `/compare`, `/estimate`, `/method`, else `not_found`), and replaces the `<!-- og:start ... -->`...`<!-- og:end -->` block and `<title>`. Absolute URLs from `SITE_URL` or `X-Forwarded-Host`/`Host` + `X-Forwarded-Proto`. | `Og`, `shell`, `route_meta`, `render`, `origin`, `esc`, `clip`. Details: [../ops/brand-assets.md](../ops/brand-assets.md#open-graph-link-preview-images) |
 

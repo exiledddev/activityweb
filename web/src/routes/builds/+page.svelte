@@ -118,7 +118,7 @@
 								<span class="flex min-w-0 flex-col">
 									<span class="truncate text-[16px] font-bold">{b.name}</span>
 									<span class="truncate font-ui text-[13px] text-text-3">
-										<span class="phone:hidden">{vendorLabel(b.vendors)}</span><span class="hidden phone:inline">{vendorLabel(b.vendors)} · {osLabel(b.os)} · {b.removedAt ? t('common.retired') : `${b.status} · ${t(b.verified ? 'common.verified' : 'common.estimated')}`}</span>
+										<span class="phone:hidden">{vendorLabel(b.vendors)}</span><span class="hidden phone:inline">{vendorLabel(b.vendors)} · {osLabel(b.os)} · {b.removedAt ? t('common.retired') : `${b.status ?? t('common.unknown')} · ${t(b.verified ? 'common.verified' : 'common.estimated')}`}</span>
 									</span>
 									<ConsoleFps list={b.consoleFps} />
 								</span>

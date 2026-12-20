@@ -1,6 +1,6 @@
 # Database
 
-The SQLite schema in `server/migrations/` (`0001_init.sql` through `0010_added_at.sql`), table by table, with which code writes and reads each table.
+The SQLite schema in `server/migrations/` (`0001_init.sql` through `0011_bot_bundles.sql`), table by table, with which code writes and reads each table.
 
 > Read this when: you query or change the schema, add a migration, debug data on a live server, or set up backups.
 
@@ -17,6 +17,7 @@ The SQLite schema in `server/migrations/` (`0001_init.sql` through `0010_added_a
 | `server/migrations/0007_first_partner_key.sql` | Inserts one `api_keys` row (hash only) for the first partner key, handed out before the server could mint keys. An ordinary migration: it runs when the server starts, like the others. |
 | `server/migrations/0008_review_queue.sql` | Adds `review_queue` and `review_sync` (repos under review, sent by the Discord bot). |
 | `server/migrations/0010_added_at.sql` | Adds `snapshots.added_at` and `benchmarks.added_at`: when a row went live, when that is later than its `recorded_at`. `seed::sync` sets it on rows it appends; the migration backfills rows synced since 9 Dec 2026 from the builds.json git history, matched by content. Read by `server/src/progress.rs`. |
+| `server/migrations/0011_bot_bundles.sql` | Adds `bot_bundles`: what the tester bot published (new builds, testers' runs, integrity checks). |
 | `server/src/main.rs` | Opens the DB (WAL, foreign keys, busy timeout) and runs `sqlx::migrate!`. |
 | `server/src/seed.rs` | Fills `builds`, `snapshots`, `benchmarks`, `images`, `repos`, `meta` on first start; `sync` adds rows (and `benchmark_retirements`) when `builds.json` changes. |
 | `server/src/tracker.rs` | Writes `repos` status, `repo_stats`, `events`, `http_cache`, `tracker_runs`. |
@@ -257,9 +258,22 @@ Repos under review, one row per Discord review channel. Written only by `review:
 
 One row (`id = 1`): `synced_at` and `count` of the last bot sync.
 
+### `bot_bundles`
+
+One row per bundle the tester bot sent, written only by `bot_publish.rs`, append-only. `add_to_detail` reads the newest row per build and kind for the build page. Never read by the score or by `seed::sync`. See [bot-publish.md](bot-publish.md).
+
+| Column | Type | Notes |
+|---|---|---|
+| `sha256` | TEXT PK | Canonical hash of the bundle, also its `Idempotency-Key`. |
+| `kind` | TEXT NOT NULL | `build_entry`, `benchmark` or `integrity`. |
+| `build_id` | TEXT NOT NULL | FK `builds(id)`. |
+| `generated_at` | INTEGER NOT NULL | Unix seconds, from the bundle. Decides which row is newest. |
+| `received_at` | TEXT NOT NULL | |
+| `shown` | TEXT NOT NULL | JSON of what the build page shows. The bundle itself is not kept: it holds testers' Discord ids and logs. |
+
 ## Append-only conventions
 
-- History tables are `snapshots`, `benchmarks`, `benchmark_retirements`, `repo_stats`, `events`, `tracker_runs`. Code only INSERTs into them (plus `tracker_runs` finishing its own row). A change to a build is a new `snapshots` row with `source`, `editor`, `reason`, never an UPDATE.
+- History tables are `bot_bundles`, `snapshots`, `benchmarks`, `benchmark_retirements`, `repo_stats`, `events`, `tracker_runs`. Code only INSERTs into them (plus `tracker_runs` finishing its own row). A change to a build is a new `snapshots` row with `source`, `editor`, `reason`, never an UPDATE.
 - Builds are retired (`removed_at`, `removed_note`), never deleted. No code currently retires a build after the seed; do it with a manual SQL UPDATE or add an editor endpoint.
 - Scores are derived on read (`score::compute`), never stored, so changing the formula re-scores all history.
 - `INSERT OR IGNORE` + stable ids make tracker runs idempotent.

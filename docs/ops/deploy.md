@@ -44,6 +44,7 @@ Read in `server/src/main.rs` via `var()` (empty or whitespace-only values count 
 | `POLL_SECONDS` | 300 with token, 3600 without | |
 | `TRACKER` | on | `off` disables tracker, X news and Discord loops. |
 | `EDITOR_TOKEN` | unset | Enables `/api/editor/*` (snapshots, sync, pinning X posts, public API keys) with `Authorization: Bearer ...`. Use a long random value. |
+| `BOT_TOKEN` | unset | The tester bot's own token for its three routes. The nginx rule that lets only the bot in is in [../backend/bot-publish.md](../backend/bot-publish.md#turning-it-on). |
 | `X_BEARER_TOKEN` | unset | Optional; X API bills per post read. Without it, pin posts with `POST /api/editor/news`. |
 | `X_HANDLES` | `nathanRdev,tlafinas` | Comma-separated, `@` stripped. |
 | `X_POLL_SECONDS` | 1800 | |

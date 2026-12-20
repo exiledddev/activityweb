@@ -1,6 +1,7 @@
 //! actiVIty server: JSON API, repo tracker and the static SvelteKit build, in one binary.
 
 mod api;
+mod bot_publish;
 mod discord;
 mod embed;
 mod news;
@@ -89,7 +90,7 @@ async fn main() -> Result<()> {
     let site_url = var("SITE_URL").map(|u| u.trim_end_matches('/').to_string());
     let public = public_api::Public::new(var("API_RATE_LIMIT").and_then(|v| v.parse().ok()).unwrap_or(120));
     public.clone().spawn_flusher(pool.clone());
-    let state = api::AppState { pool, tracker, news, discord, editor_token: var("EDITOR_TOKEN"), review_token: var("REVIEW_TOKEN"), poll_secs, tracker_enabled, site_url, public, cache: Default::default() };
+    let state = api::AppState { pool, tracker, news, discord, editor_token: var("EDITOR_TOKEN"), review_token: var("REVIEW_TOKEN"), bot_token: var("BOT_TOKEN"), poll_secs, tracker_enabled, site_url, public, cache: Default::default() };
     // Built files as they are; every page route gets index.html with its link-preview tags (og.rs).
     let spa = ServeDir::new(&web_dir)
         .append_index_html_on_directories(false)

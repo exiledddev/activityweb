@@ -26,6 +26,8 @@ pub struct AppState {
     pub editor_token: Option<String>,
     /// Token the Discord bot sends to replace the under-review list (REVIEW_TOKEN).
     pub review_token: Option<String>,
+    /// Token the tester bot publishes results with (BOT_TOKEN). Good for the routes in bot_publish.rs only.
+    pub bot_token: Option<String>,
     pub poll_secs: u64,
     pub tracker_enabled: bool,
     /// Public origin (SITE_URL), used for links in /api/v1 responses and embeds.
@@ -99,6 +101,7 @@ pub fn router(state: AppState) -> Router {
         .route("/api/editor/sync", post(sync_now))
         .route("/api/editor/news", post(pin_post))
         .route("/api/editor/news/{id}", axum::routing::delete(unpin_post))
+        .merge(crate::bot_publish::router())
         .with_state(state.clone())
         .merge(crate::public_api::router(state))
 }
@@ -593,6 +596,7 @@ async fn build_detail(State(st): State<AppState>, Path(id): Path<String>) -> Api
     s["repoDetail"] = json!(repo);
     s["repoStats"] = json!(stats);
     s["events"] = json!(events);
+    crate::bot_publish::add_to_detail(&st.pool, &id, &mut s).await?;
     Ok(Json(s))
 }
 

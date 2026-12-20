@@ -39,6 +39,7 @@ Agent-oriented documentation for every part of the site. Each file opens with a 
 | [backend/README.md](backend/README.md) | Module map, startup sequence, `sync` subcommand, errors, tests, adding endpoints/migrations. |
 | [backend/api.md](backend/api.md) | Every HTTP route with params, JSON shapes, tables read and front-end caller. |
 | [backend/public-api.md](backend/public-api.md) | The key-protected public data API `/api/v1`: keys, endpoints, rate limit, embed snippets, key management. |
+| [backend/bot-publish.md](backend/bot-publish.md) | What the tester bot publishes: new builds, testers' runs, integrity checks. Contract and limits. |
 | [backend/database.md](backend/database.md) | Full SQLite schema, relationships, who writes/reads each table, backups. |
 | [backend/config.md](backend/config.md) | Every environment variable and Cargo dependency. |
 
