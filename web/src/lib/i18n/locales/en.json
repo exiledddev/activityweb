@@ -843,6 +843,7 @@
 		"gateResult": { "pass": "Pass", "fail": "Fail", "hold": "Not checked yet" },
 		"pcOldTest": "A run from the old test, on the build's own settings, before the fair test of 11 Dec 2026. Shown for reference, not scored.",
 		"pcRun": "A fair run with the fair-test kit: open world, the console's own settings, ray tracing at its lowest.",
+		"pcRunRtOn": "A fair run with the fair-test kit: open world, the console's own settings, ray tracing on. Other Series X runs on this site have ray tracing at its lowest, so they usually show a higher FPS.",
 		"benchConfigLink": "See the bench config",
 		"defaultConfigNone": "Not checked yet: we have not read this build's launcher."
 	}

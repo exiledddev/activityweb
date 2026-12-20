@@ -328,11 +328,12 @@ async fn add_benchmarks(State(st): State<AppState>, Path(id): Path<String>, h: H
     store_for_build(&st, &b, "benchmark", &id, &json!(runs), StatusCode::CREATED).await
 }
 
-/// The open-world pass with ray tracing at its lowest: the one every FPS on the site comes from.
-fn fair_pass(payload: &Value) -> Option<&Value> {
+/// The open-world pass a console's FPS comes from: ray tracing at its lowest on Series S, as everywhere on the site,
+/// and on as the console has it on Series X (owner's decision, 20 Dec 2026; those runs are labelled).
+fn fair_pass<'a>(payload: &'a Value, tag: &str) -> Option<&'a Value> {
     ["/passes", "/kit/passes", "/kit/fairbench/passes", "/fairbench/passes"].iter().find_map(|at| match payload.pointer(at)? {
-        Value::Object(m) => m.get("openworld-rtoff.json").or_else(|| m.get("openworld-rtoff")),
-        Value::Array(a) => a.iter().find(|p| p["tag"] == "openworld-rtoff"),
+        Value::Object(m) => m.get(&format!("{tag}.json")).or_else(|| m.get(tag)),
+        Value::Array(a) => a.iter().find(|p| p["tag"] == tag),
         _ => None,
     }).filter(|p| p["crashed"] != true && p["reached_world"] != false && good_fps(&p["avg_fps"]).is_some())
 }
@@ -343,22 +344,23 @@ fn good_fps(v: &Value) -> Option<f64> {
 
 /// One tester's pass as the build page's "other PC" run (`OtherRun` in web/src/lib/api.ts).
 fn shown_run(o: &Value, generated_at: i64) -> Option<Value> {
-    let console = match o["console"].as_str()?.trim().to_ascii_uppercase().as_str() {
-        "S" => "Xbox Series S",
-        "X" => "Xbox Series X",
+    let (console, tag, ray_tracing) = match o["console"].as_str()?.trim().to_ascii_uppercase().as_str() {
+        "S" => ("Xbox Series S", "openworld-rtoff", "Lowest (fair test)"),
+        "X" => ("Xbox Series X", "openworld", "On (the console's own setting)"),
         _ => return None,
     };
     let text = |v: &Value| v.as_str().map(str::trim).filter(|s| !s.is_empty()).map(|s| s.chars().take(100).collect::<String>());
     let gpu = text(&o["observation"]["gpu_raw"]).or_else(|| text(&o["pc_info_json"]["gpu"])).filter(|g| g != "Unknown GPU")?;
-    let pass = fair_pass(&o["payload_json"]);
+    let pass = fair_pass(&o["payload_json"], tag);
     let fps = pass.and_then(|p| good_fps(&p["avg_fps"])).or_else(|| good_fps(&o["fps"]))?;
-    let tag = text(&o["release_tag"]).unwrap_or_default();
+    let release = text(&o["release_tag"]).unwrap_or_default();
+    let rt_on = if pass.is_some() && tag == "openworld" { ", ray tracing on" } else { "" };
     let at = DateTime::from_timestamp(generated_at, 0)?.to_rfc3339_opts(SecondsFormat::Secs, true);
     let mut run = json!({
-        "title": format!("{tag} · tester run ({})", &console[5..]).trim_start_matches(" · "),
+        "title": format!("{release} · tester run ({}{rt_on})", &console[5..]).trim_start_matches(" · "),
         "gpu": gpu, "cpu": text(&o["observation"]["cpu"]).or_else(|| text(&o["pc_info_json"]["cpu"])),
         "consoleProfile": console, "avgFps": (fps * 10.0).round() / 10.0, "recordedAt": at,
-        "rayTracing": if pass.is_some() { "Lowest (fair test)" } else { "The console's own setting" },
+        "rayTracing": pass.map(|_| ray_tracing),
         "note": "A tester's run, sent by the actiVIty tester bot. Shown for reference, not counted in the score.",
     });
     for (from, to) in [
@@ -543,7 +545,7 @@ mod tests {
     }
 
     fn observation(tester: &str, console: &str, rtoff: Option<f64>, fps: f64) -> Value {
-        let mut passes = json!({ "openworld.json": { "tag": "openworld", "avg_fps": fps } });
+        let mut passes = json!({ "openworld.json": { "tag": "openworld", "avg_fps": fps, "total_frames": 5000 } });
         if let Some(f) = rtoff {
             passes["openworld-rtoff.json"] = json!({ "tag": "openworld-rtoff", "avg_fps": f, "total_frames": 9000, "over50_ms": 4000, "median_ms": 24.251497 });
         }
@@ -721,7 +723,14 @@ mod tests {
         assert_eq!(s.send(&benchmark("newport", obs, 100)).await.0, 201);
         let d = s.get("/api/builds/newport").await;
         let b = &d["benchmarks"][0];
-        assert_eq!((&b["avgFps"], &b["sample"], &b["detail"]["pair"]["avgFps"]), (&json!(41.3), &json!("full"), &json!(20.0)));
+        // Series S from the pass with ray tracing at its lowest, Series X from the one with it on.
+        let x = &b["detail"]["pair"];
+        assert_eq!((&b["avgFps"], &b["sample"], &b["rayTracing"]), (&json!(41.3), &json!("full"), &json!("Lowest (fair test)")));
+        assert_eq!((&x["avgFps"], &x["totalFrames"], &x["rayTracing"]), (&json!(19.0), &json!(5000), &json!("On (the console's own setting)")));
+        assert_eq!((&b["title"], &x["title"]), (&json!("v1 · tester run (Series S)"), &json!("v1 · tester run (Series X, ray tracing on)")));
+        // Series S without its pass: the bot's own figure, with no claim about ray tracing.
+        let other = &b["detail"]["otherRuns"][0];
+        assert_eq!((&other["avgFps"], &other["rayTracing"]), (&json!(33.3), &Value::Null));
         assert_eq!(b["detail"]["otherRuns"].as_array().unwrap().len(), 1);
         assert_eq!(b["medianMs"], 24.3);
         // Same fields as a run of ours.

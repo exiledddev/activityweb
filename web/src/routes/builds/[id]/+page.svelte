@@ -73,6 +73,8 @@
 	// The RTX 5050 Laptop (8 GB) runs out of video memory on Series X: its Series X passes are shown, never used.
 	const lowEndX = $derived(isX(bench) && !!bench?.gpu?.includes('5050'));
 	const oldTestRun = $derived(pc !== '0' && !!(runs[Number(pc)] as { oldTest?: boolean } | undefined)?.oldTest);
+	// Testers' Series X runs from the bot have ray tracing on (server/src/bot_publish.rs); every other fair run has it at its lowest.
+	const rtOnRun = $derived(!!bench?.rayTracing?.startsWith('On (the console'));
 	let view = $state('overview');
 	let imageOpen = $state(false);
 	let imageIndex = $state(0);
@@ -364,7 +366,7 @@
 									<Tabs.Trigger value={String(i)} title={r.gpu ?? undefined}>{t('detail.pcN', { n: i + 1 })}</Tabs.Trigger>
 								{/each}
 							</Tabs.List>
-							<p class="m-0 font-ui text-[13px] text-text-3">{t(oldTestRun ? 'detail.pcOldTest' : 'detail.pcRun')}</p>
+							<p class="m-0 font-ui text-[13px] text-text-3">{t(oldTestRun ? 'detail.pcOldTest' : rtOnRun ? 'detail.pcRunRtOn' : 'detail.pcRun')}</p>
 						</Tabs.Root>
 					{/if}
 					{#if lowEndX}

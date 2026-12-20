@@ -38,7 +38,7 @@ Refusals are `{ error, detail }`:
 ### What is read from the payload
 
 - **New build**: `repoUrl` (a public `https://host/owner/name`), `name`, `details`, `vendors`, `platforms`. The id is the repository name as a slug, with the owner in front when taken.
-- **Benchmarks**: each of `observations[]` with a console (`S` or `X`), a graphics card and an FPS above 0. FPS and frame times come from the pass `openworld-rtoff` (ray tracing at its lowest, the pass every FPS on the site uses); without it, from the observation's `fps`. A tester's Series X run is put beside their Series S run of the same release.
+- **Benchmarks**: each of `observations[]` with a console (`S` or `X`), a graphics card and an FPS above 0. Series S FPS and frame times come from the pass `openworld-rtoff` (ray tracing at its lowest, as in every other run on the site), Series X from `openworld` (ray tracing on, the console's own setting; the run is labelled "ray tracing on", and is not comparable with the site's other Series X runs). Without that pass, the FPS is the observation's `fps` and ray tracing shows as not recorded. A tester's Series X run is put beside their Series S run of the same release.
 - **Integrity**: `gates` g1 to g4, each `pass`, `fail`, `warn`, `unchecked`, `skip` or `error`. The site works out the penalties itself (3 for a failed G1, 3 for a failed G2) and refuses other numbers in `gate_penalties`, also inside `client_totals`. The page shows `warn`, `unchecked`, `skip` and `error` as "hold".
 
 Only what the page shows is stored. Testers' Discord ids, logs and raw files are dropped.
