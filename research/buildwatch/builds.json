@@ -13133,7 +13133,7 @@
       ],
       "os": "windows",
       "verified": true,
-      "url": "https://github.com/skuza-oss/vodka",
+      "url": "https://git.gtahub.st/skuza/vodka",
       "updated": "2026-12-19T04:21:48Z",
       "desc": "vodka: 60.5 FPS on Series S on an RTX 4070, from a fair run (open world, the console's own settings, ray tracing at its lowest).",
       "details": "vodka v0.7.7 by skuza-oss, fair run on 19 Dec 2026 on an RTX 5050 Laptop GPU 8 GB: Series S with the console's own settings at 60 FPS, ray tracing at its lowest. Open world 35.8 FPS (1% low 22.7), 33.9 FPS with the console's ray tracing, prologue 43.9 FPS. 99.7% of open-world frames came in under 50 ms. No crashes. Earlier versions' runs are on the Benchmark tab. The open world now starts in a lighter spot than in runs up to 18 Dec, so its FPS is not directly comparable with those.",
