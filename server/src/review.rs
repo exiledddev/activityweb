@@ -48,6 +48,9 @@ async fn shown_repos(pool: &sqlx::SqlitePool) -> Result<HashSet<String>, sqlx::E
     }
     let urls: Vec<(String,)> = sqlx::query_as("SELECT repo_url FROM builds WHERE repo_url IS NOT NULL").fetch_all(pool).await?;
     out.extend(urls.iter().filter_map(|(u,)| repo_from_url(u)));
+    // Builds withdrawn after a takedown must not come back as "under review".
+    let withdrawn: Vec<(String,)> = sqlx::query_as("SELECT name FROM withdrawn_repos").fetch_all(pool).await?;
+    out.extend(withdrawn.into_iter().map(|(n,)| n.to_ascii_lowercase()));
     Ok(out)
 }
 

@@ -275,6 +275,7 @@ One row per bundle the tester bot sent, written only by `bot_publish.rs`, append
 
 - History tables are `bot_bundles`, `snapshots`, `benchmarks`, `benchmark_retirements`, `repo_stats`, `events`, `tracker_runs`. Code only INSERTs into them (plus `tracker_runs` finishing its own row). A change to a build is a new `snapshots` row with `source`, `editor`, `reason`, never an UPDATE.
 - Builds are retired (`removed_at`, `removed_note`), never deleted. No code currently retires a build after the seed; do it with a manual SQL UPDATE or add an editor endpoint.
+- The one exception is a withdrawn build (a takedown): migration `0012_withdraw_vodka.sql` moves its rows to `withdrawn_*` tables that no code reads. `withdrawn_repos` lists its repos (`owner/repo`): `/api/review` hides them and the tester bot cannot add them again.
 - Scores are derived on read (`score::compute`), never stored, so changing the formula re-scores all history.
 - `INSERT OR IGNORE` + stable ids make tracker runs idempotent.
 - Mutable state lives only in `builds` (descriptive fields, `updated_at`), `repos` (sync status, rename), `http_cache`, `meta`, `news_pins`, `api_keys` (`revoked_at`, `last_used_at`, `uses`).

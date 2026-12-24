@@ -580,7 +580,7 @@
 				"5": "Stability is the testers' rating from longer play, not a short run without crashes.",
 				"6": "Builds without a fair run are estimates and are marked low confidence."
 			},
-			"example": "Example: vodka ran at 28.2 FPS on its own settings in the old test and 22.7 FPS in the fair test, and loses 22 fidelity points for its defaults (540p, sharpening, replacement shaders, dropped draws). It went from 84 to 77.",
+			"example": "Example: one build ran at 28.2 FPS on its own settings in the old test and 22.7 FPS in the fair test, and loses 22 fidelity points for its defaults (540p, sharpening, replacement shaders, dropped draws). It went from 84 to 77.",
 			"kitTitle": "The old test and the fair test",
 			"oldKit": "Old test (bench reports, to 10 Dec)",
 			"newKit": "Fair test (from 11 Dec)",

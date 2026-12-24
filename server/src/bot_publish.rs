@@ -224,6 +224,11 @@ async fn create_build(State(st): State<AppState>, h: HeaderMap, body: Bytes) -> 
     let key = repo.key.to_ascii_lowercase();
 
     let mut tx = st.pool.begin_with("BEGIN IMMEDIATE").await?;
+    let withdrawn: Option<i64> = sqlx::query_scalar("SELECT 1 FROM withdrawn_repos WHERE name=?")
+        .bind(format!("{}/{}", repo.owner, repo.name)).fetch_optional(&mut *tx).await?;
+    if withdrawn.is_some() {
+        return Err(Refusal::new(StatusCode::CONFLICT, "build_retired", "This build was withdrawn from the site."));
+    }
     // One build per repository, whatever the release: new releases of a listed build are sent as benchmarks.
     let builds: Vec<(String, Option<String>)> = sqlx::query_as("SELECT id, repo_url FROM builds ORDER BY removed_at IS NOT NULL").fetch_all(&mut *tx).await?;
     if let Some((id, _)) = builds.iter().find(|(_, u)| u.as_deref().and_then(repo_key).as_ref() == Some(&key)) {
@@ -662,6 +667,10 @@ mod tests {
             seen += 1;
         }
         assert!(seen > 3);
+        // Withdrawn repositories stay out, on any host and in any case.
+        let withdrawn: String = sqlx::query_scalar("SELECT name FROM withdrawn_repos LIMIT 1").fetch_one(&s.pool).await.unwrap();
+        let (c, r) = s.send(&entry(&format!("https://git.example.org/{}", withdrawn.to_uppercase()), 100)).await;
+        assert_eq!((c, r["error"].as_str()), (409, Some("build_retired")));
         // A taken slug gets the owner in front.
         let (taken, url) = rows.iter().find_map(|(i, u)| public_repo(u).filter(|r| slug(&r.name) == *i).map(|r| (i.clone(), r.name))).unwrap();
         let (c, r) = s.send(&entry(&format!("https://github.com/zz-other/{url}"), 100)).await;

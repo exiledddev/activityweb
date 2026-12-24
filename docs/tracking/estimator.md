@@ -54,7 +54,7 @@ See [seed-data.md](seed-data.md) for the full schema. In short:
 | `buildBaselines` | 15 x `{avg, low, peak, gpuPerf, cpuPerf, cpuW, gpuW, vramNeed, ramNeed, amdPenalty, nvPenalty, baseStab}` keyed by build id | yes (`peak`, `cpuW`, `baseStab` are not used) |
 | `consoleProfile` | `{baseline: 'series-s', seriesXOverS: 0.78, smallVramGb: 10, seriesXOverSSmallVram: 0.29, _basis}` | yes |
 | `measuredFairFps` | `{buildId: {'series-s'/'series-x': {gpuId: fps}}}`: fair runs (RT lowest) on an exact card, 10 builds; runs on older versions, broken-looking runs and passes on the build's own settings are left out (see gen notes) | yes, exact GPU and profile match only |
-| `_about`, `_vodkaBasis`, `_dec9Basis`, `fallbackBaseline`, `formula` | strings / object of strings describing BuildWatch's original estimator | no (documentation) |
+| `_about`, `_dec9Basis`, `fallbackBaseline`, `formula` | strings / object of strings describing BuildWatch's original estimator | no (documentation) |
 
 ## Differences from BuildWatch's original estimator (`formula` in the model)
 

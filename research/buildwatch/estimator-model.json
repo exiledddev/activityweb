@@ -948,21 +948,6 @@
       "baseStab": 80,
       "basis": "old"
     },
-    "vodka": {
-      "avg": 22.7,
-      "low": 17.0,
-      "peak": 36.0,
-      "gpuPerf": 0.5,
-      "cpuPerf": 0.96,
-      "cpuW": 0.58,
-      "gpuW": 0.42,
-      "vramNeed": 6.9,
-      "ramNeed": 16,
-      "amdPenalty": 0.92,
-      "nvPenalty": 1.0,
-      "baseStab": 72,
-      "basis": "ours"
-    },
     "luna": {
       "avg": 14.8,
       "low": 7.4,
@@ -1134,18 +1119,10 @@
     "seriesXOverS": 0.78,
     "smallVramGb": 10,
     "seriesXOverSSmallVram": 0.29,
-    "_basis": "Fair test, open world, ray tracing lowest. seriesXOverS = Series X FPS / Series S FPS on the same PC, mean of the testers' 9 pairs (RTX 5070 Ti: funk 0.65 and 0.67, shadder 0.68, vicious 0.61, vodka v0.4.15 0.63; RTX 5090: larpcity 0.83, oceandrive 0.94, vodka 0.91; RTX 5080: oceandrive 0.90). On our 8 GB RTX 5050 Laptop Series X runs out of video memory: vodka 0.27, funk 0.29, larpcity 0.52, oceandrive 0.14, bogdy 0.37 (median 0.29), used for cards under 10 GB."
+    "_basis": "Fair test, open world, ray tracing lowest. seriesXOverS = Series X FPS / Series S FPS on the same PC, mean of the testers' 9 pairs (RTX 5070 Ti: funk 0.65 and 0.67, shadder 0.68, vicious 0.61, a build since withdrawn 0.63; RTX 5090: larpcity 0.83, oceandrive 0.94, the withdrawn build 0.91; RTX 5080: oceandrive 0.90). On our 8 GB RTX 5050 Laptop Series X runs out of video memory: the withdrawn build 0.27, funk 0.29, larpcity 0.52, oceandrive 0.14, bogdy 0.37 (median 0.29), used for cards under 10 GB."
   },
   "_fairFit": "gpuW 0.42 fitted (least squares on log FPS) to the 4 same-build, same-version pairs of our fair runs and testers': funk RTX 5070 Ti 45.2/19.4, larpcity RTX 5090 53.8/19.5, oceandrive RTX 5090 52.4/20.9 and RTX 5080 39.4/20.9; misses -16%, -6%, +4%, +8%. The entry-level-card factor is taken relative to the baseline card (the RTX 5050 Laptop is one).",
   "measuredFairFps": {
-    "vodka": {
-      "series-s": {
-        "rtx5050m": 22.7
-      },
-      "series-x": {
-        "rtx5050m": 6.1
-      }
-    },
     "funk": {
       "series-s": {
         "rtx5050m": 19.4,

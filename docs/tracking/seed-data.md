@@ -91,7 +91,7 @@ See [history-and-events.md](history-and-events.md) for how renames and removals 
 | `_about` | string |
 | `gpus` | 42 x `{id, name, vendor: "nvidia"|"amd", perf (RTX 5060 Ti = 1.0), defaultVram (GB)}` |
 | `cpus` | 57 x `{id, name, group, perf}` |
-| `buildBaselines` | `{buildId: {avg, low, peak, gpuPerf, cpuPerf, cpuW, gpuW, vramNeed, ramNeed, amdPenalty, nvPenalty, baseStab}}` for 10 builds (vodka derived from CNF, see estimator.md) |
+| `buildBaselines` | `{buildId: {avg, low, peak, gpuPerf, cpuPerf, cpuW, gpuW, vramNeed, ramNeed, amdPenalty, nvPenalty, baseStab}}` for 10 builds |
 | `consoleProfile` | `{baseline, seriesXOverS, _basis}`: baselines are Series X; Series X / Series S FPS ratio on the same PC |
 | `measuredRtOffMedianFpsByGpu` | `{buildId: {gpuId: fps}}` for 6 builds |
 | `fallbackBaseline` | string (BuildWatch's rule for builds without a baseline; not implemented) |
@@ -139,7 +139,7 @@ For each `projects[]` entry:
 
 `updated_at` becomes `MAX(updated_at, project.updated)` for builds that changed. Then `meta.seed_hash` and `meta.synced_at` are written.
 
-A `removedBuilds` entry with `renamedTo` null whose build (`slug(name)`) is still active and no longer in `projects` is retired: `removed_at` = its `lastSeenAt`, `removed_note` = its `note` (default "Removed from the old bench reports."). Its rows stay; it leaves `/api/builds`. Log field `retired_builds`. To take a build off the site, move its entry from `projects` to `removedBuilds` (Vesper, 10 Dec 2026).
+A `removedBuilds` entry with `renamedTo` null whose build (`slug(name)`) is still active and no longer in `projects` is retired: `removed_at` = its `lastSeenAt`, `removed_note` = its `note` (default "Removed from the old bench reports."). Its rows stay; it leaves `/api/builds`. Log field `retired_builds`. To take a build off the site, move its entry from `projects` to `removedBuilds` (Vesper, 10 Dec 2026). A retired build keeps its page and history. To withdraw one completely (a takedown), delete it from `projects` instead and move its rows out with a migration, as `0012_withdraw_vodka.sql` does.
 
 Not synced: renames in `removedBuilds` (`renamedTo` set), `scoreHistory` of existing builds, `lowEndRanking` entries whose URL matches no project, and builds that disappear from `projects` (left as they are).
 
