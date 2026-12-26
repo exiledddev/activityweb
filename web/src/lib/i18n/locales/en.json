@@ -145,6 +145,7 @@
 			"estimated": "Estimated"
 		},
 		"renderPenalty": "By default it renders {res} and upscales it; the console renders 720p",
+		"renderBonus": "Rendered at {res} in the fair run, higher than the console's 720p",
 		"link": {
 			"download": "Download",
 			"source": "Source",

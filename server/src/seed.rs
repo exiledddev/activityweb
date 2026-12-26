@@ -56,7 +56,8 @@ pub struct RepoRef {
 }
 
 /// Work out where a build's source lives and whether we can follow it.
-/// `renderRes` ("540p"): the internal render size a build uses by default when it is below the game's own.
+/// `renderRes`: the internal render size a build uses by default when it is below the game's own ("540p"), or in the
+/// fair run when it is above it ("1080p").
 fn render_res(p: &Value) -> Option<String> {
     p["renderRes"].as_str().map(str::trim).filter(|s| !s.is_empty()).map(String::from)
 }

@@ -2,7 +2,7 @@
 	import Icon from '#lib/components/app/Icon.svelte';
 	import type { BuildSummary } from '#lib/api.js';
 	import { t } from '#lib/i18n/index.svelte.js';
-	import { ago, osLabel, vendorLabel, buildIcons, buildLinks, renderPenalty } from '#lib/format.js';
+	import { ago, osLabel, vendorLabel, buildIcons, buildLinks, renderNote } from '#lib/format.js';
 	import Cover from './Cover.svelte';
 	import ScoreBar from './ScoreBar.svelte';
 	import PenaltyTag from './PenaltyTag.svelte';
@@ -13,7 +13,7 @@
 	let { build, showRank = true, actions = false }: { build: BuildSummary; showRank?: boolean; actions?: boolean } = $props();
 	const s = $derived(build.score?.value ?? null);
 	const links = $derived(actions ? buildLinks(build) : []);
-	const penalty = $derived(renderPenalty(build.renderRes));
+	const note = $derived(renderNote(build.renderRes));
 	const icon = { download: 'download', source: 'code', community: 'group' };
 	const activity = $derived(
 		build.repo?.lastEventAt
@@ -85,7 +85,7 @@
 					{build.author} · {vendorLabel(build.vendors)} · {osLabel(build.os)} · {build.status ?? t('common.unknown')} · {t(build.verified ? 'common.verified' : 'common.estimated')}
 				</span>
 				<span class="hidden truncate font-ui text-[13px] text-text-3 phone:block">{activity}</span>
-				{#if penalty}<PenaltyTag text={penalty} />{/if}
+				{#if note}<PenaltyTag text={note.text} tone={note.tone} />{/if}
 			</span>
 			<span class="flex flex-col items-end gap-1.5 phone:items-stretch">
 				<span class="flex items-baseline justify-end gap-1.5">
@@ -136,7 +136,7 @@
 				{build.author} · {vendorLabel(build.vendors)} · {osLabel(build.os)} · {build.status ?? t('common.unknown')} · {t(build.verified ? 'common.verified' : 'common.estimated')}
 			</span>
 			<span class="hidden truncate font-ui text-[13px] text-text-3 phone:block">{activity}</span>
-			{#if penalty}<PenaltyTag text={penalty} />{/if}
+			{#if note}<PenaltyTag text={note.text} tone={note.tone} />{/if}
 		</span>
 		<span class="flex flex-col items-end gap-1.5 phone:items-stretch">
 			<span class="flex items-baseline justify-end gap-1.5">

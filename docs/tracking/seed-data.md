@@ -28,7 +28,7 @@ Extracted read-only from `Traizeryt/websiteport` `builds.js` at commit `ac74f71.
 | `siteUpdated` | ISO time | no |
 | `siteConstants` | `{playablePredictionLabel, playableEtaTarget, exeReleasedAt, testRigPrimary, testRigLowEnd, readinessBarRule, readiness, statusValues, mirrorsEnabled}` | not by seed; `testRigPrimary`/`testRigLowEnd` by `/api/method` |
 | `summary` | counts (`totalBuilds`, `verified`, `byVendor`, `offGitHub` ...) | no |
-| `projects[].renderRes` | string, optional (`"540p"`) | yes -> `builds.render_res`, synced like the other descriptive fields |
+| `projects[].renderRes` | string, optional: the default render size when below the console's 720p (`"540p"`, red note), or the fair run's when above it (`"1080p"`, green note) | yes -> `builds.render_res`, synced like the other descriptive fields |
 | `projects[].consoleFps` | array, optional: `{console: "series-s"\|"series-x", fps, ours, note}` | yes -> `builds.console_fps` (JSON text; unknown consoles and non-numbers dropped), synced like the other descriptive fields |
 | `lowEndRanking` | `[{rank, url, score, name}]` (5) | yes, matched to projects by `url` -> `builds.low_end_rank/low_end_score` |
 | `projects` | array (23) | yes |

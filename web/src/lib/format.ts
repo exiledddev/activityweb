@@ -100,9 +100,15 @@ export function isArchive(url: string): boolean {
 	}
 }
 
-/** The graphics penalty note for builds whose "native" is an upscaled low internal resolution (renderRes). */
-export function renderPenalty(renderRes: string | null | undefined): string | null {
-	return renderRes ? t('format.renderPenalty', { res: renderRes }) : null;
+/** Lines the console (Series S) renders; renderRes is compared with it. */
+const CONSOLE_LINES = 720;
+
+/** The render-size note for builds that do not render the console's size (renderRes): below it a penalty, above it a plus. */
+export function renderNote(renderRes: string | null | undefined): { text: string; tone: 'bad' | 'good' } | null {
+	if (!renderRes) return null;
+	return parseInt(renderRes, 10) > CONSOLE_LINES
+		? { text: t('format.renderBonus', { res: renderRes }), tone: 'good' }
+		: { text: t('format.renderPenalty', { res: renderRes }), tone: 'bad' };
 }
 
 /** Outbound links for a build, from real data only. Hosts with a releases page get Download + Source. */

@@ -17,7 +17,7 @@
 	import LineChart from '#lib/components/app/LineChart.svelte';
 	import PenaltyTag from '#lib/components/app/PenaltyTag.svelte';
 	import { reveal, countUp } from '#lib/components/app/motion.js';
-	import { isArchive, renderPenalty, ago, date, num, osLabel, vendorLabel, pct, fps, oldReportsText } from '#lib/format.js';
+	import { isArchive, renderNote, ago, date, num, osLabel, vendorLabel, pct, fps, oldReportsText } from '#lib/format.js';
 	import { CHAOS_BUILD, startChaos } from '#lib/chaos.svelte.js';
 	import type { PageProps } from './$types';
 	import type { Benchmark, OtherRun } from '#lib/api.js';
@@ -168,8 +168,9 @@
 			{:else}
 				<p class="m-0"><Metrics text={b.summary} /></p>
 			{/if}
-			{#if renderPenalty(b.renderRes)}
-				<PenaltyTag text={renderPenalty(b.renderRes) ?? ''} wrap class="text-[13px]" />
+			{#if renderNote(b.renderRes)}
+				{@const note = renderNote(b.renderRes)}
+				<PenaltyTag text={note?.text ?? ''} tone={note?.tone} wrap class="text-[13px]" />
 			{/if}
 			{#snippet actions()}
 				{#if sourceUrl}
