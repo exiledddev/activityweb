@@ -308,6 +308,11 @@ pub(crate) const EVENT_SELECT: &str = "SELECT e.id, e.repo_key, e.kind, e.actor,
 
 // ---------------------------------------------------------------- shaping
 
+/// A Freecam flight (29 Dec 2026) and an open-world run are different scenes, so their frame-time logs are never averaged.
+fn freecam(title: &str) -> bool {
+    title.contains("Freecam flight")
+}
+
 /// What the score reads from a benchmark's `detail` JSON, worked out once per loaded row.
 #[derive(Clone, Default)]
 pub(crate) struct Parsed {
@@ -333,8 +338,9 @@ fn parse_detail(b: &BenchRow) -> Parsed {
             pacing_runs.push((t, o));
         }
     }
+    let own_scene = freecam(b.title.as_deref().unwrap_or_default());
     for r in d["otherRuns"].as_array().into_iter().flatten() {
-        let series_s = r["title"].as_str().is_some_and(|t| t.contains("(Series S)"));
+        let series_s = r["title"].as_str().is_some_and(|t| t.contains("(Series S)") && freecam(t) == own_scene);
         if series_s && real(&r["detail"]["frameTimeSubtitle"]) {
             if let (Some(t), Some(o)) = (r["totalFrames"].as_i64(), r["over50Ms"].as_i64()) {
                 pacing_runs.push((t, o));
@@ -770,7 +776,8 @@ mod tests {
             }
         }
         for r in d["otherRuns"].as_array().into_iter().flatten() {
-            let series_s = r["title"].as_str().is_some_and(|t| t.contains("(Series S)"));
+            let same = b.title.as_deref().unwrap_or_default().contains("Freecam flight");
+            let series_s = r["title"].as_str().is_some_and(|t| t.contains("(Series S)") && t.contains("Freecam flight") == same);
             if series_s && real(&r["detail"]["frameTimeSubtitle"]) {
                 if let (Some(t), Some(o)) = (r["totalFrames"].as_i64(), r["over50Ms"].as_i64()) {
                     out.push((t, o));

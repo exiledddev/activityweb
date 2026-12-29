@@ -27,9 +27,9 @@ pub struct Weight {
 /// `Inputs::story` is still read from the data and shown on build pages, but no longer scored.
 pub const WEIGHTS: [Weight; 4] = [
     Weight { key: "performance", label: "Performance", weight: 0.325,
-        how: "Average FPS in the fair test (Series S open world, the console's own settings, ray tracing at its lowest) against a 30 FPS target (the console's), capped at 100. From the benchmark log when there is one, otherwise an estimate." },
+        how: "Average FPS in the fair test (Series S open world, the console's own settings, ray tracing at its lowest) against a 30 FPS target (the console's), capped at 100. From the benchmark log when there is one, otherwise an estimate. Since 29 Dec 2026 newer runs are a Freecam flight over the city with the console's own ray tracing instead." },
     Weight { key: "pacing", label: "Frame pacing", weight: 0.125,
-        how: "Share of frames delivered in under 50 ms, averaged over every Series S open-world frame-time log of the build (ours and testers'), each with at least 1,000 frames." },
+        how: "Share of frames delivered in under 50 ms, averaged over every Series S open-world frame-time log of the build (ours and testers'), each with at least 1,000 frames. Freecam flights and open-world runs are never averaged together." },
     Weight { key: "stability", label: "Stability", weight: 0.275,
         how: "Tester rating of crashes, freezes and hitches over longer play. A crash or freeze in the fair test's runs lowers it." },
     // Key kept as "graphics" (the database column and API field); what it holds is now fidelity.

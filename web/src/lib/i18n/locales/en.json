@@ -164,11 +164,11 @@
 		"parts": {
 			"performance": {
 				"label": "Performance",
-				"how": "Average FPS in the fair test (Series S open world, the console's own settings, ray tracing at its lowest) against the console's {target} FPS, capped at 100. From the benchmark log when there is one, otherwise an estimate."
+				"how": "Average FPS in the fair test (Series S open world, the console's own settings, ray tracing at its lowest) against the console's {target} FPS, capped at 100. From the benchmark log when there is one, otherwise an estimate. Since 29 Dec 2026 newer runs are a Freecam flight over the city with the console's own ray tracing instead."
 			},
 			"pacing": {
 				"label": "Frame pacing",
-				"how": "Share of frames delivered in under 50 ms, averaged over every Series S open-world frame-time log of the build (ours and testers'), each with at least {minFrames} frames."
+				"how": "Share of frames delivered in under 50 ms, averaged over every Series S open-world frame-time log of the build (ours and testers'), each with at least {minFrames} frames. Freecam flights and open-world runs are never averaged together."
 			},
 			"stability": {
 				"label": "Stability",
@@ -537,7 +537,7 @@
 				"1": "The Series S profile with the console's own settings: 1920 × 1080 output from a 1280 × 720 render, the game's own upscaler, all 90 graphics values the console uses.",
 				"2": "Its frame-rate cap is raised from 30 to 60, so faster builds are not held back. Performance is still measured against the console's 30 FPS.",
 				"3": "About 40 of the build's own shortcuts are switched off: other upscalers and their scale, frame generation, lower detail and level-of-detail tweaks, leaving out shaders or pipelines, 16-bit or fast shader math, turning off vignette or depth of field.",
-				"4": "Five minutes in the open world with ray tracing at its lowest, every frame logged.",
+				"4": "Five minutes in the open world with ray tracing at its lowest, every frame logged. Since 29 Dec 2026 newer runs are a Freecam flight instead: a fixed camera path over six city zones, about 5.6 minutes, with the console's own ray tracing. The two are different scenes, so compare frame rates only within the same kind of run.",
 				"5": "The build's own read-back of its settings is checked against the console's. A switch it cannot run without is given back and costs points.",
 				"6": "A run that draws a black picture does not count."
 			},
