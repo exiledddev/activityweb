@@ -34,7 +34,6 @@ Bugs, doc/code mismatches and design-rule violations found while these docs were
 - `repos.key` isn't updated after a GitHub rename; `INSERT OR IGNORE` means a second build on the same repo gets no repo row.
 - `POST /api/editor/sync` has no lock and can overlap a scheduled run.
 - `sync_state` decodes `SUM(...)` as `i64`; with no linked repos SQLite returns NULL and the call 500s.
-- `/api/activity` pages with `created_at < before`, skipping events that share the boundary timestamp.
 - X feed: one failing handle aborts the rest of the refresh; a failed user lookup caches an empty id until restart.
 - `repo_stats.size_kb` and `default_branch` are written but never read.
 
