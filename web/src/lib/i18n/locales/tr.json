@@ -292,7 +292,6 @@
 		"trustEyebrow": "Bu rakamlara neden güvenmeli",
 		"trustTitle": "Her rakam nereden geldiğini gösterir",
 		"workedOut": "Hesaplanır, elle yazılmaz",
-		"workedOutBody": "Her puan beş ağırlıklı parçadan oluşur. Kimsenin ölçmediği şey tahmin edilmez, dışarıda bırakılır.",
 		"workedOutFact": "{total} build'den {high} tanesi yüksek güvenilirlikte",
 		"kept": "Her değişiklik saklanır",
 		"keptBody": "Her puan değişikliği ne zaman, kim ve neden bilgisiyle, ilk actiVIty commit'ine kadar saklanır.",
@@ -455,12 +454,11 @@
 	"method": {
 		"title": "Puanlama nasıl çalışır",
 		"eyebrow": "actiVIty / yöntem",
-		"partsTitle": "Beş parça",
+		"partsTitle": "Üç parça",
 		"weightLabel": "{label} ağırlığı",
 		"togetherTitle": "Hepsini bir araya getirmek",
 		"togetherIntro": "Ölçülenlerin ağırlıklı ortalaması, başka hiçbir şey değil.",
 		"onlyMeasured": "Sadece ölçülenler",
-		"onlyMeasuredBody": "Puan, ölçülen parçaların ağırlıklı ortalamasıdır. Bir build'in kare süresi kaydı yoksa kare akışı dışarıda bırakılır ve ağırlığı diğer dört parça arasında paylaşılır.",
 		"minCoverage": "Ağırlığın %{pct}'inden azı ölçüldüyse build, bir iki tahmine dayanan bir rakam yerine hiç puan almaz.",
 		"labelled": "Her parça etiketlenir",
 		"measuredHow": "Bir benchmark kaydından okunur",
@@ -471,16 +469,13 @@
 		"confidenceIntro": "Bir puanın ne kadarının değerlendirme yerine kayıtlara dayandığı.",
 		"confidence": {
 			"high": {
-				"label": "Yüksek",
-				"text": "Bir test eden tarafından doğrulandı, en az {minFrames} karelik kare süresi kaydı var ve ağırlığın %90 veya fazlası ölçüldü."
+				"label": "Yüksek"
 			},
 			"medium": {
-				"label": "Orta",
-				"text": "Bir test eden tarafından doğrulandı ve ağırlığın en az %65'i ölçüldü."
+				"label": "Orta"
 			},
 			"low": {
-				"label": "Düşük",
-				"text": "Tahmini ya da güvenilecek kadar ölçüm yok."
+				"label": "Düşük"
 			}
 		},
 		"disagreeTitle": "Eski test raporlarıyla en çok ayrıştığımız yerler",
@@ -619,7 +614,6 @@
 		},
 		"notMeasuredRun": "Bu testte ölçülmedi.",
 		"noBenchmark": "Henüz benchmark yok",
-		"noBenchmarkBody": "Bu build'in kare süresi kaydı yok, bu yüzden performans parçası test edenin bildirdiği FPS'i ({fps}) kullanır ve kare akışı ölçülmez.",
 		"scoreOverTime": "Zaman içinde puan",
 		"historyCount": {
 			"one": "{date} tarihinden beri {count} kayıtlı değişiklik",

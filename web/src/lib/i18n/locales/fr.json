@@ -298,7 +298,6 @@
 		"trustEyebrow": "Pourquoi se fier à ces chiffres",
 		"trustTitle": "Chaque chiffre montre d'où il vient",
 		"workedOut": "Calculé, pas tapé à la main",
-		"workedOutBody": "Cinq parties pondérées forment chaque score. Ce que personne n'a mesuré est laissé de côté, pas deviné.",
 		"workedOutFact": "{high} builds sur {total} en fiabilité élevée",
 		"kept": "Chaque changement conservé",
 		"keptBody": "Chaque changement de score est enregistré avec quand, qui et pourquoi, jusqu'au tout premier commit d'actiVIty.",
@@ -465,12 +464,11 @@
 	"method": {
 		"title": "Comment marche le score",
 		"eyebrow": "actiVIty / méthode",
-		"partsTitle": "Les cinq parties",
+		"partsTitle": "Les trois parties",
 		"weightLabel": "Poids de {label}",
 		"togetherTitle": "Le calcul final",
 		"togetherIntro": "Une moyenne pondérée de ce qui a été mesuré, et rien d'autre.",
 		"onlyMeasured": "Seulement ce qui a été mesuré",
-		"onlyMeasuredBody": "Le score est la moyenne pondérée des parties mesurées. Si une build n'a pas de journal des temps de frame, la régularité des frames est laissée de côté et les quatre autres parties se partagent son poids.",
 		"minCoverage": "Si moins de {pct} % du poids est mesuré, la build n'a pas de score du tout plutôt qu'un chiffre fondé sur une ou deux suppositions.",
 		"labelled": "Chaque partie est étiquetée",
 		"measuredHow": "Lu dans un log de benchmark",
@@ -481,16 +479,13 @@
 		"confidenceIntro": "À quel point un score repose sur des logs plutôt que sur un jugement.",
 		"confidence": {
 			"high": {
-				"label": "Élevée",
-				"text": "Vérifiée par un testeur, journal des temps de frame d'au moins {minFrames} frames, et 90 % ou plus du poids mesuré."
+				"label": "Élevée"
 			},
 			"medium": {
-				"label": "Moyenne",
-				"text": "Vérifiée par un testeur et au moins 65 % du poids mesuré."
+				"label": "Moyenne"
 			},
 			"low": {
-				"label": "Faible",
-				"text": "Estimée, ou trop peu mesurée pour s'y fier."
+				"label": "Faible"
 			}
 		},
 		"disagreeTitle": "Là où on diverge le plus des anciens rapports de bench",
@@ -631,7 +626,6 @@
 		},
 		"notMeasuredRun": "Non mesuré dans ce test.",
 		"noBenchmark": "Pas encore de benchmark",
-		"noBenchmarkBody": "Cette build n'a pas de journal des temps de frame, donc sa partie performances utilise les FPS déclarés par le testeur ({fps}) et la régularité des frames n'est pas mesurée.",
 		"scoreOverTime": "Score au fil du temps",
 		"historyCount": {
 			"one": "{count} changement enregistré depuis le {date}",

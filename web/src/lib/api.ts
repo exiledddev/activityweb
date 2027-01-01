@@ -16,6 +16,8 @@ export interface Score {
 	value: number | null;
 	coverage: number;
 	confidence: Confidence;
+	/** The score on each console, on an RTX 5070 Ti; `value` is their average. Empty for rows from before 1 Jan 2027. */
+	consoles?: { console: 'series-s' | 'series-x'; value: number; avg: number; median: number; low1: number; estimated: boolean; gpus: string[]; version: string | null }[];
 	parts: ScorePart[];
 }
 
@@ -313,7 +315,8 @@ export interface FairNotes {
 	integrity?: Integrity;
 }
 
-export type GateResult = 'pass' | 'fail' | 'hold';
+export type GateResult = 'pass' | 'fail' | 'hold' | 'unverified';
+export type Gate = 'g0' | 'g1' | 'g2' | 'g3' | 'g4' | 'g5' | 'g6';
 
 export interface Integrity {
 	gates: Partial<Record<'g1' | 'g2' | 'g3' | 'g4', GateResult>>;
@@ -322,6 +325,15 @@ export interface Integrity {
 	version?: string;
 	checkedBy?: string;
 	notes?: string[];
+	/** The gate rules v4 (1 Jan 2027), used for the score in place of the 4 gates above. */
+	v4?: {
+		gates: Partial<Record<Gate, GateResult>>;
+		overall?: 'pass' | 'reject' | 'hold';
+		track?: 'strict-parity' | 'native-enhanced';
+		version?: string;
+		checkedBy?: string;
+		notes?: string[];
+	};
 }
 
 export interface Method {

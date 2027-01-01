@@ -27,7 +27,7 @@ use std::{
 };
 use tower_http::cors::{Any, CorsLayer};
 
-use crate::api::{check_editor, load_world, ranked, ApiError, AppState, EventRow, EVENT_SELECT};
+use crate::api::{check_editor, load_world, ranked, ApiError, AppState, EventRow, EVENT_SELECT, LISTED_EVENTS};
 use crate::embed::{self, CardRow, Theme};
 use crate::score;
 
@@ -349,12 +349,12 @@ async fn summary(State(st): State<AppState>, h: HeaderMap, Query(q): Query<KeyQu
     let w = load_world(&st.pool).await?;
     let list = ranked(&w, false);
     let best = |vendor: &str| {
-        list.iter().filter(|b| b["verified"] == json!(true) && b["vendors"].as_array().is_some_and(|a| a.contains(&json!(vendor))))
+        list.iter().filter(|b| b["verified"] == json!(true) && b["rank"].is_i64() && b["vendors"].as_array().is_some_and(|a| a.contains(&json!(vendor))))
             .max_by_key(|b| b["score"]["value"].as_i64().unwrap_or(-1))
             .map(|b| public_build(&o, b))
     };
     let week_ago = (Utc::now() - chrono::Duration::days(7)).to_rfc3339_opts(chrono::SecondsFormat::Secs, true);
-    let (events_7d,): (i64,) = sqlx::query_as("SELECT COUNT(*) FROM events WHERE baseline=0 AND created_at >= ?").bind(&week_ago).fetch_one(&st.pool).await?;
+    let (events_7d,): (i64,) = sqlx::query_as(AssertSqlSafe(format!("SELECT COUNT(*) FROM events WHERE baseline=0 AND created_at >= ? AND {LISTED_EVENTS}"))).bind(&week_ago).fetch_one(&st.pool).await?;
     let recent = sqlx::query_as::<_, EventRow>(AssertSqlSafe(format!("{EVENT_SELECT} WHERE e.baseline=0 ORDER BY e.created_at DESC LIMIT 10"))).fetch_all(&st.pool).await?;
     Ok(ok(json!({
         "counts": {

@@ -298,7 +298,6 @@
 		"trustEyebrow": "Por qué fiarse de estas cifras",
 		"trustTitle": "Cada cifra muestra de dónde sale",
 		"workedOut": "Calculado, no tecleado",
-		"workedOutBody": "Cada puntuación se forma con cinco partes ponderadas. Lo que nadie midió se deja fuera, no se adivina.",
 		"workedOutFact": "{high} de {total} builds con fiabilidad alta",
 		"kept": "Cada cambio, guardado",
 		"keptBody": "Cada cambio de puntuación se guarda con cuándo, quién y por qué, hasta el primer commit de actiVIty.",
@@ -465,12 +464,11 @@
 	"method": {
 		"title": "Cómo funciona la puntuación",
 		"eyebrow": "actiVIty / método",
-		"partsTitle": "Las cinco partes",
+		"partsTitle": "Las tres partes",
 		"weightLabel": "Peso de {label}",
 		"togetherTitle": "Cómo se junta todo",
 		"togetherIntro": "Una media ponderada de lo que se midió, y nada más.",
 		"onlyMeasured": "Solo lo medido",
-		"onlyMeasuredBody": "La puntuación es la media ponderada de las partes que se midieron. Si una build no tiene registro de tiempos de fotograma, el ritmo de fotogramas queda fuera y las otras cuatro partes se reparten su peso.",
 		"minCoverage": "Si se mide menos del {pct} % del peso, la build no recibe puntuación en lugar de una cifra basada en una o dos suposiciones.",
 		"labelled": "Cada parte está etiquetada",
 		"measuredHow": "Leído de un log de benchmark",
@@ -481,16 +479,13 @@
 		"confidenceIntro": "Cuánto de una puntuación se apoya en logs y no en criterio personal.",
 		"confidence": {
 			"high": {
-				"label": "Alta",
-				"text": "Verificada por un tester, registro de tiempos de fotograma con al menos {minFrames} fotogramas y el 90 % o más del peso medido."
+				"label": "Alta"
 			},
 			"medium": {
-				"label": "Media",
-				"text": "Verificada por un tester y al menos el 65 % del peso medido."
+				"label": "Media"
 			},
 			"low": {
-				"label": "Baja",
-				"text": "Estimada, o con muy poco medido como para fiarse."
+				"label": "Baja"
 			}
 		},
 		"disagreeTitle": "Donde más discrepamos de los antiguos informes de benchmark",
@@ -631,7 +626,6 @@
 		},
 		"notMeasuredRun": "No se midió en esta prueba.",
 		"noBenchmark": "Aún sin benchmark",
-		"noBenchmarkBody": "Esta build no tiene registro de tiempos de fotograma, así que su parte de rendimiento usa los FPS declarados por el tester ({fps}) y el ritmo de fotogramas queda sin medir.",
 		"scoreOverTime": "Puntuación a lo largo del tiempo",
 		"historyCount": {
 			"one": "{count} cambio registrado desde el {date}",

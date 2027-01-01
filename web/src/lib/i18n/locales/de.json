@@ -292,7 +292,6 @@
 		"trustEyebrow": "Warum du diesen Zahlen trauen kannst",
 		"trustTitle": "Jede Zahl zeigt, woher sie kommt",
 		"workedOut": "Berechnet, nicht eingetippt",
-		"workedOutBody": "Jeder Score setzt sich aus fünf gewichteten Teilen zusammen. Was niemand gemessen hat, wird weggelassen statt geraten.",
 		"workedOutFact": "{high} von {total} Builds mit hoher Verlässlichkeit",
 		"kept": "Jede Änderung bleibt erhalten",
 		"keptBody": "Jede Score-Änderung wird mit Zeitpunkt, Urheber und Grund gespeichert – zurück bis zum ersten actiVIty-Commit.",
@@ -455,12 +454,11 @@
 	"method": {
 		"title": "So funktioniert der Score",
 		"eyebrow": "actiVIty / Methode",
-		"partsTitle": "Die fünf Teile",
+		"partsTitle": "Die drei Teile",
 		"weightLabel": "Gewichtung {label}",
 		"togetherTitle": "Alles zusammen",
 		"togetherIntro": "Ein gewichteter Durchschnitt dessen, was gemessen wurde, und sonst nichts.",
 		"onlyMeasured": "Nur was gemessen wurde",
-		"onlyMeasuredBody": "Der Score ist der gewichtete Durchschnitt der gemessenen Teile. Hat ein Build kein Frametime-Log, fällt das Frame-Pacing weg und die anderen vier Teile teilen sich seine Gewichtung.",
 		"minCoverage": "Sind weniger als {pct} % der Gewichtung gemessen, bekommt der Build gar keinen Score statt einer Zahl, die auf ein, zwei Vermutungen beruht.",
 		"labelled": "Jeder Teil ist gekennzeichnet",
 		"measuredHow": "Aus einem Benchmark-Log gelesen",
@@ -471,16 +469,13 @@
 		"confidenceIntro": "Wie viel eines Scores auf Logs statt auf Einschätzung beruht.",
 		"confidence": {
 			"high": {
-				"label": "Hoch",
-				"text": "Von einem Tester verifiziert, Frametime-Log mit mindestens {minFrames} Frames und 90 % oder mehr der Gewichtung gemessen."
+				"label": "Hoch"
 			},
 			"medium": {
-				"label": "Mittel",
-				"text": "Von einem Tester verifiziert und mindestens 65 % der Gewichtung gemessen."
+				"label": "Mittel"
 			},
 			"low": {
-				"label": "Gering",
-				"text": "Geschätzt oder zu wenig gemessen, um sich darauf zu verlassen."
+				"label": "Gering"
 			}
 		},
 		"disagreeTitle": "Wo wir den alten Benchmark-Berichten am stärksten widersprechen",
@@ -619,7 +614,6 @@
 		},
 		"notMeasuredRun": "In diesem Lauf nicht gemessen.",
 		"noBenchmark": "Noch kein Benchmark",
-		"noBenchmarkBody": "Dieser Build hat kein Frametime-Log, daher nutzt sein Leistungsteil die vom Tester angegebenen FPS ({fps}) und das Frame-Pacing wird nicht gemessen.",
 		"scoreOverTime": "Score im Zeitverlauf",
 		"historyCount": {
 			"one": "{count} erfasste Änderung seit {date}",

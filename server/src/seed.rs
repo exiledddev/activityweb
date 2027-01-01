@@ -97,7 +97,7 @@ fn fair(p: &Value) -> Option<String> {
 
 /// `fair.integrity`: the 4-gate runtime-integrity check (15 Dec 2026). `gates` maps g1..g4 to "pass", "fail" or
 /// "hold" (not verified yet); `overall` is "pass", "reject" or "hold"; `version`, `checkedBy` and `notes` say what was
-/// checked and how. Unknown gate names or values are dropped; with no gate and no overall left it is left out.
+/// checked and how. `v4` is the same under the gate rules v4 (1 Jan 2027, see `gates`). Unknown gate names or values are dropped; with no gate and no overall left it is left out.
 fn integrity(v: Option<&Value>) -> Option<Value> {
     let i = v?.as_object()?;
     let mut gates = serde_json::Map::new();
@@ -109,11 +109,15 @@ fn integrity(v: Option<&Value>) -> Option<Value> {
         }
     }
     let overall = i.get("overall").and_then(Value::as_str).filter(|s| matches!(*s, "pass" | "reject" | "hold"));
-    if gates.is_empty() && overall.is_none() {
+    let v4 = crate::gates::clean(&i.get("v4").cloned().unwrap_or(Value::Null));
+    if gates.is_empty() && overall.is_none() && v4.is_none() {
         return None;
     }
     let mut out = serde_json::Map::new();
     out.insert("gates".into(), Value::Object(gates));
+    if let Some(v4) = v4 {
+        out.insert("v4".into(), v4);
+    }
     if let Some(o) = overall {
         out.insert("overall".into(), Value::from(o));
     }
@@ -193,6 +197,8 @@ struct Snap {
     stability: Option<f64>,
     graphics: Option<f64>,
     story: Option<f64>,
+    /// The fair runs behind the score (`fair.consoleRuns`), see `cards`.
+    runs: Option<String>,
 }
 
 fn snap_from_history(h: &Value) -> Snap {
@@ -206,6 +212,7 @@ fn snap_from_history(h: &Value) -> Snap {
         stability: metric(h.get("stability")),
         graphics: metric(h.get("graphics")),
         story: metric(h.get("story")),
+        runs: crate::cards::clean(&h["consoleRuns"]),
     }
 }
 
@@ -221,12 +228,13 @@ fn snap_from_record(r: &Value, at: &str) -> Snap {
         stability: metric(m.get("stability")),
         graphics: metric(m.get("graphics")),
         story: metric(m.get("story")),
+        runs: crate::cards::clean(&r["fair"]["consoleRuns"]),
     }
 }
 
 fn same(a: &Snap, b: &Snap) -> bool {
     a.score == b.score && a.status == b.status && a.verified == b.verified && a.fps == b.fps
-        && a.stability == b.stability && a.graphics == b.graphics && a.story == b.story
+        && a.stability == b.stability && a.graphics == b.graphics && a.story == b.story && a.runs == b.runs
 }
 
 /// BuildWatch stored icons as `github.com/<user>.png` redirects or paths relative to its own site.
@@ -429,14 +437,14 @@ pub async fn sync(pool: &SqlitePool, json: &str) -> Result<SyncReport> {
         changed |= fields.rows_affected() > 0;
 
         // Current record against the last imported snapshot.
-        let last: Option<(String, Option<i64>, String, bool, Option<f64>, Option<f64>, Option<f64>, Option<f64>)> = sqlx::query_as(
-            "SELECT recorded_at, reported_score, status, verified, fps, stability, graphics, story FROM snapshots
+        let last: Option<(String, Option<i64>, String, bool, Option<f64>, Option<f64>, Option<f64>, Option<f64>, Option<String>)> = sqlx::query_as(
+            "SELECT recorded_at, reported_score, status, verified, fps, stability, graphics, story, console_runs FROM snapshots
              WHERE build_id=? AND source='buildwatch-import' ORDER BY recorded_at DESC, id DESC LIMIT 1",
         ).bind(&id).fetch_optional(&mut *tx).await?;
         let mut current = snap_from_record(p, &updated);
         let differs = match &last {
-            Some((at, score, status, verified, fps, stability, graphics, story)) => {
-                let prev = Snap { at: at.clone(), source_ref: None, score: *score, status: status.clone(), verified: *verified, fps: *fps, stability: *stability, graphics: *graphics, story: *story };
+            Some((at, score, status, verified, fps, stability, graphics, story, runs)) => {
+                let prev = Snap { at: at.clone(), source_ref: None, score: *score, status: status.clone(), verified: *verified, fps: *fps, stability: *stability, graphics: *graphics, story: *story, runs: runs.clone() };
                 // Never date the new row before the one it replaces.
                 if current.at < prev.at {
                     current.at = prev.at.clone();
@@ -643,11 +651,11 @@ async fn insert_repo(tx: &mut sqlx::SqliteConnection, build_id: &str, r: &RepoRe
 
 async fn insert_snapshot(tx: &mut sqlx::SqliteConnection, build_id: &str, s: &Snap, reason: &str) -> Result<()> {
     sqlx::query(
-        "INSERT INTO snapshots (build_id,recorded_at,source,source_ref,reason,reported_score,status,verified,fps,stability,graphics,story)
-         VALUES (?,?,'buildwatch-import',?,?,?,?,?,?,?,?,?)",
+        "INSERT INTO snapshots (build_id,recorded_at,source,source_ref,reason,reported_score,status,verified,fps,stability,graphics,story,console_runs)
+         VALUES (?,?,'buildwatch-import',?,?,?,?,?,?,?,?,?,?)",
     )
     .bind(build_id).bind(&s.at).bind(&s.source_ref).bind(reason).bind(s.score).bind(&s.status).bind(s.verified as i64)
-    .bind(s.fps).bind(s.stability).bind(s.graphics).bind(s.story)
+    .bind(s.fps).bind(s.stability).bind(s.graphics).bind(s.story).bind(&s.runs)
     .execute(tx).await?;
     Ok(())
 }
@@ -733,6 +741,9 @@ mod tests {
         let kept: Value = serde_json::from_str(&fair(&p).unwrap()).unwrap();
         assert_eq!(kept, serde_json::json!({"integrity": {"gates": {"g1": "fail", "g4": "pass"}, "overall": "reject", "version": "v1", "notes": ["x"]}}));
         assert_eq!(fair(&serde_json::json!({"fair": {"integrity": {"gates": {"g1": "nope"}}}})), None);
+        let p = serde_json::json!({"fair": {"integrity": {"v4": {"gates": {"g0": "fail", "g9": "pass"}}}}});
+        let kept: Value = serde_json::from_str(&fair(&p).unwrap()).unwrap();
+        assert_eq!(kept["integrity"]["v4"], serde_json::json!({"gates": {"g0": "fail"}}));
     }
 
     #[test]

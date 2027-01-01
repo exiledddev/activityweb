@@ -172,7 +172,7 @@ fn now() -> String {
 /// The answers leave out the build id: the bot would save it over the one it has.
 async fn store_for_build(st: &AppState, b: &Bundle, kind: &str, build_id: &str, shown: &Value, created: StatusCode) -> Reply {
     let mut tx = st.pool.begin_with("BEGIN IMMEDIATE").await?;
-    let active: Option<i64> = sqlx::query_scalar("SELECT removed_at IS NULL FROM builds WHERE id=?").bind(build_id).fetch_optional(&mut *tx).await?;
+    let active: Option<i64> = sqlx::query_scalar("SELECT removed_at IS NULL AND id IN (SELECT id FROM listed_builds) FROM builds WHERE id=?").bind(build_id).fetch_optional(&mut *tx).await?;
     match active {
         None => return Err(Refusal::new(StatusCode::NOT_FOUND, "build_not_found", format!("No build called \"{build_id}\"."))),
         Some(0) => return Err(Refusal::new(StatusCode::CONFLICT, "build_retired", "This build was retired from the site.")),

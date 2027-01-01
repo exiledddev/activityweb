@@ -298,7 +298,6 @@
 		"trustEyebrow": "Perché fidarsi di questi numeri",
 		"trustTitle": "Ogni numero mostra da dove viene",
 		"workedOut": "Calcolato, non scritto a mano",
-		"workedOutBody": "Ogni punteggio è fatto di cinque parti pesate. Quello che nessuno ha misurato resta fuori, non viene indovinato.",
 		"workedOutFact": "{high} build su {total} con affidabilità alta",
 		"kept": "Ogni modifica conservata",
 		"keptBody": "Ogni cambio di punteggio è salvato con quando, chi e perché, fino al primo commit di actiVIty.",
@@ -465,12 +464,11 @@
 	"method": {
 		"title": "Come funziona il punteggio",
 		"eyebrow": "actiVIty / metodo",
-		"partsTitle": "Le cinque parti",
+		"partsTitle": "Le tre parti",
 		"weightLabel": "Peso di {label}",
 		"togetherTitle": "Mettere tutto insieme",
 		"togetherIntro": "Una media pesata di ciò che è stato misurato, e nient'altro.",
 		"onlyMeasured": "Solo ciò che è stato misurato",
-		"onlyMeasuredBody": "Il punteggio è la media pesata delle parti misurate. Se una build non ha un log dei frametime, il frame pacing resta fuori e le altre quattro parti si dividono il suo peso.",
 		"minCoverage": "Se è misurato meno del {pct}% del peso, la build non riceve alcun punteggio invece di un numero basato su una o due ipotesi.",
 		"labelled": "Ogni parte ha un'etichetta",
 		"measuredHow": "Letto da un log di benchmark",
@@ -481,16 +479,13 @@
 		"confidenceIntro": "Quanto un punteggio si basa sui log invece che su un giudizio.",
 		"confidence": {
 			"high": {
-				"label": "Alta",
-				"text": "Verificata da un tester, log dei frametime con almeno {minFrames} frame e il 90% o più del peso misurato."
+				"label": "Alta"
 			},
 			"medium": {
-				"label": "Media",
-				"text": "Verificata da un tester e almeno il 65% del peso misurato."
+				"label": "Media"
 			},
 			"low": {
-				"label": "Bassa",
-				"text": "Stimata, o misurata troppo poco per farci affidamento."
+				"label": "Bassa"
 			}
 		},
 		"disagreeTitle": "Dove non siamo d'accordo con i vecchi report dei benchmark",
@@ -631,7 +626,6 @@
 		},
 		"notMeasuredRun": "Non misurato in questa prova.",
 		"noBenchmark": "Ancora nessun benchmark",
-		"noBenchmarkBody": "Questa build non ha un log dei frametime, quindi la sua parte prestazioni usa gli FPS dichiarati dal tester ({fps}) e il frame pacing non è misurato.",
 		"scoreOverTime": "Punteggio nel tempo",
 		"historyCount": {
 			"one": "{count} modifica registrata dal {date}",

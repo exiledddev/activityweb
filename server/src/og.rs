@@ -38,7 +38,7 @@ async fn route_meta(pool: &SqlitePool, path: &str) -> Result<Option<Meta>, sqlx:
         [] => Some(home()),
         ["builds"] => Some(meta("Builds · actiVIty", "Every build", "Every community GTA VI PC build, ranked by a published score, with benchmarks and repo activity.", "og-builds")),
         ["builds", id] => {
-            let row: Option<(String, String)> = sqlx::query_as("SELECT name, summary FROM builds WHERE id = ?")
+            let row: Option<(String, String)> = sqlx::query_as("SELECT name, summary FROM listed_builds WHERE id = ?")
                 .bind(*id)
                 .fetch_optional(pool)
                 .await?;
@@ -155,7 +155,7 @@ pub async fn shell(State(og): State<Og>, headers: HeaderMap, uri: Uri) -> Respon
 
 /// A sitemap for the public routes and every build detail page.
 pub async fn sitemap(State(og): State<Og>, headers: HeaderMap) -> Response {
-    let ids: Vec<(String,)> = match sqlx::query_as("SELECT id FROM builds ORDER BY id")
+    let ids: Vec<(String,)> = match sqlx::query_as("SELECT id FROM listed_builds ORDER BY id")
         .fetch_all(&og.pool)
         .await
     {
@@ -224,8 +224,10 @@ mod tests {
         std::fs::create_dir_all(&dir).unwrap();
         std::fs::write(dir.join("index.html"), "<head><title>actiVIty</title></head>").unwrap();
         let pool = sqlx::sqlite::SqlitePoolOptions::new().max_connections(1).connect("sqlite::memory:").await.unwrap();
-        sqlx::query("CREATE TABLE builds (id TEXT, name TEXT, summary TEXT)").execute(&pool).await.unwrap();
-        sqlx::query("INSERT INTO builds VALUES ('darner', 'Darner', '')").execute(&pool).await.unwrap();
+        sqlx::query("CREATE TABLE builds (id TEXT, name TEXT, summary TEXT, fair TEXT)").execute(&pool).await.unwrap();
+        sqlx::raw_sql(include_str!("../migrations/0014_listed_builds.sql")).execute(&pool).await.unwrap();
+        sqlx::query(r#"INSERT INTO builds VALUES ('gone', 'Gone', '', '{"integrity":{"v4":{"gates":{"g0":"fail"}}}}')"#).execute(&pool).await.unwrap();
+        sqlx::query("INSERT INTO builds VALUES ('darner', 'Darner', '', NULL)").execute(&pool).await.unwrap();
         Og { pool, web_dir: dir.to_string_lossy().into_owned(), site_url: Some("https://x.test".into()) }
     }
 
@@ -239,7 +241,7 @@ mod tests {
         for path in ["/", "/builds", "/builds/darner", "/review", "/activity", "/compare", "/estimate", "/method"] {
             assert_eq!(status(&og, path).await, StatusCode::OK, "{path}");
         }
-        for path in ["/nope", "/builds/nope", "/api", "/api/nope"] {
+        for path in ["/nope", "/builds/nope", "/builds/gone", "/api", "/api/nope"] {
             assert_eq!(status(&og, path).await, StatusCode::NOT_FOUND, "{path}");
         }
     }
@@ -258,6 +260,7 @@ mod tests {
         let xml = String::from_utf8(body.to_vec()).unwrap();
         for path in ["/review", "/builds/darner"] {
             assert!(xml.contains(&format!("<loc>https://x.test{path}</loc>")), "{path}");
+            assert!(!xml.contains("/builds/gone"));
         }
     }
 }

@@ -20,14 +20,16 @@
 	import { isArchive, renderNote, ago, date, num, osLabel, vendorLabel, pct, fps, oldReportsText } from '#lib/format.js';
 	import { CHAOS_BUILD, startChaos } from '#lib/chaos.svelte.js';
 	import type { PageProps } from './$types';
-	import type { Benchmark, OtherRun } from '#lib/api.js';
+	import type { Benchmark, Gate, OtherRun } from '#lib/api.js';
 	import { t, i18n } from '#lib/i18n/index.svelte.js';
 
 	let { data }: PageProps = $props();
 	const b = $derived(data.build);
-	// The 4-gate runtime-integrity check: a red tag when a gate failed or the build was rejected.
-	const GATES = ['g1', 'g2', 'g3', 'g4'] as const;
-	const integ = $derived(b.fair?.integrity ?? null);
+	// The integrity check, by the gate rules v4 where there is a verdict, else the older 4 gates: a red tag when a gate
+	// failed or the build was rejected.
+	const v4 = $derived(b.fair?.integrity?.v4 ?? null);
+	const GATES = $derived<Gate[]>(v4 ? ['g0', 'g1', 'g2', 'g3', 'g4', 'g5', 'g6'] : ['g1', 'g2', 'g3', 'g4']);
+	const integ = $derived(v4 ? { ...v4, gates: v4.gates as Partial<Record<Gate, 'pass' | 'fail' | 'hold' | 'unverified'>> } : b.fair?.integrity ? { ...b.fair.integrity, gates: b.fair.integrity.gates as Partial<Record<Gate, 'pass' | 'fail' | 'hold' | 'unverified'>> } : null);
 	const failedGates = $derived(integ ? GATES.filter((g) => integ.gates[g] === 'fail').map((g) => g.toUpperCase()) : []);
 	const integrityRed = $derived(!!integ && (failedGates.length > 0 || integ.overall === 'reject'));
 	// Our run is PC 1; other testers' runs of the same bench (`detail.otherRuns`) are PC 2, PC 3... Only PC 1 is scored.
@@ -194,7 +196,7 @@
 			{#if integrityRed}
 				<Badge variant="tag-danger" title={t('detail.integrityTagHint')}>{failedGates.length ? t('detail.integrityFailed', { gates: failedGates.join(', ') }) : t('detail.integrityRejected')}</Badge>
 			{:else if integ?.overall === 'pass'}
-				<Badge variant="tag-1">{t('detail.integrityPassed')}</Badge>
+				<Badge variant="tag-1">{t(v4 ? 'detail.integrityPassedV4' : 'detail.integrityPassed')}</Badge>
 			{/if}
 			{#if bench}<Badge variant="tag">{t('detail.benchmarked')}</Badge>{/if}
 			{#if b.lowEnd}<Badge variant="tag">{t('detail.lowEndRank', { rank: b.lowEnd.rank ?? '' })}</Badge>{/if}
@@ -275,14 +277,14 @@
 						</Card.Root>
 					{/if}
 					{#if integ}
-						<Card.Root data-reveal title={t('detail.integrityTitle')}>
+						<Card.Root data-reveal title={t(v4 ? 'detail.integrityTitleV4' : 'detail.integrityTitle')}>
 							<p class="m-0 text-text-2">
 								{integ.version ? t('detail.integrityVersion', { version: integ.version }) : ''}
 								{#if integ.checkedBy}{t('detail.integrityCheckedBy', { by: integ.checkedBy })}{/if}
 							</p>
 							<ul class="m-0 flex list-none flex-col gap-1.5 p-0 text-text-2">
 								{#each GATES as g (g)}
-									{@const r = integ.gates[g] ?? 'hold'}
+									{@const r = integ.gates[g] ?? 'open'}
 									<li class="flex items-center justify-between gap-3">
 										<span>{t(`detail.gate.${g}`)}</span>
 										<Badge variant={r === 'fail' ? 'tag-danger' : r === 'pass' ? 'tag-1' : 'tag-2'}>{t(`detail.gateResult.${r}`)}</Badge>
@@ -294,7 +296,7 @@
 									{#each integ.notes as item, i (i)}<li>{item}</li>{/each}
 								</ul>
 							{/if}
-							<p class="m-0 text-[13px] text-text-3">{t('detail.integrityRule')}</p>
+							<p class="m-0 text-[13px] text-text-3">{t(v4 ? 'detail.integrityRuleV4' : 'detail.integrityRule')}</p>
 						</Card.Root>
 					{/if}
 				</div>

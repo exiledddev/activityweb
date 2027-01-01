@@ -50,6 +50,17 @@ Story progress was a fifth part (0.10) until 15 Dec 2026. It is still stored and
 
 Runtime integrity (15 Dec 2026): `fair.integrity` in builds.json holds the 4-gate check (G1 pipelines, G2 ray-tracing geometry, G3 present sync, G4 loops and mesh) as pass / fail / hold. A failed G1 or G2 takes 3 points off fidelity each and, since 17 Dec 2026, a failed G3 or G4 takes 2 points off each (in `metrics.graphics`, listed in `fair.points`); a rejection also shows a red tag on the build page. Before 17 Dec G3 and G4 cost no points. A G1 failure replaces the older dropped-draws and "lets draws go ahead without their pipeline" points.
 
+Console score (1 Jan 2027, `score::compute`): three parts, performance 0.45, stability 0.275, fidelity 0.275. The table above is the formula before it (`compute_before`), still used for history rows without console runs.
+
+- Performance = 1% low 45%, median 27.5%, average 27.5%, each `min(1, fps / 30)`, on an RTX 5070 Ti. Worked out for Series S and for Series X; the score is the average of the two consoles' scores (`score.consoles`).
+- The runs are `fair.consoleRuns` in builds.json: `{console: "series-s" | "series-x", gpu, avg, median, low1, version}`, FPS as measured on that card. Put in only checked runs of the newest version, at the console's settings. `seed` keeps them on the snapshot (`snapshots.console_runs`), so each history row is scored from its own runs; several runs on a console count by their median.
+- `server/src/cards.rs` converts each run with `card_model.json`, with a number per console. A new card needs no change: it is placed by its name. A console without a run is worked out from the other one. In a hidden-build test the typical error was 9% (Series S) and 7% (Series X), and about 20% for cards without matching runs.
+- An update without runs: the same FPS as the row before keeps its runs, another FPS counts as an RTX 5050 Laptop average and is converted.
+- Confidence: high = verified and a run on both consoles; medium = a run on at least one; low = the rest.
+- The FPS tags come from the same numbers, not from `consoleFps`, once a build has console runs. What the tester bot sends is shown, and only counts once it is in `fair.consoleRuns`.
+
+Gate rules v4 (1 Jan 2027): `fair.integrity.v4` holds a verdict (pass / fail / hold, `g0` also unverified) for G0 to G6 and takes the place of the older gates. The server works the cost out (`server/src/gates.rs`), so `metrics.graphics` and `fair.points` in builds.json keep the older points and are never edited for it: -9 each for G1 and G2, -6 for G4, -6 once for G3 and G5, and G6 at least 6 together with the "Default config" points. Draws that come in late only while shaders compile pass G1. On hold or not checked costs nothing. G0 (provenance) has no points: a fail takes the build off the whole site (the `listed_builds` view), with its rows kept, and it comes back when the verdict changes; `unverified` keeps it listed without a rank.
+
 Details:
 
 - Performance prefers the benchmark. If a benchmark row has `avg_fps`, the snapshot's `fps` is ignored for scoring.

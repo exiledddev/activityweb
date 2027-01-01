@@ -286,7 +286,6 @@
 		"trustEyebrow": "为什么可以相信这些数字",
 		"trustTitle": "每个数字都标明了来源",
 		"workedOut": "计算得出，而非手填",
-		"workedOutBody": "每个评分由五个加权部分组成。没人测过的部分直接排除，不做猜测。",
 		"workedOutFact": "{total} 个构建版中有 {high} 个为高可信度",
 		"kept": "每次变动都有记录",
 		"keptBody": "每次评分变动都会记录时间、人和原因，可追溯到 actiVIty 的第一次提交。",
@@ -443,12 +442,11 @@
 	"method": {
 		"title": "评分方式",
 		"eyebrow": "actiVIty / 方法",
-		"partsTitle": "五个部分",
+		"partsTitle": "三个部分",
 		"weightLabel": "{label}权重",
 		"togetherTitle": "合在一起",
 		"togetherIntro": "只对实测部分做加权平均，别的一概不算。",
 		"onlyMeasured": "只算实测部分",
-		"onlyMeasuredBody": "评分是已测量部分的加权平均。如果构建版没有帧时间日志，就排除帧生成节奏，其权重由其余四部分分摊。",
 		"minCoverage": "如果实测权重不到 {pct}%，该构建版就完全不给评分，而不是给一个靠一两个猜测得出的数字。",
 		"labelled": "每部分都有标注",
 		"measuredHow": "读取自基准测试日志",
@@ -459,16 +457,13 @@
 		"confidenceIntro": "评分中有多少是基于日志而非主观判断。",
 		"confidence": {
 			"high": {
-				"label": "高",
-				"text": "已由测试员验证，帧时间日志至少 {minFrames} 帧，且 90% 及以上的权重为实测。"
+				"label": "高"
 			},
 			"medium": {
-				"label": "中",
-				"text": "已由测试员验证，且至少 65% 的权重为实测。"
+				"label": "中"
 			},
 			"low": {
-				"label": "低",
-				"text": "估算，或实测内容太少，不足为据。"
+				"label": "低"
 			}
 		},
 		"disagreeTitle": "我们与旧测试报告分歧最大的地方",
@@ -605,7 +600,6 @@
 		},
 		"notMeasuredRun": "本次测试未测量。",
 		"noBenchmark": "暂无基准测试",
-		"noBenchmarkBody": "这个构建版没有帧时间日志，所以性能部分使用测试员自报的 FPS（{fps}），帧生成节奏未测量。",
 		"scoreOverTime": "评分变化",
 		"historyCount": {
 			"other": "自 {date} 以来记录了 {count} 次变动"

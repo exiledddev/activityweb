@@ -6,7 +6,7 @@ Nothing sent here changes a score, a rank, the FPS tags or frame pacing:
 
 - **New build**: listed without a score or rank until `builds.json` or a snapshot gives it one. `origin` is `tester-bot`. To add it to `builds.json` later, use the same id, otherwise it is listed twice.
 - **Benchmarks**: shown on the build page as "PC 2", "PC 3"... after ours. The newest bundle replaces the one before. A build with no run of ours shows the testers' first run as PC 1.
-- **Integrity**: shown where `builds.json` has no `fair.integrity`. Our own check stays.
+- **Integrity**: shown where `builds.json` has no `fair.integrity`. Our own check stays. The bot's bundle has G1 to G4 only, so it never decides gate 0; a build that failed gate 0 answers `build_retired`.
 
 ## Contract
 

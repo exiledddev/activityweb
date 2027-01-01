@@ -2,8 +2,10 @@
 
 mod api;
 mod bot_publish;
+mod cards;
 mod discord;
 mod embed;
+mod gates;
 mod news;
 mod og;
 mod progress;

@@ -292,7 +292,6 @@
 		"trustEyebrow": "Waarom je deze cijfers kunt vertrouwen",
 		"trustTitle": "Elk cijfer laat zien waar het vandaan komt",
 		"workedOut": "Berekend, niet ingetypt",
-		"workedOutBody": "Elke score bestaat uit vijf gewogen onderdelen. Wat niemand heeft gemeten, wordt weggelaten in plaats van gegokt.",
 		"workedOutFact": "{high} van {total} builds met hoge betrouwbaarheid",
 		"kept": "Elke wijziging bewaard",
 		"keptBody": "Elke scorewijziging wordt opgeslagen met wanneer, wie en waarom, terug tot de eerste actiVIty-commit.",
@@ -455,12 +454,11 @@
 	"method": {
 		"title": "Zo werkt de score",
 		"eyebrow": "actiVIty / methode",
-		"partsTitle": "De vijf onderdelen",
+		"partsTitle": "De drie onderdelen",
 		"weightLabel": "Gewicht {label}",
 		"togetherTitle": "Alles bij elkaar",
 		"togetherIntro": "Een gewogen gemiddelde van wat gemeten is, en verder niets.",
 		"onlyMeasured": "Alleen wat gemeten is",
-		"onlyMeasuredBody": "De score is het gewogen gemiddelde van de gemeten onderdelen. Heeft een build geen frametime-log, dan valt frame pacing weg en verdelen de andere vier onderdelen het gewicht.",
 		"minCoverage": "Is minder dan {pct}% van het gewicht gemeten, dan krijgt de build helemaal geen score in plaats van een cijfer dat op een of twee gokjes rust.",
 		"labelled": "Elk onderdeel heeft een label",
 		"measuredHow": "Uitgelezen uit een benchmarklog",
@@ -471,16 +469,13 @@
 		"confidenceIntro": "Hoeveel van een score op logs rust in plaats van op een oordeel.",
 		"confidence": {
 			"high": {
-				"label": "Hoog",
-				"text": "Geverifieerd door een tester, frametime-log met minstens {minFrames} frames en 90% of meer van het gewicht gemeten."
+				"label": "Hoog"
 			},
 			"medium": {
-				"label": "Gemiddeld",
-				"text": "Geverifieerd door een tester en minstens 65% van het gewicht gemeten."
+				"label": "Gemiddeld"
 			},
 			"low": {
-				"label": "Laag",
-				"text": "Geschat, of te weinig gemeten om op te bouwen."
+				"label": "Laag"
 			}
 		},
 		"disagreeTitle": "Waar we het het meest oneens zijn met de oude benchmarkrapporten",
@@ -619,7 +614,6 @@
 		},
 		"notMeasuredRun": "Niet gemeten in deze run.",
 		"noBenchmark": "Nog geen benchmark",
-		"noBenchmarkBody": "Deze build heeft geen frametime-log, dus het prestatieonderdeel gebruikt de door de tester opgegeven FPS ({fps}) en frame pacing wordt niet gemeten.",
 		"scoreOverTime": "Score door de tijd",
 		"historyCount": {
 			"one": "{count} vastgelegde wijziging sinds {date}",

@@ -304,7 +304,6 @@
 		"trustEyebrow": "Dlaczego warto ufać tym liczbom",
 		"trustTitle": "Każda liczba pokazuje, skąd pochodzi",
 		"workedOut": "Wyliczone, nie wpisane",
-		"workedOutBody": "Każdy wynik składa się z pięciu ważonych części. To, czego nikt nie zmierzył, jest pomijane, a nie zgadywane.",
 		"workedOutFact": "{high} z {total} buildów z wysoką wiarygodnością",
 		"kept": "Każda zmiana zapisana",
 		"keptBody": "Każda zmiana wyniku jest zapisana z informacją kiedy, kto i dlaczego, aż do pierwszego commita actiVIty.",
@@ -479,12 +478,11 @@
 	"method": {
 		"title": "Jak liczymy wynik",
 		"eyebrow": "actiVIty / metoda",
-		"partsTitle": "Pięć części",
+		"partsTitle": "Trzy części",
 		"weightLabel": "Waga: {label}",
 		"togetherTitle": "Jak to się sumuje",
 		"togetherIntro": "Średnia ważona tego, co zmierzono, i niczego więcej.",
 		"onlyMeasured": "Tylko to, co zmierzono",
-		"onlyMeasuredBody": "Wynik to średnia ważona zmierzonych części. Jeśli build nie ma logu czasów klatek, płynność klatek jest pomijana, a jej wagę dzielą pozostałe cztery części.",
 		"minCoverage": "Jeśli zmierzono mniej niż {pct}% wagi, build w ogóle nie dostaje wyniku, zamiast liczby opartej na jednym czy dwóch strzałach.",
 		"labelled": "Każda część jest oznaczona",
 		"measuredHow": "Odczytane z logu benchmarku",
@@ -495,16 +493,13 @@
 		"confidenceIntro": "Na ile wynik opiera się na logach, a na ile na ocenie.",
 		"confidence": {
 			"high": {
-				"label": "Wysoka",
-				"text": "Zweryfikowany przez testera, log czasów klatek z co najmniej {minFrames} klatkami i co najmniej 90% wagi zmierzone."
+				"label": "Wysoka"
 			},
 			"medium": {
-				"label": "Średnia",
-				"text": "Zweryfikowany przez testera i co najmniej 65% wagi zmierzone."
+				"label": "Średnia"
 			},
 			"low": {
-				"label": "Niska",
-				"text": "Szacunkowy albo zmierzono za mało, żeby na tym polegać."
+				"label": "Niska"
 			}
 		},
 		"disagreeTitle": "Gdzie najbardziej nie zgadzamy się ze starymi raportami z testów",
@@ -647,7 +642,6 @@
 		},
 		"notMeasuredRun": "Nie zmierzono w tym teście.",
 		"noBenchmark": "Brak benchmarku",
-		"noBenchmarkBody": "Ten build nie ma logu czasów klatek, więc część wydajności używa FPS zgłoszonego przez testera ({fps}), a płynność klatek nie jest mierzona.",
 		"scoreOverTime": "Wynik w czasie",
 		"historyCount": {
 			"one": "{count} zapisana zmiana od {date}",

@@ -47,10 +47,10 @@
 	{#if !m}
 		<p class="m-0 text-center text-danger-hi">{data.error}</p>
 	{:else}
-		<!-- The five parts: feature columns -->
+		<!-- The parts: feature columns -->
 		<section class="flex flex-col gap-[18px]" aria-labelledby="parts-heading">
 			{@render sectionHead('parts-heading', t('method.partsTitle'), t('method.partsIntro'))}
-			<div class="grid grid-cols-1 gap-[18px] sm:grid-cols-2 lg:grid-cols-5">
+			<div class="grid grid-cols-1 gap-[18px] md:grid-cols-3">
 				{#each m.weights as w (w.key)}
 					<Card.Root data-reveal>
 						<p class="type-eyebrow">{t(`score.parts.${w.key}.label`)}</p>

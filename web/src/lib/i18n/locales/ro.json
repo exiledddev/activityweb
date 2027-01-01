@@ -298,7 +298,6 @@
 		"trustEyebrow": "De ce să ai încredere în cifre",
 		"trustTitle": "Fiecare cifră arată de unde vine",
 		"workedOut": "Calculat, nu tastat",
-		"workedOutBody": "Fiecare scor e format din cinci părți ponderate. Ce n-a măsurat nimeni e lăsat deoparte, nu ghicit.",
 		"workedOutFact": "{high} din {total} build-uri cu încredere mare",
 		"kept": "Fiecare schimbare păstrată",
 		"keptBody": "Fiecare schimbare de scor e salvată cu când, cine și de ce, până la primul commit actiVIty.",
@@ -470,12 +469,11 @@
 	"method": {
 		"title": "Cum calculăm scorul",
 		"eyebrow": "actiVIty / metodă",
-		"partsTitle": "Cele cinci părți",
+		"partsTitle": "Cele trei părți",
 		"weightLabel": "Pondere {label}",
 		"togetherTitle": "Cum se adună",
 		"togetherIntro": "O medie ponderată a ce s-a măsurat și nimic altceva.",
 		"onlyMeasured": "Doar ce s-a măsurat",
-		"onlyMeasuredBody": "Scorul este media ponderată a părților măsurate. Dacă un build nu are log de frametime, ritmul cadrelor e lăsat deoparte, iar celelalte patru părți își împart ponderea lui.",
 		"minCoverage": "Dacă e măsurată mai puțin de {pct}% din pondere, build-ul nu primește deloc scor, în loc de o cifră bazată pe una sau două presupuneri.",
 		"labelled": "Fiecare parte e etichetată",
 		"measuredHow": "Citit dintr-un log de benchmark",
@@ -486,16 +484,13 @@
 		"confidenceIntro": "Cât din scor se bazează pe loguri și nu pe apreciere.",
 		"confidence": {
 			"high": {
-				"label": "Mare",
-				"text": "Verificat de un tester, log de frametime cu cel puțin {minFrames} cadre și cel puțin 90% din pondere măsurată."
+				"label": "Mare"
 			},
 			"medium": {
-				"label": "Medie",
-				"text": "Verificat de un tester și cel puțin 65% din pondere măsurată."
+				"label": "Medie"
 			},
 			"low": {
-				"label": "Scăzută",
-				"text": "Estimat sau prea puțin măsurat ca să te poți baza pe el."
+				"label": "Scăzută"
 			}
 		},
 		"disagreeTitle": "Unde nu suntem de acord cel mai mult cu rapoartele vechi de benchmark",
@@ -636,7 +631,6 @@
 		},
 		"notMeasuredRun": "Nemăsurat în acest test.",
 		"noBenchmark": "Niciun benchmark încă",
-		"noBenchmarkBody": "Acest build nu are log de frametime, așa că partea de performanță folosește FPS-ul raportat de tester ({fps}), iar ritmul cadrelor nu e măsurat.",
 		"scoreOverTime": "Scorul în timp",
 		"historyCount": {
 			"one": "{count} schimbare înregistrată din {date}",

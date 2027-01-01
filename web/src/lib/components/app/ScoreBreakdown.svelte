@@ -8,6 +8,13 @@
 </script>
 
 <div class="flex flex-col">
+	{#each score.consoles ?? [] as c (c.console)}
+		<div class="flex flex-wrap items-baseline justify-between gap-x-4 border-b border-line py-3">
+			<span class="text-[14px] font-semibold">{t(`build.console.${c.console}`)}</span>
+			<span class="text-right text-[14px] font-semibold tabular-nums">{c.value}</span>
+			<span class="w-full font-ui text-[13px] text-text-3">{t(c.estimated ? 'score.consoleEstimated' : 'score.consoleMeasured', { avg: c.avg.toFixed(0), median: c.median.toFixed(0), low: c.low1.toFixed(0), gpus: c.gpus.join(', ') })}</span>
+		</div>
+	{/each}
 	{#each score.parts as p (p.key)}
 		<div class="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-1.5 border-b border-line py-3 last:border-0">
 			<span class="flex flex-wrap items-baseline gap-x-2">

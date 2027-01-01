@@ -19,6 +19,12 @@ pub const DAYS: i64 = 14;
 /// either side. 11 Dec 2026: the fair test (commit 658e798).
 pub const RESCORES: &[(&str, &str)] = &[("2026-12-11", "fairTest")];
 
+/// The day the console formula went live: the first row scored from console runs (1 Jan 2027 or later).
+fn consoles_day(w: &World) -> Option<String> {
+    w.snaps.values().flatten().filter(|s| s.console_runs.is_some()).map(|s| live(&s.recorded_at, &s.added_at))
+        .filter(|d| *d >= "2027-01-01").min().map(|d| d[..10].to_string())
+}
+
 pub(crate) async fn daily(pool: &SqlitePool, w: &World) -> Result<Value, sqlx::Error> {
     let today = Utc::now().date_naive();
     let rows: Vec<BenchRow> = sqlx::query_as("SELECT * FROM benchmarks ORDER BY recorded_at, id").fetch_all(pool).await?;
@@ -32,7 +38,7 @@ pub(crate) async fn daily(pool: &SqlitePool, w: &World) -> Result<Value, sqlx::E
     let days: Vec<NaiveDate> = (0..DAYS).rev().map(|k| today - Duration::days(k)).collect();
     Ok(json!({
         "days": days.iter().map(|d| day(w, &bench, *d)).collect::<Vec<_>>(),
-        "rescores": RESCORES.iter()
+        "rescores": consoles_day(w).map(|d| (d, "consoles")).into_iter().chain(RESCORES.iter().map(|(d, k)| (d.to_string(), *k)))
             .filter(|(d, _)| days.iter().any(|x| x.to_string() == *d))
             .map(|(d, k)| json!({"date": d, "key": k})).collect::<Vec<_>>(),
     }))
@@ -42,6 +48,10 @@ fn day(w: &World, bench: &HashMap<&str, Vec<(&BenchRow, Option<&String>)>>, d: N
     let cut = format!("{}T00:00:00Z", d + Duration::days(1));
     let mut best: HashMap<&str, (i64, &str, &str)> = HashMap::new();
     for b in &w.builds {
+        // No rank without gate 0, so it is never the best either.
+        if b.fair.as_deref().and_then(|f| serde_json::from_str(f).ok()).is_some_and(|f: Value| !crate::gates::can_rank(&f)) {
+            continue;
+        }
         if b.removed_at.as_deref().is_some_and(|r| r < cut.as_str()) {
             continue;
         }

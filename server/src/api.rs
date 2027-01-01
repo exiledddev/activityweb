@@ -14,6 +14,8 @@ use serde_json::{json, Value};
 use sqlx::{AssertSqlSafe, SqlitePool};
 use std::collections::HashMap;
 
+use crate::cards;
+use crate::gates;
 use crate::score::{self, BenchInput, Inputs};
 use crate::tracker::Tracker;
 
@@ -185,7 +187,7 @@ pub(crate) struct BuildRow {
     low_end_rank: Option<i64>,
     render_res: Option<String>,
     console_fps: Option<String>,
-    fair: Option<String>,
+    pub(crate) fair: Option<String>,
     created_at: String,
     updated_at: String,
     pub(crate) removed_at: Option<String>,
@@ -212,6 +214,18 @@ pub(crate) struct SnapRow {
     /// When the row went live, if later than `recorded_at` (migration 0010).
     #[serde(skip)]
     pub(crate) added_at: Option<String>,
+    /// The fair runs behind the score (migration 0015).
+    #[serde(skip)]
+    pub(crate) console_runs: Option<String>,
+}
+
+impl SnapRow {
+    /// Both consoles on an RTX 5070 Ti. None for a row from before the console formula.
+    pub(crate) fn consoles(&self) -> Option<[cards::OnConsole; 2]> {
+        let live = self.added_at.as_deref().unwrap_or(&self.recorded_at);
+        self.console_runs.as_deref().and_then(cards::consoles)
+            .or_else(|| self.fps.filter(|_| live >= score::CONSOLES_FROM).map(cards::from_average))
+    }
 }
 
 #[derive(sqlx::FromRow, Clone, Serialize)]
@@ -304,7 +318,11 @@ pub(crate) struct EventRow {
 }
 
 pub(crate) const EVENT_SELECT: &str = "SELECT e.id, e.repo_key, e.kind, e.actor, e.title, e.body, e.url, e.created_at, e.seen_at, e.time_is_estimate,
-    r.build_id, b.name AS build_name FROM events e JOIN repos r ON r.key = e.repo_key LEFT JOIN builds b ON b.id = r.build_id";
+    r.build_id, b.name AS build_name FROM events e
+    JOIN repos r ON r.key = e.repo_key AND (r.build_id IS NULL OR r.build_id IN (SELECT id FROM listed_builds))
+    LEFT JOIN builds b ON b.id = r.build_id";
+/// Counts only events the site shows: none of a build that left it for gate 0.
+pub(crate) const LISTED_EVENTS: &str = "repo_key IN (SELECT key FROM repos WHERE build_id IS NULL OR build_id IN (SELECT id FROM listed_builds))";
 
 // ---------------------------------------------------------------- shaping
 
@@ -385,6 +403,7 @@ pub(crate) fn inputs(s: &SnapRow, b: Option<&BenchRow>) -> Inputs {
         bench: b.map(|b| BenchInput { avg_fps: b.avg_fps, total_frames: b.total_frames, over50_ms: b.over50_ms, gpu: b.gpu.clone() }),
         pacing_runs,
         pacing_estimate,
+        consoles: s.consoles(),
     }
 }
 
@@ -432,6 +451,19 @@ fn bench_json(b: &BenchRow) -> Value {
     v
 }
 
+/// The FPS tags under a build's name, from the numbers its score uses.
+fn fps_tags(on: &[cards::OnConsole; 2]) -> Value {
+    json!(on.iter().map(|c| {
+        let from = if c.estimated {
+            "worked out from the other console or an average: no usable run of its own yet".to_string()
+        } else {
+            format!("from fair runs on {}{}", c.gpus.join(", "), c.version.as_deref().map(|v| format!(" ({v})")).unwrap_or_default())
+        };
+        json!({ "console": c.console, "fps": (c.fps.avg * 10.0).round() / 10.0, "ours": false, "averaged": !c.estimated, "estimated": c.estimated,
+            "note": format!("{}{}: average {:.1}, median {:.1}, 1% low {:.1} FPS, {from}.", if c.estimated { "\u{2248} " } else { "" }, cards::reference(), c.fps.avg, c.fps.median, c.fps.low1) })
+    }).collect::<Vec<_>>())
+}
+
 pub(crate) struct World {
     pub(crate) builds: Vec<BuildRow>,
     pub(crate) snaps: HashMap<String, Vec<SnapRow>>,
@@ -444,10 +476,32 @@ pub(crate) struct World {
 }
 
 pub(crate) async fn load_world(pool: &SqlitePool) -> Result<World, sqlx::Error> {
-    let builds: Vec<BuildRow> = sqlx::query_as("SELECT * FROM builds").fetch_all(pool).await?;
+    // Without the builds that fail gate 0: they are on no page, list or count.
+    let mut builds: Vec<BuildRow> = sqlx::query_as("SELECT * FROM listed_builds").fetch_all(pool).await?;
     let mut snaps: HashMap<String, Vec<SnapRow>> = HashMap::new();
     for s in sqlx::query_as::<_, SnapRow>("SELECT * FROM snapshots ORDER BY recorded_at, id").fetch_all(pool).await? {
         snaps.entry(s.build_id.clone()).or_default().push(s);
+    }
+    for list in snaps.values_mut() {
+        // An update that leaves the FPS as it was keeps the runs it came from.
+        for i in 1..list.len() {
+            if list[i].console_runs.is_none() && (list[i].fps.is_none() || list[i].fps == list[i - 1].fps) {
+                list[i].console_runs = list[i - 1].console_runs.clone();
+            }
+        }
+    }
+    for b in &mut builds {
+        if let Some(on) = snaps.get(&b.id).and_then(|h| h.last()).filter(|s| !OldTest::of(b).unscored(s)).and_then(SnapRow::consoles) {
+            b.console_fps = Some(fps_tags(&on).to_string());
+        }
+        let Some(mut fair) = b.fair.as_deref().and_then(|s| serde_json::from_str::<Value>(s).ok()).filter(|f| f["integrity"]["v4"].is_object()) else { continue };
+        let old = OldTest::of(b);
+        let delta = gates::apply(&mut fair);
+        b.fair = Some(fair.to_string());
+        // Every fair-test row, so a build's history is scored by one rule. Old-test rows and an editor's own numbers stand.
+        for s in snaps.get_mut(&b.id).into_iter().flatten().filter(|s| s.source != "editor" && !old.row(s)) {
+            s.graphics = s.graphics.map(|g| (g + delta).clamp(0.0, 100.0));
+        }
     }
     let bench = sqlx::query_as::<_, BenchRow>(
         // Newest benchmark per build that has not been retired (benchmark_retirements).
@@ -489,7 +543,7 @@ fn summary(w: &World, b: &BuildRow) -> Value {
     // Change in the derived score since the last snapshot that moved it.
     let mut delta: Option<i64> = None;
     if let (Some(sc), Some(_)) = (&sc, cur) {
-        for prev in hist.iter().rev().skip(1).take_while(|s| !old.row(s)) {
+        for prev in hist.iter().rev().skip(1).take_while(|s| !old.row(s) && s.consoles().is_some() == cur.is_some_and(|c| c.consoles().is_some())) {
             let p = score::compute(&inputs(prev, bench));
             if p.value != sc.value {
                 delta = match (sc.value, p.value) { (Some(a), Some(b)) => Some(a - b), _ => None };
@@ -504,7 +558,7 @@ fn summary(w: &World, b: &BuildRow) -> Value {
         "vendors": vendors, "os": b.os, "summary": b.summary,
         "status": cur.map(|s| s.status.clone()), "verified": cur.map(|s| s.verified).unwrap_or(false),
         "reportedScore": cur.and_then(|s| s.reported_score),
-        "metrics": cur.filter(|_| !unscored).map(|s| json!({"fps": s.fps, "stability": s.stability, "graphics": s.graphics, "story": s.story})),
+        "metrics": cur.filter(|_| !unscored).map(|s| json!({"fps": s.consoles().map(|c| (c[0].fps.avg * 10.0).round() / 10.0).or(s.fps), "stability": s.stability, "graphics": s.graphics, "story": s.story})),
         "score": sc, "scoreDelta": delta,
         // What the old test gave a build that has no fair run yet: history, never ranked.
         "oldTestScore": cur.filter(|_| unscored).and_then(|s| score::compute(&inputs(s, bench)).value),
@@ -535,7 +589,7 @@ pub(crate) fn ranked(w: &World, include_removed: bool) -> Vec<Value> {
     });
     let mut rank = 0;
     for v in list.iter_mut() {
-        if v["removedAt"].is_null() && v["score"]["value"].is_i64() {
+        if v["removedAt"].is_null() && v["score"]["value"].is_i64() && gates::can_rank(&v["fair"]) {
             rank += 1;
             v["rank"] = json!(rank);
         }
@@ -565,7 +619,7 @@ async fn sync_state(pool: &SqlitePool, tracker_enabled: bool, poll_secs: u64) ->
         "SELECT started_at, finished_at, repos_checked, events_added, errors FROM tracker_runs WHERE finished_at IS NOT NULL ORDER BY id DESC LIMIT 1",
     ).fetch_optional(pool).await?;
     let (tracked, untracked): (i64, i64) = sqlx::query_as(
-        "SELECT SUM(kind != 'untracked'), SUM(kind = 'untracked') FROM repos r JOIN builds b ON b.id = r.build_id WHERE b.removed_at IS NULL",
+        "SELECT SUM(kind != 'untracked'), SUM(kind = 'untracked') FROM repos r JOIN listed_builds b ON b.id = r.build_id WHERE b.removed_at IS NULL",
     ).fetch_one(pool).await?;
     let seeded: Option<(String,)> = sqlx::query_as("SELECT value FROM meta WHERE key='seeded_from'").fetch_optional(pool).await?;
     Ok(json!({
@@ -588,16 +642,16 @@ pub(crate) async fn overview_value(pool: &SqlitePool, tracker_enabled: bool, pol
     let w = load_world(pool).await?;
     let builds = ranked(&w, false);
     let best = |vendor: &str| {
-        builds.iter().filter(|b| b["verified"] == json!(true) && b["vendors"].as_array().map(|a| a.contains(&json!(vendor))).unwrap_or(false))
+        builds.iter().filter(|b| b["verified"] == json!(true) && b["rank"].is_i64() && b["vendors"].as_array().map(|a| a.contains(&json!(vendor))).unwrap_or(false))
             .max_by_key(|b| b["score"]["value"].as_i64().unwrap_or(-1))
             .map(|b| json!({"id": b["id"], "name": b["name"], "score": b["score"]["value"]}))
     };
     let count = |f: &dyn Fn(&Value) -> bool| builds.iter().filter(|b| f(b)).count();
     let week_ago = (Utc::now() - chrono::Duration::days(7)).to_rfc3339_opts(chrono::SecondsFormat::Secs, true);
-    let (events_7d,): (i64,) = sqlx::query_as("SELECT COUNT(*) FROM events WHERE baseline=0 AND created_at >= ?").bind(&week_ago).fetch_one(pool).await?;
-    let (active_7d,): (i64,) = sqlx::query_as("SELECT COUNT(DISTINCT repo_key) FROM events WHERE baseline=0 AND created_at >= ?").bind(&week_ago).fetch_one(pool).await?;
+    let (events_7d,): (i64,) = sqlx::query_as(AssertSqlSafe(format!("SELECT COUNT(*) FROM events WHERE baseline=0 AND created_at >= ? AND {LISTED_EVENTS}"))).bind(&week_ago).fetch_one(pool).await?;
+    let (active_7d,): (i64,) = sqlx::query_as(AssertSqlSafe(format!("SELECT COUNT(DISTINCT repo_key) FROM events WHERE baseline=0 AND created_at >= ? AND {LISTED_EVENTS}"))).bind(&week_ago).fetch_one(pool).await?;
     let recent = sqlx::query_as::<_, EventRow>(AssertSqlSafe(format!("{EVENT_SELECT} WHERE e.baseline=0 ORDER BY e.created_at DESC LIMIT 8"))).fetch_all(pool).await?;
-    let (retired,): (i64,) = sqlx::query_as("SELECT COUNT(*) FROM builds WHERE removed_at IS NOT NULL").fetch_one(pool).await?;
+    let (retired,): (i64,) = sqlx::query_as("SELECT COUNT(*) FROM listed_builds WHERE removed_at IS NOT NULL").fetch_one(pool).await?;
     Ok(json!({
         "counts": {
             "builds": builds.len(),
@@ -698,9 +752,9 @@ pub(crate) async fn event_page(
 async fn activity(State(st): State<AppState>, Query(q): Query<ActivityQuery>) -> ApiResult<Value> {
     let limit = q.limit.unwrap_or(50).clamp(1, 200);
     let (events, more) = event_page(&st.pool, q.build.as_deref(), q.kind.as_deref(), q.before.as_deref(), q.before_id.as_deref(), limit).await?;
-    let names: HashMap<String, (String, bool)> = sqlx::query_as::<_, (String, String, bool)>("SELECT id, name, removed_at IS NOT NULL FROM builds")
+    let names: HashMap<String, (String, bool)> = sqlx::query_as::<_, (String, String, bool)>("SELECT id, name, removed_at IS NOT NULL FROM listed_builds")
         .fetch_all(&st.pool).await?.into_iter().map(|(i, n, r)| (i, (n, r))).collect();
-    let mut repos: Vec<Value> = sqlx::query_as::<_, RepoRow>("SELECT r.* FROM repos r JOIN builds b ON b.id = r.build_id ORDER BY b.removed_at IS NOT NULL, LOWER(b.name)")
+    let mut repos: Vec<Value> = sqlx::query_as::<_, RepoRow>("SELECT r.* FROM repos r JOIN listed_builds b ON b.id = r.build_id ORDER BY b.removed_at IS NOT NULL, LOWER(b.name)")
         .fetch_all(&st.pool).await?.into_iter().map(|r| serde_json::to_value(r).unwrap()).collect();
     for r in repos.iter_mut() {
         if let Some((n, retired)) = r["buildId"].as_str().and_then(|id| names.get(id)) {
@@ -848,7 +902,7 @@ mod tests {
         let list = ranked(&w, false);
         let get = |id: &str| list.iter().find(|b| b["id"] == json!(id)).unwrap();
         let unscored: Vec<&Value> = list.iter().filter(|b| b["fair"]["oldTest"] == json!(true)).collect();
-        assert_eq!(unscored.len(), 10);
+        assert_eq!(unscored.len(), 6);
         for b in unscored {
             assert!(b["score"]["value"].is_null() && b["rank"].is_null() && b["metrics"].is_null() && b["consoleFps"].is_null(), "{}", b["id"]);
             assert!(b["oldTestScore"].is_i64(), "{}", b["id"]);
@@ -868,20 +922,63 @@ mod tests {
         for b in w.builds.iter().filter(|b| b.removed_at.is_none() && get(&b.id)["score"]["value"].is_i64()) {
             assert!(!OldTest::of(b).row(w.snaps[&b.id].last().unwrap()), "{}", b.id);
         }
-        // Every failed integrity gate has its penalty listed.
+        // Every failed gate has its v4 cost listed, and no old gate points are left beside it.
+        let mut failed = 0;
         for b in &list {
-            for (gate, cost) in [("g1", 3), ("g2", 3), ("g3", 2), ("g4", 2)] {
-                if b["fair"]["integrity"]["gates"][gate] == json!("fail") {
-                    let want = format!("-{cost} {}", gate.to_uppercase());
-                    assert!(b["fair"]["points"].as_array().is_some_and(|ps| ps.iter().any(|p| p.as_str().unwrap().contains(&want))), "{} {gate}", b["id"]);
+            let v4 = &b["fair"]["integrity"]["v4"];
+            let points: Vec<&str> = b["fair"]["points"].as_array().into_iter().flatten().filter_map(Value::as_str).collect();
+            for (gate, cost) in [("g1", 9), ("g2", 9), ("g3", 6), ("g4", 6), ("g5", 6)] {
+                if v4["gates"][gate] == json!("fail") {
+                    let name = gate.to_uppercase();
+                    assert!(points.iter().any(|p| p.starts_with(&format!("Integrity v4: -{cost} ")) && p.contains(&name)), "{} {gate}", b["id"]);
+                    assert!(!points.iter().any(|p| p.starts_with("Integrity: ") && p.contains(&name)), "{} {gate}", b["id"]);
+                    failed += 1;
                 }
             }
         }
+        assert!(failed > 60, "{failed}");
         // An editor's own numbers score a build again.
-        sqlx::query("INSERT INTO snapshots (build_id,recorded_at,source,editor,reason,status,verified,fps,stability,graphics) VALUES ('whiplash','2027-01-02T00:00:00Z','editor','e','fair run','Playable',1,20,80,80)")
+        sqlx::query("INSERT INTO snapshots (build_id,recorded_at,source,editor,reason,status,verified,fps,stability,graphics) VALUES ('leila','2027-01-02T00:00:00Z','editor','e','fair run','Playable',1,20,80,80)")
             .execute(&pool).await.unwrap();
         let w = load_world(&pool).await.unwrap();
-        assert!(ranked(&w, false).iter().any(|b| b["id"] == json!("whiplash") && b["score"]["value"].is_i64() && b["rank"].is_i64()));
+        assert!(ranked(&w, false).iter().any(|b| b["id"] == json!("leila") && b["score"]["value"].is_i64() && b["rank"].is_i64()));
+    }
+
+    /// A build that fails gate 0 is on no page, list, count or feed, its rows stay, and it is back when the verdict changes.
+    #[tokio::test]
+    async fn gate_0_takes_a_build_off_the_site() {
+        let pool = seeded().await;
+        let mut data: Value = serde_json::from_str(crate::seed::BUILDWATCH_JSON).unwrap();
+        let fails = |p: &Value| p["fair"]["integrity"]["v4"]["gates"]["g0"] == json!("fail");
+        let off: Vec<String> = data["projects"].as_array().unwrap().iter().filter(|p| fails(p)).map(|p| p["id"].as_str().unwrap().into()).collect();
+        assert!(off.len() > 5);
+        let count = async |sql: &'static str| sqlx::query_scalar::<_, i64>(sql).fetch_one(&pool).await.unwrap();
+        assert_eq!(count("SELECT COUNT(*) FROM builds WHERE id IN ('shadder','larpcity')").await, 2);
+        assert!(count("SELECT COUNT(*) FROM snapshots WHERE build_id='shadder'").await > 0);
+        sqlx::query("INSERT INTO events (id,repo_key,kind,title,created_at,seen_at,baseline) SELECT 'e-'||build_id,key,'push','t','2099-01-01T00:00:00Z','2099-01-01T00:00:00Z',0 FROM repos WHERE build_id IN ('shadder','darner')")
+            .execute(&pool).await.unwrap();
+        let (events, _) = event_page(&pool, None, None, None, None, 100).await.unwrap();
+        assert!(events.iter().any(|e| e.id == "e-darner") && !events.iter().any(|e| e.id == "e-shadder"));
+        assert!(event_page(&pool, Some("shadder"), None, None, None, 100).await.unwrap().0.is_empty());
+        let w = load_world(&pool).await.unwrap();
+        let all = ranked(&w, true);
+        assert!(off.iter().all(|id| !all.iter().any(|b| b["id"] == json!(id))));
+        let o = overview_value(&pool, false, 60).await.unwrap();
+        let text = o.to_string();
+        assert!(off.iter().all(|id| !text.contains(&format!("\"{id}\""))));
+        assert_eq!(o["counts"]["eventsLast7d"], json!(1));
+        // Its source could not be checked: listed, without a rank.
+        let sea = all.iter().find(|b| b["id"] == json!("oceandrive")).unwrap();
+        assert!(sea["score"]["value"].is_i64() && sea["rank"].is_null());
+        // A later check lets it back in, with its history; another build leaves by the same file.
+        for p in data["projects"].as_array_mut().unwrap() {
+            if p["id"] == json!("shadder") { p["fair"]["integrity"]["v4"]["gates"]["g0"] = json!("pass"); }
+            if p["id"] == json!("darner") { p["fair"]["integrity"]["v4"]["gates"]["g0"] = json!("fail"); }
+        }
+        crate::seed::sync(&pool, &data.to_string()).await.unwrap();
+        let w = load_world(&pool).await.unwrap();
+        let all = ranked(&w, true);
+        assert!(all.iter().any(|b| b["id"] == json!("shadder")) && !all.iter().any(|b| b["id"] == json!("darner")));
     }
 
     /// The FPS tags are RTX 5070 Ti figures: one made only from runs on that card is their plain average.
@@ -923,7 +1020,9 @@ mod tests {
             fair.remove("oldTestFps");
             ids.push(p["id"].as_str().unwrap().to_string());
         }
-        assert_eq!(ids.len(), 11);
+        assert!(ids.len() >= 11);
+        // The ones that fail gate 0 are not on the site.
+        ids.retain(|id| !new["projects"].as_array().unwrap().iter().any(|p| p["id"] == json!(id) && p["fair"]["integrity"]["v4"]["gates"]["g0"] == json!("fail")));
         let pool = sqlx::sqlite::SqlitePoolOptions::new().max_connections(1).connect("sqlite::memory:").await.unwrap();
         sqlx::migrate!("./migrations").run(&pool).await.unwrap();
         crate::seed::seed(&pool, &old.to_string()).await.unwrap();
@@ -992,6 +1091,7 @@ mod tests {
             bench: b.map(|b| BenchInput { avg_fps: b.avg_fps, total_frames: b.total_frames, over50_ms: b.over50_ms, gpu: b.gpu.clone() }),
             pacing_runs,
             pacing_estimate: b.and_then(|b| serde_json::from_str::<Value>(&b.detail).ok()?["pacingEstimate"].as_f64()),
+            consoles: s.consoles(),
         }
     }
 

@@ -43,7 +43,7 @@
 			title: 'compare.groupScore',
 			rows: [
 				{ label: 'common.activityScore', get: (b) => b.score?.value ?? null },
-				...(['performance', 'pacing', 'stability', 'graphics', 'story'] as const).map((k) => ({
+				...(['performance', 'stability', 'graphics', 'story'] as const).map((k) => ({
 					label: `score.parts.${k}.label`,
 					get: (b: BuildDetail) => b.score?.parts.find((p) => p.key === k)?.value ?? null,
 					digits: 0
@@ -160,7 +160,7 @@
 	{/each}
 
 	<Card.Root class="gap-0" title={t('compare.whereFrom')} data-reveal>
-		{#each ['performance', 'pacing', 'stability', 'graphics', 'story'] as k (k)}
+		{#each ['performance', 'stability', 'graphics', 'story'] as k (k)}
 			<div class="grid grid-cols-2 gap-6 border-b border-line py-3 font-ui text-[13px] text-text-3 first:pt-0 last:border-0 last:pb-0">
 				{#each sides as s, i (i)}
 					{@const p = s?.score?.parts.find((x) => x.key === k)}

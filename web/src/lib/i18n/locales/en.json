@@ -165,7 +165,7 @@
 		"parts": {
 			"performance": {
 				"label": "Performance",
-				"how": "Average FPS in the fair test (Series S open world, the console's own settings, ray tracing at its lowest) against the console's {target} FPS, capped at 100. From the benchmark log when there is one, otherwise an estimate. Since 29 Dec 2026 newer runs are a Freecam flight over the city with the console's own ray tracing instead."
+				"how": "How close the build stays to the console's {target} FPS on an RTX 5070 Ti, at the console's own settings: 1% low 45%, median 27.5%, average 27.5%, each capped at {target} FPS. Worked out for Series S and for Series X, then averaged."
 			},
 			"pacing": {
 				"label": "Frame pacing",
@@ -177,7 +177,7 @@
 			},
 			"graphics": {
 				"label": "Fidelity",
-				"how": "How faithfully the build draws what the console's settings ask for: 100, less points for every shortcut. Its default config costs points even where the fair test switches it off (-10 for rendering below the console's 720p, -3 for each other unfair default), and so does what the fair test found (settings not held, switches given back, dropped draws, replacement shaders, its own picture changes left on). A failed runtime-integrity gate costs -3 each for G1 (geometry skipped while pipelines compile) and G2 (ray-tracing geometry missed), and -2 each for G3 (Present runs held work past unmet waits) and G4 (mesh dispatches cut short or loop caps). A fair-tested build whose source we cannot reach has its G1 and G2 counted as failed."
+				"how": "How faithfully the build draws what the console's settings ask for: 100, less points for every shortcut. Its default config costs points even where the fair test switches it off (-10 for rendering below the console's 720p, -3 for each other unfair default), and so does what the fair test found (settings not held, switches given back, dropped draws, replacement shaders, its own picture changes left on). Failed integrity gates cost points too: see the penalties below."
 			},
 			"story": {
 				"label": "Story progress",
@@ -186,6 +186,8 @@
 		},
 		"shareOfScore": "{value}% of the score",
 		"confidenceTip": "{coverage}% of the score's weight is measured. {missing} not measured.",
+		"consoleMeasured": "Average {avg}, median {median}, 1% low {low} FPS on an RTX 5070 Ti, from runs on {gpus}.",
+		"consoleEstimated": "Average about {avg}, median {median}, 1% low {low} FPS on an RTX 5070 Ti, worked out: no usable run on this console yet.",
 		"nothing": "Nothing",
 		"noScore": "No score",
 		"noScoreTip": "No score.",
@@ -208,8 +210,8 @@
 			"series-s": "Series S",
 			"series-x": "Series X",
 			"theirs": "Another tester's benchmark on their PC",
-			"estimated": "≈ RTX 5070 Ti estimate: no fair run of this build yet.",
-			"averaged": "RTX 5070 Ti: the average of the build's fair runs, each converted to that card."
+			"estimated": "≈ RTX 5070 Ti, worked out: no usable run of this build on this console yet.",
+			"averaged": "RTX 5070 Ti: the build's fair runs, each converted to that card."
 		}
 	},
 	"event": {
@@ -242,7 +244,10 @@
 		"rescored": "Rescored",
 		"none": "No verified build",
 		"note": "Each point is the best <b>verified</b> score at the end of that day (UTC). Estimated builds never count.",
-		"noteRescore": "Each point is the best <b>verified</b> score at the end of that day (UTC). Estimated builds never count. On {date} every build was rescored with the fair test, so the line breaks there: earlier points come from the old test."
+		"noteRescore": "Each point is the best <b>verified</b> score at the end of that day (UTC). Estimated builds never count. On {date} every build was rescored with the fair test, so the line breaks there: earlier points come from the old test.",
+		"noteConsoles": "Each point is the best <b>verified</b> score at the end of that day (UTC). Estimated builds never count. On {date} every build was rescored on Series S and Series X with an RTX 5070 Ti, so the line breaks there.",
+		"consoles": "Both consoles",
+		"beforeConsoles": "Before"
 	},
 	"discord": {
 		"title": "Join the {name} Discord",
@@ -301,7 +306,7 @@
 		"trustEyebrow": "Why trust these numbers",
 		"trustTitle": "Every number shows where it came from",
 		"workedOut": "Worked out, not typed",
-		"workedOutBody": "Four weighted parts make each score. Anything nobody measured is left out, not guessed.",
+		"workedOutBody": "Three weighted parts make each score. Anything nobody measured is left out, not guessed.",
 		"workedOutFact": "{high} of {total} builds at high confidence",
 		"kept": "Every change kept",
 		"keptBody": "Each score change is stored with when, who and why, back to the first actiVIty commit.",
@@ -353,9 +358,9 @@
 		"colGraphics": "Fidelity",
 		"colLastChange": "Last change",
 		"noneSeen": "None seen",
-		"otherRigNote": "= FPS on an RTX 5070 Ti: every fair run of the build converted to that card and averaged. ≈ An estimate: no fair run of the build yet. Each run, as measured, is on the build's Benchmark tab.",
-		"estimatedFps": "≈ RTX 5070 Ti estimate: no fair run of this build yet.",
-		"averagedFps": "= RTX 5070 Ti: the average of the build's fair runs, each converted to that card."
+		"otherRigNote": "= FPS on an RTX 5070 Ti: the build's fair runs, each converted to that card. ≈ Worked out from the other console: no usable run there yet. Each run, as measured, is on the build's Benchmark tab.",
+		"estimatedFps": "≈ RTX 5070 Ti, worked out: no usable run of this build on this console yet.",
+		"averagedFps": "= RTX 5070 Ti: the build's fair runs, each converted to that card."
 	},
 	"review": {
 		"title": "Under review",
@@ -487,13 +492,13 @@
 		"title": "How scoring works",
 		"eyebrow": "actiVIty / method",
 		"intro": "The old bench reports gave each build one score from default-config runs. actiVIty now works it out from parts, says where each part came from, and leaves out what nobody measured instead of guessing.",
-		"partsTitle": "The four parts",
-		"partsIntro": "Each build is scored on five things in the fair test: it runs with the console's own settings, with its frame-rate cap raised to 60 and its shortcuts switched off. Performance is measured against the console's 30 FPS. The share of the score each one carries is fixed and published.",
+		"partsTitle": "The three parts",
+		"partsIntro": "Each build is scored on three things, at the console's own settings. Performance is how well it holds the consoles' 30 FPS on an RTX 5070 Ti, for Series S and Series X alike. Going above 30 FPS earns nothing extra. The share of the score each part carries is fixed and published.",
 		"weightLabel": "{label} weight",
 		"togetherTitle": "Putting it together",
 		"togetherIntro": "A weighted average of what was measured, and nothing else.",
 		"onlyMeasured": "Only what was measured",
-		"onlyMeasuredBody": "The score is the weighted average of the parts that were measured. If a build has no frame-time log, frame pacing is left out and the other four parts share its weight.",
+		"onlyMeasuredBody": "The score is the weighted average of the parts that were measured. Series S and Series X count the same. A console without a usable run is worked out from the other and marked as such.",
 		"minCoverage": "If less than {pct}% of the weight is measured, the build gets no score at all rather than a number built on one or two guesses.",
 		"labelled": "Every part is labelled",
 		"measuredHow": "Read from a benchmark log",
@@ -505,18 +510,18 @@
 		"confidence": {
 			"high": {
 				"label": "High",
-				"text": "Verified by a tester, frame-time log with at least {minFrames} frames, and 90% or more of the weight measured."
+				"text": "Verified by a tester, with a usable run on both consoles."
 			},
 			"medium": {
 				"label": "Medium",
-				"text": "Verified by a tester and at least 65% of the weight measured."
+				"text": "A usable run on at least one console."
 			},
 			"low": {
 				"label": "Low",
-				"text": "Estimated, or too little measured to lean on."
+				"text": "No usable run: worked out from an average, or too little measured to lean on."
 			}
 		},
-		"pacingNote": "Frame pacing needs at least {minFrames} logged frames.",
+		"pacingNote": "Runs on any card count: each is converted to an RTX 5070 Ti, with separate numbers for Series S and Series X. Cards without matching runs are placed by their speed, so their numbers are rougher.",
 		"disagreeTitle": "Where we disagree with the old bench reports most",
 		"disagreeIntro": "Fair-test scores against the scores from the old bench reports, which mostly came from default-config runs on faster PCs.",
 		"disagreeRow": "{here} here · {old} in the old reports · {diff}",
@@ -555,7 +560,7 @@
 				"6": "Fair run, -1 to -10: draws left out while pipelines are made (-2 per average draw a frame).",
 				"7": "Fair run, -2: replacement shaders still on; -2 each: its own picture switches the kit cannot turn off.",
 				"8": "Builds without a fair run start from their old graphics rating instead of 100.",
-				"9": "Runtime integrity, -3 each: a failed G1 (geometry skipped while pipelines compile) or G2 (ray-tracing geometry missed); -2 each: a failed G3 (Present runs held work past unmet waits) or G4 (mesh dispatches cut short or loop caps). G3 and G4 cost points since 17 Dec 2026."
+				"9": "Integrity by the gate rules v4 (since 1 Jan 2027), -9 each: a failed G1 (draws left out for good) or G2 (ray-tracing geometry missed); -6: a failed G4 (mesh dispatches cut short or loop caps); -6 once: a failed G3 or G5 (frames shown before their work is done, or counted wrongly); a failed G6 (unfair defaults) costs at least 6 with the default-config points. A build that fails G0 (source, files, license and credits) is taken off the site."
 			},
 			"stability": {
 				"title": "Stability",
@@ -567,9 +572,9 @@
 				"title": "Fair runs and estimates",
 				"1": "Every fair run is shown on the build's Benchmark tab with the frame rate it got.",
 				"2": "A build with no fair run at all has no score or rank. Its old-test results stay in its history.",
-				"3": "Estimates are not verified, so their confidence is always low, and their frame pacing is not measured.",
+				"3": "Builds that are not verified never get high confidence.",
 				"4": "Their default-config list is filled in where we have read the build's source or launcher.",
-				"5": "The FPS tags and the builds list show an RTX 5070 Ti, the card most testers use: every fair run of the build converted to that card and averaged (\"=\"). A build with no fair run has no tag."
+				"5": "The FPS tags show the numbers the score uses: average FPS on an RTX 5070 Ti (\"=\"), or worked out from the other console (\"≈\"). A build with no fair run has no tag."
 			}
 		},
 		"why": {
@@ -781,7 +786,7 @@
 		},
 		"notMeasuredRun": "Not measured in this run.",
 		"noBenchmark": "No benchmark yet",
-		"noBenchmarkBody": "This build has no frame-time log, so its performance part uses the tester's reported FPS ({fps}) and frame pacing is not measured.",
+		"noBenchmarkBody": "This build has no frame-time log of ours. Its score uses the fair runs named under the score.",
 		"scoreOverTime": "Score over time",
 		"historyCount": {
 			"one": "{count} recorded change since {date}",
@@ -839,15 +844,21 @@
 		"integrityFailed": "Integrity: {gates} failed",
 		"integrityRejected": "Integrity: rejected",
 		"integrityPassed": "Integrity: all 4 gates passed",
+		"integrityTitleV4": "Integrity (gate rules v4)",
+		"integrityPassedV4": "Integrity: all gates passed",
+		"integrityRuleV4": "A failed gate costs fidelity points: -9 each for G1 and G2, -6 for G4, -6 once for G3 and G5, and G6 at least 6 together with the default-config points. On hold or not checked: no penalty. A build that fails G0 is taken off the site.",
 		"integrityTagHint": "This build takes runtime shortcuts the benchmark rules do not allow. See Runtime integrity on its Overview tab.",
 		"integrityRule": "Each failed gate costs fidelity points: -3 for G1 or G2, -2 for G3 or G4 (since 17 Dec 2026). Not checked yet: no penalty until it is.",
 		"gate": {
-			"g1": "G1 · Waits for pipelines (no geometry skipped while compiling)",
+			"g0": "G0 · Source, files, license and credits match",
+			"g1": "G1 · Nothing left out of the picture for good",
 			"g2": "G2 · Ray-tracing geometry built before rays use it",
 			"g3": "G3 · No GPU waits bypassed at Present",
-			"g4": "G4 · Shader loops and mesh dispatches run in full"
+			"g4": "G4 · Shader loops and mesh dispatches run in full",
+			"g5": "G5 · Frames counted honestly",
+			"g6": "G6 · Fair defaults, as on the console"
 		},
-		"gateResult": { "pass": "Pass", "fail": "Fail", "hold": "Not checked yet" },
+		"gateResult": { "pass": "Pass", "fail": "Fail", "hold": "On hold", "unverified": "Could not be checked", "open": "Not checked yet" },
 		"pcOldTest": "A run from the old test, on the build's own settings, before the fair test of 11 Dec 2026. Shown for reference, not scored.",
 		"pcRun": "A fair run with the fair-test kit: open world, the console's own settings, ray tracing at its lowest.",
 		"pcRunFreecam": "A Freecam flight: a fixed camera path over six city zones, with the console's own settings and ray tracing. Do not compare it with open-world runs.",

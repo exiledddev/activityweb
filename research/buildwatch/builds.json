@@ -817,7 +817,15 @@
           "checkedBy": "our source check (15 Dec 2026)",
           "notes": [
             "Not checked: its repository is no longer on GitHub."
-          ]
+          ],
+          "v4": {
+            "gates": {
+              "g0": "fail"
+            },
+            "notes": [
+              "Its source repository is private or gone."
+            ]
+          }
         }
       }
     },
@@ -1067,7 +1075,15 @@
           "overall": "hold",
           "notes": [
             "Not checked: its source is only shared as a file-host download, which we do not use."
-          ]
+          ],
+          "v4": {
+            "gates": {
+              "g0": "fail"
+            },
+            "notes": [
+              "Its source is only on a file host, not in a repository."
+            ]
+          }
         },
         "oldTest": true
       },
@@ -1089,7 +1105,7 @@
       "verified": true,
       "url": "https://oceanport.site/SpaYco/OceanDrive",
       "updated": "2026-12-08T01:10:00Z",
-      "desc": "OceanDrive: 44.9 FPS on Series S on an RTX 5070 Ti, the average of 3 fair runs (open world, the console's own settings, ray tracing at its lowest).",
+      "desc": "OceanDrive: 54.6 FPS on Series S and 40.2 FPS on Series X on an RTX 5070 Ti, at the console's own settings.",
       "details": "OceanDrive by SpaYco (commit 2e5456c) benched on 7 Dec on a RTX 5050 Laptop GPU 8 GB, Ryzen 7 260, 31 GB RAM: Series S, 1920x1080 output, DLSS Performance (960x544 inside, the launcher's 8 GB recommendation). Prologue 28.8 FPS (1% low 11.7), open world 21.1 FPS (1% low 16.7), no crashes or freezes. The first launch spent 34 minutes on pipelines. Graphics is rated lower because it draws the game at half the selected resolution. Fresh save copies, 180 s warm-up, then 300 s measured on a prologue save and 300 s on an open-world save, frame generation off; only seconds with 1,000+ draws count. FPS shown is our average of both saves x 0.95, the factor that matches our numbers to this site's for builds benched in both places.",
       "metrics": {
         "story": "N/A",
@@ -1879,8 +1895,42 @@
           "checkedBy": "our source check (15 Dec 2026)",
           "notes": [
             "Not checked: its source host refused access."
-          ]
-        }
+          ],
+          "v4": {
+            "gates": {
+              "g0": "unverified"
+            },
+            "notes": [
+              "Its source host refused access, so gate 0 could not be checked."
+            ]
+          }
+        },
+        "consoleRuns": [
+          {
+            "console": "series-s",
+            "gpu": "RTX 5070 Ti",
+            "avg": 54.58,
+            "median": 56.23,
+            "low1": 30.39,
+            "version": "v0.9.44"
+          },
+          {
+            "console": "series-x",
+            "gpu": "RTX 5070 Ti",
+            "avg": 40.04,
+            "median": 40.15,
+            "low1": 24.52,
+            "version": "v0.9.44"
+          },
+          {
+            "console": "series-x",
+            "gpu": "RTX 5070 Ti",
+            "avg": 40.36,
+            "median": 40.15,
+            "low1": 25.34,
+            "version": "v0.9.44"
+          }
+        ]
       }
     },
     {
@@ -2012,7 +2062,15 @@
           "overall": "hold",
           "notes": [
             "Not checked: its source is only shared as a file-host download, which we do not use."
-          ]
+          ],
+          "v4": {
+            "gates": {
+              "g0": "fail"
+            },
+            "notes": [
+              "Its source is only on a file host, not in a repository."
+            ]
+          }
         }
       },
       "benchmark": {
@@ -2655,7 +2713,15 @@
           "version": "267a2c3",
           "notes": [
             "G2 not checked: its repository is private or gone (access refused, 17 Dec 2026); G1, G3 and G4 are from the actiVIty verification table."
-          ]
+          ],
+          "v4": {
+            "gates": {
+              "g0": "fail"
+            },
+            "notes": [
+              "Its source repository is blocked for legal reasons."
+            ]
+          }
         },
         "oldTest": true
       },
@@ -2950,10 +3016,43 @@
             "G2: a ray-tracing dispatch that reaches a top level the title has not built yet gets an empty one, so its rays miss every object (rt.rs structure).",
             "G3: everything held is forced through at Present (drain_held(true) at Present).",
             "G4: mesh dispatches run their x groups only, and its loop limits are 128/256/4096 caps."
-          ]
+          ],
+          "v4": {
+            "gates": {
+              "g0": "pass",
+              "g1": "fail",
+              "g2": "fail",
+              "g3": "pass",
+              "g4": "fail",
+              "g5": "pass",
+              "g6": "fail"
+            },
+            "version": "v2026.12.30.01",
+            "notes": [
+              "Checked under the v4 rules."
+            ]
+          }
         },
         "oldTestUntil": "2027-01-01T00:00:00Z",
-        "oldTestFps": 14.6
+        "oldTestFps": 14.6,
+        "consoleRuns": [
+          {
+            "console": "series-s",
+            "gpu": "RTX 5070 Ti",
+            "avg": 75.0,
+            "median": 75.79,
+            "low1": 53.31,
+            "version": "v2026.12.27.01"
+          },
+          {
+            "console": "series-x",
+            "gpu": "RTX 5070 Ti",
+            "avg": 38.44,
+            "median": 38.7,
+            "low1": 26.84,
+            "version": "v2026.12.27.01"
+          }
+        ]
       },
       "benchmark": null
     },
@@ -3526,7 +3625,15 @@
           "overall": "hold",
           "notes": [
             "Not checked: its repository is private or gone (access refused, 17 Dec 2026)."
-          ]
+          ],
+          "v4": {
+            "gates": {
+              "g0": "fail"
+            },
+            "notes": [
+              "Its source repository is blocked for legal reasons."
+            ]
+          }
         },
         "oldTest": true
       },
@@ -3867,10 +3974,41 @@
             "G2: a ray-tracing dispatch that reaches a top level the title has not built yet gets an empty one on NVIDIA (rays miss every object) and is dropped on AMD (rt.rs structure).",
             "G3: everything held is forced through at Present (drain_held(true) at Present).",
             "G4: mesh dispatches run their x groups only, and its loop limits are 128/256/4096 caps."
-          ]
+          ],
+          "v4": {
+            "gates": {
+              "g0": "hold",
+              "g1": "pass",
+              "g2": "fail",
+              "g3": "fail",
+              "g4": "fail"
+            },
+            "version": "652a389",
+            "notes": [
+              "Carried over to the v4 rules from the site's own earlier check; gate 0 covers only public source and a license so far."
+            ]
+          }
         },
         "oldTestUntil": "2027-01-01T00:00:00Z",
-        "oldTestFps": 12.9
+        "oldTestFps": 12.9,
+        "consoleRuns": [
+          {
+            "console": "series-s",
+            "gpu": "RX 6950 XT",
+            "avg": 56.2,
+            "median": 57.28,
+            "low1": 40.9,
+            "version": "v2.2.5"
+          },
+          {
+            "console": "series-x",
+            "gpu": "RX 6950 XT",
+            "avg": 36.42,
+            "median": 36.96,
+            "low1": 28.29,
+            "version": "v2.2.5"
+          }
+        ]
       },
       "benchmark": null
     },
@@ -4228,7 +4366,15 @@
             "G2: ray tracing is off by default (VICTORY_BVH_BUILDER and VICTORY_HW_RT unset), so the rays the game casts never reach any geometry and miss every object.",
             "G3: waits are forced through at Present by default (release_held(forces()), VICTORY_WAIT_FORCE).",
             "G4: mesh dispatches run as DispatchMesh(x, 1, 1), y and z dropped."
-          ]
+          ],
+          "v4": {
+            "gates": {
+              "g0": "fail"
+            },
+            "notes": [
+              "Its source repository is blocked for legal reasons."
+            ]
+          }
         }
       },
       "benchmark": {
@@ -5356,10 +5502,41 @@
             "G2: a ray-tracing dispatch that reaches a top level the title has not built yet gets an empty one on NVIDIA (rays miss every object) and is dropped on AMD (rt.rs structure).",
             "G3: everything held is forced through at Present (release_held(true) at Present).",
             "G4: mesh dispatches run their x groups only and indirect DispatchMeshX calls are dropped."
-          ]
+          ],
+          "v4": {
+            "gates": {
+              "g0": "hold",
+              "g1": "pass",
+              "g2": "fail",
+              "g3": "fail",
+              "g4": "fail"
+            },
+            "version": "598581a",
+            "notes": [
+              "Carried over to the v4 rules from the site's own earlier check; gate 0 covers only public source and a license so far."
+            ]
+          }
         },
         "oldTestUntil": "2027-01-01T00:00:00Z",
-        "oldTestFps": 12.9
+        "oldTestFps": 12.9,
+        "consoleRuns": [
+          {
+            "console": "series-s",
+            "gpu": "RTX 5070 Ti",
+            "avg": 70.05,
+            "median": 71.18,
+            "low1": 44.3,
+            "version": "v2026.12.27-ma.1"
+          },
+          {
+            "console": "series-x",
+            "gpu": "RTX 5070 Ti",
+            "avg": 52.99,
+            "median": 53.44,
+            "low1": 36.76,
+            "version": "v2026.12.27-ma.1"
+          }
+        ]
       },
       "benchmark": {
         "title": "VIctory-MA ma.2 · fair run, 11 Dec 2026 (Series S)",
@@ -6498,7 +6675,7 @@
       "verified": false,
       "url": "https://git.gtahub.st/MrEikka/jaxe",
       "updated": "2026-12-11T01:57:00Z",
-      "desc": "JAXE: 34.4 FPS on Series S on an RTX 5070 Ti, from a fair run (open world, the console's own settings, ray tracing at its lowest).",
+      "desc": "JAXE: 37.1 FPS on Series S and about 24.3 FPS on Series X on an RTX 5070 Ti, at the console's own settings.",
       "details": "Benched by us on 3 Dec 2026 (v2026.12.03.1): 23.4 FPS average across prologue and open world at 1080p DLSS Quality, no crashes.",
       "metrics": {
         "story": "N/A",
@@ -7063,8 +7240,32 @@
             "G2: a ray-tracing dispatch that reaches a top level the title has not built yet gets an empty one on NVIDIA (rays miss every object) and is dropped on AMD (rt.rs structure).",
             "G3: everything held is forced through at Present (release_held(true) at Present).",
             "G4: mesh dispatches run their x groups only, and its loop limits are 128/256/4096 caps."
-          ]
-        }
+          ],
+          "v4": {
+            "gates": {
+              "g0": "hold",
+              "g1": "hold",
+              "g2": "fail",
+              "g3": "fail",
+              "g4": "fail",
+              "g6": "fail"
+            },
+            "version": "22318a8",
+            "notes": [
+              "Carried over to the v4 rules from the site's own earlier check; gate 0 covers only public source and a license so far."
+            ]
+          }
+        },
+        "consoleRuns": [
+          {
+            "console": "series-s",
+            "gpu": "RX 9070 XT",
+            "avg": 35.2,
+            "median": 33.0,
+            "low1": 23.3,
+            "version": "2026.12.10.2"
+          }
+        ]
       },
       "benchmark": {
         "title": "JAXE · fair run, 11 Dec 2026 (Series S)",
@@ -8031,10 +8232,41 @@
             "G2: a ray-tracing dispatch that reaches a top level the title has not built yet gets an empty one, so its rays miss every object (rt.rs structure).",
             "G3: everything held is forced through at Present (drain_held(true) at Present).",
             "G4: mesh dispatches run their x groups only, and its loop limits are 128/256/4096 caps."
-          ]
+          ],
+          "v4": {
+            "gates": {
+              "g0": "hold",
+              "g1": "pass",
+              "g2": "fail",
+              "g3": "fail",
+              "g4": "fail"
+            },
+            "version": "9660ec8",
+            "notes": [
+              "Carried over to the v4 rules from the site's own earlier check; gate 0 covers only public source and a license so far."
+            ]
+          }
         },
         "oldTestUntil": "2027-01-01T00:00:00Z",
-        "oldTestFps": 12.0
+        "oldTestFps": 12.0,
+        "consoleRuns": [
+          {
+            "console": "series-s",
+            "gpu": "RTX 5070 Ti",
+            "avg": 57.92,
+            "median": 59.97,
+            "low1": 20.48,
+            "version": "5.0.0"
+          },
+          {
+            "console": "series-x",
+            "gpu": "RTX 5070 Ti",
+            "avg": 40.65,
+            "median": 40.7,
+            "low1": 28.19,
+            "version": "5.0.0"
+          }
+        ]
       },
       "consoleFps": [
         {
@@ -8505,7 +8737,7 @@
       "verified": false,
       "url": "https://github.com/lmaoroflexe/victory-lowmem",
       "updated": "2027-01-01T00:00:00Z",
-      "desc": "victory-lowmem: 11.6 FPS on Series S on an RTX 5070 Ti, the average of 3 fair runs (open world, the console's own settings, ray tracing at its lowest).",
+      "desc": "victory-lowmem: 12.4 FPS on Series S and 8.2 FPS on Series X on an RTX 5070 Ti, at the console's own settings.",
       "details": "Fork of VIctory-NVIDIA for PCs with a 6 GB card and 16 GB of RAM. The author built and tested it on an RTX 3050 6 GB with 16 GB of RAM (Series S profile, DLSS Ultra Performance) and reports about 9 fps there, with a large page file and background programs closed; the fork's README says 16 GB is what it was made and tested on. Tested here with its own Play-lowmem.cmd settings on the Series S profile, DLSS Quality and no frame generation, on the 8 GB test card with 32 GB of RAM. The game averaged 7 to 12 GB of RAM, with short peaks of about 19 GB: with 32 GB free RAM never got low, so the fork's memory trim (which hands memory back to Windows when free RAM falls below 1.2 GB) never had to step in. On a 16 GB PC that trim keeps the game's use down. Video memory peaked at 7.4 GB here; the fork keeps a 6 GB card at its budget.",
       "metrics": {
         "story": "20%",
@@ -9036,10 +9268,42 @@
           },
           "overall": "reject",
           "checkedBy": "the actiVIty verification table (15 Dec 2026)",
-          "version": "341cb5a"
+          "version": "341cb5a",
+          "v4": {
+            "gates": {
+              "g0": "hold",
+              "g1": "hold",
+              "g2": "fail",
+              "g3": "fail",
+              "g4": "fail"
+            },
+            "version": "341cb5a",
+            "notes": [
+              "Carried over to the v4 rules from the site's own earlier check; gate 0 covers only public source and a license so far.",
+              "G1: draws wait or come in late while shaders compile, which v4 allows; a clean run on both consoles is still needed to pass."
+            ]
+          }
         },
         "oldTestUntil": "2027-01-01T00:00:00Z",
-        "oldTestFps": 13.8
+        "oldTestFps": 13.8,
+        "consoleRuns": [
+          {
+            "console": "series-s",
+            "gpu": "RTX 5070 Ti",
+            "avg": 12.44,
+            "median": 12.66,
+            "low1": 3.21,
+            "version": "341cb5a"
+          },
+          {
+            "console": "series-x",
+            "gpu": "RTX 5090",
+            "avg": 10.86,
+            "median": 10.9,
+            "low1": 4.72,
+            "version": "341cb5a"
+          }
+        ]
       },
       "benchmark": {
         "title": "victory-lowmem · fair run, 11 Dec 2026 (Series S)",
@@ -9996,10 +10260,42 @@
             "G2: ray tracing is off by default (MIRANDA_BVH_BUILDER unset), so the rays the game casts never reach any geometry and miss every object.",
             "G3: waits are forced through at Present by default (release_held(forces()), MIRANDA_WAIT_FORCE).",
             "G4: mesh dispatches run as DispatchMesh(x, 1, 1), y and z dropped."
-          ]
+          ],
+          "v4": {
+            "gates": {
+              "g0": "hold",
+              "g1": "fail",
+              "g2": "fail",
+              "g3": "fail",
+              "g4": "fail",
+              "g6": "fail"
+            },
+            "version": "ddc4c07",
+            "notes": [
+              "Carried over to the v4 rules from the site's own earlier check; gate 0 covers only public source and a license so far."
+            ]
+          }
         },
         "oldTestUntil": "2027-01-01T00:00:00Z",
-        "oldTestFps": 14.6
+        "oldTestFps": 14.6,
+        "consoleRuns": [
+          {
+            "console": "series-s",
+            "gpu": "RTX 5070 Ti",
+            "avg": 14.68,
+            "median": 14.82,
+            "low1": 4.98,
+            "version": "miranda-2026.12.07"
+          },
+          {
+            "console": "series-x",
+            "gpu": "RTX 5070 Ti",
+            "avg": 10.38,
+            "median": 10.39,
+            "low1": 3.84,
+            "version": "miranda-2026.12.07"
+          }
+        ]
       },
       "consoleFps": [
         {
@@ -11005,10 +11301,42 @@
             "G2: ray tracing is off by default (LEONIDA_BVH_BUILDER unset), so the rays the game casts never reach any geometry and miss every object.",
             "G3: waits are forced through at Present by default (release_held(forces()), LEONIDA_WAIT_FORCE).",
             "G4: mesh dispatches run as DispatchMesh(x, 1, 1), y and z dropped."
-          ]
+          ],
+          "v4": {
+            "gates": {
+              "g0": "hold",
+              "g1": "hold",
+              "g2": "fail",
+              "g3": "fail",
+              "g4": "fail",
+              "g6": "fail"
+            },
+            "version": "f360d50",
+            "notes": [
+              "Carried over to the v4 rules from the site's own earlier check; gate 0 covers only public source and a license so far."
+            ]
+          }
         },
         "oldTestUntil": "2027-01-01T00:00:00Z",
-        "oldTestFps": 12.9
+        "oldTestFps": 12.9,
+        "consoleRuns": [
+          {
+            "console": "series-s",
+            "gpu": "RTX 5070 Ti",
+            "avg": 15.28,
+            "median": 15.53,
+            "low1": 5.33,
+            "version": "f360d50"
+          },
+          {
+            "console": "series-x",
+            "gpu": "RTX 5070 Ti",
+            "avg": 11.46,
+            "median": 11.62,
+            "low1": 5.24,
+            "version": "f360d50"
+          }
+        ]
       },
       "benchmark": {
         "title": "Project Echidna · fair run, 13 Dec 2026 (Series S)",
@@ -12010,7 +12338,15 @@
           "overall": "hold",
           "notes": [
             "Not checked: its repository is private or gone (access refused, 17 Dec 2026)."
-          ]
+          ],
+          "v4": {
+            "gates": {
+              "g0": "fail"
+            },
+            "notes": [
+              "Its source repository is blocked for legal reasons."
+            ]
+          }
         },
         "oldTest": true
       }
@@ -12239,7 +12575,15 @@
           "overall": "hold",
           "notes": [
             "Not checked: no source link has been given."
-          ]
+          ],
+          "v4": {
+            "gates": {
+              "g0": "unverified"
+            },
+            "notes": [
+              "No source link is known, so gate 0 could not be checked."
+            ]
+          }
         },
         "oldTest": true
       }
@@ -12776,10 +13120,35 @@
             "G2: ray tracing is off by default (VICTORY_BVH_BUILDER unset), so the rays the game casts never reach any geometry and miss every object.",
             "G3: waits are forced through at Present by default (release_held(forces()), VICTORY_WAIT_FORCE).",
             "G4: indirect mesh dispatches are dropped, and its loop limits are 128/256/4096 caps."
-          ]
+          ],
+          "v4": {
+            "gates": {
+              "g0": "hold",
+              "g1": "hold",
+              "g2": "fail",
+              "g3": "fail",
+              "g4": "fail",
+              "g6": "fail"
+            },
+            "version": "af3cbfa",
+            "notes": [
+              "Carried over to the v4 rules from the site's own earlier check; gate 0 covers only public source and a license so far.",
+              "G1: draws wait or come in late while shaders compile, which v4 allows; a clean run on both consoles is still needed to pass."
+            ]
+          }
         },
         "oldTestUntil": "2027-01-01T00:00:00Z",
-        "oldTestFps": 4.3
+        "oldTestFps": 4.3,
+        "consoleRuns": [
+          {
+            "console": "series-s",
+            "gpu": "RTX 5090",
+            "avg": 5.4,
+            "median": 5.38,
+            "low1": 2.26,
+            "version": "v2026.12.01.4"
+          }
+        ]
       },
       "consoleFps": [
         {
@@ -13323,7 +13692,15 @@
           "checkedBy": "our source check (15 Dec 2026)",
           "notes": [
             "Not checked: its repository holds patches for another source tree, not the source itself."
-          ]
+          ],
+          "v4": {
+            "gates": {
+              "g0": "fail"
+            },
+            "notes": [
+              "Its source is only an archive on each release, and the repository has no license file."
+            ]
+          }
         },
         "oldTestUntil": "2027-01-01T00:00:00Z",
         "oldTestFps": 14.8
@@ -13485,7 +13862,15 @@
             "G2: a ray-tracing dispatch that reaches a top level not built yet gets an empty one, so its rays miss every object on NVIDIA.",
             "G3: everything held is forced through at Present.",
             "G4: mesh dispatches run their x groups only, and loops are capped."
-          ]
+          ],
+          "v4": {
+            "gates": {
+              "g0": "fail"
+            },
+            "notes": [
+              "Its release source is an archive that does not match the tagged code."
+            ]
+          }
         }
       },
       "benchmark": {
@@ -15079,7 +15464,15 @@
           "checkedBy": "our source check (15 Dec 2026)",
           "notes": [
             "Not checked: its repository is no longer on GitHub."
-          ]
+          ],
+          "v4": {
+            "gates": {
+              "g0": "fail"
+            },
+            "notes": [
+              "Its source repository is private or gone."
+            ]
+          }
         }
       },
       "benchmark": {
@@ -15862,7 +16255,22 @@
             "G2: a ray-tracing dispatch that reaches a top level the title has not built yet gets an empty one, so its rays miss every object (rt.rs structure).",
             "G3: everything held is forced through at Present (drain_held(true) at Present).",
             "G4: mesh dispatches run their x groups only, and its loop limits are 128/256/4096 caps."
-          ]
+          ],
+          "v4": {
+            "gates": {
+              "g0": "hold",
+              "g1": "pass",
+              "g2": "fail",
+              "g3": "fail",
+              "g4": "fail",
+              "g6": "fail"
+            },
+            "version": "3cce948",
+            "notes": [
+              "Carried over to the v4 rules from the site's own earlier check; gate 0 covers only public source and a license so far.",
+              "G1: draws wait or come in late while shaders compile, which v4 allows and our runs on both consoles missed none."
+            ]
+          }
         },
         "oldTest": true
       },
@@ -15933,7 +16341,22 @@
             "G2: a ray-tracing dispatch that reaches a top level the title has not built yet gets an empty one, so its rays miss every object (rt.rs structure).",
             "G3: everything held is forced through at Present (release_held(true) at Present).",
             "G4: mesh dispatches run their x groups only, and its loop limits are 128/256/4096 caps."
-          ]
+          ],
+          "v4": {
+            "gates": {
+              "g0": "hold",
+              "g1": "hold",
+              "g2": "fail",
+              "g3": "fail",
+              "g4": "fail",
+              "g6": "fail"
+            },
+            "version": "efa018b",
+            "notes": [
+              "Carried over to the v4 rules from the site's own earlier check; gate 0 covers only public source and a license so far.",
+              "G1: draws wait or come in late while shaders compile, which v4 allows; a clean run on both consoles is still needed to pass."
+            ]
+          }
         },
         "oldTest": true
       },
@@ -15954,7 +16377,7 @@
       "url": "https://github.com/BvtterFvcker/VIcious-Cycle",
       "releasesUrl": "https://github.com/BvtterFvcker/VIcious-Cycle/releases",
       "updated": "2026-12-25T12:03:26Z",
-      "desc": "VIcious Cycle: 44.8 FPS on Series S on an RTX 5070 Ti, from a fair run (open world, the console's own settings, ray tracing at its lowest).",
+      "desc": "VIcious Cycle: 52.4 FPS on Series S and 23.9 FPS on Series X on an RTX 5070 Ti, at the console's own settings.",
       "details": "VIcious Cycle (source of 19 Dec) by BvtterFvcker, fair run on 25 Dec 2026 on an RTX 5050 Laptop GPU 8 GB: Series S with the console's own settings at 60 FPS, ray tracing at its lowest. Open world 17.9 FPS (1% low 12.3), 15.8 FPS with the console's ray tracing, prologue 20.4 FPS. 28.6% of open-world frames came in under 50 ms. No crashes. It draws at the full 1920x1080 with the upscaler off, where the console draws 1280x720, and filled the 8 GB of video memory; that costs speed. Testers' runs of v1.0 are on the Benchmark tab. The open world now starts in a lighter spot than in runs up to 18 Dec, so its FPS is not directly comparable with those.",
       "metrics": {
         "story": "N/A",
@@ -16084,8 +16507,56 @@
             "G2: no pass of the fair run reached a top level that was still empty.",
             "G3: waits at Present are never forced through.",
             "G4: mesh dispatches run their x groups only."
-          ]
-        }
+          ],
+          "v4": {
+            "gates": {
+              "g0": "hold",
+              "g1": "pass",
+              "g2": "pass",
+              "g3": "pass",
+              "g4": "fail",
+              "g6": "fail"
+            },
+            "version": "b309e9f",
+            "notes": [
+              "Carried over to the v4 rules from the site's own earlier check; gate 0 covers only public source and a license so far."
+            ]
+          }
+        },
+        "consoleRuns": [
+          {
+            "console": "series-s",
+            "gpu": "RTX 5070 Ti",
+            "avg": 52.05,
+            "median": 53.62,
+            "low1": 19.07,
+            "version": "v2.0"
+          },
+          {
+            "console": "series-s",
+            "gpu": "RTX 5070 Ti",
+            "avg": 52.66,
+            "median": 53.36,
+            "low1": 32.51,
+            "version": "v2.0"
+          },
+          {
+            "console": "series-x",
+            "gpu": "RTX 5070 Ti",
+            "avg": 23.85,
+            "median": 23.89,
+            "low1": 16.28,
+            "version": "v2.0"
+          },
+          {
+            "console": "series-x",
+            "gpu": "RTX 5070 Ti",
+            "avg": 23.98,
+            "median": 23.96,
+            "low1": 16.33,
+            "version": "v2.0"
+          }
+        ]
       },
       "benchmark": {
         "title": "VIcious Cycle 19 Dec source · fair run, 25 Dec 2026 (Series S)",
@@ -17094,7 +17565,7 @@
       "verified": false,
       "url": "https://gitgud.io/Jrjy3/ReVIve",
       "updated": "2027-01-01T00:00:00Z",
-      "desc": "ReVIve, an AMD-focused VIctory port: not fair-tested yet. A tester's old-test run on an RX 9070 XT under Linux had very uneven frame pacing.",
+      "desc": "ReVIve: 48.9 FPS on Series S and 40.7 FPS on Series X on an RTX 5070 Ti, at the console's own settings.",
       "details": "ReVIve (AMD-focused VIctory port, commit 9a4306b) was run by another tester on an RX 9070 XT with a Ryzen 7 5800X3D under Linux (GE-Proton 11): Series S prologue 14.1 FPS, open world 13.2 FPS; Series X 11.3 and 10.3 FPS. No crashes or freezes, but 2493 of 2703 frames took over 50 ms (median 86.9 ms). Hair and edges look grainy (dithered).",
       "metrics": {
         "story": "N/A",
@@ -17207,10 +17678,43 @@
             "G2: native ray tracing on by default; each top level keeps a stable slot that its build fills, and no dispatch is dropped or given an empty one for an unbuilt top level. Full rebuilds over 4 a frame wait for a later frame (the object keeps its last built shape).",
             "G3: waits are forced through at Present by default (release_held(forces()), VICTORY_WAIT_FORCE).",
             "G4: indirect mesh dispatches are dropped, and its loop limits are 128/256/4096 caps."
-          ]
+          ],
+          "v4": {
+            "gates": {
+              "g0": "pass",
+              "g1": "fail",
+              "g2": "fail",
+              "g3": "fail",
+              "g4": "fail",
+              "g5": "pass",
+              "g6": "hold"
+            },
+            "version": "v0.12.16",
+            "notes": [
+              "Carried over to the v4 rules from a check under the earlier rules."
+            ]
+          }
         },
         "oldTestUntil": "2027-01-01T00:00:00Z",
-        "oldTestFps": 11.4
+        "oldTestFps": 11.4,
+        "consoleRuns": [
+          {
+            "console": "series-s",
+            "gpu": "RTX 5070",
+            "avg": 39.8,
+            "median": 41.27,
+            "low1": 17.59,
+            "version": "v0.12.18.1"
+          },
+          {
+            "console": "series-x",
+            "gpu": "RTX 5090",
+            "avg": 54.18,
+            "median": 55.16,
+            "low1": 33.15,
+            "version": "v0.12.20"
+          }
+        ]
       },
       "benchmark": null
     },
@@ -17229,7 +17733,7 @@
       "url": "https://github.com/funkyraptorzz/funk-larp",
       "releasesUrl": "https://github.com/funkyraptorzz/funk-larp/releases",
       "updated": "2026-12-10T06:11:00Z",
-      "desc": "funk-larp: 49.6 FPS on Series S on an RTX 5070 Ti, the average of 7 fair runs (open world, the console's own settings, ray tracing at its lowest).",
+      "desc": "funk-larp: 57.5 FPS on Series S and 37.6 FPS on Series X on an RTX 5070 Ti, at the console's own settings.",
       "details": "funk-larp v1.4.1 (4cb7d48, larp base) benched on 10 Dec on a RTX 5050 Laptop GPU 8 GB, Ryzen 7 260, 31 GB RAM, on Series S and Series X. The old test used the Series S open world with ray tracing at its lowest (20.2 FPS; Series X 18). With ray tracing on high: prologue 23.9 FPS, open world 19.7 FPS (Series X 23.3 and 15.6). No crashes or freezes in any pass. It is the only one of the 10 Dec builds that defaults to a 0.667 render scale; the others default to 0.5. Tested by 3 testers: the other testers' results are under PC 2 and PC 3 in the Benchmark tab, for reference only (not scored).",
       "metrics": {
         "story": "N/A",
@@ -18313,8 +18817,56 @@
           "version": "v1.5.5",
           "notes": [
             "G1: draws wait for their pipelines by default (LARP_WAIT_PIPELINES); the tester v1.6.1.4 run dropped none in all 635 readings."
-          ]
-        }
+          ],
+          "v4": {
+            "gates": {
+              "g0": "hold",
+              "g1": "pass",
+              "g2": "hold",
+              "g3": "hold",
+              "g4": "pass",
+              "g6": "fail"
+            },
+            "version": "v1.6.0",
+            "notes": [
+              "Carried over to the v4 rules from a check under the earlier rules."
+            ]
+          }
+        },
+        "consoleRuns": [
+          {
+            "console": "series-s",
+            "gpu": "RTX 5070 Ti",
+            "avg": 57.41,
+            "median": 59.89,
+            "low1": 33.85,
+            "version": "v2.2.0"
+          },
+          {
+            "console": "series-s",
+            "gpu": "RTX 5070 Ti",
+            "avg": 57.49,
+            "median": 59.9,
+            "low1": 35.35,
+            "version": "v2.2.0"
+          },
+          {
+            "console": "series-x",
+            "gpu": "RTX 5070 Ti",
+            "avg": 37.29,
+            "median": 37.36,
+            "low1": 22.33,
+            "version": "v2.2.0"
+          },
+          {
+            "console": "series-x",
+            "gpu": "RTX 5070 Ti",
+            "avg": 37.83,
+            "median": 37.73,
+            "low1": 24.59,
+            "version": "v2.2.0"
+          }
+        ]
       }
     },
     {
@@ -18381,7 +18933,20 @@
             "G2: a ray-tracing dispatch that reaches a top level the title has not built yet gets an empty one, so its rays miss every object (rt.rs structure).",
             "G3: everything held is forced through at Present (release_held(true) at Present).",
             "G4: mesh dispatches run their x groups only, and its loop limits are 128/256/4096 caps."
-          ]
+          ],
+          "v4": {
+            "gates": {
+              "g0": "hold",
+              "g1": "hold",
+              "g2": "fail",
+              "g3": "fail",
+              "g4": "fail"
+            },
+            "version": "cbce8c0",
+            "notes": [
+              "Carried over to the v4 rules from the site's own earlier check; gate 0 covers only public source and a license so far."
+            ]
+          }
         },
         "oldTest": true
       },
@@ -18459,7 +19024,7 @@
       "url": "https://github.com/larpalpatin/LarpCeption",
       "releasesUrl": "https://github.com/larpalpatin/LarpCeption/releases",
       "updated": "2027-01-01T00:00:00Z",
-      "desc": "LarpCeption v1.2.0-rea-super2: not fair-tested yet. No crashes in the old test, and the fastest prologue of the 10 Dec builds.",
+      "desc": "LarpCeption: 54.5 FPS on Series S and 34.5 FPS on Series X on an RTX 5070 Ti, at the console's own settings.",
       "details": "LarpCeption v1.2.0-rea-super2 (larp base) benched on 10 Dec on a RTX 5050 Laptop GPU 8 GB, Ryzen 7 260, 31 GB RAM, on Series S and Series X. The old test used the Series S open world with ray tracing at its lowest (17.8 FPS; Series X 15.4). With ray tracing on high: prologue 27.2 FPS, open world 16.3 (Series X 24.7 and 14.5). No crashes or freezes. Lowest video memory of the batch. It renders at 960 × 544 by default (0.5 scale), so its graphics are rated 71, as CNF.",
       "metrics": {
         "story": "N/A",
@@ -18534,10 +19099,41 @@
             "G2: a ray-tracing dispatch that reaches a top level the title has not built yet gets an empty one, so its rays miss every object (rt.rs structure).",
             "G3: everything held is forced through at Present (drain_held(true) at Present).",
             "G4: mesh dispatches run their x groups only, and its loop limits are 128/256/4096 caps."
-          ]
+          ],
+          "v4": {
+            "gates": {
+              "g0": "hold",
+              "g1": "pass",
+              "g2": "fail",
+              "g3": "fail",
+              "g4": "fail"
+            },
+            "version": "a521335",
+            "notes": [
+              "Carried over to the v4 rules from the site's own earlier check; gate 0 covers only public source and a license so far."
+            ]
+          }
         },
         "oldTestUntil": "2027-01-01T00:00:00Z",
-        "oldTestFps": 15.3
+        "oldTestFps": 15.3,
+        "consoleRuns": [
+          {
+            "console": "series-s",
+            "gpu": "RTX 5070 Ti",
+            "avg": 54.54,
+            "median": 55.16,
+            "low1": 35.56,
+            "version": "v1.2.0-rea-super2"
+          },
+          {
+            "console": "series-x",
+            "gpu": "RTX 5070 Ti",
+            "avg": 34.53,
+            "median": 34.6,
+            "low1": 24.5,
+            "version": "v1.2.0-rea-super2"
+          }
+        ]
       },
       "benchmark": null
     },
@@ -18555,7 +19151,7 @@
       "verified": true,
       "url": "https://github.com/ka1qux/clancy-larp",
       "updated": "2026-12-29T16:19:43Z",
-      "desc": "clancy-larp: 56.8 FPS on Series S on an RTX 5070 Ti, from a Freecam flight over the city with the console's own settings.",
+      "desc": "clancy-larp: 60.6 FPS on Series S and 38.3 FPS on Series X on an RTX 5070 Ti, at the console's own settings.",
       "details": "clancy-larp v3.1.1 by ka1qux. Freecam flight on 29 Dec 2026 on an RTX 5050 Laptop GPU 8 GB: Series S with the console's own settings and ray tracing, one warm-up and one measured flight of 339 seconds over six city zones. 22.7 FPS (1% low 15.9). 90.7% of frames came in under 50 ms; the longest took 88 ms. An earlier try crashed in the last zone (the graphics device was removed); it is not counted in the score. The NVIDIA driver gave it a 512 MB shader heap; builds in this set had 512 or 1,024 MB, which may move the frame rate. Freecam results are a set of their own: do not compare them with open-world runs. Stability is 80 until testers rate it.",
       "metrics": {
         "story": "N/A",
@@ -20383,8 +20979,57 @@
             "G2: except on listed cards, a ray-tracing dispatch that reaches a top level not built yet gets an empty one, so its rays miss every object.",
             "G3: held work is forced through at Present, past waits that are not met.",
             "G4: mesh dispatches run their x groups only, and loops are capped."
-          ]
-        }
+          ],
+          "v4": {
+            "gates": {
+              "g0": "hold",
+              "g1": "hold",
+              "g2": "fail",
+              "g3": "fail",
+              "g4": "fail",
+              "g6": "fail"
+            },
+            "version": "v3.1.1",
+            "notes": [
+              "Carried over to the v4 rules from the site's own earlier check; gate 0 covers only public source and a license so far.",
+              "G1: the source check passed but one run failed it, so it is on hold."
+            ]
+          }
+        },
+        "consoleRuns": [
+          {
+            "console": "series-s",
+            "gpu": "RTX 5070 Ti",
+            "avg": 60.49,
+            "median": 60.96,
+            "low1": 42.09,
+            "version": "v2.1.0"
+          },
+          {
+            "console": "series-s",
+            "gpu": "RTX 5070 Ti",
+            "avg": 60.72,
+            "median": 61.34,
+            "low1": 38.3,
+            "version": "v2.1.0"
+          },
+          {
+            "console": "series-x",
+            "gpu": "RTX 5070 Ti",
+            "avg": 38.09,
+            "median": 37.81,
+            "low1": 28.8,
+            "version": "v2.1.0"
+          },
+          {
+            "console": "series-x",
+            "gpu": "RTX 5070 Ti",
+            "avg": 38.54,
+            "median": 38.45,
+            "low1": 29.3,
+            "version": "v2.1.0"
+          }
+        ]
       },
       "renderRes": null
     },
@@ -20399,7 +21044,7 @@
       "verified": true,
       "url": "https://github.com/cixxwastaken/larp-rtx",
       "updated": "2026-12-29T15:33:56Z",
-      "desc": "LarpRTX: 67.8 FPS on Series S on an RTX 5070 Ti, from a Freecam flight over the city with the console's own settings.",
+      "desc": "LarpRTX: 67.7 FPS on Series S and 46.3 FPS on Series X on an RTX 5070 Ti, at the console's own settings.",
       "details": "LarpRTX v0.5.3 by cixxwastaken. Freecam flight on 29 Dec 2026 on an RTX 5050 Laptop GPU 8 GB: Series S with the console's own settings and ray tracing, one warm-up and one measured flight of 339 seconds over six city zones. 27.1 FPS (1% low 18.4). 99.1% of frames came in under 50 ms; the longest took 83 ms. The NVIDIA driver gave it a 1024 MB shader heap; builds in this set had 512 or 1,024 MB, which may move the frame rate. Freecam results are a set of their own: do not compare them with open-world runs. Stability is 80 until testers rate it.",
       "metrics": {
         "story": "N/A",
@@ -20469,8 +21114,41 @@
             "G2: a ray-tracing dispatch that reaches a top level not built yet gets an empty one, so its rays miss every object on NVIDIA.",
             "G3: held work is forced through at Present, past waits that are not met.",
             "G4: mesh dispatches run their x groups only, and loops are capped."
-          ]
-        }
+          ],
+          "v4": {
+            "gates": {
+              "g0": "hold",
+              "g1": "pass",
+              "g2": "fail",
+              "g3": "fail",
+              "g4": "fail",
+              "g6": "hold"
+            },
+            "version": "v0.5.3",
+            "notes": [
+              "Carried over to the v4 rules from the site's own earlier check; gate 0 covers only public source and a license so far.",
+              "G1: draws wait or come in late while shaders compile, which v4 allows and our runs on both consoles missed none."
+            ]
+          }
+        },
+        "consoleRuns": [
+          {
+            "console": "series-s",
+            "gpu": "RTX 5070 Ti",
+            "avg": 67.73,
+            "median": 68.75,
+            "low1": 42.8,
+            "version": "v0.5.3"
+          },
+          {
+            "console": "series-x",
+            "gpu": "RTX 5070 Ti",
+            "avg": 46.3,
+            "median": 46.56,
+            "low1": 30.69,
+            "version": "v0.5.3"
+          }
+        ]
       },
       "benchmark": {
         "title": "LarpRTX v0.5.3 · Freecam flight, 29 Dec 2026 (Series S)",
@@ -21404,7 +22082,7 @@
       "verified": true,
       "url": "https://github.com/motherforge/mothercore",
       "updated": "2026-12-29T10:39:18Z",
-      "desc": "mothercore: 58.0 FPS on Series S on an RTX 5070 Ti, from a Freecam flight over the city with the console's own settings.",
+      "desc": "mothercore: 60.6 FPS on Series S and 37.2 FPS on Series X on an RTX 5070 Ti, at the console's own settings.",
       "details": "mothercore v0.4.4.1 by motherforge. Freecam flight on 29 Dec 2026 on an RTX 5050 Laptop GPU 8 GB: Series S with the console's own settings and ray tracing, one warm-up and one measured flight of 339 seconds over six city zones. 23.2 FPS (1% low 12.1). 87.7% of frames came in under 50 ms; the longest took 280 ms. The NVIDIA driver gave it a 512 MB shader heap; builds in this set had 512 or 1,024 MB, which may move the frame rate. Freecam results are a set of their own: do not compare them with open-world runs. Stability is 80 until testers rate it.",
       "metrics": {
         "story": "N/A",
@@ -23646,1177 +24324,43 @@
             "G2: a ray-tracing dispatch that reaches a top level not built yet gets an empty one, so its rays miss every object. Read from the source; the flight log shows no miss.",
             "G3: waits at Present are never forced through.",
             "G4: mesh dispatches are complete and loops are not capped."
-          ]
-        }
-      },
-      "renderRes": null
-    },
-    {
-      "id": "dagorhir",
-      "name": "Dagorhir",
-      "author": "dagorhir-larpiest",
-      "avatar": "https://github.com/dagorhir-larpiest.png?size=88",
-      "status": "Playable",
-      "vendor": [
-        "nvidia",
-        "amd"
-      ],
-      "os": "windows",
-      "verified": true,
-      "url": "https://github.com/dagorhir-larpiest/dagorhir",
-      "updated": "2026-12-24T06:12:34Z",
-      "desc": "Dagorhir: 55.4 FPS on Series S on an RTX 5070 Ti, from fair runs (open world, the console's own settings, ray tracing at its lowest).",
-      "details": "Dagorhir v0.4.1 by dagorhir-larpiest, fair run on 24 Dec 2026 on an RTX 5050 Laptop GPU 8 GB: Series S with the console's own settings at 60 FPS, ray tracing at its lowest. Open world 23.8 FPS (1% low 16.7), 24.0 FPS with the console's ray tracing, prologue 34.1 FPS. 96.7% of open-world frames came in under 50 ms. No crashes, freezes or dropped draws. It makes 25,365 pipelines before its first start (37 minutes). The testers' earlier runs are on the Benchmark tab. The open world now starts in a lighter spot than in runs up to 18 Dec, so its FPS is not directly comparable with those.",
-      "metrics": {
-        "story": "N/A",
-        "stability": "80%",
-        "graphics": "92%",
-        "fps": "23.8"
-      },
-      "pros": [
-        "23.8 FPS on Series S open world on an RTX 5050 Laptop",
-        "96.7% of open-world frames under 50 ms",
-        "Passes all four gates (G1 to G4) of the runtime-integrity check",
-        "Console values held, no shortcuts in the fair run",
-        "No dropped draws in any pass"
-      ],
-      "cons": [
-        "First start makes every pipeline first (37 minutes)",
-        "Series X used more memory than the 32 GB PC had free (17 Dec run)"
-      ],
-      "images": [],
-      "scoreHistory": [],
-      "consoleFps": [
-        {
-          "console": "series-s",
-          "fps": 55.4,
-          "ours": false,
-          "averaged": true,
-          "note": "RTX 5070 Ti. Average of 3 fair runs converted to an RTX 5070 Ti (RTX 5050 Laptop 23.8, RTX 5050 Laptop 20.8, RTX 5070 Ti 54.8). Version v0.4 and v0.4.1 runs only. Open world, the console's own settings, ray tracing at its lowest. Each run is on the build's Benchmark tab."
-        },
-        {
-          "console": "series-x",
-          "fps": 33.4,
-          "ours": false,
-          "averaged": true,
-          "note": "RTX 5070 Ti. Average of 1 fair run on an RTX 5070 Ti (RTX 5070 Ti 33.4). Version v0.4 runs only. Open world, the console's own settings, ray tracing at its lowest. Each run is on the build's Benchmark tab."
-        }
-      ],
-      "benchmark": {
-        "title": "Dagorhir v0.4.1 · fair run, 24 Dec 2026 (Series S)",
-        "specs": {
-          "consoleProfile": "Xbox Series S",
-          "gpu": "NVIDIA RTX 5050 Laptop 8 GB",
-          "resolution": "1920 × 1080 output, 1280 × 720 render",
-          "upscaling": "The game's own (two thirds of the output)",
-          "frameGen": "Off",
-          "rayTracing": "Lowest (fair test)"
-        },
-        "performance": {
-          "targetFps": 30,
-          "avgFps": 23.8,
-          "bars": [
-            {
-              "label": "Average",
-              "value": 23.8
-            },
-            {
-              "label": "Median",
-              "value": 23.0
-            },
-            {
-              "label": "1% low",
-              "value": 16.7
-            },
-            {
-              "label": "Lowest sample",
-              "value": 16.0
-            },
-            {
-              "label": "Highest sample",
-              "value": 45.0
-            }
           ],
-          "footerLeft": "271 seconds in the open world, ray tracing at its lowest",
-          "duration": "300 s"
+          "v4": {
+            "gates": {
+              "g0": "pass",
+              "g1": "pass",
+              "g2": "fail",
+              "g3": "pass",
+              "g4": "pass",
+              "g5": "pass",
+              "g6": "pass"
+            },
+            "version": "v0.4.4.1",
+            "notes": [
+              "Carried over to the v4 rules from a check under the earlier rules."
+            ]
+          }
         },
-        "frameTime": {
-          "totalFrames": 7185,
-          "medianMs": 42,
-          "p90Ms": 47.5,
-          "p95Ms": 49,
-          "p99Ms": 59.1,
-          "over50Ms": 240,
-          "over100Ms": 0,
-          "longestMs": 73.5,
-          "subtitle": "7,185 frames of the open-world run (ray tracing at its lowest, 300 s), from the per-frame log."
-        },
-        "memory": {
-          "peakVramMb": 6413,
-          "avgVramMb": 6394,
-          "budgetVramMb": 8151,
-          "peakRamMb": 15001,
-          "avgRamMb": 14874,
-          "privateRamMb": 20905,
-          "commitPeakMb": 35916,
-          "minFreeRamMb": 6195,
-          "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
-        },
-        "memoryTimeline": {
-          "subtitle": "Video memory and the game's RAM (working set) every 5 s of the open-world run, ray tracing at its lowest.",
-          "budgetGb": 8.0,
-          "points": [
-            {
-              "label": "0:01",
-              "vramGb": 5.83,
-              "ramGb": 14.2
-            },
-            {
-              "label": "0:06",
-              "vramGb": 5.96,
-              "ramGb": 14.45
-            },
-            {
-              "label": "0:10",
-              "vramGb": 6.24,
-              "ramGb": 14.43
-            },
-            {
-              "label": "0:16",
-              "vramGb": 6.25,
-              "ramGb": 14.47
-            },
-            {
-              "label": "0:21",
-              "vramGb": 6.25,
-              "ramGb": 14.47
-            },
-            {
-              "label": "0:25",
-              "vramGb": 6.25,
-              "ramGb": 14.46
-            },
-            {
-              "label": "0:31",
-              "vramGb": 6.25,
-              "ramGb": 14.45
-            },
-            {
-              "label": "0:35",
-              "vramGb": 6.25,
-              "ramGb": 14.54
-            },
-            {
-              "label": "0:41",
-              "vramGb": 6.25,
-              "ramGb": 14.45
-            },
-            {
-              "label": "0:45",
-              "vramGb": 6.25,
-              "ramGb": 14.58
-            },
-            {
-              "label": "0:51",
-              "vramGb": 6.25,
-              "ramGb": 14.51
-            },
-            {
-              "label": "0:56",
-              "vramGb": 6.25,
-              "ramGb": 14.49
-            },
-            {
-              "label": "1:00",
-              "vramGb": 6.25,
-              "ramGb": 14.44
-            },
-            {
-              "label": "1:06",
-              "vramGb": 6.25,
-              "ramGb": 14.44
-            },
-            {
-              "label": "1:10",
-              "vramGb": 6.25,
-              "ramGb": 14.4
-            },
-            {
-              "label": "1:16",
-              "vramGb": 6.25,
-              "ramGb": 14.47
-            },
-            {
-              "label": "1:20",
-              "vramGb": 6.25,
-              "ramGb": 14.47
-            },
-            {
-              "label": "1:26",
-              "vramGb": 6.25,
-              "ramGb": 14.46
-            },
-            {
-              "label": "1:30",
-              "vramGb": 6.25,
-              "ramGb": 14.47
-            },
-            {
-              "label": "1:36",
-              "vramGb": 6.25,
-              "ramGb": 14.47
-            },
-            {
-              "label": "1:40",
-              "vramGb": 6.25,
-              "ramGb": 14.44
-            },
-            {
-              "label": "1:46",
-              "vramGb": 6.25,
-              "ramGb": 14.53
-            },
-            {
-              "label": "1:50",
-              "vramGb": 6.25,
-              "ramGb": 14.54
-            },
-            {
-              "label": "1:56",
-              "vramGb": 6.25,
-              "ramGb": 14.52
-            },
-            {
-              "label": "2:01",
-              "vramGb": 6.25,
-              "ramGb": 14.54
-            },
-            {
-              "label": "2:05",
-              "vramGb": 6.25,
-              "ramGb": 14.54
-            },
-            {
-              "label": "2:10",
-              "vramGb": 6.26,
-              "ramGb": 14.57
-            },
-            {
-              "label": "2:16",
-              "vramGb": 6.26,
-              "ramGb": 14.6
-            },
-            {
-              "label": "2:20",
-              "vramGb": 6.26,
-              "ramGb": 14.57
-            },
-            {
-              "label": "2:26",
-              "vramGb": 6.26,
-              "ramGb": 14.6
-            },
-            {
-              "label": "2:31",
-              "vramGb": 6.26,
-              "ramGb": 14.56
-            },
-            {
-              "label": "2:35",
-              "vramGb": 6.26,
-              "ramGb": 14.6
-            },
-            {
-              "label": "2:41",
-              "vramGb": 6.26,
-              "ramGb": 14.6
-            },
-            {
-              "label": "2:45",
-              "vramGb": 6.26,
-              "ramGb": 14.6
-            },
-            {
-              "label": "2:51",
-              "vramGb": 6.26,
-              "ramGb": 14.54
-            },
-            {
-              "label": "2:55",
-              "vramGb": 6.26,
-              "ramGb": 14.51
-            },
-            {
-              "label": "3:01",
-              "vramGb": 6.26,
-              "ramGb": 14.49
-            },
-            {
-              "label": "3:05",
-              "vramGb": 6.26,
-              "ramGb": 14.52
-            },
-            {
-              "label": "3:11",
-              "vramGb": 6.26,
-              "ramGb": 14.51
-            },
-            {
-              "label": "3:15",
-              "vramGb": 6.26,
-              "ramGb": 14.49
-            },
-            {
-              "label": "3:21",
-              "vramGb": 6.26,
-              "ramGb": 14.52
-            },
-            {
-              "label": "3:26",
-              "vramGb": 6.26,
-              "ramGb": 14.52
-            },
-            {
-              "label": "3:30",
-              "vramGb": 6.26,
-              "ramGb": 14.5
-            },
-            {
-              "label": "3:36",
-              "vramGb": 6.26,
-              "ramGb": 14.5
-            },
-            {
-              "label": "3:40",
-              "vramGb": 6.26,
-              "ramGb": 14.48
-            },
-            {
-              "label": "3:46",
-              "vramGb": 6.26,
-              "ramGb": 14.54
-            },
-            {
-              "label": "3:50",
-              "vramGb": 6.26,
-              "ramGb": 14.59
-            },
-            {
-              "label": "3:56",
-              "vramGb": 6.26,
-              "ramGb": 14.56
-            },
-            {
-              "label": "4:00",
-              "vramGb": 6.26,
-              "ramGb": 14.58
-            },
-            {
-              "label": "4:06",
-              "vramGb": 6.26,
-              "ramGb": 14.64
-            },
-            {
-              "label": "4:10",
-              "vramGb": 6.26,
-              "ramGb": 14.65
-            },
-            {
-              "label": "4:16",
-              "vramGb": 6.26,
-              "ramGb": 14.64
-            },
-            {
-              "label": "4:20",
-              "vramGb": 6.26,
-              "ramGb": 14.63
-            },
-            {
-              "label": "4:26",
-              "vramGb": 6.26,
-              "ramGb": 14.63
-            },
-            {
-              "label": "4:31",
-              "vramGb": 6.26,
-              "ramGb": 14.58
-            },
-            {
-              "label": "4:35",
-              "vramGb": 6.26,
-              "ramGb": 14.57
-            },
-            {
-              "label": "4:40",
-              "vramGb": 6.26,
-              "ramGb": 14.61
-            },
-            {
-              "label": "4:46",
-              "vramGb": 6.26,
-              "ramGb": 14.59
-            },
-            {
-              "label": "4:51",
-              "vramGb": 6.26,
-              "ramGb": 14.61
-            },
-            {
-              "label": "4:55",
-              "vramGb": 6.26,
-              "ramGb": 14.59
-            }
-          ]
-        },
-        "rayTracing": {
-          "mode": "On: series-s console settings; off: lowest (this build has no off switch)",
-          "onFps": 24,
-          "offFps": 23.8,
-          "onMedianMs": 41.3,
-          "offMedianMs": 42,
-          "onP99Ms": 58.4,
-          "offP99Ms": 59.1,
-          "onVramMb": 6477,
-          "offVramMb": 6413
-        },
-        "otherRuns": [
+        "consoleRuns": [
           {
-            "title": "Dagorhir v0.4.1 · fair run, 17 Dec 2026 (Series S)",
-            "gpu": "NVIDIA RTX 5050 Laptop 8 GB",
-            "consoleProfile": "Xbox Series S",
-            "resolution": "1920 × 1080 output, 1280 × 720 render",
-            "upscaling": "The game's own (two thirds of the output)",
-            "frameGen": "Off",
-            "rayTracing": "Lowest (fair test)",
-            "targetFps": 30,
-            "avgFps": 20.8,
-            "medianFps": 20.0,
-            "low1Fps": 14.7,
-            "minFps": 14.0,
-            "maxFps": 34.0,
-            "duration": "300 s",
-            "medianMs": 50.0,
-            "p90Ms": 58.8,
-            "p95Ms": 58.8,
-            "p99Ms": 66.7,
-            "longestMs": 71.4,
-            "recordedAt": "2026-12-17T13:05:00Z",
-            "detail": {
-              "memory": {
-                "peakVramMb": 6589,
-                "avgVramMb": 6498,
-                "budgetVramMb": 8151,
-                "peakRamMb": 14600,
-                "avgRamMb": 14451,
-                "privateRamMb": 20559,
-                "commitPeakMb": 41192,
-                "minFreeRamMb": 4751,
-                "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
-              },
-              "memoryTimeline": {
-                "subtitle": "Video memory and the game's RAM (working set) every 5 s of the open-world run, ray tracing at its lowest.",
-                "budgetGb": 8.0,
-                "points": [
-                  {
-                    "label": "0:01",
-                    "vramGb": 5.87,
-                    "ramGb": 13.93
-                  },
-                  {
-                    "label": "0:06",
-                    "vramGb": 6.0,
-                    "ramGb": 13.93
-                  },
-                  {
-                    "label": "0:10",
-                    "vramGb": 6.14,
-                    "ramGb": 13.83
-                  },
-                  {
-                    "label": "0:16",
-                    "vramGb": 6.15,
-                    "ramGb": 13.88
-                  },
-                  {
-                    "label": "0:20",
-                    "vramGb": 6.15,
-                    "ramGb": 13.92
-                  },
-                  {
-                    "label": "0:25",
-                    "vramGb": 6.15,
-                    "ramGb": 13.92
-                  },
-                  {
-                    "label": "0:31",
-                    "vramGb": 6.15,
-                    "ramGb": 13.94
-                  },
-                  {
-                    "label": "0:35",
-                    "vramGb": 6.22,
-                    "ramGb": 13.97
-                  },
-                  {
-                    "label": "0:40",
-                    "vramGb": 6.22,
-                    "ramGb": 13.98
-                  },
-                  {
-                    "label": "0:46",
-                    "vramGb": 6.23,
-                    "ramGb": 14.05
-                  },
-                  {
-                    "label": "0:50",
-                    "vramGb": 6.35,
-                    "ramGb": 14.1
-                  },
-                  {
-                    "label": "0:56",
-                    "vramGb": 6.35,
-                    "ramGb": 14.09
-                  },
-                  {
-                    "label": "1:00",
-                    "vramGb": 6.35,
-                    "ramGb": 14.09
-                  },
-                  {
-                    "label": "1:05",
-                    "vramGb": 6.35,
-                    "ramGb": 14.1
-                  },
-                  {
-                    "label": "1:11",
-                    "vramGb": 6.35,
-                    "ramGb": 14.1
-                  },
-                  {
-                    "label": "1:15",
-                    "vramGb": 6.35,
-                    "ramGb": 14.1
-                  },
-                  {
-                    "label": "1:21",
-                    "vramGb": 6.36,
-                    "ramGb": 14.11
-                  },
-                  {
-                    "label": "1:25",
-                    "vramGb": 6.36,
-                    "ramGb": 14.08
-                  },
-                  {
-                    "label": "1:31",
-                    "vramGb": 6.36,
-                    "ramGb": 14.08
-                  },
-                  {
-                    "label": "1:35",
-                    "vramGb": 6.36,
-                    "ramGb": 14.08
-                  },
-                  {
-                    "label": "1:40",
-                    "vramGb": 6.36,
-                    "ramGb": 14.11
-                  },
-                  {
-                    "label": "1:46",
-                    "vramGb": 6.36,
-                    "ramGb": 14.09
-                  },
-                  {
-                    "label": "1:50",
-                    "vramGb": 6.36,
-                    "ramGb": 14.05
-                  },
-                  {
-                    "label": "1:55",
-                    "vramGb": 6.36,
-                    "ramGb": 14.03
-                  },
-                  {
-                    "label": "2:01",
-                    "vramGb": 6.36,
-                    "ramGb": 14.03
-                  },
-                  {
-                    "label": "2:05",
-                    "vramGb": 6.36,
-                    "ramGb": 14.03
-                  },
-                  {
-                    "label": "2:11",
-                    "vramGb": 6.36,
-                    "ramGb": 14.07
-                  },
-                  {
-                    "label": "2:15",
-                    "vramGb": 6.36,
-                    "ramGb": 14.07
-                  },
-                  {
-                    "label": "2:20",
-                    "vramGb": 6.36,
-                    "ramGb": 14.1
-                  },
-                  {
-                    "label": "2:26",
-                    "vramGb": 6.36,
-                    "ramGb": 14.1
-                  },
-                  {
-                    "label": "2:30",
-                    "vramGb": 6.36,
-                    "ramGb": 14.1
-                  },
-                  {
-                    "label": "2:36",
-                    "vramGb": 6.36,
-                    "ramGb": 14.16
-                  },
-                  {
-                    "label": "2:40",
-                    "vramGb": 6.36,
-                    "ramGb": 14.17
-                  },
-                  {
-                    "label": "2:45",
-                    "vramGb": 6.36,
-                    "ramGb": 14.18
-                  },
-                  {
-                    "label": "2:51",
-                    "vramGb": 6.36,
-                    "ramGb": 14.21
-                  },
-                  {
-                    "label": "2:55",
-                    "vramGb": 6.36,
-                    "ramGb": 14.19
-                  },
-                  {
-                    "label": "3:00",
-                    "vramGb": 6.36,
-                    "ramGb": 14.19
-                  },
-                  {
-                    "label": "3:06",
-                    "vramGb": 6.42,
-                    "ramGb": 14.2
-                  },
-                  {
-                    "label": "3:10",
-                    "vramGb": 6.42,
-                    "ramGb": 14.24
-                  },
-                  {
-                    "label": "3:15",
-                    "vramGb": 6.42,
-                    "ramGb": 14.26
-                  },
-                  {
-                    "label": "3:20",
-                    "vramGb": 6.42,
-                    "ramGb": 14.23
-                  },
-                  {
-                    "label": "3:26",
-                    "vramGb": 6.42,
-                    "ramGb": 14.21
-                  },
-                  {
-                    "label": "3:30",
-                    "vramGb": 6.42,
-                    "ramGb": 14.2
-                  },
-                  {
-                    "label": "3:35",
-                    "vramGb": 6.43,
-                    "ramGb": 14.22
-                  },
-                  {
-                    "label": "3:41",
-                    "vramGb": 6.43,
-                    "ramGb": 14.24
-                  },
-                  {
-                    "label": "3:45",
-                    "vramGb": 6.43,
-                    "ramGb": 14.21
-                  },
-                  {
-                    "label": "3:51",
-                    "vramGb": 6.43,
-                    "ramGb": 14.19
-                  },
-                  {
-                    "label": "3:55",
-                    "vramGb": 6.43,
-                    "ramGb": 14.17
-                  },
-                  {
-                    "label": "4:01",
-                    "vramGb": 6.43,
-                    "ramGb": 14.18
-                  },
-                  {
-                    "label": "4:05",
-                    "vramGb": 6.43,
-                    "ramGb": 14.16
-                  },
-                  {
-                    "label": "4:10",
-                    "vramGb": 6.43,
-                    "ramGb": 14.18
-                  },
-                  {
-                    "label": "4:16",
-                    "vramGb": 6.43,
-                    "ramGb": 14.14
-                  },
-                  {
-                    "label": "4:20",
-                    "vramGb": 6.43,
-                    "ramGb": 14.14
-                  },
-                  {
-                    "label": "4:26",
-                    "vramGb": 6.43,
-                    "ramGb": 14.17
-                  },
-                  {
-                    "label": "4:30",
-                    "vramGb": 6.43,
-                    "ramGb": 14.15
-                  },
-                  {
-                    "label": "4:35",
-                    "vramGb": 6.43,
-                    "ramGb": 14.19
-                  },
-                  {
-                    "label": "4:40",
-                    "vramGb": 6.43,
-                    "ramGb": 14.17
-                  },
-                  {
-                    "label": "4:46",
-                    "vramGb": 6.43,
-                    "ramGb": 14.22
-                  },
-                  {
-                    "label": "4:50",
-                    "vramGb": 6.43,
-                    "ramGb": 14.24
-                  },
-                  {
-                    "label": "4:55",
-                    "vramGb": 6.43,
-                    "ramGb": 14.24
-                  }
-                ]
-              },
-              "rayTracing": {
-                "mode": "On: series-s console settings; off: lowest (this build has no off switch)",
-                "onFps": 20.4,
-                "offFps": 20.8,
-                "onVramMb": 6698,
-                "offVramMb": 6589
-              },
-              "frameTimeSubtitle": "Estimated from the per-second FPS samples of the open-world run (ray tracing at its lowest): this run has no per-frame log, so frame pacing is not part of its score."
-            }
+            "console": "series-s",
+            "gpu": "RTX 5070 Ti",
+            "avg": 60.6,
+            "median": 61.31,
+            "low1": 34.21,
+            "version": "v0.4.4.1"
           },
           {
-            "title": "Dagorhir v0.4 · fair run, 16 Dec 2026 (Series S)",
-            "gpu": "NVIDIA RTX 5070 Ti 16 GB",
-            "consoleProfile": "Xbox Series S",
-            "resolution": "1920 × 1080 output, 1280 × 720 render",
-            "upscaling": "The game's own",
-            "frameGen": "Off",
-            "rayTracing": "Lowest (fair test)",
-            "targetFps": 30,
-            "avgFps": 54.8,
-            "medianFps": 55.0,
-            "low1Fps": 39,
-            "minFps": 25.0,
-            "maxFps": 60.0,
-            "duration": "300 s",
-            "totalFrames": 16423,
-            "medianMs": 18.0,
-            "p90Ms": 20.2,
-            "p95Ms": 20.9,
-            "p99Ms": 22.4,
-            "over50Ms": 4,
-            "over100Ms": 1,
-            "longestMs": 1351.9,
-            "recordedAt": "2026-12-16T15:03:00Z",
-            "cpu": "AMD Ryzen 7 7800X3D",
-            "ram": "31 GB",
-            "detail": {
-              "memory": {
-                "peakVramMb": 12547,
-                "avgVramMb": 12387,
-                "budgetVramMb": 16303,
-                "peakRamMb": 16369,
-                "avgRamMb": 15587,
-                "privateRamMb": 24337,
-                "commitPeakMb": 46825,
-                "minFreeRamMb": 3436,
-                "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
-              },
-              "rayTracing": {
-                "mode": "On: series-s console settings; off: lowest (this build has no off switch)",
-                "onFps": 53.4,
-                "offFps": 54.8,
-                "onVramMb": 12407,
-                "offVramMb": 12547
-              },
-              "frameTimeSubtitle": "16,423 frames of the open-world run (ray tracing at its lowest, 300 s), from the per-frame log."
-            },
-            "pair": {
-              "title": "Dagorhir v0.4 · fair run, 16 Dec 2026 (Series X)",
-              "gpu": "NVIDIA RTX 5070 Ti 16 GB",
-              "consoleProfile": "Xbox Series X",
-              "resolution": "3840 × 2160 output, 2560 × 1440 render",
-              "upscaling": "The game's own",
-              "frameGen": "Off",
-              "rayTracing": "Lowest (fair test)",
-              "targetFps": 30,
-              "avgFps": 33.4,
-              "medianFps": 33.0,
-              "low1Fps": 20.7,
-              "minFps": 4.0,
-              "maxFps": 53.0,
-              "duration": "300 s",
-              "totalFrames": 10043,
-              "medianMs": 30.4,
-              "p90Ms": 32.6,
-              "p95Ms": 33.5,
-              "p99Ms": 34.7,
-              "over50Ms": 4,
-              "over100Ms": 1,
-              "longestMs": 1389.5,
-              "recordedAt": "2026-12-16T15:29:00Z",
-              "cpu": "AMD Ryzen 7 7800X3D",
-              "ram": "31 GB",
-              "detail": {
-                "memory": {
-                  "peakVramMb": 13637,
-                  "avgVramMb": 13545,
-                  "budgetVramMb": 16303,
-                  "peakRamMb": 17976,
-                  "avgRamMb": 17311,
-                  "privateRamMb": 27280,
-                  "commitPeakMb": 49657,
-                  "minFreeRamMb": 2083,
-                  "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
-                },
-                "rayTracing": {
-                  "mode": "On: series-x console settings; off: lowest (this build has no off switch)",
-                  "onFps": 31.9,
-                  "offFps": 33.4,
-                  "onVramMb": 13778,
-                  "offVramMb": 13637
-                },
-                "frameTimeSubtitle": "10,043 frames of the open-world run (ray tracing at its lowest, 300 s), from the per-frame log."
-              }
-            }
-          },
-          {
-            "title": "Dagorhir v0.2.1 · fair run, 13 Dec 2026 (Series S)",
-            "gpu": "NVIDIA RTX 5070 Ti 16 GB",
-            "consoleProfile": "Xbox Series S",
-            "resolution": "1920 × 1080 output, 1280 × 720 render",
-            "upscaling": "The game's own",
-            "frameGen": "Off",
-            "rayTracing": "Lowest (fair test)",
-            "targetFps": 30,
-            "avgFps": 44.5,
-            "medianFps": 44.0,
-            "low1Fps": 38.0,
-            "minFps": 38.0,
-            "maxFps": 60.0,
-            "duration": "300 s",
-            "totalFrames": 13367,
-            "medianMs": 22.4,
-            "p90Ms": 24.7,
-            "p95Ms": 25.5,
-            "p99Ms": 26.7,
-            "over50Ms": 1,
-            "over100Ms": 0,
-            "longestMs": 78.6,
-            "recordedAt": "2026-12-13T00:00:00Z",
-            "cpu": "AMD Ryzen 7 7800X3D",
-            "ram": "31 GB",
-            "source": "tester",
-            "scored": false,
-            "fair": true,
-            "detail": {
-              "memory": {
-                "peakVramMb": 12394,
-                "avgVramMb": 12235,
-                "budgetVramMb": 16303,
-                "peakRamMb": 14831,
-                "avgRamMb": 14402,
-                "privateRamMb": 22875,
-                "commitPeakMb": 54603,
-                "minFreeRamMb": 4215,
-                "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
-              },
-              "rayTracing": {
-                "mode": "On: series-s console settings; off: lowest (this build has no off switch)",
-                "onFps": 44.4,
-                "offFps": 44.5,
-                "onMedianMs": 22.4,
-                "offMedianMs": 22.4,
-                "onP99Ms": 27.8,
-                "offP99Ms": 26.7,
-                "onVramMb": 12366,
-                "offVramMb": 12394
-              },
-              "frameTimeSubtitle": "Every frame of the open-world run, recorded with PresentMon."
-            }
-          },
-          {
-            "title": "Dagorhir v0.2.1 · fair run, 13 Dec 2026 (Series S)",
-            "gpu": "NVIDIA RTX 5070 Ti 16 GB",
-            "consoleProfile": "Xbox Series S",
-            "resolution": "1920 × 1080 output, 1280 × 720 render",
-            "upscaling": "The game's own",
-            "frameGen": "Off",
-            "rayTracing": "Lowest (fair test)",
-            "targetFps": 30,
-            "avgFps": 44.4,
-            "medianFps": 44.0,
-            "low1Fps": 36.3,
-            "minFps": 36.0,
-            "maxFps": 60.0,
-            "duration": "300 s",
-            "totalFrames": 12038,
-            "medianMs": 22.7,
-            "p90Ms": 25.6,
-            "p95Ms": 26.3,
-            "p99Ms": 27.0,
-            "over50Ms": 0,
-            "over100Ms": 0,
-            "longestMs": 27.8,
-            "recordedAt": "2026-12-13T10:28:00Z",
-            "detail": {
-              "memory": {
-                "peakVramMb": 12006,
-                "avgVramMb": 11879,
-                "budgetVramMb": 16303,
-                "peakRamMb": 14530,
-                "avgRamMb": 13824,
-                "privateRamMb": 22894,
-                "commitPeakMb": 54789,
-                "minFreeRamMb": 5143,
-                "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
-              },
-              "rayTracing": {
-                "mode": "On: series-s console settings; off: lowest (this build has no off switch)",
-                "onFps": 44,
-                "offFps": 44.4,
-                "onVramMb": 11905,
-                "offVramMb": 12006
-              },
-              "frameTimeSubtitle": "Estimated from 271 per-second FPS samples (open world, ray tracing at its lowest, 300 s); this run has no per-frame log. Frames in seconds averaging under 20 FPS count as over 50 ms."
-            },
-            "cpu": "AMD Ryzen 7 7800X3D",
-            "ram": "31 GB",
-            "note": "Same build, run with the older fair kit (no per-frame log).",
-            "pair": {
-              "title": "Dagorhir v0.2.1 · fair run, 13 Dec 2026 (Series X)",
-              "gpu": "NVIDIA RTX 5070 Ti 16 GB",
-              "consoleProfile": "Xbox Series X",
-              "resolution": "3840 × 2160 output, 2560 × 1440 render",
-              "upscaling": "The game's own",
-              "frameGen": "Off",
-              "rayTracing": "Lowest (fair test)",
-              "targetFps": 30,
-              "avgFps": 29.0,
-              "medianFps": 29.0,
-              "low1Fps": 25.0,
-              "minFps": 25.0,
-              "maxFps": 49.0,
-              "duration": "300 s",
-              "totalFrames": 7936,
-              "medianMs": 34.5,
-              "p90Ms": 38.5,
-              "p95Ms": 40.0,
-              "p99Ms": 40.0,
-              "over50Ms": 0,
-              "over100Ms": 0,
-              "longestMs": 40.0,
-              "recordedAt": "2026-12-13T10:28:00Z",
-              "detail": {
-                "memory": {
-                  "peakVramMb": 13748,
-                  "avgVramMb": 13700,
-                  "budgetVramMb": 16303,
-                  "peakRamMb": 16004,
-                  "avgRamMb": 15545,
-                  "privateRamMb": 26360,
-                  "commitPeakMb": 57978,
-                  "minFreeRamMb": 3787,
-                  "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
-                },
-                "rayTracing": {
-                  "mode": "On: series-x console settings; off: lowest (this build has no off switch)",
-                  "onFps": 28.4,
-                  "offFps": 29,
-                  "onVramMb": 13866,
-                  "offVramMb": 13748
-                },
-                "frameTimeSubtitle": "Estimated from 274 per-second FPS samples (open world, ray tracing at its lowest, 300 s); this run has no per-frame log. Frames in seconds averaging under 20 FPS count as over 50 ms."
-              },
-              "cpu": "AMD Ryzen 7 7800X3D",
-              "ram": "31 GB"
-            }
-          },
-          {
-            "title": "Dagorhir 0.2.0 (4475ef2) · fair run, 13 Dec 2026 (Series S)",
-            "gpu": "NVIDIA RTX 5070 12 GB",
-            "consoleProfile": "Xbox Series S",
-            "resolution": "1920 × 1080 output, 1280 × 720 render",
-            "upscaling": "The game's own",
-            "frameGen": "Off",
-            "rayTracing": "Lowest (fair test)",
-            "targetFps": 30,
-            "avgFps": 38.6,
-            "medianFps": 38.0,
-            "low1Fps": 32.0,
-            "minFps": 32.0,
-            "maxFps": 60.0,
-            "duration": "300 s",
-            "totalFrames": 11595,
-            "medianMs": 25.9,
-            "p90Ms": 29.4,
-            "p95Ms": 30.4,
-            "p99Ms": 31.6,
-            "over50Ms": 0,
-            "over100Ms": 0,
-            "longestMs": 43.5,
-            "recordedAt": "2026-12-13T15:01:00Z",
-            "detail": {
-              "memory": {
-                "peakVramMb": 8441,
-                "avgVramMb": 8214,
-                "budgetVramMb": 12227,
-                "peakRamMb": 14478,
-                "avgRamMb": 13828,
-                "privateRamMb": 21419,
-                "commitPeakMb": 38260,
-                "minFreeRamMb": 7400,
-                "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
-              },
-              "rayTracing": {
-                "mode": "On: series-s console settings; off: lowest (this build has no off switch)",
-                "onFps": 36.3,
-                "offFps": 38.6,
-                "onMedianMs": 27.7,
-                "offMedianMs": 25.9,
-                "onP99Ms": 32.6,
-                "offP99Ms": 31.6,
-                "onVramMb": 8500,
-                "offVramMb": 8441
-              },
-              "frameTimeSubtitle": "Every frame of the open-world run, recorded with PresentMon."
-            },
-            "cpu": "AMD Ryzen 9 7950X",
-            "ram": "32 GB",
-            "note": "Not in the FPS labels: the RTX 5070 has no conversion to an RTX 4070 yet. No read-back: console values not verified.",
-            "pair": {
-              "title": "Dagorhir 0.2.0 (4475ef2) · fair run, 13 Dec 2026 (Series X)",
-              "gpu": "NVIDIA RTX 5070 12 GB",
-              "consoleProfile": "Xbox Series X",
-              "resolution": "3840 × 2160 output, 2560 × 1440 render",
-              "upscaling": "The game's own",
-              "frameGen": "Off",
-              "rayTracing": "Lowest (fair test)",
-              "targetFps": 30,
-              "avgFps": 23.1,
-              "medianFps": 23.0,
-              "low1Fps": 20.0,
-              "minFps": 20.0,
-              "maxFps": 46.0,
-              "duration": "300 s",
-              "totalFrames": 6962,
-              "medianMs": 44,
-              "p90Ms": 46.6,
-              "p95Ms": 47.8,
-              "p99Ms": 50.8,
-              "over50Ms": 147,
-              "over100Ms": 0,
-              "longestMs": 81,
-              "recordedAt": "2026-12-13T15:01:00Z",
-              "detail": {
-                "memory": {
-                  "peakVramMb": 10603,
-                  "avgVramMb": 10421,
-                  "budgetVramMb": 12227,
-                  "peakRamMb": 16428,
-                  "avgRamMb": 16040,
-                  "privateRamMb": 25508,
-                  "commitPeakMb": 41941,
-                  "minFreeRamMb": 5820,
-                  "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
-                },
-                "rayTracing": {
-                  "mode": "On: series-x console settings; off: lowest (this build has no off switch)",
-                  "onFps": 22.2,
-                  "offFps": 23.1,
-                  "onMedianMs": 45.7,
-                  "offMedianMs": 44,
-                  "onP99Ms": 54,
-                  "offP99Ms": 50.8,
-                  "onVramMb": 10504,
-                  "offVramMb": 10603
-                },
-                "frameTimeSubtitle": "Every frame of the open-world run, recorded with PresentMon."
-              },
-              "cpu": "AMD Ryzen 9 7950X",
-              "ram": "32 GB",
-              "note": "No read-back: console values not verified."
-            }
+            "console": "series-x",
+            "gpu": "RTX 5070 Ti",
+            "avg": 37.23,
+            "median": 37.11,
+            "low1": 28.03,
+            "version": "v0.4.4.1"
           }
         ]
       },
-      "fair": {
-        "defaultConfig": [
-          "Upscales with DLSS (FSR on AMD) in place of the game's own upscaler, at the game's own two thirds of the output; its showcase setting is 4K DLSS quality.",
-          "Replaces 114 of the game's shaders with hand-written ones (shaders/replace). Still on in the fair run.",
-          "Every other option is left at the game's own value by default; sharpening and frame generation are off.",
-          "Makes all 25,365 pipelines before the game starts the first time (37 minutes on an RTX 5050 Laptop), so no draw waits on one in play.",
-          "Has no setting for 21 texture-distance, texture-limit and detail options, so the game keeps its own values for them."
-        ],
-        "points": [
-          "Fair run: -2 114 replacement shaders",
-          "Default config: -3 DLSS/FSR in place of the game's own upscaler",
-          "Default config: -3 114 replacement shaders by default"
-        ],
-        "adjustments": [],
-        "basis": "fair run (Series S open world, ray tracing lowest)",
-        "integrity": {
-          "gates": {
-            "g1": "pass",
-            "g2": "pass",
-            "g3": "pass",
-            "g4": "pass"
-          },
-          "overall": "pass",
-          "checkedBy": "our source check and fair run (24 Dec 2026)",
-          "version": "v0.4.1 (0c93608)",
-          "notes": [
-            "G1: no draws dropped in any pass of the v0.4.1 fair run.",
-            "G3: Present waits behind unmet waits (ready_to_present).",
-            "G4: mesh dispatches keep x, y and z; indirect mesh dispatches run; no loop caps found."
-          ]
-        }
-      }
+      "renderRes": null
     },
     {
       "id": "kaixabank",
@@ -24832,7 +24376,7 @@
       "verified": false,
       "url": "https://github.com/kaix777/kaixabank",
       "updated": "2026-12-14T08:45:00Z",
-      "desc": "Kaixabank: 57.0 FPS on Series S on an RTX 5070 Ti (from an AMD RX 7800 XT run); on an NVIDIA RTX 5070 it ran at 2.7 FPS.",
+      "desc": "Kaixabank: 61.9 FPS on Series S and 47.1 FPS on Series X on an RTX 5070 Ti, at the console's own settings. On an NVIDIA RTX 5070 it ran at 2.7 FPS.",
       "details": "Kaixabank by kaix777, a larp-family build (larp, clancy-larp and Darner work) tuned for AMD RDNA 3 cards, with its own launcher. Testers' fair runs on 13 and 14 Dec 2026: Series S with the console's own settings at 60 FPS, ray tracing at its lowest. v2.0.1 on an RX 7800 XT: open world 50.5 FPS, Series X 31.3, no crashes or freezes. On an RTX 5070 the same version ran at 2.7 FPS: its shaders never finished compiling. Passed all 4 runtime-integrity gates on v2.0.1. Not run on our PC yet.",
       "metrics": {
         "story": "N/A",
@@ -25544,8 +25088,40 @@
           "checkedBy": "the actiVIty verification table (15 Dec 2026)",
           "notes": [
             "The RTX 5070 run of v2.0.1 still dropped about one draw a frame while pipelines were being made."
-          ]
-        }
+          ],
+          "v4": {
+            "gates": {
+              "g0": "hold",
+              "g1": "hold",
+              "g2": "pass",
+              "g3": "pass",
+              "g4": "pass"
+            },
+            "version": "v2.0.1",
+            "notes": [
+              "Carried over to the v4 rules from the site's own earlier check; gate 0 covers only public source and a license so far.",
+              "G1: one run dropped about one draw a frame, so it is on hold."
+            ]
+          }
+        },
+        "consoleRuns": [
+          {
+            "console": "series-s",
+            "gpu": "RX 7800 XT",
+            "avg": 48.39,
+            "median": 49.5,
+            "low1": 17.19,
+            "version": "v2.0.1"
+          },
+          {
+            "console": "series-x",
+            "gpu": "RX 7800 XT",
+            "avg": 33.84,
+            "median": 36.45,
+            "low1": 7.05,
+            "version": "v2.0.1"
+          }
+        ]
       }
     },
     {
@@ -25560,7 +25136,7 @@
       "verified": true,
       "url": "https://github.com/recompdev/tequila",
       "updated": "2026-12-29T09:26:52Z",
-      "desc": "tequila: 61.2 FPS on Series S on an RTX 5070 Ti, from a Freecam flight over the city with the console's own settings.",
+      "desc": "tequila: 57.1 FPS on Series S and 52.5 FPS on Series X on an RTX 5070 Ti, at the console's own settings.",
       "details": "tequila v0.8.2 by recompdev. Freecam flight on 29 Dec 2026 on an RTX 5050 Laptop GPU 8 GB: Series S with the console's own settings and ray tracing, one warm-up and one measured flight of 339 seconds over six city zones. 24.5 FPS (1% low 12.5). 88.9% of frames came in under 50 ms; the longest took 113 ms. The set weather did not hold in three of the six zones of the flight; its effect on the frame rate was not measured. The NVIDIA driver gave it a 512 MB shader heap; builds in this set had 512 or 1,024 MB, which may move the frame rate. Freecam results are a set of their own: do not compare them with open-world runs. Stability is 80 until testers rate it.",
       "metrics": {
         "story": "N/A",
@@ -27129,8 +26705,40 @@
             "G2: a ray-tracing dispatch that reaches a top level not built yet gets an empty one, so its rays miss every object on NVIDIA.",
             "G3: held work is forced through at Present, past waits that are not met.",
             "G4: mesh dispatches run their x groups only, and loops are capped."
-          ]
-        }
+          ],
+          "v4": {
+            "gates": {
+              "g0": "pass",
+              "g1": "fail",
+              "g2": "fail",
+              "g3": "fail",
+              "g4": "fail",
+              "g6": "fail"
+            },
+            "version": "v1.0.0",
+            "notes": [
+              "Checked under the v4 rules."
+            ]
+          }
+        },
+        "consoleRuns": [
+          {
+            "console": "series-s",
+            "gpu": "RX 6950 XT",
+            "avg": 46.24,
+            "median": 46.89,
+            "low1": 32.38,
+            "version": "v1.0.0"
+          },
+          {
+            "console": "series-x",
+            "gpu": "RX 6950 XT",
+            "avg": 39.07,
+            "median": 39.75,
+            "low1": 26.93,
+            "version": "v1.0.0"
+          }
+        ]
       },
       "scoreHistory": []
     },
@@ -27149,7 +26757,7 @@
       "verified": true,
       "url": "https://git.gtahub.st/larp-more-better/larp-more-better",
       "updated": "2026-12-24T04:19:02Z",
-      "desc": "larp-more-better: 81.8 FPS on Series S on an RTX 5070 Ti, from a fair run (open world, the console's own settings, ray tracing at its lowest).",
+      "desc": "larp-more-better: 60.0 FPS on Series S and 66.9 FPS on Series X on an RTX 5070 Ti, at the console's own settings.",
       "details": "larp-more-better v0.8.1, fair run on 24 Dec 2026 on an RTX 5050 Laptop GPU 8 GB: Series S with the console's own settings at 60 FPS, ray tracing at its lowest. Open world 32.7 FPS (1% low 21.7), 33.7 FPS with the console's ray tracing, prologue 41.2 FPS. 100.0% of open-world frames came in under 50 ms. No crashes. Series X: 18.4 FPS. Run without its shader pack, which is not in its source. Stability is 80 until testers rate it. The open world now starts in a lighter spot than in runs up to 18 Dec, so its FPS is not directly comparable with those.",
       "metrics": {
         "story": "N/A",
@@ -28692,8 +28300,49 @@
             "G2: a ray-tracing dispatch that reaches a top level not built yet gets an empty one, so its rays miss every object (rt.rs structure).",
             "G3: everything held is forced through at Present (drain_held(true) in release_held_at_present).",
             "G4: mesh dispatches run their x groups only, indirect DispatchMeshX calls are dropped, and its loop limits are 128/256/4096 caps."
-          ]
-        }
+          ],
+          "v4": {
+            "gates": {
+              "g0": "hold",
+              "g1": "fail",
+              "g2": "fail",
+              "g3": "pass",
+              "g4": "fail",
+              "g5": "pass",
+              "g6": "hold"
+            },
+            "version": "v0.9.1",
+            "notes": [
+              "Carried over to the v4 rules from a check under the earlier rules."
+            ]
+          }
+        },
+        "consoleRuns": [
+          {
+            "console": "series-s",
+            "gpu": "RTX 5070 Ti",
+            "avg": 60.0,
+            "median": 60.01,
+            "low1": 57.93,
+            "version": "v0.8.1"
+          },
+          {
+            "console": "series-s",
+            "gpu": "RTX 5070 Ti",
+            "avg": 60.0,
+            "median": 60.0,
+            "low1": 57.94,
+            "version": "v0.8.1"
+          },
+          {
+            "console": "series-x",
+            "gpu": "RTX 5090",
+            "avg": 89.04,
+            "median": 90.48,
+            "low1": 59.43,
+            "version": "v0.9.1"
+          }
+        ]
       },
       "scoreHistory": []
     },
@@ -28713,7 +28362,7 @@
       "url": "https://git.gtahub.st/proneon/Vertex",
       "releasesUrl": "https://git.gtahub.st/proneon/Vertex/releases",
       "updated": "2026-12-25T09:24:49Z",
-      "desc": "Vertex: 53.5 FPS on Series S on an RTX 5070 Ti, from a fair run (open world, the console's own settings, ray tracing at its lowest).",
+      "desc": "Vertex: 56.1 FPS on Series S and 36.9 FPS on Series X on an RTX 5070 Ti, at the console's own settings.",
       "details": "Vertex 3.3.0 by proneon, based on VIctory and the LARP family, fair run on 25 Dec 2026 on an RTX 5050 Laptop GPU 8 GB: Series S with the console's own settings at 60 FPS, ray tracing at its lowest. Open world 21.4 FPS (1% low 2), 22.1 FPS with the console's ray tracing, prologue 27.4 FPS. 80.3% of open-world frames came in under 50 ms. No crashes, but the open world stood still once for 5.7 seconds. The run used the build's own DLSS at the console's render size, because the picture was black with the game's own upscaler. Built from its published source and run without the launcher; five files missing there were taken from its earlier source.",
       "metrics": {
         "story": "N/A",
@@ -29878,8 +29527,40 @@
             "G2: a ray-tracing dispatch waits up to 2 seconds for a top level that is still being built.",
             "G3: waits at Present are never forced through.",
             "G4: shader loops are cut at 128, 256 or 4096 rounds."
-          ]
-        }
+          ],
+          "v4": {
+            "gates": {
+              "g0": "hold",
+              "g1": "pass",
+              "g2": "pass",
+              "g3": "pass",
+              "g4": "fail",
+              "g6": "hold"
+            },
+            "version": "3.3.0",
+            "notes": [
+              "Carried over to the v4 rules from the site's own earlier check; gate 0 covers only public source and a license so far."
+            ]
+          }
+        },
+        "consoleRuns": [
+          {
+            "console": "series-s",
+            "gpu": "RX 6950 XT",
+            "avg": 45.47,
+            "median": 46.43,
+            "low1": 28.34,
+            "version": "v4.0.1"
+          },
+          {
+            "console": "series-x",
+            "gpu": "RTX 5090",
+            "avg": 49.16,
+            "median": 50.18,
+            "low1": 20.91,
+            "version": "v4.0.1"
+          }
+        ]
       },
       "scoreHistory": []
     },
@@ -29898,7 +29579,7 @@
       "url": "https://github.com/FaelSemW/Rafx-Nvidia",
       "releasesUrl": "https://github.com/FaelSemW/Rafx-Nvidia/releases",
       "updated": "2026-12-25T14:16:04Z",
-      "desc": "RAFx NVIDIA: 60.5 FPS on Series S on an RTX 5070 Ti, from a fair run (open world, the console's own settings, ray tracing at its lowest).",
+      "desc": "RAFx NVIDIA: 62.3 FPS on Series S and 39.0 FPS on Series X on an RTX 5070 Ti, at the console's own settings.",
       "details": "RAFx NVIDIA v1.2.5 by FaelSemW, a build for NVIDIA cards with its own launcher, fair run on 25 Dec 2026 on an RTX 5050 Laptop GPU 8 GB: Series S with the console's own settings at 60 FPS, ray tracing at its lowest. Open world 24.2 FPS (1% low 12.3), 24.3 FPS with the console's ray tracing, prologue 33.1 FPS. 95.3% of open-world frames came in under 50 ms. No crashes. Stability is 80 until testers rate it.",
       "metrics": {
         "story": "N/A",
@@ -30342,8 +30023,39 @@
           "notes": [
             "G2: a ray-tracing dispatch that reaches a top level not built yet gets an empty one, so its rays miss every object.",
             "G4: mesh dispatches run in full and no loop is cut short."
-          ]
-        }
+          ],
+          "v4": {
+            "gates": {
+              "g0": "hold",
+              "g1": "pass",
+              "g2": "fail",
+              "g3": "pass",
+              "g4": "pass"
+            },
+            "version": "v1.2.5",
+            "notes": [
+              "Carried over to the v4 rules from the site's own earlier check; gate 0 covers only public source and a license so far."
+            ]
+          }
+        },
+        "consoleRuns": [
+          {
+            "console": "series-s",
+            "gpu": "RTX 5070",
+            "avg": 50.65,
+            "median": 52.38,
+            "low1": 23.37,
+            "version": "v1.2.6"
+          },
+          {
+            "console": "series-x",
+            "gpu": "RTX 5070 Ti",
+            "avg": 39.03,
+            "median": 39.53,
+            "low1": 19.9,
+            "version": "v1.2.6"
+          }
+        ]
       },
       "scoreHistory": []
     },
@@ -30363,7 +30075,7 @@
       "url": "https://github.com/HellzYeahh/PegasusVI",
       "releasesUrl": "https://github.com/HellzYeahh/PegasusVI/releases",
       "updated": "2026-12-29T13:00:36Z",
-      "desc": "PegasusVI: 59.5 FPS on Series S on an RTX 5070 Ti, from a Freecam flight over the city with the console's own settings.",
+      "desc": "PegasusVI: 56.7 FPS on Series S and about 37.1 FPS on Series X on an RTX 5070 Ti, at the console's own settings.",
       "details": "PegasusVI v3.7.0 by HellzYeahh. Freecam flight on 29 Dec 2026 on an RTX 5050 Laptop GPU 8 GB: Series S with the console's own settings and ray tracing, one warm-up and one measured flight of 339 seconds over six city zones. 23.8 FPS (1% low 11.3). 77.1% of frames came in under 50 ms; the longest took 125 ms. The NVIDIA driver gave it a 512 MB shader heap; builds in this set had 512 or 1,024 MB, which may move the frame rate. Freecam results are a set of their own: do not compare them with open-world runs. Stability is 80 until testers rate it.",
       "metrics": {
         "story": "N/A",
@@ -30838,8 +30550,33 @@
             "G2: a ray-tracing dispatch that reaches a top level not built yet gets an empty one, so its rays miss every object on NVIDIA.",
             "G3: waits at Present are never forced through.",
             "G4: mesh dispatches are complete and loops are not capped."
-          ]
-        }
+          ],
+          "v4": {
+            "gates": {
+              "g0": "hold",
+              "g1": "hold",
+              "g2": "fail",
+              "g3": "pass",
+              "g4": "pass",
+              "g6": "hold"
+            },
+            "version": "v3.7.0",
+            "notes": [
+              "Carried over to the v4 rules from the site's own earlier check; gate 0 covers only public source and a license so far.",
+              "G1: draws wait or come in late while shaders compile, which v4 allows; a clean run on both consoles is still needed to pass."
+            ]
+          }
+        },
+        "consoleRuns": [
+          {
+            "console": "series-s",
+            "gpu": "RTX 5060",
+            "avg": 26.08,
+            "median": 26.97,
+            "low1": 4.98,
+            "version": "v4.1.0"
+          }
+        ]
       },
       "scoreHistory": []
     },
@@ -30858,7 +30595,7 @@
       "url": "https://github.com/2archiver/Shiraz",
       "releasesUrl": "https://github.com/2archiver/Shiraz/releases",
       "updated": "2026-12-29T12:10:01Z",
-      "desc": "Shiraz: 74.2 FPS on Series S on an RTX 5070 Ti, from a Freecam flight over the city with the console's own settings.",
+      "desc": "Shiraz: 54.6 FPS on Series S and about 35.7 FPS on Series X on an RTX 5070 Ti, at the console's own settings.",
       "details": "Shiraz 3.8 by 2archiver. Freecam flight on 29 Dec 2026 on an RTX 5050 Laptop GPU 8 GB: Series S with the console's own settings and ray tracing, one warm-up and one measured flight of 339 seconds over six city zones. 29.7 FPS (1% low 13.2). 96.2% of frames came in under 50 ms; the longest took 161 ms. The NVIDIA driver gave it a 1024 MB shader heap; builds in this set had 512 or 1,024 MB, which may move the frame rate. Freecam results are a set of their own: do not compare them with open-world runs. Stability is 80 until testers rate it.",
       "metrics": {
         "story": "N/A",
@@ -31332,8 +31069,32 @@
             "G2: a ray-tracing dispatch that reaches a top level not built yet gets an empty one, so its rays miss every object on NVIDIA.",
             "G3: held work is forced only when settling fails; the log does not count it, so it is not settled.",
             "G4: mesh dispatches are complete; loops stop only after 1,048,576 rounds."
-          ]
-        }
+          ],
+          "v4": {
+            "gates": {
+              "g0": "hold",
+              "g1": "pass",
+              "g2": "fail",
+              "g3": "hold",
+              "g4": "fail"
+            },
+            "version": "3.8",
+            "notes": [
+              "Carried over to the v4 rules from the site's own earlier check; gate 0 covers only public source and a license so far.",
+              "G4: loops stop after 1,048,576 rounds; v4 allows no cap."
+            ]
+          }
+        },
+        "consoleRuns": [
+          {
+            "console": "series-s",
+            "gpu": "RTX 5060",
+            "avg": 25.09,
+            "median": 25.89,
+            "low1": 12.66,
+            "version": "v4.0"
+          }
+        ]
       },
       "scoreHistory": []
     },
@@ -31353,7 +31114,7 @@
       "url": "https://github.com/vi-gilante/vigilante",
       "releasesUrl": "https://github.com/vi-gilante/vigilante/releases",
       "updated": "2026-12-25T13:19:40Z",
-      "desc": "VIgilante: 53.2 FPS on Series S on an RTX 5070 Ti, from a fair run (open world, the console's own settings, ray tracing at its lowest).",
+      "desc": "VIgilante: 53.9 FPS on Series S and about 35.2 FPS on Series X on an RTX 5070 Ti, at the console's own settings.",
       "details": "VIgilante 3.1.4 by vi-gilante, a larp fork with its own launcher, fair run on 25 Dec 2026 on an RTX 5050 Laptop GPU 8 GB: Series S with the console's own settings at 60 FPS, ray tracing at its lowest. Open world 21.3 FPS (1% low 12.7), 19.4 FPS with the console's ray tracing, prologue 25.3 FPS. 79.2% of open-world frames came in under 50 ms. No crashes. The run used the build's own DLSS at the console's render size, because the picture was black with the game's own upscaler. Stability is 80 until testers rate it.",
       "metrics": {
         "story": "N/A",
@@ -31802,8 +31563,32 @@
             "G2: a ray-tracing dispatch that reaches a top level not built yet gets an empty one, so its rays miss every object.",
             "G3: everything held is forced through at Present, unless its strict mode is on.",
             "G4: mesh dispatches run their x groups only and indirect ones are dropped, unless its strict mode is on."
-          ]
-        }
+          ],
+          "v4": {
+            "gates": {
+              "g0": "hold",
+              "g1": "pass",
+              "g2": "fail",
+              "g3": "fail",
+              "g4": "fail",
+              "g6": "fail"
+            },
+            "version": "3.1.4",
+            "notes": [
+              "Carried over to the v4 rules from the site's own earlier check; gate 0 covers only public source and a license so far."
+            ]
+          }
+        },
+        "consoleRuns": [
+          {
+            "console": "series-s",
+            "gpu": "RTX 5050 Laptop",
+            "avg": 21.3,
+            "median": 21.0,
+            "low1": 12.7,
+            "version": "3.1.4"
+          }
+        ]
       },
       "scoreHistory": []
     },
@@ -31823,7 +31608,7 @@
       "url": "https://git.gtahub.st/Canigia/ViceBar",
       "releasesUrl": "https://git.gtahub.st/Canigia/ViceBar/releases",
       "updated": "2026-12-26T08:56:51Z",
-      "desc": "ViceBar: 86.2 FPS on Series S on an RTX 5070 Ti, from a fair run (open world, the console's own settings, ray tracing at its lowest).",
+      "desc": "ViceBar: 66.0 FPS on Series S and about 43.2 FPS on Series X on an RTX 5070 Ti, at the console's own settings.",
       "details": "ViceBar v1.0.1 by Canigia, an Italian build from the LARP family with its own launcher, fair run on 26 Dec 2026 on an RTX 5050 Laptop GPU 8 GB: Series S with the console's own settings at 60 FPS, ray tracing at its lowest. Open world 34.5 FPS (1% low 21.7), 35.6 FPS with the console's ray tracing, prologue 42.1 FPS. 99.9% of open-world frames came in under 50 ms. No crashes, and no stall longer than 0.3 seconds. Stability is 80 until testers rate it.",
       "metrics": {
         "story": "N/A",
@@ -32276,8 +32061,33 @@
             "G2: a ray-tracing dispatch that reaches a top level not built yet gets an empty one, so its rays miss every object on NVIDIA.",
             "G3: everything held is forced through at Present.",
             "G4: mesh dispatches run their x groups only, and loops are capped."
-          ]
-        }
+          ],
+          "v4": {
+            "gates": {
+              "g0": "pass",
+              "g1": "fail",
+              "g2": "fail",
+              "g3": "fail",
+              "g4": "fail",
+              "g5": "fail",
+              "g6": "pass"
+            },
+            "version": "v1.0.1",
+            "notes": [
+              "Carried over to the v4 rules from a check under the earlier rules."
+            ]
+          }
+        },
+        "consoleRuns": [
+          {
+            "console": "series-s",
+            "gpu": "RTX 5060",
+            "avg": 30.35,
+            "median": 30.68,
+            "low1": 18.73,
+            "version": "v2.0.0"
+          }
+        ]
       },
       "scoreHistory": []
     },
@@ -32297,7 +32107,7 @@
       "url": "https://github.com/lewisdoesstuff/qfv",
       "releasesUrl": "https://github.com/lewisdoesstuff/qfv/releases",
       "updated": "2026-12-26T09:37:21Z",
-      "desc": "qfv: 69.8 FPS on Series S on an RTX 5070 Ti, from a fair run (open world, the console's own settings, ray tracing at its lowest).",
+      "desc": "qfv: 61.0 FPS on Series S and about 39.9 FPS on Series X on an RTX 5070 Ti, at the console's own settings.",
       "details": "qfv 0.4.0 by lewisdoesstuff, a Vulkan build from the VIctory family, fair run on 26 Dec 2026 on an RTX 5050 Laptop GPU 8 GB: Series S with the console's own settings at 60 FPS, ray tracing at its lowest. Open world 27.9 FPS (1% low 16.3), 27.5 FPS with the console's ray tracing, prologue 28.0 FPS. 98.5% of open-world frames came in under 50 ms. No crashes in the measured passes. The prologue stood still once for 15.9 seconds; the longest stall in the open world was 1.7 seconds. Stability is 80 until testers rate it.",
       "metrics": {
         "story": "N/A",
@@ -32739,8 +32549,34 @@
           "notes": [
             "G1: a draw is skipped when its pipeline is not ready after 50 ms.",
             "G4: loops are not capped."
-          ]
-        }
+          ],
+          "v4": {
+            "gates": {
+              "g0": "pass",
+              "g1": "hold",
+              "g2": "pass",
+              "g3": "pass",
+              "g4": "pass",
+              "g5": "pass",
+              "g6": "pass"
+            },
+            "version": "v0.4.1",
+            "notes": [
+              "Carried over to the v4 rules from a check under the earlier rules.",
+              "G1: draws wait or come in late while shaders compile, which v4 allows; a clean run on both consoles is still needed to pass."
+            ]
+          }
+        },
+        "consoleRuns": [
+          {
+            "console": "series-s",
+            "gpu": "RTX 5070",
+            "avg": 49.65,
+            "median": 50.45,
+            "low1": 24.84,
+            "version": "v0.4.0"
+          }
+        ]
       },
       "scoreHistory": []
     },
@@ -32760,7 +32596,7 @@
       "url": "https://git.gtahub.st/InternalEXE/coroq",
       "releasesUrl": "https://git.gtahub.st/InternalEXE/coroq/releases",
       "updated": "2026-12-29T14:39:09Z",
-      "desc": "Coroq: 49.8 FPS on Series S on an RTX 5070 Ti, from a Freecam flight over the city with the console's own settings.",
+      "desc": "Coroq: 50.3 FPS on Series S and about 32.9 FPS on Series X on an RTX 5070 Ti, at the console's own settings.",
       "details": "Coroq 1.5.1 by InternalEXE. Freecam flight on 29 Dec 2026 on an RTX 5050 Laptop GPU 8 GB: Series S with the console's own settings and ray tracing, one warm-up and one measured flight of 339 seconds over six city zones. 19.9 FPS (1% low 10.8). 53.9% of frames came in under 50 ms; the longest took 759 ms. It drew at 1080p, the full output size, not the console's 720p, so its frame rate is not like for like. The set weather did not hold in any of the six zones of the flight; its effect on the frame rate was not measured. The NVIDIA driver gave it a 512 MB shader heap; builds in this set had 512 or 1,024 MB, which may move the frame rate. Freecam results are a set of their own: do not compare them with open-world runs. Stability is 80 until testers rate it.",
       "metrics": {
         "story": "N/A",
@@ -33240,8 +33076,32 @@
             "G2: a ray-tracing dispatch that reaches a top level not built yet gets an empty one, so its rays miss every object on NVIDIA.",
             "G3: held work is passed through at Present (read in 1.5.0).",
             "G4: one mesh path runs its x groups only, and loops are capped."
-          ]
-        }
+          ],
+          "v4": {
+            "gates": {
+              "g0": "pass",
+              "g1": "fail",
+              "g2": "fail",
+              "g3": "fail",
+              "g4": "fail",
+              "g6": "fail"
+            },
+            "version": "v1.6.1",
+            "notes": [
+              "Checked under the v4 rules."
+            ]
+          }
+        },
+        "consoleRuns": [
+          {
+            "console": "series-s",
+            "gpu": "RTX 5050 Laptop",
+            "avg": 19.9,
+            "median": 20.1,
+            "low1": 10.8,
+            "version": "1.5.1"
+          }
+        ]
       },
       "scoreHistory": []
     },
@@ -33261,7 +33121,7 @@
       "url": "https://github.com/sanzaru-js/Bedrock",
       "releasesUrl": "https://github.com/sanzaru-js/Bedrock/releases",
       "updated": "2026-12-29T06:55:06Z",
-      "desc": "Bedrock: 70.0 FPS on Series S on an RTX 5070 Ti, from a Freecam flight over the city with the console's own settings.",
+      "desc": "Bedrock: 67.9 FPS on Series S and 52.1 FPS on Series X on an RTX 5070 Ti, at the console's own settings.",
       "details": "Bedrock v0.9.1-bedrock.1 by sanzaru-js, a larp fork that starts with the console's own picture. Freecam flight on 29 Dec 2026 on an RTX 5050 Laptop GPU 8 GB: Series S with the console's own settings and ray tracing, one warm-up and one measured flight of 339 seconds over six city zones. 28.0 FPS (1% low 16.9). 98.9% of frames came in under 50 ms; the longest took 120 ms. The NVIDIA driver gave it a 512 MB shader heap; builds in this set had 512 or 1,024 MB, which may move the frame rate. Freecam results are a set of their own: do not compare them with open-world runs. Stability is 80 until testers rate it.",
       "metrics": {
         "story": "N/A",
@@ -33321,8 +33181,41 @@
             "G2: uses the game's own structure ahead of its build; an empty one only as a last resort.",
             "G3: a held Present waits; nothing is forced unless switched on.",
             "G4: mesh dispatches are complete, but loops stop after 65,536 rounds. No verdict on that limit yet, so no points are taken off."
-          ]
-        }
+          ],
+          "v4": {
+            "gates": {
+              "g0": "pass",
+              "g1": "fail",
+              "g2": "fail",
+              "g3": "pass",
+              "g4": "fail",
+              "g5": "fail",
+              "g6": "pass"
+            },
+            "version": "v0.9.1-bedrock.1",
+            "notes": [
+              "Carried over to the v4 rules from a check under the earlier rules."
+            ]
+          }
+        },
+        "consoleRuns": [
+          {
+            "console": "series-s",
+            "gpu": "RX 6950 XT",
+            "avg": 55.0,
+            "median": 56.33,
+            "low1": 37.86,
+            "version": "v0.9.1-bedrock.1"
+          },
+          {
+            "console": "series-x",
+            "gpu": "RTX 5090",
+            "avg": 69.35,
+            "median": 70.0,
+            "low1": 45.16,
+            "version": "v0.9.1-bedrock.1"
+          }
+        ]
       },
       "benchmark": {
         "title": "Bedrock v0.9.1-bedrock.1 · Freecam flight, 29 Dec 2026 (Series S)",
@@ -33389,7 +33282,7 @@
       "url": "https://git.gtahub.st/ClemEsBot1/vodka-continued",
       "releasesUrl": "https://git.gtahub.st/ClemEsBot1/vodka-continued/releases",
       "updated": "2026-12-29T06:05:00Z",
-      "desc": "Vodka Continued: 77.5 FPS on Series S on an RTX 5070 Ti, from a Freecam flight over the city with the console's own settings.",
+      "desc": "Vodka Continued: 68.0 FPS on Series S and 47.5 FPS on Series X on an RTX 5070 Ti, at the console's own settings.",
       "details": "Vodka Continued 1.1.3 by ClemEsBot1, a community continuation of an older larp fork. Freecam flight on 29 Dec 2026 on an RTX 5050 Laptop GPU 8 GB: Series S with the console's own settings and ray tracing, one warm-up and one measured flight of 339 seconds over six city zones. 31.0 FPS (1% low 20.5). 99.8% of frames came in under 50 ms; the longest took 74 ms. The NVIDIA driver gave it a 1024 MB shader heap; builds in this set had 512 or 1,024 MB, which may move the frame rate. Freecam results are a set of their own: do not compare them with open-world runs. Stability is 80 until testers rate it.",
       "metrics": {
         "story": "N/A",
@@ -33462,8 +33355,50 @@
             "G2: a ray-tracing dispatch that reaches a top level not built yet gets an empty one, so its rays miss every object on NVIDIA.",
             "G3: held work is forced through at Present, past waits that are not met.",
             "G4: mesh dispatches are complete; loops stop only after 1,048,576 rounds."
-          ]
-        }
+          ],
+          "v4": {
+            "gates": {
+              "g0": "pass",
+              "g1": "hold",
+              "g2": "fail",
+              "g3": "fail",
+              "g4": "fail",
+              "g5": "fail",
+              "g6": "hold"
+            },
+            "version": "1.1.1",
+            "notes": [
+              "Carried over to the v4 rules from a check under the earlier rules.",
+              "G1: draws wait or come in late while shaders compile, which v4 allows; a clean run on both consoles is still needed to pass."
+            ]
+          }
+        },
+        "consoleRuns": [
+          {
+            "console": "series-s",
+            "gpu": "RTX 5060",
+            "avg": 31.54,
+            "median": 32.07,
+            "low1": 21.02,
+            "version": "v1.1.4"
+          },
+          {
+            "console": "series-s",
+            "gpu": "RX 6950 XT",
+            "avg": 54.65,
+            "median": 55.6,
+            "low1": 35.97,
+            "version": "v1.1.4"
+          },
+          {
+            "console": "series-x",
+            "gpu": "RX 6950 XT",
+            "avg": 35.34,
+            "median": 36.22,
+            "low1": 23.33,
+            "version": "v1.1.4"
+          }
+        ]
       },
       "benchmark": {
         "title": "Vodka Continued 1.1.3 · Freecam flight, 29 Dec 2026 (Series S)",
@@ -33530,7 +33465,7 @@
       "url": "https://github.com/nebulabeta/NebulaLauncher",
       "releasesUrl": "https://github.com/nebulabeta/NebulaLauncher/releases",
       "updated": "2026-12-29T05:14:52Z",
-      "desc": "Nebula: 72.0 FPS on Series S on an RTX 5070 Ti, from a Freecam flight over the city with the console's own settings.",
+      "desc": "Nebula: 72.8 FPS on Series S and about 47.6 FPS on Series X on an RTX 5070 Ti, at the console's own settings.",
       "details": "Nebula v1.46.1 by nebulabeta, a launcher with its own engine, a fork of tequila 0.8.1. Freecam flight on 29 Dec 2026 on an RTX 5050 Laptop GPU 8 GB: Series S with the console's own settings and ray tracing, one warm-up and one measured flight of 339 seconds over six city zones. 28.8 FPS (1% low 16.6). 98.4% of frames came in under 50 ms; the longest took 86 ms. The set weather did not hold in three of the six zones of the flight; its effect on the frame rate was not measured. The NVIDIA driver gave it a 1024 MB shader heap; builds in this set had 512 or 1,024 MB, which may move the frame rate. Freecam results are a set of their own: do not compare them with open-world runs. Stability is 80 until testers rate it.",
       "metrics": {
         "story": "N/A",
@@ -33601,8 +33536,34 @@
             "G2: a ray-tracing dispatch that reaches a top level not built yet gets an empty one, so its rays miss every object on NVIDIA.",
             "G3: held work is forced through at Present, past waits that are not met.",
             "G4: mesh dispatches run their x groups only, and loops are capped."
-          ]
-        }
+          ],
+          "v4": {
+            "gates": {
+              "g0": "pass",
+              "g1": "hold",
+              "g2": "fail",
+              "g3": "fail",
+              "g4": "fail",
+              "g5": "pass",
+              "g6": "fail"
+            },
+            "version": "main 993ead5",
+            "notes": [
+              "Carried over to the v4 rules from a check under the earlier rules.",
+              "G1: draws wait or come in late while shaders compile, which v4 allows; a clean run on both consoles is still needed to pass."
+            ]
+          }
+        },
+        "consoleRuns": [
+          {
+            "console": "series-s",
+            "gpu": "RTX 5050 Laptop",
+            "avg": 28.8,
+            "median": 29.2,
+            "low1": 16.6,
+            "version": "v1.46.1"
+          }
+        ]
       },
       "benchmark": {
         "title": "Nebula v1.46.1 · Freecam flight, 29 Dec 2026 (Series S)",
@@ -37250,6 +37211,1177 @@
       ],
       "renamedTo": null,
       "note": "Removed 18 Dec 2026: the project went closed source."
+    },
+    "Dagorhir": {
+      "lastSeenCommit": "ac74f71",
+      "lastSeenAt": "2027-01-01T12:00:00+00:00",
+      "record": {
+        "name": "Dagorhir",
+        "author": "dagorhir-larpiest",
+        "avatar": "https://github.com/dagorhir-larpiest.png?size=88",
+        "status": "Playable",
+        "vendor": [
+          "nvidia",
+          "amd"
+        ],
+        "os": "windows",
+        "verified": true,
+        "url": "https://github.com/dagorhir-larpiest/dagorhir",
+        "updated": "2026-12-24T06:12:34Z",
+        "desc": "Dagorhir: 55.4 FPS on Series S on an RTX 5070 Ti, from fair runs (open world, the console's own settings, ray tracing at its lowest).",
+        "details": "Dagorhir v0.4.1 by dagorhir-larpiest, fair run on 24 Dec 2026 on an RTX 5050 Laptop GPU 8 GB: Series S with the console's own settings at 60 FPS, ray tracing at its lowest. Open world 23.8 FPS (1% low 16.7), 24.0 FPS with the console's ray tracing, prologue 34.1 FPS. 96.7% of open-world frames came in under 50 ms. No crashes, freezes or dropped draws. It makes 25,365 pipelines before its first start (37 minutes). The testers' earlier runs are on the Benchmark tab. The open world now starts in a lighter spot than in runs up to 18 Dec, so its FPS is not directly comparable with those.",
+        "metrics": {
+          "story": "N/A",
+          "stability": "80%",
+          "graphics": "92%",
+          "fps": "23.8"
+        },
+        "pros": [
+          "23.8 FPS on Series S open world on an RTX 5050 Laptop",
+          "96.7% of open-world frames under 50 ms",
+          "Passes all four gates (G1 to G4) of the runtime-integrity check",
+          "Console values held, no shortcuts in the fair run",
+          "No dropped draws in any pass"
+        ],
+        "cons": [
+          "First start makes every pipeline first (37 minutes)",
+          "Series X used more memory than the 32 GB PC had free (17 Dec run)"
+        ],
+        "images": [],
+        "consoleFps": [
+          {
+            "console": "series-s",
+            "fps": 55.4,
+            "ours": false,
+            "averaged": true,
+            "note": "RTX 5070 Ti. Average of 3 fair runs converted to an RTX 5070 Ti (RTX 5050 Laptop 23.8, RTX 5050 Laptop 20.8, RTX 5070 Ti 54.8). Version v0.4 and v0.4.1 runs only. Open world, the console's own settings, ray tracing at its lowest. Each run is on the build's Benchmark tab."
+          },
+          {
+            "console": "series-x",
+            "fps": 33.4,
+            "ours": false,
+            "averaged": true,
+            "note": "RTX 5070 Ti. Average of 1 fair run on an RTX 5070 Ti (RTX 5070 Ti 33.4). Version v0.4 runs only. Open world, the console's own settings, ray tracing at its lowest. Each run is on the build's Benchmark tab."
+          }
+        ],
+        "benchmark": {
+          "title": "Dagorhir v0.4.1 · fair run, 24 Dec 2026 (Series S)",
+          "specs": {
+            "consoleProfile": "Xbox Series S",
+            "gpu": "NVIDIA RTX 5050 Laptop 8 GB",
+            "resolution": "1920 × 1080 output, 1280 × 720 render",
+            "upscaling": "The game's own (two thirds of the output)",
+            "frameGen": "Off",
+            "rayTracing": "Lowest (fair test)"
+          },
+          "performance": {
+            "targetFps": 30,
+            "avgFps": 23.8,
+            "bars": [
+              {
+                "label": "Average",
+                "value": 23.8
+              },
+              {
+                "label": "Median",
+                "value": 23.0
+              },
+              {
+                "label": "1% low",
+                "value": 16.7
+              },
+              {
+                "label": "Lowest sample",
+                "value": 16.0
+              },
+              {
+                "label": "Highest sample",
+                "value": 45.0
+              }
+            ],
+            "footerLeft": "271 seconds in the open world, ray tracing at its lowest",
+            "duration": "300 s"
+          },
+          "frameTime": {
+            "totalFrames": 7185,
+            "medianMs": 42,
+            "p90Ms": 47.5,
+            "p95Ms": 49,
+            "p99Ms": 59.1,
+            "over50Ms": 240,
+            "over100Ms": 0,
+            "longestMs": 73.5,
+            "subtitle": "7,185 frames of the open-world run (ray tracing at its lowest, 300 s), from the per-frame log."
+          },
+          "memory": {
+            "peakVramMb": 6413,
+            "avgVramMb": 6394,
+            "budgetVramMb": 8151,
+            "peakRamMb": 15001,
+            "avgRamMb": 14874,
+            "privateRamMb": 20905,
+            "commitPeakMb": 35916,
+            "minFreeRamMb": 6195,
+            "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+          },
+          "memoryTimeline": {
+            "subtitle": "Video memory and the game's RAM (working set) every 5 s of the open-world run, ray tracing at its lowest.",
+            "budgetGb": 8.0,
+            "points": [
+              {
+                "label": "0:01",
+                "vramGb": 5.83,
+                "ramGb": 14.2
+              },
+              {
+                "label": "0:06",
+                "vramGb": 5.96,
+                "ramGb": 14.45
+              },
+              {
+                "label": "0:10",
+                "vramGb": 6.24,
+                "ramGb": 14.43
+              },
+              {
+                "label": "0:16",
+                "vramGb": 6.25,
+                "ramGb": 14.47
+              },
+              {
+                "label": "0:21",
+                "vramGb": 6.25,
+                "ramGb": 14.47
+              },
+              {
+                "label": "0:25",
+                "vramGb": 6.25,
+                "ramGb": 14.46
+              },
+              {
+                "label": "0:31",
+                "vramGb": 6.25,
+                "ramGb": 14.45
+              },
+              {
+                "label": "0:35",
+                "vramGb": 6.25,
+                "ramGb": 14.54
+              },
+              {
+                "label": "0:41",
+                "vramGb": 6.25,
+                "ramGb": 14.45
+              },
+              {
+                "label": "0:45",
+                "vramGb": 6.25,
+                "ramGb": 14.58
+              },
+              {
+                "label": "0:51",
+                "vramGb": 6.25,
+                "ramGb": 14.51
+              },
+              {
+                "label": "0:56",
+                "vramGb": 6.25,
+                "ramGb": 14.49
+              },
+              {
+                "label": "1:00",
+                "vramGb": 6.25,
+                "ramGb": 14.44
+              },
+              {
+                "label": "1:06",
+                "vramGb": 6.25,
+                "ramGb": 14.44
+              },
+              {
+                "label": "1:10",
+                "vramGb": 6.25,
+                "ramGb": 14.4
+              },
+              {
+                "label": "1:16",
+                "vramGb": 6.25,
+                "ramGb": 14.47
+              },
+              {
+                "label": "1:20",
+                "vramGb": 6.25,
+                "ramGb": 14.47
+              },
+              {
+                "label": "1:26",
+                "vramGb": 6.25,
+                "ramGb": 14.46
+              },
+              {
+                "label": "1:30",
+                "vramGb": 6.25,
+                "ramGb": 14.47
+              },
+              {
+                "label": "1:36",
+                "vramGb": 6.25,
+                "ramGb": 14.47
+              },
+              {
+                "label": "1:40",
+                "vramGb": 6.25,
+                "ramGb": 14.44
+              },
+              {
+                "label": "1:46",
+                "vramGb": 6.25,
+                "ramGb": 14.53
+              },
+              {
+                "label": "1:50",
+                "vramGb": 6.25,
+                "ramGb": 14.54
+              },
+              {
+                "label": "1:56",
+                "vramGb": 6.25,
+                "ramGb": 14.52
+              },
+              {
+                "label": "2:01",
+                "vramGb": 6.25,
+                "ramGb": 14.54
+              },
+              {
+                "label": "2:05",
+                "vramGb": 6.25,
+                "ramGb": 14.54
+              },
+              {
+                "label": "2:10",
+                "vramGb": 6.26,
+                "ramGb": 14.57
+              },
+              {
+                "label": "2:16",
+                "vramGb": 6.26,
+                "ramGb": 14.6
+              },
+              {
+                "label": "2:20",
+                "vramGb": 6.26,
+                "ramGb": 14.57
+              },
+              {
+                "label": "2:26",
+                "vramGb": 6.26,
+                "ramGb": 14.6
+              },
+              {
+                "label": "2:31",
+                "vramGb": 6.26,
+                "ramGb": 14.56
+              },
+              {
+                "label": "2:35",
+                "vramGb": 6.26,
+                "ramGb": 14.6
+              },
+              {
+                "label": "2:41",
+                "vramGb": 6.26,
+                "ramGb": 14.6
+              },
+              {
+                "label": "2:45",
+                "vramGb": 6.26,
+                "ramGb": 14.6
+              },
+              {
+                "label": "2:51",
+                "vramGb": 6.26,
+                "ramGb": 14.54
+              },
+              {
+                "label": "2:55",
+                "vramGb": 6.26,
+                "ramGb": 14.51
+              },
+              {
+                "label": "3:01",
+                "vramGb": 6.26,
+                "ramGb": 14.49
+              },
+              {
+                "label": "3:05",
+                "vramGb": 6.26,
+                "ramGb": 14.52
+              },
+              {
+                "label": "3:11",
+                "vramGb": 6.26,
+                "ramGb": 14.51
+              },
+              {
+                "label": "3:15",
+                "vramGb": 6.26,
+                "ramGb": 14.49
+              },
+              {
+                "label": "3:21",
+                "vramGb": 6.26,
+                "ramGb": 14.52
+              },
+              {
+                "label": "3:26",
+                "vramGb": 6.26,
+                "ramGb": 14.52
+              },
+              {
+                "label": "3:30",
+                "vramGb": 6.26,
+                "ramGb": 14.5
+              },
+              {
+                "label": "3:36",
+                "vramGb": 6.26,
+                "ramGb": 14.5
+              },
+              {
+                "label": "3:40",
+                "vramGb": 6.26,
+                "ramGb": 14.48
+              },
+              {
+                "label": "3:46",
+                "vramGb": 6.26,
+                "ramGb": 14.54
+              },
+              {
+                "label": "3:50",
+                "vramGb": 6.26,
+                "ramGb": 14.59
+              },
+              {
+                "label": "3:56",
+                "vramGb": 6.26,
+                "ramGb": 14.56
+              },
+              {
+                "label": "4:00",
+                "vramGb": 6.26,
+                "ramGb": 14.58
+              },
+              {
+                "label": "4:06",
+                "vramGb": 6.26,
+                "ramGb": 14.64
+              },
+              {
+                "label": "4:10",
+                "vramGb": 6.26,
+                "ramGb": 14.65
+              },
+              {
+                "label": "4:16",
+                "vramGb": 6.26,
+                "ramGb": 14.64
+              },
+              {
+                "label": "4:20",
+                "vramGb": 6.26,
+                "ramGb": 14.63
+              },
+              {
+                "label": "4:26",
+                "vramGb": 6.26,
+                "ramGb": 14.63
+              },
+              {
+                "label": "4:31",
+                "vramGb": 6.26,
+                "ramGb": 14.58
+              },
+              {
+                "label": "4:35",
+                "vramGb": 6.26,
+                "ramGb": 14.57
+              },
+              {
+                "label": "4:40",
+                "vramGb": 6.26,
+                "ramGb": 14.61
+              },
+              {
+                "label": "4:46",
+                "vramGb": 6.26,
+                "ramGb": 14.59
+              },
+              {
+                "label": "4:51",
+                "vramGb": 6.26,
+                "ramGb": 14.61
+              },
+              {
+                "label": "4:55",
+                "vramGb": 6.26,
+                "ramGb": 14.59
+              }
+            ]
+          },
+          "rayTracing": {
+            "mode": "On: series-s console settings; off: lowest (this build has no off switch)",
+            "onFps": 24,
+            "offFps": 23.8,
+            "onMedianMs": 41.3,
+            "offMedianMs": 42,
+            "onP99Ms": 58.4,
+            "offP99Ms": 59.1,
+            "onVramMb": 6477,
+            "offVramMb": 6413
+          },
+          "otherRuns": [
+            {
+              "title": "Dagorhir v0.4.1 · fair run, 17 Dec 2026 (Series S)",
+              "gpu": "NVIDIA RTX 5050 Laptop 8 GB",
+              "consoleProfile": "Xbox Series S",
+              "resolution": "1920 × 1080 output, 1280 × 720 render",
+              "upscaling": "The game's own (two thirds of the output)",
+              "frameGen": "Off",
+              "rayTracing": "Lowest (fair test)",
+              "targetFps": 30,
+              "avgFps": 20.8,
+              "medianFps": 20.0,
+              "low1Fps": 14.7,
+              "minFps": 14.0,
+              "maxFps": 34.0,
+              "duration": "300 s",
+              "medianMs": 50.0,
+              "p90Ms": 58.8,
+              "p95Ms": 58.8,
+              "p99Ms": 66.7,
+              "longestMs": 71.4,
+              "recordedAt": "2026-12-17T13:05:00Z",
+              "detail": {
+                "memory": {
+                  "peakVramMb": 6589,
+                  "avgVramMb": 6498,
+                  "budgetVramMb": 8151,
+                  "peakRamMb": 14600,
+                  "avgRamMb": 14451,
+                  "privateRamMb": 20559,
+                  "commitPeakMb": 41192,
+                  "minFreeRamMb": 4751,
+                  "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+                },
+                "memoryTimeline": {
+                  "subtitle": "Video memory and the game's RAM (working set) every 5 s of the open-world run, ray tracing at its lowest.",
+                  "budgetGb": 8.0,
+                  "points": [
+                    {
+                      "label": "0:01",
+                      "vramGb": 5.87,
+                      "ramGb": 13.93
+                    },
+                    {
+                      "label": "0:06",
+                      "vramGb": 6.0,
+                      "ramGb": 13.93
+                    },
+                    {
+                      "label": "0:10",
+                      "vramGb": 6.14,
+                      "ramGb": 13.83
+                    },
+                    {
+                      "label": "0:16",
+                      "vramGb": 6.15,
+                      "ramGb": 13.88
+                    },
+                    {
+                      "label": "0:20",
+                      "vramGb": 6.15,
+                      "ramGb": 13.92
+                    },
+                    {
+                      "label": "0:25",
+                      "vramGb": 6.15,
+                      "ramGb": 13.92
+                    },
+                    {
+                      "label": "0:31",
+                      "vramGb": 6.15,
+                      "ramGb": 13.94
+                    },
+                    {
+                      "label": "0:35",
+                      "vramGb": 6.22,
+                      "ramGb": 13.97
+                    },
+                    {
+                      "label": "0:40",
+                      "vramGb": 6.22,
+                      "ramGb": 13.98
+                    },
+                    {
+                      "label": "0:46",
+                      "vramGb": 6.23,
+                      "ramGb": 14.05
+                    },
+                    {
+                      "label": "0:50",
+                      "vramGb": 6.35,
+                      "ramGb": 14.1
+                    },
+                    {
+                      "label": "0:56",
+                      "vramGb": 6.35,
+                      "ramGb": 14.09
+                    },
+                    {
+                      "label": "1:00",
+                      "vramGb": 6.35,
+                      "ramGb": 14.09
+                    },
+                    {
+                      "label": "1:05",
+                      "vramGb": 6.35,
+                      "ramGb": 14.1
+                    },
+                    {
+                      "label": "1:11",
+                      "vramGb": 6.35,
+                      "ramGb": 14.1
+                    },
+                    {
+                      "label": "1:15",
+                      "vramGb": 6.35,
+                      "ramGb": 14.1
+                    },
+                    {
+                      "label": "1:21",
+                      "vramGb": 6.36,
+                      "ramGb": 14.11
+                    },
+                    {
+                      "label": "1:25",
+                      "vramGb": 6.36,
+                      "ramGb": 14.08
+                    },
+                    {
+                      "label": "1:31",
+                      "vramGb": 6.36,
+                      "ramGb": 14.08
+                    },
+                    {
+                      "label": "1:35",
+                      "vramGb": 6.36,
+                      "ramGb": 14.08
+                    },
+                    {
+                      "label": "1:40",
+                      "vramGb": 6.36,
+                      "ramGb": 14.11
+                    },
+                    {
+                      "label": "1:46",
+                      "vramGb": 6.36,
+                      "ramGb": 14.09
+                    },
+                    {
+                      "label": "1:50",
+                      "vramGb": 6.36,
+                      "ramGb": 14.05
+                    },
+                    {
+                      "label": "1:55",
+                      "vramGb": 6.36,
+                      "ramGb": 14.03
+                    },
+                    {
+                      "label": "2:01",
+                      "vramGb": 6.36,
+                      "ramGb": 14.03
+                    },
+                    {
+                      "label": "2:05",
+                      "vramGb": 6.36,
+                      "ramGb": 14.03
+                    },
+                    {
+                      "label": "2:11",
+                      "vramGb": 6.36,
+                      "ramGb": 14.07
+                    },
+                    {
+                      "label": "2:15",
+                      "vramGb": 6.36,
+                      "ramGb": 14.07
+                    },
+                    {
+                      "label": "2:20",
+                      "vramGb": 6.36,
+                      "ramGb": 14.1
+                    },
+                    {
+                      "label": "2:26",
+                      "vramGb": 6.36,
+                      "ramGb": 14.1
+                    },
+                    {
+                      "label": "2:30",
+                      "vramGb": 6.36,
+                      "ramGb": 14.1
+                    },
+                    {
+                      "label": "2:36",
+                      "vramGb": 6.36,
+                      "ramGb": 14.16
+                    },
+                    {
+                      "label": "2:40",
+                      "vramGb": 6.36,
+                      "ramGb": 14.17
+                    },
+                    {
+                      "label": "2:45",
+                      "vramGb": 6.36,
+                      "ramGb": 14.18
+                    },
+                    {
+                      "label": "2:51",
+                      "vramGb": 6.36,
+                      "ramGb": 14.21
+                    },
+                    {
+                      "label": "2:55",
+                      "vramGb": 6.36,
+                      "ramGb": 14.19
+                    },
+                    {
+                      "label": "3:00",
+                      "vramGb": 6.36,
+                      "ramGb": 14.19
+                    },
+                    {
+                      "label": "3:06",
+                      "vramGb": 6.42,
+                      "ramGb": 14.2
+                    },
+                    {
+                      "label": "3:10",
+                      "vramGb": 6.42,
+                      "ramGb": 14.24
+                    },
+                    {
+                      "label": "3:15",
+                      "vramGb": 6.42,
+                      "ramGb": 14.26
+                    },
+                    {
+                      "label": "3:20",
+                      "vramGb": 6.42,
+                      "ramGb": 14.23
+                    },
+                    {
+                      "label": "3:26",
+                      "vramGb": 6.42,
+                      "ramGb": 14.21
+                    },
+                    {
+                      "label": "3:30",
+                      "vramGb": 6.42,
+                      "ramGb": 14.2
+                    },
+                    {
+                      "label": "3:35",
+                      "vramGb": 6.43,
+                      "ramGb": 14.22
+                    },
+                    {
+                      "label": "3:41",
+                      "vramGb": 6.43,
+                      "ramGb": 14.24
+                    },
+                    {
+                      "label": "3:45",
+                      "vramGb": 6.43,
+                      "ramGb": 14.21
+                    },
+                    {
+                      "label": "3:51",
+                      "vramGb": 6.43,
+                      "ramGb": 14.19
+                    },
+                    {
+                      "label": "3:55",
+                      "vramGb": 6.43,
+                      "ramGb": 14.17
+                    },
+                    {
+                      "label": "4:01",
+                      "vramGb": 6.43,
+                      "ramGb": 14.18
+                    },
+                    {
+                      "label": "4:05",
+                      "vramGb": 6.43,
+                      "ramGb": 14.16
+                    },
+                    {
+                      "label": "4:10",
+                      "vramGb": 6.43,
+                      "ramGb": 14.18
+                    },
+                    {
+                      "label": "4:16",
+                      "vramGb": 6.43,
+                      "ramGb": 14.14
+                    },
+                    {
+                      "label": "4:20",
+                      "vramGb": 6.43,
+                      "ramGb": 14.14
+                    },
+                    {
+                      "label": "4:26",
+                      "vramGb": 6.43,
+                      "ramGb": 14.17
+                    },
+                    {
+                      "label": "4:30",
+                      "vramGb": 6.43,
+                      "ramGb": 14.15
+                    },
+                    {
+                      "label": "4:35",
+                      "vramGb": 6.43,
+                      "ramGb": 14.19
+                    },
+                    {
+                      "label": "4:40",
+                      "vramGb": 6.43,
+                      "ramGb": 14.17
+                    },
+                    {
+                      "label": "4:46",
+                      "vramGb": 6.43,
+                      "ramGb": 14.22
+                    },
+                    {
+                      "label": "4:50",
+                      "vramGb": 6.43,
+                      "ramGb": 14.24
+                    },
+                    {
+                      "label": "4:55",
+                      "vramGb": 6.43,
+                      "ramGb": 14.24
+                    }
+                  ]
+                },
+                "rayTracing": {
+                  "mode": "On: series-s console settings; off: lowest (this build has no off switch)",
+                  "onFps": 20.4,
+                  "offFps": 20.8,
+                  "onVramMb": 6698,
+                  "offVramMb": 6589
+                },
+                "frameTimeSubtitle": "Estimated from the per-second FPS samples of the open-world run (ray tracing at its lowest): this run has no per-frame log, so frame pacing is not part of its score."
+              }
+            },
+            {
+              "title": "Dagorhir v0.4 · fair run, 16 Dec 2026 (Series S)",
+              "gpu": "NVIDIA RTX 5070 Ti 16 GB",
+              "consoleProfile": "Xbox Series S",
+              "resolution": "1920 × 1080 output, 1280 × 720 render",
+              "upscaling": "The game's own",
+              "frameGen": "Off",
+              "rayTracing": "Lowest (fair test)",
+              "targetFps": 30,
+              "avgFps": 54.8,
+              "medianFps": 55.0,
+              "low1Fps": 39,
+              "minFps": 25.0,
+              "maxFps": 60.0,
+              "duration": "300 s",
+              "totalFrames": 16423,
+              "medianMs": 18.0,
+              "p90Ms": 20.2,
+              "p95Ms": 20.9,
+              "p99Ms": 22.4,
+              "over50Ms": 4,
+              "over100Ms": 1,
+              "longestMs": 1351.9,
+              "recordedAt": "2026-12-16T15:03:00Z",
+              "cpu": "AMD Ryzen 7 7800X3D",
+              "ram": "31 GB",
+              "detail": {
+                "memory": {
+                  "peakVramMb": 12547,
+                  "avgVramMb": 12387,
+                  "budgetVramMb": 16303,
+                  "peakRamMb": 16369,
+                  "avgRamMb": 15587,
+                  "privateRamMb": 24337,
+                  "commitPeakMb": 46825,
+                  "minFreeRamMb": 3436,
+                  "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+                },
+                "rayTracing": {
+                  "mode": "On: series-s console settings; off: lowest (this build has no off switch)",
+                  "onFps": 53.4,
+                  "offFps": 54.8,
+                  "onVramMb": 12407,
+                  "offVramMb": 12547
+                },
+                "frameTimeSubtitle": "16,423 frames of the open-world run (ray tracing at its lowest, 300 s), from the per-frame log."
+              },
+              "pair": {
+                "title": "Dagorhir v0.4 · fair run, 16 Dec 2026 (Series X)",
+                "gpu": "NVIDIA RTX 5070 Ti 16 GB",
+                "consoleProfile": "Xbox Series X",
+                "resolution": "3840 × 2160 output, 2560 × 1440 render",
+                "upscaling": "The game's own",
+                "frameGen": "Off",
+                "rayTracing": "Lowest (fair test)",
+                "targetFps": 30,
+                "avgFps": 33.4,
+                "medianFps": 33.0,
+                "low1Fps": 20.7,
+                "minFps": 4.0,
+                "maxFps": 53.0,
+                "duration": "300 s",
+                "totalFrames": 10043,
+                "medianMs": 30.4,
+                "p90Ms": 32.6,
+                "p95Ms": 33.5,
+                "p99Ms": 34.7,
+                "over50Ms": 4,
+                "over100Ms": 1,
+                "longestMs": 1389.5,
+                "recordedAt": "2026-12-16T15:29:00Z",
+                "cpu": "AMD Ryzen 7 7800X3D",
+                "ram": "31 GB",
+                "detail": {
+                  "memory": {
+                    "peakVramMb": 13637,
+                    "avgVramMb": 13545,
+                    "budgetVramMb": 16303,
+                    "peakRamMb": 17976,
+                    "avgRamMb": 17311,
+                    "privateRamMb": 27280,
+                    "commitPeakMb": 49657,
+                    "minFreeRamMb": 2083,
+                    "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+                  },
+                  "rayTracing": {
+                    "mode": "On: series-x console settings; off: lowest (this build has no off switch)",
+                    "onFps": 31.9,
+                    "offFps": 33.4,
+                    "onVramMb": 13778,
+                    "offVramMb": 13637
+                  },
+                  "frameTimeSubtitle": "10,043 frames of the open-world run (ray tracing at its lowest, 300 s), from the per-frame log."
+                }
+              }
+            },
+            {
+              "title": "Dagorhir v0.2.1 · fair run, 13 Dec 2026 (Series S)",
+              "gpu": "NVIDIA RTX 5070 Ti 16 GB",
+              "consoleProfile": "Xbox Series S",
+              "resolution": "1920 × 1080 output, 1280 × 720 render",
+              "upscaling": "The game's own",
+              "frameGen": "Off",
+              "rayTracing": "Lowest (fair test)",
+              "targetFps": 30,
+              "avgFps": 44.5,
+              "medianFps": 44.0,
+              "low1Fps": 38.0,
+              "minFps": 38.0,
+              "maxFps": 60.0,
+              "duration": "300 s",
+              "totalFrames": 13367,
+              "medianMs": 22.4,
+              "p90Ms": 24.7,
+              "p95Ms": 25.5,
+              "p99Ms": 26.7,
+              "over50Ms": 1,
+              "over100Ms": 0,
+              "longestMs": 78.6,
+              "recordedAt": "2026-12-13T00:00:00Z",
+              "cpu": "AMD Ryzen 7 7800X3D",
+              "ram": "31 GB",
+              "source": "tester",
+              "scored": false,
+              "fair": true,
+              "detail": {
+                "memory": {
+                  "peakVramMb": 12394,
+                  "avgVramMb": 12235,
+                  "budgetVramMb": 16303,
+                  "peakRamMb": 14831,
+                  "avgRamMb": 14402,
+                  "privateRamMb": 22875,
+                  "commitPeakMb": 54603,
+                  "minFreeRamMb": 4215,
+                  "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+                },
+                "rayTracing": {
+                  "mode": "On: series-s console settings; off: lowest (this build has no off switch)",
+                  "onFps": 44.4,
+                  "offFps": 44.5,
+                  "onMedianMs": 22.4,
+                  "offMedianMs": 22.4,
+                  "onP99Ms": 27.8,
+                  "offP99Ms": 26.7,
+                  "onVramMb": 12366,
+                  "offVramMb": 12394
+                },
+                "frameTimeSubtitle": "Every frame of the open-world run, recorded with PresentMon."
+              }
+            },
+            {
+              "title": "Dagorhir v0.2.1 · fair run, 13 Dec 2026 (Series S)",
+              "gpu": "NVIDIA RTX 5070 Ti 16 GB",
+              "consoleProfile": "Xbox Series S",
+              "resolution": "1920 × 1080 output, 1280 × 720 render",
+              "upscaling": "The game's own",
+              "frameGen": "Off",
+              "rayTracing": "Lowest (fair test)",
+              "targetFps": 30,
+              "avgFps": 44.4,
+              "medianFps": 44.0,
+              "low1Fps": 36.3,
+              "minFps": 36.0,
+              "maxFps": 60.0,
+              "duration": "300 s",
+              "totalFrames": 12038,
+              "medianMs": 22.7,
+              "p90Ms": 25.6,
+              "p95Ms": 26.3,
+              "p99Ms": 27.0,
+              "over50Ms": 0,
+              "over100Ms": 0,
+              "longestMs": 27.8,
+              "recordedAt": "2026-12-13T10:28:00Z",
+              "detail": {
+                "memory": {
+                  "peakVramMb": 12006,
+                  "avgVramMb": 11879,
+                  "budgetVramMb": 16303,
+                  "peakRamMb": 14530,
+                  "avgRamMb": 13824,
+                  "privateRamMb": 22894,
+                  "commitPeakMb": 54789,
+                  "minFreeRamMb": 5143,
+                  "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+                },
+                "rayTracing": {
+                  "mode": "On: series-s console settings; off: lowest (this build has no off switch)",
+                  "onFps": 44,
+                  "offFps": 44.4,
+                  "onVramMb": 11905,
+                  "offVramMb": 12006
+                },
+                "frameTimeSubtitle": "Estimated from 271 per-second FPS samples (open world, ray tracing at its lowest, 300 s); this run has no per-frame log. Frames in seconds averaging under 20 FPS count as over 50 ms."
+              },
+              "cpu": "AMD Ryzen 7 7800X3D",
+              "ram": "31 GB",
+              "note": "Same build, run with the older fair kit (no per-frame log).",
+              "pair": {
+                "title": "Dagorhir v0.2.1 · fair run, 13 Dec 2026 (Series X)",
+                "gpu": "NVIDIA RTX 5070 Ti 16 GB",
+                "consoleProfile": "Xbox Series X",
+                "resolution": "3840 × 2160 output, 2560 × 1440 render",
+                "upscaling": "The game's own",
+                "frameGen": "Off",
+                "rayTracing": "Lowest (fair test)",
+                "targetFps": 30,
+                "avgFps": 29.0,
+                "medianFps": 29.0,
+                "low1Fps": 25.0,
+                "minFps": 25.0,
+                "maxFps": 49.0,
+                "duration": "300 s",
+                "totalFrames": 7936,
+                "medianMs": 34.5,
+                "p90Ms": 38.5,
+                "p95Ms": 40.0,
+                "p99Ms": 40.0,
+                "over50Ms": 0,
+                "over100Ms": 0,
+                "longestMs": 40.0,
+                "recordedAt": "2026-12-13T10:28:00Z",
+                "detail": {
+                  "memory": {
+                    "peakVramMb": 13748,
+                    "avgVramMb": 13700,
+                    "budgetVramMb": 16303,
+                    "peakRamMb": 16004,
+                    "avgRamMb": 15545,
+                    "privateRamMb": 26360,
+                    "commitPeakMb": 57978,
+                    "minFreeRamMb": 3787,
+                    "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+                  },
+                  "rayTracing": {
+                    "mode": "On: series-x console settings; off: lowest (this build has no off switch)",
+                    "onFps": 28.4,
+                    "offFps": 29,
+                    "onVramMb": 13866,
+                    "offVramMb": 13748
+                  },
+                  "frameTimeSubtitle": "Estimated from 274 per-second FPS samples (open world, ray tracing at its lowest, 300 s); this run has no per-frame log. Frames in seconds averaging under 20 FPS count as over 50 ms."
+                },
+                "cpu": "AMD Ryzen 7 7800X3D",
+                "ram": "31 GB"
+              }
+            },
+            {
+              "title": "Dagorhir 0.2.0 (4475ef2) · fair run, 13 Dec 2026 (Series S)",
+              "gpu": "NVIDIA RTX 5070 12 GB",
+              "consoleProfile": "Xbox Series S",
+              "resolution": "1920 × 1080 output, 1280 × 720 render",
+              "upscaling": "The game's own",
+              "frameGen": "Off",
+              "rayTracing": "Lowest (fair test)",
+              "targetFps": 30,
+              "avgFps": 38.6,
+              "medianFps": 38.0,
+              "low1Fps": 32.0,
+              "minFps": 32.0,
+              "maxFps": 60.0,
+              "duration": "300 s",
+              "totalFrames": 11595,
+              "medianMs": 25.9,
+              "p90Ms": 29.4,
+              "p95Ms": 30.4,
+              "p99Ms": 31.6,
+              "over50Ms": 0,
+              "over100Ms": 0,
+              "longestMs": 43.5,
+              "recordedAt": "2026-12-13T15:01:00Z",
+              "detail": {
+                "memory": {
+                  "peakVramMb": 8441,
+                  "avgVramMb": 8214,
+                  "budgetVramMb": 12227,
+                  "peakRamMb": 14478,
+                  "avgRamMb": 13828,
+                  "privateRamMb": 21419,
+                  "commitPeakMb": 38260,
+                  "minFreeRamMb": 7400,
+                  "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+                },
+                "rayTracing": {
+                  "mode": "On: series-s console settings; off: lowest (this build has no off switch)",
+                  "onFps": 36.3,
+                  "offFps": 38.6,
+                  "onMedianMs": 27.7,
+                  "offMedianMs": 25.9,
+                  "onP99Ms": 32.6,
+                  "offP99Ms": 31.6,
+                  "onVramMb": 8500,
+                  "offVramMb": 8441
+                },
+                "frameTimeSubtitle": "Every frame of the open-world run, recorded with PresentMon."
+              },
+              "cpu": "AMD Ryzen 9 7950X",
+              "ram": "32 GB",
+              "note": "Not in the FPS labels: the RTX 5070 has no conversion to an RTX 4070 yet. No read-back: console values not verified.",
+              "pair": {
+                "title": "Dagorhir 0.2.0 (4475ef2) · fair run, 13 Dec 2026 (Series X)",
+                "gpu": "NVIDIA RTX 5070 12 GB",
+                "consoleProfile": "Xbox Series X",
+                "resolution": "3840 × 2160 output, 2560 × 1440 render",
+                "upscaling": "The game's own",
+                "frameGen": "Off",
+                "rayTracing": "Lowest (fair test)",
+                "targetFps": 30,
+                "avgFps": 23.1,
+                "medianFps": 23.0,
+                "low1Fps": 20.0,
+                "minFps": 20.0,
+                "maxFps": 46.0,
+                "duration": "300 s",
+                "totalFrames": 6962,
+                "medianMs": 44,
+                "p90Ms": 46.6,
+                "p95Ms": 47.8,
+                "p99Ms": 50.8,
+                "over50Ms": 147,
+                "over100Ms": 0,
+                "longestMs": 81,
+                "recordedAt": "2026-12-13T15:01:00Z",
+                "detail": {
+                  "memory": {
+                    "peakVramMb": 10603,
+                    "avgVramMb": 10421,
+                    "budgetVramMb": 12227,
+                    "peakRamMb": 16428,
+                    "avgRamMb": 16040,
+                    "privateRamMb": 25508,
+                    "commitPeakMb": 41941,
+                    "minFreeRamMb": 5820,
+                    "note": "Open-world run with ray tracing at its lowest. Game memory is the game process's working set."
+                  },
+                  "rayTracing": {
+                    "mode": "On: series-x console settings; off: lowest (this build has no off switch)",
+                    "onFps": 22.2,
+                    "offFps": 23.1,
+                    "onMedianMs": 45.7,
+                    "offMedianMs": 44,
+                    "onP99Ms": 54,
+                    "offP99Ms": 50.8,
+                    "onVramMb": 10504,
+                    "offVramMb": 10603
+                  },
+                  "frameTimeSubtitle": "Every frame of the open-world run, recorded with PresentMon."
+                },
+                "cpu": "AMD Ryzen 9 7950X",
+                "ram": "32 GB",
+                "note": "No read-back: console values not verified."
+              }
+            }
+          ]
+        },
+        "fair": {
+          "defaultConfig": [
+            "Upscales with DLSS (FSR on AMD) in place of the game's own upscaler, at the game's own two thirds of the output; its showcase setting is 4K DLSS quality.",
+            "Replaces 114 of the game's shaders with hand-written ones (shaders/replace). Still on in the fair run.",
+            "Every other option is left at the game's own value by default; sharpening and frame generation are off.",
+            "Makes all 25,365 pipelines before the game starts the first time (37 minutes on an RTX 5050 Laptop), so no draw waits on one in play.",
+            "Has no setting for 21 texture-distance, texture-limit and detail options, so the game keeps its own values for them."
+          ],
+          "points": [
+            "Fair run: -2 114 replacement shaders",
+            "Default config: -3 DLSS/FSR in place of the game's own upscaler",
+            "Default config: -3 114 replacement shaders by default"
+          ],
+          "adjustments": [],
+          "basis": "fair run (Series S open world, ray tracing lowest)",
+          "integrity": {
+            "gates": {
+              "g1": "pass",
+              "g2": "pass",
+              "g3": "pass",
+              "g4": "pass"
+            },
+            "overall": "pass",
+            "checkedBy": "our source check and fair run (24 Dec 2026)",
+            "version": "v0.4.1 (0c93608)",
+            "notes": [
+              "G1: no draws dropped in any pass of the v0.4.1 fair run.",
+              "G3: Present waits behind unmet waits (ready_to_present).",
+              "G4: mesh dispatches keep x, y and z; indirect mesh dispatches run; no loop caps found."
+            ]
+          }
+        }
+      },
+      "scoreHistory": [],
+      "note": "Discontinued."
     }
   }
 }

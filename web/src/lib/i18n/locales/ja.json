@@ -286,7 +286,6 @@
 		"trustEyebrow": "この数字を信頼できる理由",
 		"trustTitle": "すべての数字に出どころがあります",
 		"workedOut": "手入力ではなく計算",
-		"workedOutBody": "各スコアは重み付けされた 5 つの要素で構成されます。誰も計測していないものは推測せず、除外します。",
 		"workedOutFact": "{total} ビルド中 {high} ビルドが信頼度：高",
 		"kept": "すべての変更を記録",
 		"keptBody": "スコアの変更はすべて、いつ・誰が・なぜ変えたかとともに、最初の actiVIty コミットまでさかのぼって保存されています。",
@@ -443,12 +442,11 @@
 	"method": {
 		"title": "スコアの仕組み",
 		"eyebrow": "actiVIty / 評価方法",
-		"partsTitle": "5 つの要素",
+		"partsTitle": "3 つの要素",
 		"weightLabel": "{label} の重み",
 		"togetherTitle": "まとめ方",
 		"togetherIntro": "計測されたものだけの加重平均です。",
 		"onlyMeasured": "計測されたものだけ",
-		"onlyMeasuredBody": "スコアは計測された要素の加重平均です。フレームタイムログがないビルドでは、フレームペーシングを除外し、その重みを残りの 4 要素で分け合います。",
 		"minCoverage": "計測された重みが {pct}% 未満の場合、1〜2 個の推測に基づく数値を出すのではなく、スコアなしとします。",
 		"labelled": "すべての要素にラベル",
 		"measuredHow": "ベンチマークログから読み取り",
@@ -459,16 +457,13 @@
 		"confidenceIntro": "スコアのうち、判断ではなくログに基づく部分がどれだけあるか。",
 		"confidence": {
 			"high": {
-				"label": "高",
-				"text": "テスターが検証済み、{minFrames} フレーム以上のフレームタイムログがあり、重みの 90% 以上が実測。"
+				"label": "高"
 			},
 			"medium": {
-				"label": "中",
-				"text": "テスターが検証済みで、重みの 65% 以上が実測。"
+				"label": "中"
 			},
 			"low": {
-				"label": "低",
-				"text": "推定、または頼れるほど計測されていない。"
+				"label": "低"
 			}
 		},
 		"disagreeTitle": "旧ベンチレポートと最も評価が分かれるビルド",
@@ -605,7 +600,6 @@
 		},
 		"notMeasuredRun": "このテストでは未計測です。",
 		"noBenchmark": "ベンチマークはまだありません",
-		"noBenchmarkBody": "このビルドにはフレームタイムログがないため、パフォーマンス要素にはテスターの申告 FPS（{fps}）を使い、フレームペーシングは計測していません。",
 		"scoreOverTime": "スコアの推移",
 		"historyCount": {
 			"other": "{date} 以降 {count} 件の変更を記録"

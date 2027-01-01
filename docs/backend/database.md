@@ -18,6 +18,8 @@ The SQLite schema in `server/migrations/` (`0001_init.sql` through `0013_gitlab_
 | `server/migrations/0008_review_queue.sql` | Adds `review_queue` and `review_sync` (repos under review, sent by the Discord bot). |
 | `server/migrations/0010_added_at.sql` | Adds `snapshots.added_at` and `benchmarks.added_at`: when a row went live, when that is later than its `recorded_at`. `seed::sync` sets it on rows it appends; the migration backfills rows synced since 9 Dec 2026 from the builds.json git history, matched by content. Read by `server/src/progress.rs`. |
 | `server/migrations/0011_bot_bundles.sql` | Adds `bot_bundles`: what the tester bot published (new builds, testers' runs, integrity checks). |
+| `server/migrations/0014_listed_builds.sql` | Adds the `listed_builds` view: `builds` without those that fail gate 0. Everything public reads this, not `builds`. |
+| `server/migrations/0015_console_runs.sql` | Adds `snapshots.console_runs`: the fair runs a score came from, as JSON. |
 | `server/src/main.rs` | Opens the DB (WAL, foreign keys, busy timeout) and runs `sqlx::migrate!`. |
 | `server/src/seed.rs` | Fills `builds`, `snapshots`, `benchmarks`, `images`, `repos`, `meta` on first start; `sync` adds rows (and `benchmark_retirements`) when `builds.json` changes. |
 | `server/src/tracker.rs` | Writes `repos` status, `repo_stats`, `events`, `http_cache`, `tracker_runs`. |

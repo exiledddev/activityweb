@@ -171,7 +171,7 @@ No params. Response:
 }
 ```
 
-- `counts.builds/verified/estimated/benchmarked/highConfidence` are over active builds only; `retired` is `COUNT(*) FROM builds WHERE removed_at IS NOT NULL`.
+- `counts.builds/verified/estimated/benchmarked/highConfidence` are over active builds only; `retired` is `COUNT(*) FROM listed_builds WHERE removed_at IS NOT NULL`.
 - `eventsLast7d` / `reposActiveLast7d`: non-baseline events with `created_at` in the last 7 days.
 - `bestVerified[vendor]`: highest `score.value` among verified active builds whose `vendors` contains the vendor.
 - `progress` (`server/src/progress.rs` `daily`): for each of the last 14 UTC days (oldest first, today last), the best verified score per vendor at the end of that day. Each build counts with its newest snapshot and newest unretired benchmark that were live by then (`added_at`, else `recorded_at`; a benchmark retired before then does not count) and only if it was not removed by then. Scored with today's `score.rs`; vendors are the build's current ones. `rescores` lists the days in the window from `progress::RESCORES` (11 Dec 2026, `fairTest`) on which every build was rescored; the home chart breaks its line there.
