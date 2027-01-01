@@ -17565,7 +17565,7 @@
       "verified": false,
       "url": "https://gitgud.io/Jrjy3/ReVIve",
       "updated": "2027-01-01T00:00:00Z",
-      "desc": "ReVIve: 48.9 FPS on Series S and 40.7 FPS on Series X on an RTX 5070 Ti, at the console's own settings.",
+      "desc": "ReVIve: 58.8 FPS on Series S and 43.8 FPS on Series X on an RTX 5070 Ti, at the console's own settings.",
       "details": "ReVIve (AMD-focused VIctory port, commit 9a4306b) was run by another tester on an RX 9070 XT with a Ryzen 7 5800X3D under Linux (GE-Proton 11): Series S prologue 14.1 FPS, open world 13.2 FPS; Series X 11.3 and 10.3 FPS. No crashes or freezes, but 2493 of 2703 frames took over 50 ms (median 86.9 ms). Hair and edges look grainy (dithered).",
       "metrics": {
         "story": "N/A",
@@ -17700,19 +17700,19 @@
         "consoleRuns": [
           {
             "console": "series-s",
-            "gpu": "RTX 5070",
-            "avg": 39.8,
-            "median": 41.27,
-            "low1": 17.59,
-            "version": "v0.12.18.1"
+            "gpu": "RX 6950 XT",
+            "avg": 47.61,
+            "median": 47.94,
+            "low1": 31.31,
+            "version": "v0.12.21"
           },
           {
             "console": "series-x",
-            "gpu": "RTX 5090",
-            "avg": 54.18,
-            "median": 55.16,
-            "low1": 33.15,
-            "version": "v0.12.20"
+            "gpu": "RX 6950 XT",
+            "avg": 32.64,
+            "median": 33.27,
+            "low1": 23.72,
+            "version": "v0.12.21"
           }
         ]
       },
