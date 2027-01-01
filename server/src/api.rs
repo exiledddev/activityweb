@@ -308,6 +308,8 @@ pub(crate) struct EventRow {
     kind: String,
     actor: Option<String>,
     title: String,
+    #[serde(skip)]
+    tag: Option<String>,
     body: Option<String>,
     url: Option<String>,
     pub(crate) created_at: String,
@@ -317,7 +319,7 @@ pub(crate) struct EventRow {
     build_name: Option<String>,
 }
 
-pub(crate) const EVENT_SELECT: &str = "SELECT e.id, e.repo_key, e.kind, e.actor, e.title, e.body, e.url, e.created_at, e.seen_at, e.time_is_estimate,
+pub(crate) const EVENT_SELECT: &str = "SELECT e.id, e.repo_key, e.kind, e.actor, e.title, e.tag, e.body, e.url, e.created_at, e.seen_at, e.time_is_estimate,
     r.build_id, b.name AS build_name FROM events e
     JOIN repos r ON r.key = e.repo_key AND (r.build_id IS NULL OR r.build_id IN (SELECT id FROM listed_builds))
     LEFT JOIN builds b ON b.id = r.build_id";
@@ -719,6 +721,7 @@ struct ActivityQuery {
 
 /// One page of the feed, newest first, and whether older events remain. Shared by /api/activity and /api/v1/activity.
 /// `before` alone skips events that share its timestamp; with `before_id` (the last event's id) none are skipped.
+/// The `tag` kind is every tag once, with or without a release: its newest row, named after the tag.
 pub(crate) async fn event_page(
     pool: &SqlitePool,
     build: Option<&str>,
@@ -729,7 +732,13 @@ pub(crate) async fn event_page(
 ) -> Result<(Vec<EventRow>, bool), sqlx::Error> {
     let mut sql = format!("{EVENT_SELECT} WHERE e.baseline=0");
     if build.is_some() { sql.push_str(" AND r.build_id = ?"); }
-    if kind.is_some() { sql.push_str(" AND e.kind = ?"); }
+    let tags = kind == Some("tag");
+    if tags {
+        sql.push_str(" AND e.tag IS NOT NULL AND NOT EXISTS (SELECT 1 FROM events x WHERE x.repo_key = e.repo_key AND x.tag = e.tag
+            AND x.baseline = 0 AND (x.created_at, x.id) > (e.created_at, e.id))");
+    } else if kind.is_some() {
+        sql.push_str(" AND e.kind = ?");
+    }
     match (before, before_id) {
         (Some(_), Some(_)) => sql.push_str(" AND (e.created_at < ? OR (e.created_at = ? AND e.id < ?))"),
         (Some(_), None) => sql.push_str(" AND e.created_at < ?"),
@@ -738,7 +747,7 @@ pub(crate) async fn event_page(
     sql.push_str(" ORDER BY e.created_at DESC, e.id DESC LIMIT ?");
     let mut query = sqlx::query_as::<_, EventRow>(AssertSqlSafe(sql));
     if let Some(b) = build { query = query.bind(b); }
-    if let Some(k) = kind { query = query.bind(k); }
+    if let Some(k) = kind.filter(|_| !tags) { query = query.bind(k); }
     if let Some(b) = before {
         query = query.bind(b);
         if let Some(id) = before_id { query = query.bind(b).bind(id); }
@@ -746,6 +755,14 @@ pub(crate) async fn event_page(
     let mut events = query.bind(limit + 1).fetch_all(pool).await?;
     let more = events.len() as i64 > limit;
     events.truncate(limit as usize);
+    if tags {
+        for e in &mut events {
+            if let Some(tag) = e.tag.take() {
+                e.kind = "tag".into();
+                e.title = tag;
+            }
+        }
+    }
     Ok((events, more))
 }
 
@@ -893,6 +910,29 @@ mod tests {
         // Clients that only send `before` keep the old meaning.
         let (events, _) = event_page(&pool, None, None, Some("2026-12-20T00:00:00Z"), None, 3).await.unwrap();
         assert!(events.is_empty());
+    }
+
+    /// A release's tag is in the Tags list under its own name, and each tag is there once, as its newest row.
+    #[tokio::test]
+    async fn tags_include_those_with_a_release() {
+        let pool = seeded().await;
+        sqlx::query("DELETE FROM events").execute(&pool).await.unwrap();
+        let repo: String = sqlx::query_scalar("SELECT key FROM repos WHERE build_id='vicious'").fetch_one(&pool).await.unwrap();
+        for (id, kind, title, tag, day) in [
+            ("a", "release", "Old 1.0", Some("v1.0"), 1), ("b", "tag", "v1.0", Some("v1.0"), 2), ("c", "tag", "v2.0", Some("v2.0"), 3),
+            ("d", "release", "Cycle 2.0", Some("v2.0"), 4), ("e", "release", "Cycle 3.0", Some("v3.0"), 5), ("f", "commit", "Fix", None, 6),
+        ] {
+            sqlx::query("INSERT INTO events (id,repo_key,kind,title,tag,created_at,seen_at,baseline) VALUES (?,?,?,?,?,?,'2026-12-20T00:00:00Z',0)")
+                .bind(id).bind(&repo).bind(kind).bind(title).bind(tag).bind(format!("2026-12-0{day}T00:00:00Z")).execute(&pool).await.unwrap();
+        }
+        let list = async |kind| event_page(&pool, Some("vicious"), kind, None, None, 50).await.unwrap().0.into_iter().map(|e| format!("{} {} {}", e.id, e.kind, e.title)).collect::<Vec<_>>();
+        assert_eq!(list(Some("tag")).await, ["e tag v3.0", "d tag v2.0", "b tag v1.0"]);
+        assert_eq!(list(Some("release")).await, ["e release Cycle 3.0", "d release Cycle 2.0", "a release Old 1.0"]);
+        assert_eq!(list(None).await, ["f commit Fix", "e release Cycle 3.0", "d release Cycle 2.0", "c tag v2.0", "b tag v1.0", "a release Old 1.0"]);
+        // Paging through the mixed list loses nothing.
+        let (first, more) = event_page(&pool, None, Some("tag"), None, None, 1).await.unwrap();
+        let (rest, _) = event_page(&pool, None, Some("tag"), Some(&first[0].created_at), Some(&first[0].id), 5).await.unwrap();
+        assert!(more && rest.len() == 2);
     }
 
     #[tokio::test]

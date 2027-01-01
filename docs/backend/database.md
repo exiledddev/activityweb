@@ -20,6 +20,7 @@ The SQLite schema in `server/migrations/` (`0001_init.sql` through `0013_gitlab_
 | `server/migrations/0011_bot_bundles.sql` | Adds `bot_bundles`: what the tester bot published (new builds, testers' runs, integrity checks). |
 | `server/migrations/0014_listed_builds.sql` | Adds the `listed_builds` view: `builds` without those that fail gate 0. Everything public reads this, not `builds`. |
 | `server/migrations/0015_console_runs.sql` | Adds `snapshots.console_runs`: the fair runs a score came from, as JSON. |
+| `server/migrations/0016_release_tags.sql` | Adds `events.tag`, filled for older releases from their link. |
 | `server/src/main.rs` | Opens the DB (WAL, foreign keys, busy timeout) and runs `sqlx::migrate!`. |
 | `server/src/seed.rs` | Fills `builds`, `snapshots`, `benchmarks`, `images`, `repos`, `meta` on first start; `sync` adds rows (and `benchmark_retirements`) when `builds.json` changes. |
 | `server/src/tracker.rs` | Writes `repos` status, `repo_stats`, `events`, `http_cache`, `tracker_runs`. |
@@ -167,12 +168,13 @@ Repo activity: commits, releases, tags, forks. Insert-only, de-duplicated by `id
 | `repo_key` | TEXT NOT NULL FK | |
 | `kind` | TEXT NOT NULL | `commit`, `release`, `tag`, `fork`. |
 | `actor`, `title`, `body`, `url` | TEXT | `title` NOT NULL. `body` capped at 600 chars. |
+| `tag` | TEXT | The tag's name, for tags and releases. NULL for other kinds. |
 | `created_at` | TEXT NOT NULL | When it happened at the source. For tags: first-seen time. |
 | `seen_at` | TEXT NOT NULL | When the tracker first saw it. |
 | `time_is_estimate` | INTEGER NOT NULL DEFAULT 0 | 1 for tags (no date available). |
 | `baseline` | INTEGER NOT NULL DEFAULT 0 | 1 = existed before tracking began; kept but every API query filters `baseline=0`. Only tags found on a repo's first run are marked. |
 
-Indexes: `events_created (created_at DESC)`, `events_repo (repo_key, created_at DESC)`.
+Indexes: `events_created (created_at DESC)`, `events_repo (repo_key, created_at DESC)`, `events_tag (repo_key, tag)` for rows with a tag.
 Writes: `tracker::insert_events` (INSERT OR IGNORE). Reads: `api::load_world`, `overview`, `build_detail`, `activity`. Details: [../tracking/history-and-events.md](../tracking/history-and-events.md).
 
 ### `http_cache`

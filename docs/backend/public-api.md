@@ -177,7 +177,7 @@ PublicBuild & {
 | Query | Type | Default | Effect |
 |---|---|---|---|
 | `build` | string | none | Only events from this build's repo. |
-| `kind` | string | none | `commit`, `release`, `tag` or `fork` (not validated). |
+| `kind` | string | none | `commit`, `release`, `tag` or `fork` (not validated). `tag` lists every known tag once; one that has a release comes with the release's `id` and date. Without `kind`, that release is listed as `release`. |
 | `before` | string | none | Cursor: only events with `createdAt` before this. |
 | `beforeId` | string | none | Send with `before` (URL-encoded) so events that share its timestamp are not skipped. Without `before` it does nothing. |
 | `limit` | int | 25 | Clamped to 1..100. |

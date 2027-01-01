@@ -207,7 +207,7 @@ Response: BuildSummary (with `rank` if any) plus:
 | Query | Type | Default | Effect |
 |---|---|---|---|
 | `build` | string | none | Only events whose repo belongs to this build id (`r.build_id = ?`). |
-| `kind` | string | none | `commit`, `release`, `tag` or `fork` (`e.kind = ?`, not validated). |
+| `kind` | string | none | `commit`, `release`, `tag` or `fork` (`e.kind = ?`, not validated). `tag` is the exception: every tag once, including those of releases, as its newest event. A release's event then has `kind: "tag"` and the tag as its title. |
 | `before` | string | none | Cursor timestamp. Pair with `beforeId` to page safely across events with the same timestamp. |
 | `beforeId` | string | none | Cursor event ID; when paired with `before`, selects rows where `created_at < before` or where timestamps match and `id < beforeId`. |
 | `limit` | int | 50 | Clamped to 1..200. |

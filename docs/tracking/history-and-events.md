@@ -93,7 +93,7 @@ All feed queries filter `baseline = 0` and join `repos` (for `build_id`) and `bu
 
 | Consumer | Query |
 |---|---|
-| `GET /api/activity?build=&kind=&before=&beforeId=&limit=` | `baseline=0`, optional `r.build_id = ?`, `e.kind = ?`, cursor on `(created_at, id)` descending; `limit` default 50, clamped 1-200; fetches `limit+1` to set `nextBefore` and `nextBeforeId` from the last returned event. Also returns all repos (with `buildName`, `retired`) and `sync`. |
+| `GET /api/activity?build=&kind=&before=&beforeId=&limit=` | `baseline=0`, optional `r.build_id = ?`, `e.kind = ?` (`tag`: every tag once, releases' tags included), cursor on `(created_at, id)` descending; `limit` default 50, clamped 1-200; fetches `limit+1` to set `nextBefore` and `nextBeforeId` from the last returned event. Also returns all repos (with `buildName`, `retired`) and `sync`. |
 | `GET /api/overview` `recentActivity` | Newest 8 non-baseline events. Plus `counts.eventsLast7d` and `counts.reposActiveLast7d` (by `created_at` within 7 days). |
 | `GET /api/builds/{id}` `events` | Newest 100 non-baseline events for the build's repo. |
 | Build summaries `repo.lastEventAt`, `repo.eventsLast7d` | `MAX(created_at)` and 7-day count per repo, non-baseline. |
