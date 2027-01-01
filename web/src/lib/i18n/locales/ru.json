@@ -34,7 +34,8 @@
 			"few": "{count} сборки",
 			"many": "{count} сборок",
 			"other": "{count} сборки"
-		}
+		},
+		"notRetested": "Ещё не перепроверено"
 	},
 	"language": {
 		"label": "Язык",
@@ -690,6 +691,7 @@
 		"noScreenshots": "Нет скриншотов",
 		"noScreenshotsBody": "У actiVIty нет скриншотов этой сборки.",
 		"imageTitle": "{name} · {n} из {total}",
-		"openSourceWeb": "Открыть исходники в интернете"
+		"openSourceWeb": "Открыть исходники в интернете",
+		"oldTestScore": "Старый тест: {score} (больше не учитывается, см. историю)"
 	}
 }

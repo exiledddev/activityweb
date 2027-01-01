@@ -32,7 +32,8 @@
 		"builds": {
 			"one": "{count} Build",
 			"other": "{count} Builds"
-		}
+		},
+		"notRetested": "Noch nicht neu getestet"
 	},
 	"language": {
 		"label": "Sprache",
@@ -660,6 +661,7 @@
 		"noScreenshots": "Keine Screenshots",
 		"noScreenshotsBody": "actiVIty hatte keine Screenshots für diesen Build.",
 		"imageTitle": "{name} · {n} von {total}",
-		"openSourceWeb": "Quellcode im Web öffnen"
+		"openSourceWeb": "Quellcode im Web öffnen",
+		"oldTestScore": "Alter Test: {score} (zählt nicht mehr, siehe Verlauf)"
 	}
 }

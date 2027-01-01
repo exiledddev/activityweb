@@ -31,7 +31,8 @@
 		"notTrackable": "无法追踪",
 		"builds": {
 			"other": "{count} 个构建版"
-		}
+		},
+		"notRetested": "尚未重新测试"
 	},
 	"language": {
 		"label": "语言",
@@ -645,6 +646,7 @@
 		"noScreenshots": "没有截图",
 		"noScreenshotsBody": "actiVIty 没有这个构建版的截图。",
 		"imageTitle": "{name} · 第 {n} 张，共 {total} 张",
-		"openSourceWeb": "在网页上打开源码"
+		"openSourceWeb": "在网页上打开源码",
+		"oldTestScore": "旧测试：{score}（不再计入，见历史记录）"
 	}
 }
