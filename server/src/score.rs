@@ -180,6 +180,11 @@ pub fn compute(i: &Inputs) -> Score {
     Score { value, exact, coverage, confidence, parts }
 }
 
+/// No score: the build has only old-test results, which are kept as history.
+pub fn unscored() -> Score {
+    Score { value: None, exact: None, coverage: 0.0, confidence: "low", parts: vec![] }
+}
+
 pub fn fmt_int(n: i64) -> String {
     let s = n.abs().to_string();
     let mut out = String::new();

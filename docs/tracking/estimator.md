@@ -21,7 +21,7 @@ All computation is client-side in `estimate()`. The server only serves the JSON.
 
 ## Formula (`estimate(m, buildId, gpu, cpu, ramGb, vramGb, rt, profile)`)
 
-Every baseline is the build's fair-test FPS on our RTX 5050 Laptop (`gpuPerf 0.5`): Series S, the console's own settings, frame-rate cap 60, ray tracing at its lowest. It is the same FPS the site score uses (`basis`: `ours` = our fair run, `tester` = a Discord tester's fair run scaled to our PC, `old` = old FPS x 0.86).
+Every baseline is the build's fair-test FPS on our RTX 5050 Laptop (`gpuPerf 0.5`): Series S, the console's own settings, frame-rate cap 60, ray tracing at its lowest. It is the same FPS the site score uses (`basis`: `ours` = our fair run, `tester` = a Discord tester's fair run scaled to our PC, `old` = old FPS x 0.86, used only by this page: those builds have no site score).
 
 | Factor | Value |
 |---|---|

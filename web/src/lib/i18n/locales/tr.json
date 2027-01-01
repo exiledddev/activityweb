@@ -32,7 +32,8 @@
 		"builds": {
 			"one": "{count} build",
 			"other": "{count} build"
-		}
+		},
+		"notRetested": "Henüz yeniden test edilmedi"
 	},
 	"language": {
 		"label": "Dil",
@@ -660,6 +661,7 @@
 		"noScreenshots": "Ekran görüntüsü yok",
 		"noScreenshotsBody": "actiVIty'de bu build için ekran görüntüsü yoktu.",
 		"imageTitle": "{name} · {n} / {total}",
-		"openSourceWeb": "Kaynağı web'de aç"
+		"openSourceWeb": "Kaynağı web'de aç",
+		"oldTestScore": "Eski test: {score} (artık sayılmıyor, geçmişe bakın)"
 	}
 }

@@ -31,7 +31,8 @@
 		"notTrackable": "추적 불가",
 		"builds": {
 			"other": "빌드 {count}개"
-		}
+		},
+		"notRetested": "아직 재테스트되지 않음"
 	},
 	"language": {
 		"label": "언어",
@@ -645,6 +646,7 @@
 		"noScreenshots": "스크린샷 없음",
 		"noScreenshotsBody": "actiVIty에 이 빌드의 스크린샷이 없어요.",
 		"imageTitle": "{name} · {total}장 중 {n}번째",
-		"openSourceWeb": "웹에서 소스 열기"
+		"openSourceWeb": "웹에서 소스 열기",
+		"oldTestScore": "이전 테스트: {score} (더 이상 반영되지 않음, 기록 참조)"
 	}
 }

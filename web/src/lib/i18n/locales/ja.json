@@ -31,7 +31,8 @@
 		"notTrackable": "追跡不可",
 		"builds": {
 			"other": "{count} ビルド"
-		}
+		},
+		"notRetested": "再テスト待ち"
 	},
 	"language": {
 		"label": "言語",
@@ -645,6 +646,7 @@
 		"noScreenshots": "スクリーンショットなし",
 		"noScreenshotsBody": "actiVIty にはこのビルドのスクリーンショットがありませんでした。",
 		"imageTitle": "{name} · {n} / {total}",
-		"openSourceWeb": "ウェブでソースを開く"
+		"openSourceWeb": "ウェブでソースを開く",
+		"oldTestScore": "旧テスト: {score}（現在は対象外、履歴を参照）"
 	}
 }

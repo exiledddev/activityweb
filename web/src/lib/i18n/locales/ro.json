@@ -33,7 +33,8 @@
 			"one": "{count} build",
 			"few": "{count} build-uri",
 			"other": "{count} de build-uri"
-		}
+		},
+		"notRetested": "Încă neretestat"
 	},
 	"language": {
 		"label": "Limbă",
@@ -678,6 +679,7 @@
 		"noScreenshots": "Nicio captură de ecran",
 		"noScreenshotsBody": "actiVIty nu are capturi de ecran pentru acest build.",
 		"imageTitle": "{name} · {n} din {total}",
-		"openSourceWeb": "Deschide sursa pe web"
+		"openSourceWeb": "Deschide sursa pe web",
+		"oldTestScore": "Testul vechi: {score} (nu mai contează, vezi istoricul)"
 	}
 }

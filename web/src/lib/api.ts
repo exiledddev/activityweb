@@ -67,6 +67,8 @@ export interface BuildSummary {
 	metrics: Metrics | null;
 	score: Score | null;
 	scoreDelta: number | null;
+	/** What the old test gave a build with no fair run yet; null once it has one. History, never ranked. */
+	oldTestScore?: number | null;
 	benchmark: { gpu: string | null; avgFps: number | null; totalFrames: number | null; referenceRig: boolean } | null;
 	lowEnd: { rank: number; score: number | null } | null;
 	/** Internal render size by default when below the game's own ("540p"); null otherwise. */
@@ -161,6 +163,8 @@ export interface Snapshot {
 	graphics: number | null;
 	story: number | null;
 	derivedScore: number | null;
+	/** A result from the old test: history, not comparable with fair-test scores. */
+	oldTest?: boolean;
 }
 
 export interface Benchmark {
@@ -299,6 +303,10 @@ export interface FairNotes {
 	/** Parts of the score we set by hand, and why. */
 	adjustments?: string[];
 	basis?: string;
+	/** No fair run yet: only old-test results, which give no score. */
+	oldTest?: boolean;
+	/** Imported history rows before this moment are old-test results a fair run replaced. */
+	oldTestUntil?: string;
 	/** The 4-gate runtime-integrity check: G1 pipelines, G2 ray-tracing geometry, G3 present sync, G4 loops and mesh. */
 	integrity?: Integrity;
 }

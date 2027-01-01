@@ -32,7 +32,8 @@
 		"builds": {
 			"one": "{count} build",
 			"other": "{count} builds"
-		}
+		},
+		"notRetested": "Nog niet opnieuw getest"
 	},
 	"language": {
 		"label": "Taal",
@@ -660,6 +661,7 @@
 		"noScreenshots": "Geen screenshots",
 		"noScreenshotsBody": "actiVIty had geen screenshots voor deze build.",
 		"imageTitle": "{name} · {n} van {total}",
-		"openSourceWeb": "Broncode openen op het web"
+		"openSourceWeb": "Broncode openen op het web",
+		"oldTestScore": "Oude test: {score} (telt niet meer, zie geschiedenis)"
 	}
 }

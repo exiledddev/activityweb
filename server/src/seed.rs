@@ -64,7 +64,7 @@ fn render_res(p: &Value) -> Option<String> {
 
 /// `fair`: the fair test's notes for a build, kept as its JSON text: `defaultConfig` (its default config's departures
 /// from the console), `points` (each fidelity penalty), `adjustments` (parts we set by hand, and why) as lists of
-/// strings, and `basis` (where its numbers come from). Other keys, empty strings and non-strings are dropped; an
+/// strings, `basis` (where its numbers come from), and the old-test marks `oldTest` and `oldTestUntil`. Other keys, empty strings and non-strings are dropped; an
 /// object with none left is stored as NULL.
 fn fair(p: &Value) -> Option<String> {
     let f = p["fair"].as_object()?;
@@ -78,6 +78,13 @@ fn fair(p: &Value) -> Option<String> {
     }
     if let Some(s) = f.get("basis").and_then(Value::as_str).map(str::trim).filter(|s| !s.is_empty()) {
         out.insert("basis".into(), Value::from(s));
+    }
+    // Only old-test results so far (no score), or old-test rows up to a moment: see api::OldTest.
+    if f.get("oldTest") == Some(&Value::Bool(true)) {
+        out.insert("oldTest".into(), Value::Bool(true));
+    }
+    if let Some(s) = f.get("oldTestUntil").and_then(Value::as_str).filter(|s| !s.is_empty()) {
+        out.insert("oldTestUntil".into(), Value::from(to_utc(s)));
     }
     if let Some(i) = integrity(f.get("integrity")) {
         out.insert("integrity".into(), i);

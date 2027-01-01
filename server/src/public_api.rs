@@ -394,9 +394,10 @@ async fn build(State(st): State<AppState>, h: HeaderMap, Path(id): Path<String>,
         return Err(ApiError(StatusCode::NOT_FOUND, format!("No build called \"{id}\". GET /api/v1/builds lists them.")));
     };
     let bench = w.bench.get(&id);
+    let old = w.builds.iter().find(|b| b.id == id).map(crate::api::OldTest::of).unwrap_or_default();
     let history: Vec<Value> = w.snaps.get(&id).into_iter().flatten().map(|s| json!({
         "recordedAt": s.recorded_at, "score": score::compute(&crate::api::inputs(s, bench)).value,
-        "status": s.status, "verified": s.verified, "reason": s.reason,
+        "status": s.status, "verified": s.verified, "reason": s.reason, "oldTest": old.row(s),
     })).collect();
     let events = match w.repos.get(&id) {
         Some(r) => sqlx::query_as::<_, EventRow>(AssertSqlSafe(format!("{EVENT_SELECT} WHERE e.repo_key=? AND e.baseline=0 ORDER BY e.created_at DESC LIMIT 20")))

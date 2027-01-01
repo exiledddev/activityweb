@@ -1050,22 +1050,13 @@
         }
       ],
       "renderRes": "540p",
-      "consoleFps": [
-        {
-          "console": "series-s",
-          "fps": 34.6,
-          "ours": false,
-          "estimated": true,
-          "note": "≈ RTX 4070 estimate: no fair run of this build yet, so this is worked out from its old-test FPS."
-        }
-      ],
       "fair": {
         "defaultConfig": [
           "Renders at half the output size (960x544 at 1080p, measured) and upscales."
         ],
         "points": [],
         "adjustments": [],
-        "basis": "old FPS x 0.86 (no fair run yet); an estimate, so its confidence is low; no fair run: old graphics rating kept",
+        "basis": "old test only: no fair run yet, so it has no score; its old results are in its history",
         "integrity": {
           "gates": {
             "g1": "hold",
@@ -1077,7 +1068,8 @@
           "notes": [
             "Not checked: its source is only shared as a file-host download, which we do not use."
           ]
-        }
+        },
+        "oldTest": true
       },
       "benchmark": null
     },
@@ -2640,15 +2632,6 @@
         }
       ],
       "images": [],
-      "consoleFps": [
-        {
-          "console": "series-s",
-          "fps": 31.9,
-          "ours": false,
-          "estimated": true,
-          "note": "≈ RTX 4070 estimate: no fair run of this build yet, so this is worked out from its old-test FPS."
-        }
-      ],
       "fair": {
         "defaultConfig": [
           "Not checked yet: we have not read its source or launcher for the fair test."
@@ -2659,7 +2642,7 @@
           "Integrity: -2 G4, mesh dispatches cut short or loop caps"
         ],
         "adjustments": [],
-        "basis": "old FPS x 0.86 (no fair run yet); an estimate, so its confidence is low; no fair run: old graphics rating kept",
+        "basis": "old test only: no fair run yet, so it has no score; its old results are in its history",
         "integrity": {
           "gates": {
             "g1": "fail",
@@ -2673,7 +2656,8 @@
           "notes": [
             "G2 not checked: its repository is private or gone (access refused, 17 Dec 2026); G1, G3 and G4 are from the actiVIty verification table."
           ]
-        }
+        },
+        "oldTest": true
       },
       "benchmark": null
     },
@@ -2692,14 +2676,14 @@
       "os": "windows",
       "verified": false,
       "url": "https://git.gtahub.st/TrustNo1/Darner",
-      "updated": "2026-12-07T17:39:00Z",
+      "updated": "2027-01-01T00:00:00Z",
       "desc": "NVIDIA build with very good visual parity, fewer frame drops, no crashes, and keyboard and mouse support.",
       "details": "Tested on the Xbox Series X profile. Visual parity is very good. Frame drops are now much less frequent and there are no crashes. The new settings UI opens with F1, and keyboard and mouse are supported with their icons.",
       "metrics": {
         "story": "N/A",
         "stability": "80%",
         "graphics": "78%",
-        "fps": "14.6"
+        "fps": "30.0"
       },
       "pros": [
         "Successfully executes active gameplay (~7 min stable run).",
@@ -2911,16 +2895,33 @@
           "stability": "80%",
           "graphics": "85%",
           "story": "N/A"
+        },
+        {
+          "at": "2026-12-07T17:39:00Z",
+          "score": 83,
+          "status": "Playable",
+          "verified": false,
+          "story": "N/A",
+          "stability": "80%",
+          "graphics": "78%",
+          "fps": "14.6"
         }
       ],
       "images": [],
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 24.7,
+          "fps": 64.4,
+          "ours": false,
+          "averaged": true,
+          "note": "RTX 4070. 1 Freecam flight converted to an RTX 4070 (RTX 5070 Ti 75.0). Each run is on the build's Benchmark tab."
+        },
+        {
+          "console": "series-x",
+          "fps": 50.3,
           "ours": false,
           "estimated": true,
-          "note": "≈ RTX 4070 estimate: no fair run of this build yet, so this is worked out from its old-test FPS."
+          "note": "≈ RTX 4070 estimate. No usable Series X run: worked out from Series S x 0.78."
         }
       ],
       "fair": {
@@ -2933,7 +2934,7 @@
           "Integrity: -2 G4, mesh dispatches cut short or loop caps"
         ],
         "adjustments": [],
-        "basis": "old FPS x 0.86 (no fair run yet); an estimate, so its confidence is low; no fair run: old graphics rating kept",
+        "basis": "testers' fair run converted to the RTX 5050 Laptop (RTX 5070 Ti 75.0 (Freecam, v2026.12.27.01); / 2.5 = 30.0 FPS); an estimate, so its confidence is low; old graphics rating kept",
         "integrity": {
           "gates": {
             "g1": "hold",
@@ -2950,7 +2951,8 @@
             "G3: everything held is forced through at Present (drain_held(true) at Present).",
             "G4: mesh dispatches run their x groups only, and its loop limits are 128/256/4096 caps."
           ]
-        }
+        },
+        "oldTestUntil": "2027-01-01T00:00:00Z"
       },
       "benchmark": null
     },
@@ -3506,22 +3508,13 @@
           "story": "20%"
         }
       ],
-      "consoleFps": [
-        {
-          "console": "series-s",
-          "fps": 23.3,
-          "ours": false,
-          "estimated": true,
-          "note": "≈ RTX 4070 estimate: no fair run of this build yet, so this is worked out from its old-test FPS."
-        }
-      ],
       "fair": {
         "defaultConfig": [
           "Not checked yet: we have not read its source or launcher for the fair test."
         ],
         "points": [],
         "adjustments": [],
-        "basis": "old FPS x 0.86 (no fair run yet); an estimate, so its confidence is low; no fair run: old graphics rating kept",
+        "basis": "old test only: no fair run yet, so it has no score; its old results are in its history",
         "integrity": {
           "gates": {
             "g1": "hold",
@@ -3533,7 +3526,8 @@
           "notes": [
             "Not checked: its repository is private or gone (access refused, 17 Dec 2026)."
           ]
-        }
+        },
+        "oldTest": true
       },
       "benchmark": null
     },
@@ -3552,14 +3546,14 @@
       "os": "windows",
       "verified": false,
       "url": "https://git.getmandy.ch/Mandy/Mandy/releases",
-      "updated": "2026-12-07T17:39:00Z",
+      "updated": "2027-01-01T00:00:00Z",
       "desc": "Leonida Continued: its own Direct3D 12 runtime grown from VIctory, with DLSS and frame generation. The fastest NVIDIA build tested, with a clean picture and no crashes.",
       "details": "Continuation of NotRexed's Leonida project. Plays through its own d3d12 runtime (leonida.exe), which builds itself and translates every shader before the game starts. Tested on the Series S profile with DLSS Quality, no frame generation and no ray tracing.",
       "metrics": {
         "story": "20%",
         "stability": "69%",
         "graphics": "76%",
-        "fps": "12.9"
+        "fps": "28.1"
       },
       "pros": [
         "Fastest NVIDIA build tested: about 18 fps on average, 20 in the prologue (up to 34) and 16 in the open world (up to 22).",
@@ -3818,15 +3812,32 @@
           "stability": "69%",
           "graphics": "83%",
           "story": "20%"
+        },
+        {
+          "at": "2026-12-07T17:39:00Z",
+          "score": 79,
+          "status": "Playable",
+          "verified": false,
+          "story": "20%",
+          "stability": "69%",
+          "graphics": "76%",
+          "fps": "12.9"
         }
       ],
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 21.8,
+          "fps": 56.2,
+          "ours": false,
+          "averaged": true,
+          "note": "RTX 4070. 2 Freecam flights converted to an RTX 4070 (RTX 5070 60.0, RTX 5070 61.1). Each run is on the build's Benchmark tab."
+        },
+        {
+          "console": "series-x",
+          "fps": 43.8,
           "ours": false,
           "estimated": true,
-          "note": "≈ RTX 4070 estimate: no fair run of this build yet, so this is worked out from its old-test FPS."
+          "note": "≈ RTX 4070 estimate. No usable Series X run: worked out from Series S x 0.78."
         }
       ],
       "fair": {
@@ -3839,7 +3850,7 @@
           "Integrity: -2 G4, mesh dispatches cut short or loop caps"
         ],
         "adjustments": [],
-        "basis": "old FPS x 0.86 (no fair run yet); an estimate, so its confidence is low; no fair run: old graphics rating kept",
+        "basis": "testers' fair run converted to the RTX 5050 Laptop (RTX 5070 60.0 and 61.1 (Freecam), x 1.16 to a 5070 Ti; / 2.5 = 28.1 FPS); an estimate, so its confidence is low; old graphics rating kept",
         "integrity": {
           "gates": {
             "g1": "hold",
@@ -3856,7 +3867,8 @@
             "G3: everything held is forced through at Present (drain_held(true) at Present).",
             "G4: mesh dispatches run their x groups only, and its loop limits are 128/256/4096 caps."
           ]
-        }
+        },
+        "oldTestUntil": "2027-01-01T00:00:00Z"
       },
       "benchmark": null
     },
@@ -4777,14 +4789,14 @@
       "os": "windows",
       "verified": false,
       "url": "https://github.com/MahanYTT/VIctory-MA",
-      "updated": "2026-12-07T17:39:00Z",
+      "updated": "2027-01-01T00:00:00Z",
       "desc": "VIctory-NVIDIA fork that brings in Darner's stability, speed and memory updates, with DLSS, frame generation and an in-game settings menu. No crashes in testing and a clean picture, a little slower than Darner.",
       "details": "Fork of VIctory-NVIDIA (built on foxhound and VIctory) that ports Darner's stability, performance and memory updates plus fixes from Mandy and Neo. It adds DLSS, DLSS and FSR frame generation, an F1 settings menu and an F3 telemetry panel. Tested from source (release v2026.12.02-ma.3) on the Series S profile, DLSS Quality and no frame generation, on the 8 GB test card with 32 GB of RAM. Video memory peaked at 7.9 GB and RAM at 19 GB. Ray tracing is off by default, as the README says; heavy cutscenes can still hitch while new shaders stream in.",
       "metrics": {
         "story": "20%",
         "stability": "80%",
         "graphics": "75%",
-        "fps": "12.9"
+        "fps": "28.0"
       },
       "pros": [
         "No crashes or freezes in testing; both saves load and run the full five minutes.",
@@ -5288,6 +5300,16 @@
           "stability": "80%",
           "graphics": "82%",
           "story": "20%"
+        },
+        {
+          "at": "2026-12-07T17:39:00Z",
+          "score": 76,
+          "status": "Playable",
+          "verified": false,
+          "story": "20%",
+          "stability": "80%",
+          "graphics": "75%",
+          "fps": "12.9"
         }
       ],
       "consoleFps": [
@@ -5316,7 +5338,7 @@
           "Integrity: -2 G4, mesh dispatches cut short or loop caps"
         ],
         "adjustments": [],
-        "basis": "old FPS x 0.86 (no fair run yet); an estimate, so its confidence is low; no fair run: old graphics rating kept",
+        "basis": "testers' fair run converted to the RTX 5050 Laptop (RTX 5070 Ti 70.1 (Freecam, v2026.12.27-ma.1); / 2.5 = 28.0 FPS); an estimate, so its confidence is low; old graphics rating kept",
         "integrity": {
           "gates": {
             "g1": "hold",
@@ -5333,7 +5355,8 @@
             "G3: everything held is forced through at Present (release_held(true) at Present).",
             "G4: mesh dispatches run their x groups only and indirect DispatchMeshX calls are dropped."
           ]
-        }
+        },
+        "oldTestUntil": "2027-01-01T00:00:00Z"
       },
       "benchmark": {
         "title": "VIctory-MA ma.2 · fair run, 11 Dec 2026 (Series S)",
@@ -6429,22 +6452,13 @@
           "story": "20%"
         }
       ],
-      "consoleFps": [
-        {
-          "console": "series-s",
-          "fps": 20.3,
-          "ours": false,
-          "estimated": true,
-          "note": "≈ RTX 4070 estimate: no fair run of this build yet, so this is worked out from its old-test FPS."
-        }
-      ],
       "fair": {
         "defaultConfig": [
           "Not checked yet: we have not read its source or launcher for the fair test."
         ],
         "points": [],
         "adjustments": [],
-        "basis": "old FPS x 0.86 (no fair run yet); an estimate, so its confidence is low; no fair run: old graphics rating kept",
+        "basis": "old test only: no fair run yet, so it has no score; its old results are in its history",
         "integrity": {
           "gates": {
             "g1": "hold",
@@ -6456,7 +6470,8 @@
           "notes": [
             "Not checked: it is a set of patches on larpcity/larp, which was taken down (DMCA), so the code they apply to is not available."
           ]
-        }
+        },
+        "oldTest": true
       },
       "benchmark": null
     },
@@ -7445,14 +7460,14 @@
       "os": "windows",
       "verified": false,
       "url": "https://github.com/RedLightDOWN/VIvidia",
-      "updated": "2026-12-07T17:39:00Z",
+      "updated": "2027-01-01T00:00:00Z",
       "desc": "NVIDIA-focused VIctory runtime with its own Wave32 shader translation, on the foxhound launcher with DLSS. Clean picture, no crashes in testing.",
       "details": "Tested at 17303ca, built from source, through its own play-foxhound.ps1 with the Series S profile, DLSS Quality, no frame generation and its preload. 18 fps in the prologue and 11.5 in the open world (highest 27 and 29).",
       "metrics": {
         "story": "20%",
         "stability": "80%",
         "graphics": "78%",
-        "fps": "12"
+        "fps": "23.2"
       },
       "pros": [
         "18 fps in the prologue and 11.5 in the open world, with almost no drops.",
@@ -7975,6 +7990,16 @@
           "stability": "80%",
           "graphics": "85%",
           "story": "20%"
+        },
+        {
+          "at": "2026-12-07T17:39:00Z",
+          "score": 69,
+          "status": "Playable",
+          "verified": false,
+          "story": "20%",
+          "stability": "80%",
+          "graphics": "78%",
+          "fps": "12"
         }
       ],
       "fair": {
@@ -7987,7 +8012,7 @@
           "Integrity: -2 G4, mesh dispatches cut short or loop caps"
         ],
         "adjustments": [],
-        "basis": "old FPS x 0.86 (no fair run yet); an estimate, so its confidence is low; no fair run: old graphics rating kept",
+        "basis": "testers' fair run converted to the RTX 5050 Laptop (RTX 5070 Ti 57.9 (Freecam, 5.0.0); / 2.5 = 23.2 FPS); an estimate, so its confidence is low; old graphics rating kept",
         "integrity": {
           "gates": {
             "g1": "hold",
@@ -8004,7 +8029,8 @@
             "G3: everything held is forced through at Present (drain_held(true) at Present).",
             "G4: mesh dispatches run their x groups only, and its loop limits are 128/256/4096 caps."
           ]
-        }
+        },
+        "oldTestUntil": "2027-01-01T00:00:00Z"
       },
       "consoleFps": [
         {
@@ -8474,14 +8500,14 @@
       "os": "windows",
       "verified": false,
       "url": "https://github.com/lmaoroflexe/victory-lowmem",
-      "updated": "2026-12-07T17:39:00Z",
+      "updated": "2027-01-01T00:00:00Z",
       "desc": "victory-lowmem: 8.9 FPS on Series S on an RTX 4070, the average of 2 fair runs (open world, the console's own settings, ray tracing at its lowest).",
       "details": "Fork of VIctory-NVIDIA for PCs with a 6 GB card and 16 GB of RAM. The author built and tested it on an RTX 3050 6 GB with 16 GB of RAM (Series S profile, DLSS Ultra Performance) and reports about 9 fps there, with a large page file and background programs closed; the fork's README says 16 GB is what it was made and tested on. Tested here with its own Play-lowmem.cmd settings on the Series S profile, DLSS Quality and no frame generation, on the 8 GB test card with 32 GB of RAM. The game averaged 7 to 12 GB of RAM, with short peaks of about 19 GB: with 32 GB free RAM never got low, so the fork's memory trim (which hands memory back to Windows when free RAM falls below 1.2 GB) never had to step in. On a 16 GB PC that trim keeps the game's use down. Video memory peaked at 7.4 GB here; the fork keeps a 6 GB card at its budget.",
       "metrics": {
         "story": "20%",
         "stability": "85%",
         "graphics": "74%",
-        "fps": "13.8"
+        "fps": "5.1"
       },
       "pros": [
         "No crashes or freezes in testing; both saves load and run the full five minutes.",
@@ -8952,6 +8978,16 @@
           "stability": "85%",
           "graphics": "84%",
           "story": "20%"
+        },
+        {
+          "at": "2026-12-07T17:39:00Z",
+          "score": 68,
+          "status": "Playable",
+          "verified": false,
+          "story": "20%",
+          "stability": "85%",
+          "graphics": "74%",
+          "fps": "13.8"
         }
       ],
       "consoleFps": [
@@ -8986,7 +9022,7 @@
           "Integrity: -2 G4, mesh dispatches cut short or loop caps"
         ],
         "adjustments": [],
-        "basis": "old FPS x 0.86; an estimate, so its confidence is low; old graphics rating kept",
+        "basis": "testers' fair run converted to the RTX 5050 Laptop (RTX 5070 Ti 12.8 (open world); / 2.5 = 5.1 FPS); an estimate, so its confidence is low; old graphics rating kept",
         "integrity": {
           "gates": {
             "g1": "fail",
@@ -8997,7 +9033,8 @@
           "overall": "reject",
           "checkedBy": "the actiVIty verification table (15 Dec 2026)",
           "version": "341cb5a"
-        }
+        },
+        "oldTestUntil": "2027-01-01T00:00:00Z"
       },
       "benchmark": {
         "title": "victory-lowmem · fair run, 11 Dec 2026 (Series S)",
@@ -9655,14 +9692,14 @@
       "os": "windows",
       "verified": false,
       "url": "https://github.com/OBERON-gg/miranda",
-      "updated": "2026-12-07T17:39:00Z",
+      "updated": "2027-01-01T00:00:00Z",
       "desc": "Fork of VIctory-NVIDIA with crash fixes and offline shader checks. Fast, with a clean picture.",
       "details": "Based on trustno1-coder's VIctory-NVIDIA with its history kept. Adds fixes for presenter lock-ups, an offline shader comparison tool and a frame recorder for diagnostics, with DLSS and frame generation from upstream.",
       "metrics": {
         "story": "20%",
         "stability": "71%",
         "graphics": "60%",
-        "fps": "14.6"
+        "fps": "5.8"
       },
       "pros": [
         "Clean picture in the prologue and the open world, no broken textures seen.",
@@ -9915,6 +9952,16 @@
           "stability": "71%",
           "graphics": "70%",
           "story": "20%"
+        },
+        {
+          "at": "2026-12-07T17:39:00Z",
+          "score": 65,
+          "status": "Playable",
+          "verified": false,
+          "story": "20%",
+          "stability": "71%",
+          "graphics": "60%",
+          "fps": "14.6"
         }
       ],
       "fair": {
@@ -9928,7 +9975,7 @@
           "Integrity: -2 G4, mesh dispatches cut short or loop caps"
         ],
         "adjustments": [],
-        "basis": "old FPS x 0.86 (no fair run yet); an estimate, so its confidence is low; no fair run: old graphics rating kept",
+        "basis": "testers' fair run converted to the RTX 5050 Laptop (RTX 5070 Ti 14.5 (open world); / 2.5 = 5.8 FPS); an estimate, so its confidence is low; old graphics rating kept",
         "integrity": {
           "gates": {
             "g1": "fail",
@@ -9945,7 +9992,8 @@
             "G3: waits are forced through at Present by default (release_held(forces()), MIRANDA_WAIT_FORCE).",
             "G4: mesh dispatches run as DispatchMesh(x, 1, 1), y and z dropped."
           ]
-        }
+        },
+        "oldTestUntil": "2027-01-01T00:00:00Z"
       },
       "consoleFps": [
         {
@@ -10418,14 +10466,14 @@
       "os": "windows",
       "verified": false,
       "url": "https://github.com/fauxn9/Project-Echidna",
-      "updated": "2026-12-07T17:39:00Z",
+      "updated": "2027-01-01T00:00:00Z",
       "desc": "Made for low-end PCs: a Leonida fork tuned for a 6 GB RTX 2060 with 16 GB of RAM, aiming at a steady 30 fps on the Series S profile. The lightest on video memory of the low-end builds tested, no crashes, but shaders compiling during play cause white frames and stalls.",
       "details": "Performance fork of the Leonida Direct3D 12 runtime (VIctory lineage), developed for one fixed PC: Core i7-10700K, RTX 2060 6 GB, 16 GB of RAM, PCIe 3.0. The author reports 24-26 fps in calm scenes and 14-19 fps in busy ones on that PC, with dips to 4-10 fps at loading transitions when Windows pages memory to the SSD; the stated goal, a steady 30 fps, is not reached yet. The README's rule is that no change may cost RAM for frame rate, and it says the game alone commits 17.4-17.8 GB. Tested from source (f360d50) with the author's 720p Series S launcher and the README's settings for 6 GB cards and 16 GB of RAM, the game's own upscaler, no frame generation, on the 8 GB test card with 32 GB of RAM. It ran without the launcher's shader precompile pass, so first-time shader compiles showed up during the measured prologue. Video memory peaked at 6.8 GB, the lowest of the low-end builds tested; RAM averaged about 20 GB, with a peak of 22.6 GB.",
       "metrics": {
         "story": "20%",
         "stability": "70%",
         "graphics": "65%",
-        "fps": "12.9"
+        "fps": "6.2"
       },
       "pros": [
         "No crashes in testing; both saves load and run the full five minutes.",
@@ -10897,6 +10945,16 @@
           "stability": "70%",
           "graphics": "72%",
           "story": "20%"
+        },
+        {
+          "at": "2026-12-07T17:39:00Z",
+          "score": 63,
+          "status": "Playable",
+          "verified": false,
+          "story": "20%",
+          "stability": "70%",
+          "graphics": "65%",
+          "fps": "12.9"
         }
       ],
       "consoleFps": [
@@ -10925,7 +10983,7 @@
           "Integrity: -2 G4, mesh dispatches cut short or loop caps"
         ],
         "adjustments": [],
-        "basis": "old FPS x 0.86 (no fair run yet); an estimate, so its confidence is low; no fair run: old graphics rating kept",
+        "basis": "testers' fair run converted to the RTX 5050 Laptop (RTX 5070 Ti 15.4 (open world); / 2.5 = 6.2 FPS); an estimate, so its confidence is low; old graphics rating kept",
         "integrity": {
           "gates": {
             "g1": "hold",
@@ -10942,7 +11000,8 @@
             "G3: waits are forced through at Present by default (release_held(forces()), LEONIDA_WAIT_FORCE).",
             "G4: mesh dispatches run as DispatchMesh(x, 1, 1), y and z dropped."
           ]
-        }
+        },
+        "oldTestUntil": "2027-01-01T00:00:00Z"
       },
       "benchmark": {
         "title": "Project Echidna · fair run, 13 Dec 2026 (Series S)",
@@ -11933,7 +11992,7 @@
         ],
         "points": [],
         "adjustments": [],
-        "basis": "old FPS x 0.86 (no fair run yet); an estimate, so its confidence is low; no fair run: old graphics rating kept",
+        "basis": "old test only: no fair run yet, so it has no score; its old results are in its history",
         "integrity": {
           "gates": {
             "g1": "hold",
@@ -11945,17 +12004,9 @@
           "notes": [
             "Not checked: its repository is private or gone (access refused, 17 Dec 2026)."
           ]
-        }
-      },
-      "consoleFps": [
-        {
-          "console": "series-s",
-          "fps": 27.5,
-          "ours": false,
-          "estimated": true,
-          "note": "≈ RTX 4070 estimate: no fair run of this build yet, so this is worked out from its old-test FPS."
-        }
-      ]
+        },
+        "oldTest": true
+      }
     },
     {
       "id": "whiplash",
@@ -12170,7 +12221,7 @@
         ],
         "points": [],
         "adjustments": [],
-        "basis": "old FPS x 0.86 (no fair run yet); an estimate, so its confidence is low; no fair run: old graphics rating kept",
+        "basis": "old test only: no fair run yet, so it has no score; its old results are in its history",
         "integrity": {
           "gates": {
             "g1": "hold",
@@ -12182,17 +12233,9 @@
           "notes": [
             "Not checked: no source link has been given."
           ]
-        }
-      },
-      "consoleFps": [
-        {
-          "console": "series-s",
-          "fps": 17.4,
-          "ours": false,
-          "estimated": true,
-          "note": "≈ RTX 4070 estimate: no fair run of this build yet, so this is worked out from its old-test FPS."
-        }
-      ]
+        },
+        "oldTest": true
+      }
     },
     {
       "id": "victory-rtx3050-4gb",
@@ -12209,14 +12252,14 @@
       "os": "windows",
       "verified": false,
       "url": "https://github.com/ImTaneax/VIctory-RTX3050-4gb",
-      "updated": "2026-12-07T17:39:00Z",
+      "updated": "2027-01-01T00:00:00Z",
       "desc": "Made for low-end PCs: a VIctory fork tuned for 4 GB NVIDIA laptops with 16 GB of RAM. Runs without crashing, but slowly, and people are missing their faces: only their hair is drawn, and the player has no head.",
       "details": "Built on snre-fluar's RTX 3050 laptop fork with parts from VIctory-NVIDIA, Whiplash-NVIDIA, foxhound and other forks. Tested with the author's own DLSS start (no frame generation) on the Series S profile, DLSS Quality instead of the author's Balanced. Not tested on a low-end PC yet: on the 8 GB test card its low-memory settings (for 6 GB of video memory or less and 20 GB of RAM or less) do not switch on.",
       "metrics": {
         "story": "20%",
         "stability": "80%",
         "graphics": "60%",
-        "fps": "4.3"
+        "fps": "1.9"
       },
       "pros": [
         "No crashes or freezes in testing; both saves load in about 70 to 80 seconds.",
@@ -12687,6 +12730,16 @@
           "stability": "80%",
           "graphics": "70%",
           "story": "20%"
+        },
+        {
+          "at": "2026-12-07T17:39:00Z",
+          "score": 54,
+          "status": "Playable",
+          "verified": false,
+          "story": "20%",
+          "stability": "80%",
+          "graphics": "60%",
+          "fps": "4.3"
         }
       ],
       "fair": {
@@ -12700,7 +12753,7 @@
           "Integrity: -2 G4, mesh dispatches cut short or loop caps"
         ],
         "adjustments": [],
-        "basis": "old FPS x 0.86 (no fair run yet); an estimate, so its confidence is low; no fair run: old graphics rating kept",
+        "basis": "testers' fair run converted to the RTX 5050 Laptop (RTX 5090 5.4 (open world), / 1.15 to a 5070 Ti; / 2.5 = 1.9 FPS); an estimate, so its confidence is low; old graphics rating kept",
         "integrity": {
           "gates": {
             "g1": "fail",
@@ -12717,7 +12770,8 @@
             "G3: waits are forced through at Present by default (release_held(forces()), VICTORY_WAIT_FORCE).",
             "G4: indirect mesh dispatches are dropped, and its loop limits are 128/256/4096 caps."
           ]
-        }
+        },
+        "oldTestUntil": "2027-01-01T00:00:00Z"
       },
       "consoleFps": [
         {
@@ -13132,14 +13186,14 @@
       "verified": false,
       "url": "https://github.com/ScikuVRC/project-luna",
       "releasesUrl": "https://github.com/ScikuVRC/project-luna/releases",
-      "updated": "2026-12-08T05:10:00Z",
+      "updated": "2027-01-01T00:00:00Z",
       "desc": "Luna v2026.12.08: not fair-tested yet. No crashes with ray tracing off; with hardware ray tracing on it lost the GPU in 3 of 6 old-test runs.",
       "details": "Luna v2026.12.08 benched on 8 Dec on a RTX 5050 Laptop GPU 8 GB, Ryzen 7 260, 31 GB RAM, on Series S and Series X. The old test used the Series S open world with ray tracing off (17.2 FPS, no freezes or crashes; Series X 11.1 FPS). With hardware ray tracing on, Series S ran 14.4 FPS in the open world but the prologue crashed after 65 s, and Series X crashed twice. Every crash was with ray tracing on.",
       "metrics": {
         "story": "N/A",
         "stability": "92%",
-        "graphics": "84%",
-        "fps": "14.8"
+        "graphics": "78%",
+        "fps": "6.8"
       },
       "pros": [
         "No crashes with ray tracing off: 17.2 FPS open world on Series S, 11.1 on Series X",
@@ -13209,14 +13263,32 @@
           "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8d25da161fd72199289800f707a4dab0abd81437/research/buildwatch/images/luna/open-world-rt-low-04.jpg"
         }
       ],
-      "scoreHistory": [],
+      "scoreHistory": [
+        {
+          "at": "2026-12-08T05:10:00Z",
+          "score": 67,
+          "status": "Playable",
+          "verified": false,
+          "story": "N/A",
+          "stability": "92%",
+          "graphics": "84%",
+          "fps": "14.8"
+        }
+      ],
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 25.0,
+          "fps": 14.5,
+          "ours": false,
+          "averaged": true,
+          "note": "RTX 4070. 1 Freecam flight converted to an RTX 4070 (RTX 5070 Ti 16.9). Each run is on the build's Benchmark tab."
+        },
+        {
+          "console": "series-x",
+          "fps": 11.3,
           "ours": false,
           "estimated": true,
-          "note": "≈ RTX 4070 estimate: no fair run of this build yet, so this is worked out from its old-test FPS."
+          "note": "≈ RTX 4070 estimate. No usable Series X run: worked out from Series S x 0.78."
         }
       ],
       "fair": {
@@ -13226,10 +13298,12 @@
         ],
         "points": [
           "Default config: -3 its own ambient light",
-          "Default config: -3 draws textures before they finish loading"
+          "Default config: -3 draws textures before they finish loading",
+          "Integrity: -3 G1 not checked, counted as failed: its repository holds patches, not the source itself",
+          "Integrity: -3 G2 not checked, counted as failed: its repository holds patches, not the source itself"
         ],
         "adjustments": [],
-        "basis": "old FPS x 0.86 (no fair run yet); an estimate, so its confidence is low; no fair run: old graphics rating kept",
+        "basis": "testers' fair run converted to the RTX 5050 Laptop (RTX 5070 Ti 16.9 (Freecam, v2026.12.12-max-preview); / 2.5 = 6.8 FPS); an estimate, so its confidence is low; old graphics rating kept",
         "integrity": {
           "gates": {
             "g1": "hold",
@@ -13242,7 +13316,8 @@
           "notes": [
             "Not checked: its repository holds patches for another source tree, not the source itself."
           ]
-        }
+        },
+        "oldTestUntil": "2027-01-01T00:00:00Z"
       },
       "benchmark": null
     },
@@ -15749,15 +15824,6 @@
         }
       ],
       "scoreHistory": [],
-      "consoleFps": [
-        {
-          "console": "series-s",
-          "fps": 24.2,
-          "ours": false,
-          "estimated": true,
-          "note": "≈ RTX 4070 estimate: no fair run of this build yet, so this is worked out from its old-test FPS."
-        }
-      ],
       "renderRes": "540p",
       "fair": {
         "defaultConfig": [
@@ -15771,7 +15837,7 @@
           "Integrity: -2 G4, mesh dispatches cut short or loop caps"
         ],
         "adjustments": [],
-        "basis": "old FPS x 0.86 (no fair run yet); an estimate, so its confidence is low; no fair run: old graphics rating kept",
+        "basis": "old test only: no fair run yet, so it has no score; its old results are in its history",
         "integrity": {
           "gates": {
             "g1": "fail",
@@ -15788,7 +15854,8 @@
             "G3: everything held is forced through at Present (drain_held(true) at Present).",
             "G4: mesh dispatches run their x groups only, and its loop limits are 128/256/4096 caps."
           ]
-        }
+        },
+        "oldTest": true
       },
       "benchmark": null
     },
@@ -15828,15 +15895,6 @@
       ],
       "images": [],
       "scoreHistory": [],
-      "consoleFps": [
-        {
-          "console": "series-s",
-          "fps": 23.1,
-          "ours": false,
-          "estimated": true,
-          "note": "≈ RTX 4070 estimate: no fair run of this build yet, so this is worked out from its old-test FPS."
-        }
-      ],
       "renderRes": "540p",
       "fair": {
         "defaultConfig": [
@@ -15850,7 +15908,7 @@
           "Integrity: -2 G4, mesh dispatches cut short or loop caps"
         ],
         "adjustments": [],
-        "basis": "old FPS x 0.86 (no fair run yet); an estimate, so its confidence is low; no fair run: old graphics rating kept",
+        "basis": "old test only: no fair run yet, so it has no score; its old results are in its history",
         "integrity": {
           "gates": {
             "g1": "fail",
@@ -15867,7 +15925,8 @@
             "G3: everything held is forced through at Present (release_held(true) at Present).",
             "G4: mesh dispatches run their x groups only, and its loop limits are 128/256/4096 caps."
           ]
-        }
+        },
+        "oldTest": true
       },
       "benchmark": null
     },
@@ -17025,14 +17084,14 @@
       "os": "windows",
       "verified": false,
       "url": "https://gitgud.io/Jrjy3/ReVIve",
-      "updated": "2026-12-09T19:52:00Z",
+      "updated": "2027-01-01T00:00:00Z",
       "desc": "ReVIve, an AMD-focused VIctory port: not fair-tested yet. A tester's old-test run on an RX 9070 XT under Linux had very uneven frame pacing.",
       "details": "ReVIve (AMD-focused VIctory port, commit 9a4306b) was run by another tester on an RX 9070 XT with a Ryzen 7 5800X3D under Linux (GE-Proton 11): Series S prologue 14.1 FPS, open world 13.2 FPS; Series X 11.3 and 10.3 FPS. No crashes or freezes, but 2493 of 2703 frames took over 50 ms (median 86.9 ms). Hair and edges look grainy (dithered).",
       "metrics": {
         "story": "N/A",
         "stability": "80%",
         "graphics": "63%",
-        "fps": "11.4"
+        "fps": "18.5"
       },
       "pros": [
         "Runs on AMD under Linux (Proton)",
@@ -17085,14 +17144,32 @@
           "rawUrl": "https://raw.githubusercontent.com/exiledddev/activityweb/8b63a3294b1a0f89cd54df0fe99729671171e2ff/research/buildwatch/images/revive/open-world-04.jpg"
         }
       ],
-      "scoreHistory": [],
+      "scoreHistory": [
+        {
+          "at": "2026-12-09T19:52:00Z",
+          "score": 54,
+          "status": "Playable",
+          "verified": false,
+          "story": "N/A",
+          "stability": "80%",
+          "graphics": "63%",
+          "fps": "11.4"
+        }
+      ],
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 19.3,
+          "fps": 36.9,
+          "ours": false,
+          "averaged": true,
+          "note": "RTX 4070. 1 Freecam flight converted to an RTX 4070 (RTX 5070 39.8). Each run is on the build's Benchmark tab."
+        },
+        {
+          "console": "series-x",
+          "fps": 28.8,
           "ours": false,
           "estimated": true,
-          "note": "≈ RTX 4070 estimate: no fair run of this build yet, so this is worked out from its old-test FPS."
+          "note": "≈ RTX 4070 estimate. No usable Series X run: worked out from Series S x 0.78."
         }
       ],
       "fair": {
@@ -17105,7 +17182,7 @@
           "Integrity: -2 G4, mesh dispatches cut short or loop caps"
         ],
         "adjustments": [],
-        "basis": "old FPS x 0.86 (no fair run yet); an estimate, so its confidence is low; no fair run: old graphics rating kept",
+        "basis": "testers' fair run converted to the RTX 5050 Laptop (RTX 5070 39.8 (Freecam, v0.12.18.1), x 1.16 to a 5070 Ti; / 2.5 = 18.5 FPS); an estimate, so its confidence is low; old graphics rating kept",
         "integrity": {
           "gates": {
             "g1": "fail",
@@ -17122,7 +17199,8 @@
             "G3: waits are forced through at Present by default (release_held(forces()), VICTORY_WAIT_FORCE).",
             "G4: indirect mesh dispatches are dropped, and its loop limits are 128/256/4096 caps."
           ]
-        }
+        },
+        "oldTestUntil": "2027-01-01T00:00:00Z"
       },
       "benchmark": null
     },
@@ -18263,15 +18341,6 @@
       ],
       "images": [],
       "scoreHistory": [],
-      "consoleFps": [
-        {
-          "console": "series-s",
-          "fps": 27.9,
-          "ours": false,
-          "estimated": true,
-          "note": "≈ RTX 4070 estimate: no fair run of this build yet, so this is worked out from its old-test FPS."
-        }
-      ],
       "fair": {
         "defaultConfig": [
           "Loads the Series X settings by default, also when it runs as a Series S.",
@@ -18286,7 +18355,7 @@
           "Integrity: -2 G4, mesh dispatches cut short or loop caps"
         ],
         "adjustments": [],
-        "basis": "old FPS x 0.86 (no fair run yet); an estimate, so its confidence is low; no fair run: old graphics rating kept",
+        "basis": "old test only: no fair run yet, so it has no score; its old results are in its history",
         "integrity": {
           "gates": {
             "g1": "hold",
@@ -18303,7 +18372,8 @@
             "G3: everything held is forced through at Present (release_held(true) at Present).",
             "G4: mesh dispatches run their x groups only, and its loop limits are 128/256/4096 caps."
           ]
-        }
+        },
+        "oldTest": true
       },
       "benchmark": null
     },
@@ -18341,22 +18411,13 @@
       "images": [],
       "scoreHistory": [],
       "renderRes": "540p",
-      "consoleFps": [
-        {
-          "console": "series-s",
-          "fps": 27.0,
-          "ours": false,
-          "estimated": true,
-          "note": "≈ RTX 4070 estimate: no fair run of this build yet, so this is worked out from its old-test FPS."
-        }
-      ],
       "fair": {
         "defaultConfig": [
           "Renders at half the output size (960x544 at 1080p, measured) and upscales with DLSS (FSR on AMD)."
         ],
         "points": [],
         "adjustments": [],
-        "basis": "old FPS x 0.86 (no fair run yet); an estimate, so its confidence is low; no fair run: old graphics rating kept",
+        "basis": "old test only: no fair run yet, so it has no score; its old results are in its history",
         "integrity": {
           "gates": {
             "g1": "hold",
@@ -18368,7 +18429,8 @@
           "notes": [
             "Not checked: its source is on Radicle, which we cannot fetch here yet."
           ]
-        }
+        },
+        "oldTest": true
       },
       "benchmark": null
     },
@@ -18386,14 +18448,14 @@
       "verified": false,
       "url": "https://github.com/larpalpatin/LarpCeption",
       "releasesUrl": "https://github.com/larpalpatin/LarpCeption/releases",
-      "updated": "2026-12-10T06:11:00Z",
+      "updated": "2027-01-01T00:00:00Z",
       "desc": "LarpCeption v1.2.0-rea-super2: not fair-tested yet. No crashes in the old test, and the fastest prologue of the 10 Dec builds.",
       "details": "LarpCeption v1.2.0-rea-super2 (larp base) benched on 10 Dec on a RTX 5050 Laptop GPU 8 GB, Ryzen 7 260, 31 GB RAM, on Series S and Series X. The old test used the Series S open world with ray tracing at its lowest (17.8 FPS; Series X 15.4). With ray tracing on high: prologue 27.2 FPS, open world 16.3 (Series X 24.7 and 14.5). No crashes or freezes. Lowest video memory of the batch. It renders at 960 × 544 by default (0.5 scale), so its graphics are rated 71, as CNF.",
       "metrics": {
         "story": "N/A",
         "stability": "92%",
         "graphics": "64%",
-        "fps": "15.3"
+        "fps": "21.8"
       },
       "pros": [
         "Fastest prologue of the 10 Dec builds: 27.2 FPS on Series S",
@@ -18406,15 +18468,33 @@
         "Ships an optional Defender-exclusion .bat (not run automatically)"
       ],
       "images": [],
-      "scoreHistory": [],
+      "scoreHistory": [
+        {
+          "at": "2026-12-10T06:11:00Z",
+          "score": 65,
+          "status": "Playable",
+          "verified": false,
+          "story": "N/A",
+          "stability": "92%",
+          "graphics": "64%",
+          "fps": "15.3"
+        }
+      ],
       "renderRes": "540p",
       "consoleFps": [
         {
           "console": "series-s",
-          "fps": 25.8,
+          "fps": 46.8,
+          "ours": false,
+          "averaged": true,
+          "note": "RTX 4070. 1 Freecam flight converted to an RTX 4070 (RTX 5070 Ti 54.5). Each run is on the build's Benchmark tab."
+        },
+        {
+          "console": "series-x",
+          "fps": 36.5,
           "ours": false,
           "estimated": true,
-          "note": "≈ RTX 4070 estimate: no fair run of this build yet, so this is worked out from its old-test FPS."
+          "note": "≈ RTX 4070 estimate. No usable Series X run: worked out from Series S x 0.78."
         }
       ],
       "fair": {
@@ -18428,7 +18508,7 @@
           "Integrity: -2 G4, mesh dispatches cut short or loop caps"
         ],
         "adjustments": [],
-        "basis": "old FPS x 0.86 (no fair run yet); an estimate, so its confidence is low; no fair run: old graphics rating kept",
+        "basis": "testers' fair run converted to the RTX 5050 Laptop (RTX 5070 Ti 54.5 (Freecam, v1.2.0-rea-super2); / 2.5 = 21.8 FPS); an estimate, so its confidence is low; old graphics rating kept",
         "integrity": {
           "gates": {
             "g1": "hold",
@@ -18445,7 +18525,8 @@
             "G3: everything held is forced through at Present (drain_held(true) at Present).",
             "G4: mesh dispatches run their x groups only, and its loop limits are 128/256/4096 caps."
           ]
-        }
+        },
+        "oldTestUntil": "2027-01-01T00:00:00Z"
       },
       "benchmark": null
     },
