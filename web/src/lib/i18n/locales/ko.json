@@ -1,0 +1,646 @@
+{
+	"common": {
+		"notMeasured": "측정 안 됨",
+		"notMeasuredLower": "측정 안 됨",
+		"nothingMatches": "일치하는 항목이 없어요.",
+		"loading": "불러오는 중…",
+		"reload": "새로고침",
+		"close": "닫기",
+		"previous": "이전",
+		"next": "다음",
+		"verified": "검증됨",
+		"estimated": "추정",
+		"verifiedByTester": "테스터가 검증함",
+		"retired": "은퇴",
+		"unknown": "알 수 없음",
+		"all": "전체",
+		"allBuilds": "모든 빌드",
+		"pickBuild": "빌드 선택",
+		"score": "점수",
+		"oldScore": "이전 점수",
+		"activityScore": "actiVIty 점수",
+		"fps": "{value} FPS",
+		"fpsRange": "{low}–{high} FPS",
+		"gb": "{value} GB",
+		"ms": "{value} ms",
+		"mb": "{value} MB",
+		"percent": "{value}%",
+		"seeMore": "{label} →",
+		"never": "없음",
+		"justNow": "방금",
+		"notTrackable": "추적 불가",
+		"builds": {
+			"other": "빌드 {count}개"
+		}
+	},
+	"language": {
+		"label": "언어",
+		"change": "언어 변경",
+		"current": "언어: {name}"
+	},
+	"accent": {
+		"label": "강조 색상",
+		"change": "강조 색상 변경",
+		"current": "강조 색상: {name}",
+		"name": {
+			"pink": "핑크",
+			"red": "레드",
+			"purple": "퍼플",
+			"violet": "바이올렛",
+			"blue": "블루",
+			"cyan": "시안",
+			"teal": "틸",
+			"green": "그린",
+			"lime": "라임",
+			"yellow": "옐로",
+			"orange": "오렌지",
+			"white": "화이트"
+		}
+	},
+	"nav": {
+		"main": "메인",
+		"overview": "개요",
+		"builds": "빌드",
+		"activity": "활동",
+		"compare": "비교",
+		"estimate": "예측",
+		"method": "방법",
+		"howScoringWorks": "점수 산정 방식",
+		"review": "검토 중"
+	},
+	"shell": {
+		"builtOn": "Framework5로 제작",
+		"home": "actiVIty 홈",
+		"search": "검색",
+		"searchTip": "검색 · {shortcut}",
+		"lightMode": "라이트 모드",
+		"darkMode": "다크 모드",
+		"switchToLight": "라이트 모드로 전환",
+		"switchToDark": "다크 모드로 전환",
+		"compareBuilds": "빌드 비교",
+		"openMenu": "메뉴 열기",
+		"menu": "메뉴",
+		"breadcrumb": "탐색 경로",
+		"sync": {
+			"preview": "데이터 스냅샷으로 보는 미리보기예요. 실시간 추적은 서버에서 돌아가요.",
+			"off": "저장소 추적이 꺼져 있어요",
+			"waiting": "첫 동기화를 기다리는 중…",
+			"synced": "{ago} 동기화됨",
+			"failed": "{ago} 동기화됨 · 저장소 {total}개 중 {failed}개를 읽지 못했어요"
+		},
+		"footer": {
+			"tagline": "커뮤니티 GTA VI PC 빌드를 공개된 가중치로 점수 매기고, 모든 변경을 기록해요.",
+			"buildsTitle": "빌드",
+			"toolsTitle": "도구",
+			"aboutTitle": "소개",
+			"everyBuild": "모든 빌드",
+			"willItRun": "내 PC에서 돌아갈까?",
+			"source": "GitHub 소스",
+			"copyright": "© 2026 actiVIty · 팬 제작 사이트예요. Rockstar Games와 관련이 없어요.",
+			"legal": "법률 문의:",
+			"statBuilds": {
+				"other": "빌드 <b>{count}</b>개"
+			},
+			"statRepos": {
+				"other": "추적 중인 저장소 <b>{count}</b>개"
+			},
+			"statChanges": {
+				"other": "이번 주 변경 <b>{count}</b>건"
+			}
+		}
+	},
+	"palette": {
+		"title": "검색 또는 이동",
+		"placeholder": "빌드, 페이지, 작업 검색…",
+		"builds": "빌드",
+		"pages": "페이지",
+		"appearance": "테마",
+		"language": "언어",
+		"open": "{name} 열기",
+		"switchToLight": "라이트로 전환",
+		"switchToDark": "다크로 전환",
+		"followSystem": "시스템 설정 따르기",
+		"move": "이동",
+		"enter": "열기",
+		"esc": "닫기"
+	},
+	"format": {
+		"nvidia": "NVIDIA",
+		"amd": "AMD",
+		"windows": "Windows",
+		"linux": "Linux",
+		"confidence": {
+			"high": "신뢰도 높음",
+			"medium": "신뢰도 보통",
+			"low": "신뢰도 낮음"
+		},
+		"basis": {
+			"measured": "측정됨",
+			"rated": "테스터 평가",
+			"reported": "보고됨",
+			"estimated": "추정치"
+		},
+		"link": {
+			"download": "다운로드",
+			"source": "소스",
+			"github": "GitHub",
+			"discord": "Discord",
+			"fluxer": "Fluxer"
+		},
+		"oldReports": {
+			"imported": "이전 벤치 보고서에서 가져왔어요.",
+			"removed": "이전 벤치 보고서에서 삭제됐어요.",
+			"lastRecord": "삭제 전 마지막 이전 벤치 보고서예요.",
+			"name": "이전 벤치 보고서"
+		}
+	},
+	"score": {
+		"parts": {
+			"performance": {
+				"label": "성능"
+			},
+			"pacing": {
+				"label": "프레임 페이싱",
+				"how": "50 ms 안에 출력된 프레임의 비율이에요. 최소 {minFrames}프레임짜리 프레임 타임 로그가 필요해요."
+			},
+			"stability": {
+				"label": "안정성"
+			},
+			"graphics": {},
+			"story": {
+				"label": "스토리 진행",
+				"how": "보고된 기준으로 스토리를 얼마나 진행할 수 있는지예요."
+			}
+		},
+		"shareOfScore": "점수의 {value}%",
+		"confidenceTip": "점수 가중치의 {coverage}%가 측정됐어요. {missing} 측정 안 됨.",
+		"nothing": "없음",
+		"noScore": "점수 없음",
+		"noScoreTip": "점수 없음.",
+		"barValue": "100점 중 {value}",
+		"barLabel": "점수",
+		"deltaUp": "지난 변경 이후 {value} 상승",
+		"deltaDown": "지난 변경 이후 {value} 하락"
+	},
+	"build": {
+		"rank": "{rank}위",
+		"notRanked": "순위 없음",
+		"details": "{name} 상세",
+		"detailsButton": "상세",
+		"compareButton": "비교",
+		"scoreFor": "{name}의 actiVIty 점수",
+		"lastActivity": "마지막 커밋 또는 릴리스 {ago}",
+		"activityNotTrackable": "소스 활동 추적 불가",
+		"noActivity": "아직 활동 없음",
+		"console": {
+			"series-s": "Series S",
+			"series-x": "Series X",
+			"theirs": "다른 테스터가 자기 PC에서 돌린 벤치마크"
+		}
+	},
+	"event": {
+		"kind": {
+			"commit": "커밋",
+			"release": "릴리스",
+			"tag": "태그",
+			"fork": "포크"
+		},
+		"firstSeen": "{ago} 처음 발견"
+	},
+	"chart": {
+		"legend": "범례"
+	},
+	"fpsBars": {
+		"targetLine": "얇은 선은 {target} FPS 목표를 나타내요."
+	},
+	"since": {
+		"short": "EXE 공개 후",
+		"long": "EXE 공개 후 경과",
+		"days": "일",
+		"hrs": "시간",
+		"min": "분",
+		"sec": "초"
+	},
+	"progress": {
+		"chartLabel": "{vendor}: {from}부터 {to}까지 매일의 최고 검증 점수, 현재 {value}%.",
+		"fairTest": "공정 테스트",
+		"oldTest": "이전 테스트",
+		"rescored": "재채점",
+		"none": "검증된 빌드 없음",
+		"note": "각 점은 그날 마감(UTC) 시점의 최고 <b>검증된</b> 점수예요. 추정 빌드는 포함되지 않아요.",
+		"noteRescore": "각 점은 그날 마감(UTC) 시점의 최고 <b>검증된</b> 점수예요. 추정 빌드는 포함되지 않아요. {date}에 모든 빌드가 공정 테스트로 재채점되어 선이 거기서 끊겨요. 그 이전 점은 이전 테스트 결과예요."
+	},
+	"discord": {
+		"title": "{name} Discord 참여하기",
+		"body": "빌드 얘기도 하고, 벤치마크도 공유하고, 저장소도 제출해 보세요.",
+		"members": "멤버 <b>{members}</b>명.",
+		"membersOnline": "멤버 <b>{members}</b>명 · <b>{online}</b>명 온라인.",
+		"join": "Discord 참여하기"
+	},
+	"news": {
+		"eyebrow": "제작진 소식",
+		"title": "X 최신 소식",
+		"intro": "actiVIty를 만드는 사람들이 직접 전하는 소식과 진행 상황이에요.",
+		"replies": "답글",
+		"reposts": "재게시",
+		"likes": "좋아요",
+		"readOnX": "X에서 이 게시물 보기 →",
+		"loadingPost": "게시물 불러오는 중…",
+		"follow": "@{handle} 팔로우 →",
+		"seePosts": "X에서 게시물 보기"
+	},
+	"home": {
+		"title": "actiVIty · GTA VI PC 빌드 트래커",
+		"unreachable": "서버에 연결할 수 없어요",
+		"reloadToRetry": "페이지를 새로고침해서 다시 시도해 보세요.",
+		"createdBy": "제작",
+		"eyebrow": {
+			"other": "{date} · 빌드 {count}개 추적 중"
+		},
+		"heroTitle": "변환 레이어의 진행 상황 추적",
+		"heroBody": "변환 레이어의 진행 상황을 정확하게 추적하고, 모든 변경을 업데이트하고 벤치마크해요.",
+		"seeEveryBuild": "모든 빌드 보기",
+		"howScoring": "점수 산정 방식",
+		"overallTitle": "전체 진행도",
+		"overallIntro": "지난 14일 동안 매일 마감 시점의 GPU 제조사별 최고 검증 점수예요.",
+		"raceTitle": "진행 상황 추적",
+		"raceIntro": "actiVIty 점수 순위예요. {ago} 업데이트됨.",
+		"raceIntroBy": "{by} 순위. {ago} 업데이트됨.",
+		"sortBy": "정렬 기준",
+		"layout": "목록 레이아웃",
+		"expanded": "펼침",
+		"expandedTip": "펼침: 다운로드 및 소스 버튼 표시",
+		"compact": "간단히",
+		"compactTip": "간단히: 순위만 표시",
+		"lowEnd": "저사양",
+		"lowEndNote": "actiVIty가 RTX 5050(VRAM 8 GB, RAM 16 GB)에서 직접 매긴 순위예요. 순서는 직접 정했고, 점수는 계산된 값이에요.",
+		"seeAll": {
+			"other": "빌드 {count}개 모두 보기"
+		},
+		"leading": "선두",
+		"bestVerified": "최고 검증 빌드 · {vendor}",
+		"noVerified": "아직 검증된 빌드가 없어요",
+		"bestVerifiedScore": "{vendor} 최고 검증 점수",
+		"open": "{name} 열기",
+		"trustEyebrow": "이 숫자를 믿을 수 있는 이유",
+		"trustTitle": "모든 숫자에 출처가 있어요",
+		"workedOut": "직접 입력이 아니라 계산한 값",
+		"workedOutBody": "각 점수는 가중치가 붙은 다섯 항목으로 이뤄져요. 아무도 측정하지 않은 항목은 추측하지 않고 빼요.",
+		"workedOutFact": "빌드 {total}개 중 {high}개가 신뢰도 높음",
+		"kept": "모든 변경을 기록",
+		"keptBody": "점수가 바뀔 때마다 언제, 누가, 왜 바꿨는지 저장돼요. actiVIty의 첫 커밋까지 거슬러 올라가요.",
+		"keptFact": {
+			"other": "은퇴한 빌드 {count}개도 기록에 남아 있어요"
+		},
+		"tracked": "소스에서 직접 추적",
+		"trackedBody": "커밋, 릴리스, 포크는 GitHub와 Gitea에서 바로 가져와요. 활동은 점수에 절대 영향을 주지 않아요.",
+		"trackedFact": {
+			"other": "저장소 {count}개 팔로우 중"
+		},
+		"recentEyebrow": "최근 활동",
+		"recentTitle": "최근에 바뀐 것",
+		"recentIntro": "이번 주 저장소 {repos}개에서 커밋, 릴리스, 포크 {events}건이 있었어요.",
+		"seeAllActivity": "모든 활동 보기",
+		"noActivity": "아직 활동 없음",
+		"noActivityRan": "트래커가 실행됐지만 아직 커밋이나 릴리스를 찾지 못했어요.",
+		"noActivityFirst": "트래커가 아직 첫 동기화를 마치지 않았어요. 커밋과 릴리스가 여기에 표시돼요.",
+		"ctaTitle": "모든 점수가 어떻게 계산되는지 확인해 보세요.",
+		"ctaBody": "가중치, 신뢰도 규칙, 그리고 이전 벤치 보고서와 의견이 다른 빌드까지.",
+		"ctaButton": "방법 읽기"
+	},
+	"error": {
+		"notFound": "페이지를 찾을 수 없어요",
+		"couldNotLoad": "이 페이지를 불러올 수 없어요",
+		"body": "문제가 생겼어요. 새로고침해서 다시 시도해 보세요.",
+		"goHome": "개요로 가기"
+	},
+	"builds": {
+		"title": "빌드",
+		"eyebrow": {
+			"other": "actiVIty / 빌드 {count}개"
+		},
+		"heading": "모든 빌드",
+		"filter": "이름 또는 제작자로 필터",
+		"filterLabel": "빌드 필터",
+		"hideRetired": "은퇴한 빌드 숨기기",
+		"showRetired": "은퇴한 빌드 보기({count})",
+		"colBuild": "빌드",
+		"colFps": "FPS",
+		"colStability": "안정성",
+		"colLastChange": "마지막 변경",
+		"noneSeen": "없음"
+	},
+	"review": {
+		"title": "검토 중",
+		"eyebrow": {
+			"other": "actiVIty / 검토 중인 저장소 {count}개"
+		},
+		"heading": "검토 중",
+		"intro": "팀이 지금 확인하고 있는 저장소예요. 아직 점수, 벤치마크, 다운로드가 없어요.",
+		"badge": "검토 중",
+		"added": "{ago} 추가됨",
+		"listLabel": "검토 중인 저장소",
+		"updated": "목록 업데이트: {ago}",
+		"emptyTitle": "지금 검토 중인 저장소가 없어요",
+		"emptyBody": "팀이 확인하는 동안, 점수를 받기 전의 저장소가 여기에 표시돼요.",
+		"homeTitle": "검토 중",
+		"homeIntro": "지금 확인 중이에요. 아직 점수와 다운로드가 없어요.",
+		"seeAll": {
+			"other": "검토 중인 {count}개 모두 보기"
+		}
+	},
+	"activity": {
+		"title": "활동",
+		"eyebrow": {
+			"other": "actiVIty / 이번 주 변경 {count}건"
+		},
+		"intro": "각 빌드 소스 저장소의 커밋, 릴리스, 태그, 포크를 최신순으로 보여줘요. 활동은 있었던 그대로 표시되고, 점수에는 절대 영향을 주지 않아요.",
+		"commits": "커밋",
+		"releases": "릴리스",
+		"tags": "태그",
+		"forks": "포크",
+		"filterByBuild": "빌드로 필터",
+		"loadOlder": "이전 활동 더 보기",
+		"empty": "표시할 활동이 없어요",
+		"emptyFiltered": "아직 이 필터에 맞는 항목이 없어요. 전체를 선택해 보세요.",
+		"emptyFirst": "트래커가 아직 첫 동기화를 마치지 않았어요. 커밋과 릴리스가 여기에 표시돼요.",
+		"followTitle": "추적 대상",
+		"followIntro": "모든 빌드의 소스를 {minutes}분마다 확인해요.",
+		"lastSync": "마지막 동기화 {ago}.",
+		"retiredSuffix": "{name} (은퇴)",
+		"github": "GitHub",
+		"gitea": "Gitea",
+		"readError": "마지막 확인 때 읽지 못했어요",
+		"readAgo": "{ago} 읽음",
+		"notChecked": "아직 확인 안 됨"
+	},
+	"compare": {
+		"title": "비교",
+		"eyebrow": "actiVIty / 비교",
+		"heading": "두 빌드 비교",
+		"intro": "다른 모든 페이지와 같은 데이터베이스로 나란히 비교해요. 각 행에서 더 좋은 수치는 굵게 표시돼요.",
+		"swap": "두 빌드 바꾸기",
+		"first": "첫 번째 빌드",
+		"second": "두 번째 빌드",
+		"differentRigs": "이 벤치마크들은 서로 다른 그래픽카드({a}, {b})에서 실행됐기 때문에 프레임 레이트를 동일 조건으로 비교할 수 없어요.",
+		"noBenchmark": "벤치마크 없음",
+		"pickBuild": "빌드를 선택하세요.",
+		"groupScore": "점수",
+		"groupFrameRate": "프레임 레이트",
+		"groupFrameTimes": "프레임 타임",
+		"average": "평균",
+		"median": "중앙값",
+		"low1": "1% 최저",
+		"highest": "최고",
+		"medianFrame": "중앙값 프레임",
+		"p99": "99번째 백분위수",
+		"over50": "50 ms 초과 프레임",
+		"framesLogged": "기록된 프레임",
+		"whereFrom": "각 항목의 출처"
+	},
+	"estimate": {
+		"title": "예측",
+		"eyebrow": "actiVIty / 예측",
+		"heading": "내 PC에서 돌아갈까?",
+		"loadError": "예측기를 불러올 수 없어요.",
+		"setup": "내 사양",
+		"build": "빌드",
+		"gpu": "그래픽카드",
+		"cpu": "프로세서",
+		"ram": "시스템 메모리",
+		"rt": "레이 트레이싱",
+		"off": "끔",
+		"on": "켬",
+		"console": "콘솔 프로필",
+		"vram": "비디오 메모리: {value} GB, 이 카드의 일반적인 용량이에요.",
+		"projection": "대략적인 예측",
+		"wouldGuess": "아래 공식으로는 {low}–{high} FPS로 예측했을 거예요.",
+		"projectedBody": "{build}의 예상 평균이에요. 1% 최저는 {low} FPS 정도예요. 이 사양으로 테스트한 사람은 아직 없으니 참고용으로만 봐 주세요.",
+		"barLabel": "30 FPS 목표 대비",
+		"barNote": "막대는 중간값을 30 FPS 목표와 비교해 보여줘요.",
+		"factorsTitle": "수치에 영향을 주는 요소",
+		"factor": {
+			"gpu": "그래픽카드",
+			"gpuWhy": "{gpu}는 테스트 카드 속도의 {pct}%예요.",
+			"entry": "보급형 카드",
+			"cpu": "프로세서",
+			"cpuWhy": "변환 작업은 CPU 부담이 커요. {cpu}의 등급은 {rating}이에요.",
+			"ram": "시스템 메모리",
+			"ramWhy": "이 빌드는 테스트에서 약 {need} GB를 사용했어요.",
+			"vram": "비디오 메모리",
+			"vramWhy": "최대 약 {need} GB까지 썼어요. 내 카드는 {have} GB예요.",
+			"vendor": "제조사 지원",
+			"vendorWhy": "이 빌드는 {vendor} 카드에 맞춰 최적화돼 있어요.",
+			"console": "콘솔 프로필",
+			"rt": "레이 트레이싱",
+			"rtWhy": "레이 트레이싱을 켜면 프레임 레이트가 약 4분의 1에서 3분의 1 정도 줄어요."
+		}
+	},
+	"method": {
+		"title": "점수 산정 방식",
+		"eyebrow": "actiVIty / 방법",
+		"partsTitle": "다섯 가지 항목",
+		"weightLabel": "{label} 가중치",
+		"togetherTitle": "합쳐서 계산하기",
+		"togetherIntro": "측정된 항목만으로 낸 가중 평균이에요.",
+		"onlyMeasured": "측정된 것만",
+		"onlyMeasuredBody": "점수는 측정된 항목들의 가중 평균이에요. 빌드에 프레임 타임 로그가 없으면 프레임 페이싱은 빠지고, 나머지 네 항목이 그 가중치를 나눠 가져요.",
+		"minCoverage": "측정된 가중치가 {pct}% 미만이면, 추측 한두 개로 만든 숫자 대신 아예 점수를 주지 않아요.",
+		"labelled": "모든 항목에 표시",
+		"measuredHow": "벤치마크 로그에서 읽음",
+		"ratedHow": "테스터의 판단, 0~100",
+		"reportedHow": "테스터나 개발자가 밝힌 값",
+		"notMeasuredHow": "점수에서 제외",
+		"confidenceTitle": "신뢰도",
+		"confidenceIntro": "점수가 판단이 아니라 로그에 얼마나 근거하는지예요.",
+		"confidence": {
+			"high": {
+				"label": "높음",
+				"text": "테스터가 검증했고, 최소 {minFrames}프레임의 프레임 타임 로그가 있으며, 가중치의 90% 이상이 측정됨."
+			},
+			"medium": {
+				"label": "보통",
+				"text": "테스터가 검증했고, 가중치의 65% 이상이 측정됨."
+			},
+			"low": {
+				"label": "낮음",
+				"text": "추정이거나, 측정된 게 너무 적어서 믿기 어려움."
+			}
+		},
+		"disagreeTitle": "이전 벤치 보고서와 가장 크게 다른 부분",
+		"disagreeRow": "여기서 {here} · 이전 보고서에서 {old} · {diff}",
+		"sourcesTitle": "데이터 출처",
+		"sourcesIntro": "가져온 기록에 실시간 소스를 더했어요.",
+		"historyTitle": "빌드와 기록",
+		"historyBody": "빌드, 평가, 벤치마크, 전체 점수 기록은 이전 벤치 보고서에서 가져왔고, 점수를 바꾼 모든 보고서를 바탕으로 다시 구성했어요. 새 변경은 누가, 왜 했는지와 함께 여기에 기록돼요.",
+		"repoTitle": "저장소 활동",
+		"repoBody": "커밋, 릴리스, 태그, 포크는 GitHub와 Gitea API에서 바로 가져와요. 보여주기만 하고 점수에는 넣지 않아요.",
+		"droppedTitle": "없앤 것들",
+		"dropped1": "출시일 카운트다운과 “언제쯤 플레이 가능” 예측. 그 날짜는 아무도 알 수 없어요.",
+		"dropped2": "예측기의 “AI 분석” 단계. 원래부터 고정된 공식이었고, 이제는 그렇다고 밝히고 요소들을 보여줘요.",
+		"dropped3": "조용한 점수 수정. 모든 변경이 저장되고 각 빌드의 기록에 표시돼요.",
+		"ctaTitle": "모든 점수를 계산 과정과 함께 확인하세요.",
+		"ctaBody": "아무 빌드나 열어서 항목, 벤치마크, 처음 기록된 이후의 모든 변경을 확인해 보세요.",
+		"ctaButton": "모든 빌드 보기"
+	},
+	"detail": {
+		"eyebrow": "빌드 / {author}",
+		"retiredOn": "{date}에 은퇴했어요.",
+		"sourceCode": "소스 코드",
+		"openOn": "{host}에서 열기",
+		"openSourceOn": "{host}에서 소스 열기",
+		"compareWith": "다른 빌드와 비교",
+		"estimatedNotTested": "추정, 테스트 안 됨",
+		"benchmarked": "벤치마크됨",
+		"lowEndRank": "저사양 #{rank}",
+		"tabOverview": "개요",
+		"tabBenchmark": "벤치마크",
+		"tabHistory": "기록",
+		"tabActivity": "활동",
+		"tabImages": "이미지",
+		"outOf100": "/ 100",
+		"hadScore": "actiVIty 기준 {score}",
+		"noScoreLower": "점수 없음",
+		"howMeasured": "측정 방법 →",
+		"about": "이 빌드 소개",
+		"importedNote": "{date}에 이전 벤치 보고서에서 가져온 글이에요. 언급된 순위는 그 보고서 기준이며 현재 순위가 아니에요.",
+		"works": "되는 것",
+		"blocking": "막혀 있는 것",
+		"nothingListed": "등록된 내용 없음.",
+		"glance": "한눈에 보기",
+		"glanceIntro": "이 빌드의 수치와 소스 위치예요.",
+		"facts": "정보",
+		"fact": {
+			"measuredWeight": "측정된 가중치",
+			"status": "상태",
+			"tested": "테스트",
+			"vendor": "제조사",
+			"system": "시스템",
+			"avgFps": "평균 FPS",
+			"stability": "안정성",
+			"story": "스토리",
+			"firstRecorded": "처음 기록",
+			"lastChanged": "마지막 변경",
+			"host": "호스트",
+			"private": "비공개",
+			"tracking": "추적",
+			"notPossible": "불가",
+			"githubApi": "GitHub API",
+			"giteaApi": "Gitea API",
+			"lastActivity": "마지막 활동",
+			"lastChecked": "마지막 확인"
+		},
+		"source": "출처",
+		"benchmark": "벤치마크",
+		"verdict": "평가: {verdict}",
+		"rigNotRecorded": "시스템 기록 없음",
+		"fullLog": {
+			"other": "전체 프레임 타임 로그: {frames}프레임."
+		},
+		"smallSample": {
+			"other": "샘플 부족: {frames}프레임으로는 프레임 페이싱을 판단하기에 너무 적어요."
+		},
+		"noLog": "프레임 타임 로그 없음.",
+		"importedRecorded": "이전 벤치 보고서에서 가져옴, {date} 기록.",
+		"frameRate": "프레임 레이트",
+		"average": "평균",
+		"median": "중앙값",
+		"low1": "1% 최저",
+		"low01": "0.1% 최저",
+		"lowest": "최저",
+		"highest": "최고",
+		"frameTimes": "프레임 타임",
+		"medianFrame": "중앙값 프레임",
+		"p90": "90번째 백분위수",
+		"p95": "95번째 백분위수",
+		"p99": "99번째 백분위수",
+		"over50": "50 ms 초과 프레임",
+		"over100": "100 ms 초과 프레임",
+		"longest": "가장 긴 프레임",
+		"framesLogged": "기록된 프레임",
+		"memoryRun": "테스트 중 메모리",
+		"vramPeak": "VRAM 최대 {value} GB",
+		"vramPeakOf": "VRAM 최대 {value} GB / {budget} GB",
+		"ramPeak": "RAM 최대 {value} GB",
+		"vramSeries": "비디오 메모리(VRAM)",
+		"ramSeries": "게임 메모리(RAM)",
+		"memoryAria": "테스트 중 메모리: 비디오 메모리 최대 {vram} GB, 게임 메모리 최대 {ram} GB",
+		"settings": "테스트 설정",
+		"setting": {
+			"console": "콘솔 프로필",
+			"gpu": "그래픽카드",
+			"cpu": "프로세서",
+			"memory": "메모리",
+			"resolution": "해상도",
+			"upscaling": "업스케일링",
+			"frameGen": "프레임 생성",
+			"rt": "레이 트레이싱"
+		},
+		"notes": "메모",
+		"rt": "레이 트레이싱",
+		"rtOn": "평균 FPS, 레이 트레이싱 켬",
+		"rtOff": "평균 FPS, 레이 트레이싱 끔",
+		"rtCost": "레이 트레이싱 부담",
+		"rtCostValue": "켜면 프레임 {pct}% 감소",
+		"rtMedian": "중앙값 프레임, 켬 / 끔",
+		"rtP99": "99번째 백분위수, 켬 / 끔",
+		"rtVram": "최대 비디오 메모리, 켬 / 끔",
+		"rtNone": "이번 테스트에는 켬/끔 비교가 없어요. 레이 트레이싱 설정: {setting}.",
+		"notRecorded": "기록 없음",
+		"memoryUse": "메모리 사용량",
+		"mem": {
+			"peakVram": "최대 비디오 메모리",
+			"avgVram": "평균 비디오 메모리",
+			"budgetVram": "비디오 메모리 예산",
+			"peakRam": "최대 게임 메모리(작업 집합)",
+			"avgRam": "평균 게임 메모리(작업 집합)",
+			"private": "최대 전용 메모리",
+			"commit": "최대 시스템 커밋",
+			"minFree": "최저 시스템 여유 메모리"
+		},
+		"notMeasuredRun": "이번 테스트에서 측정 안 됨.",
+		"noBenchmark": "아직 벤치마크 없음",
+		"noBenchmarkBody": "이 빌드는 프레임 타임 로그가 없어서 성능 항목은 테스터가 보고한 FPS({fps})를 쓰고, 프레임 페이싱은 측정되지 않아요.",
+		"scoreOverTime": "점수 추이",
+		"historyCount": {
+			"other": "{date} 이후 기록된 변경 {count}건"
+		},
+		"historyAria": "{name}의 actiVIty 점수와 이전 점수 추이",
+		"oneRecord": "아직 기록이 하나뿐이에요. 첫 변경 후에 차트가 나타나요.",
+		"everyChangeKept": "모든 변경이 보존돼요. 덮어쓰는 건 없어요.",
+		"col": {
+			"when": "시점",
+			"score": "점수",
+			"old": "이전",
+			"status": "상태",
+			"fps": "FPS",
+			"stability": "안정성",
+			"story": "스토리",
+			"source": "출처"
+		},
+		"sourceName": {
+			"buildwatch-import": "이전 벤치 보고서",
+			"editor": "에디터",
+			"benchmark": "벤치마크"
+		},
+		"untracked": "소스 활동을 추적할 수 없어요",
+		"untrackedBody": "이 빌드는 공개 소스 저장소가 없어서 따라갈 커밋이나 릴리스가 없어요.",
+		"stars": "스타",
+		"forks": "포크",
+		"changesWeek": "이번 주 변경",
+		"lastPush": "마지막 푸시",
+		"notSeenYet": "아직 없음",
+		"eventsTitle": "커밋, 릴리스, 포크",
+		"repoNotFound": "{date}에 저장소가 찾을 수 없음으로 응답했어요. 기록은 보존돼요.",
+		"repoLegal": "{date}에 저장소가 법적 사유로 이용 불가로 응답했어요. 기록은 보존돼요.",
+		"noEvents": "아직 커밋, 릴리스, 포크가 없어요.",
+		"waitingSync": "이 저장소의 첫 동기화를 기다리는 중이에요.",
+		"checked": "{ago} 확인함.",
+		"checkedError": "{ago} 확인함. 마지막 확인 때 저장소를 읽지 못했어요: {error}",
+		"screenshotAlt": "{name} 스크린샷 {n}",
+		"noScreenshots": "스크린샷 없음",
+		"noScreenshotsBody": "actiVIty에 이 빌드의 스크린샷이 없어요.",
+		"imageTitle": "{name} · {total}장 중 {n}번째",
+		"openSourceWeb": "웹에서 소스 열기"
+	}
+}

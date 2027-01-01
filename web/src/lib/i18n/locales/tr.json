@@ -1,0 +1,661 @@
+{
+	"common": {
+		"notMeasured": "Ölçülmedi",
+		"notMeasuredLower": "ölçülmedi",
+		"nothingMatches": "Eşleşen bir şey yok.",
+		"loading": "Yükleniyor…",
+		"reload": "Yenile",
+		"close": "Kapat",
+		"previous": "Önceki",
+		"next": "Sonraki",
+		"verified": "Doğrulandı",
+		"estimated": "Tahmini",
+		"verifiedByTester": "Bir test eden tarafından doğrulandı",
+		"retired": "Emekli",
+		"unknown": "Bilinmiyor",
+		"all": "Tümü",
+		"allBuilds": "Tüm build'ler",
+		"pickBuild": "Bir build seç",
+		"score": "Puan",
+		"oldScore": "Eski puan",
+		"activityScore": "actiVIty puanı",
+		"fps": "{value} FPS",
+		"fpsRange": "{low}–{high} FPS",
+		"gb": "{value} GB",
+		"ms": "{value} ms",
+		"mb": "{value} MB",
+		"percent": "%{value}",
+		"seeMore": "{label} →",
+		"never": "hiç",
+		"justNow": "az önce",
+		"notTrackable": "Takip edilemiyor",
+		"builds": {
+			"one": "{count} build",
+			"other": "{count} build"
+		}
+	},
+	"language": {
+		"label": "Dil",
+		"change": "Dili değiştir",
+		"current": "Dil: {name}"
+	},
+	"accent": {
+		"label": "Vurgu rengi",
+		"change": "Vurgu rengini değiştir",
+		"current": "Vurgu rengi: {name}",
+		"name": {
+			"pink": "Pembe",
+			"red": "Kırmızı",
+			"purple": "Mor",
+			"violet": "Menekşe",
+			"blue": "Mavi",
+			"cyan": "Camgöbeği",
+			"teal": "Deniz mavisi",
+			"green": "Yeşil",
+			"lime": "Limon yeşili",
+			"yellow": "Sarı",
+			"orange": "Turuncu",
+			"white": "Beyaz"
+		}
+	},
+	"nav": {
+		"main": "Ana menü",
+		"overview": "Genel bakış",
+		"builds": "Build'ler",
+		"activity": "Etkinlik",
+		"compare": "Karşılaştır",
+		"estimate": "Tahmin",
+		"method": "Yöntem",
+		"howScoringWorks": "Puanlama nasıl çalışır",
+		"review": "İncelemede"
+	},
+	"shell": {
+		"builtOn": "Framework5 ile yapıldı",
+		"home": "actiVIty ana sayfa",
+		"search": "Ara",
+		"searchTip": "Ara · {shortcut}",
+		"lightMode": "Açık mod",
+		"darkMode": "Koyu mod",
+		"switchToLight": "Açık moda geç",
+		"switchToDark": "Koyu moda geç",
+		"compareBuilds": "Build'leri karşılaştır",
+		"openMenu": "Menüyü aç",
+		"menu": "Menü",
+		"breadcrumb": "Gezinti yolu",
+		"sync": {
+			"preview": "Veri anlık görüntüsüyle önizleme. Canlı takip sunucuda çalışır.",
+			"off": "Depo takibi kapalı",
+			"waiting": "İlk senkronizasyon bekleniyor…",
+			"synced": "Senkronize edildi: {ago}",
+			"failed": "Senkronize edildi: {ago} · {total} depodan {failed} tanesi okunamadı"
+		},
+		"footer": {
+			"tagline": "Topluluk yapımı GTA VI PC build'leri; yayınlanmış ağırlıklarla puanlanır, her değişiklik saklanır.",
+			"buildsTitle": "Build'ler",
+			"toolsTitle": "Araçlar",
+			"aboutTitle": "Hakkında",
+			"everyBuild": "Tüm build'ler",
+			"willItRun": "Benim PC'mde çalışır mı?",
+			"source": "GitHub'daki kaynak",
+			"copyright": "© 2026 actiVIty · Hayran yapımı. Rockstar Games ile bağlantılı değildir.",
+			"legal": "Hukuki talepler:",
+			"statBuilds": {
+				"one": "<b>{count}</b> build",
+				"other": "<b>{count}</b> build"
+			},
+			"statRepos": {
+				"one": "<b>{count}</b> depo takipte",
+				"other": "<b>{count}</b> depo takipte"
+			},
+			"statChanges": {
+				"one": "bu hafta <b>{count}</b> değişiklik",
+				"other": "bu hafta <b>{count}</b> değişiklik"
+			}
+		}
+	},
+	"palette": {
+		"title": "Ara veya git",
+		"placeholder": "Build, sayfa ve işlem ara…",
+		"builds": "Build'ler",
+		"pages": "Sayfalar",
+		"appearance": "Görünüm",
+		"language": "Dil",
+		"open": "{name} aç",
+		"switchToLight": "Açık temaya geç",
+		"switchToDark": "Koyu temaya geç",
+		"followSystem": "Sistemi takip et",
+		"move": "gezin",
+		"enter": "aç",
+		"esc": "kapat"
+	},
+	"format": {
+		"nvidia": "NVIDIA",
+		"amd": "AMD",
+		"windows": "Windows",
+		"linux": "Linux",
+		"confidence": {
+			"high": "Yüksek güvenilirlik",
+			"medium": "Orta güvenilirlik",
+			"low": "Düşük güvenilirlik"
+		},
+		"basis": {
+			"measured": "Ölçüldü",
+			"rated": "Test eden puanı",
+			"reported": "Bildirildi",
+			"estimated": "Tahmini"
+		},
+		"link": {
+			"download": "İndir",
+			"source": "Kaynak",
+			"github": "GitHub",
+			"discord": "Discord",
+			"fluxer": "Fluxer"
+		},
+		"oldReports": {
+			"imported": "Eski test raporlarından aktarıldı.",
+			"removed": "Eski test raporlarından kaldırıldı.",
+			"lastRecord": "Kaldırılmadan önceki son eski test raporu.",
+			"name": "eski test raporları"
+		}
+	},
+	"score": {
+		"parts": {
+			"performance": {
+				"label": "Performans"
+			},
+			"pacing": {
+				"label": "Kare akışı",
+				"how": "50 ms'nin altında gelen karelerin oranı. En az {minFrames} karelik bir kare süresi kaydı gerekir."
+			},
+			"stability": {
+				"label": "Kararlılık"
+			},
+			"graphics": {},
+			"story": {
+				"label": "Hikâye ilerlemesi",
+				"how": "Bildirildiğine göre hikâyenin ne kadarı oynanabiliyor."
+			}
+		},
+		"shareOfScore": "Puanın %{value}'i",
+		"confidenceTip": "Puan ağırlığının %{coverage}'i ölçüldü. {missing} ölçülmedi.",
+		"nothing": "Hiçbiri",
+		"noScore": "Puan yok",
+		"noScoreTip": "Puan yok.",
+		"barValue": "100 üzerinden {value}",
+		"barLabel": "Puan",
+		"deltaUp": "Son değişiklikten bu yana {value} arttı",
+		"deltaDown": "Son değişiklikten bu yana {value} düştü"
+	},
+	"build": {
+		"rank": "Sıra {rank}",
+		"notRanked": "Sıralamada değil",
+		"details": "{name} ayrıntıları",
+		"detailsButton": "Ayrıntılar",
+		"compareButton": "Karşılaştır",
+		"scoreFor": "{name} için actiVIty puanı",
+		"lastActivity": "Son commit veya sürüm: {ago}",
+		"activityNotTrackable": "Kaynak etkinliği takip edilemiyor",
+		"noActivity": "Henüz etkinlik görülmedi",
+		"console": {
+			"series-s": "Series S",
+			"series-x": "Series X",
+			"theirs": "Başka bir test edenin kendi PC'sindeki benchmark'ı"
+		}
+	},
+	"event": {
+		"kind": {
+			"commit": "Commit",
+			"release": "Sürüm",
+			"tag": "Etiket",
+			"fork": "Fork"
+		},
+		"firstSeen": "ilk görülme: {ago}"
+	},
+	"chart": {
+		"legend": "Açıklama"
+	},
+	"fpsBars": {
+		"targetLine": "İnce çizgi {target} FPS hedefini gösterir."
+	},
+	"since": {
+		"short": "EXE'den beri",
+		"long": "EXE yayınlandığından beri",
+		"days": "gün",
+		"hrs": "sa",
+		"min": "dk",
+		"sec": "sn"
+	},
+	"progress": {
+		"chartLabel": "{vendor}: {from} ile {to} arasında her günün en iyi doğrulanmış puanı, şu an %{value}.",
+		"fairTest": "Adil test",
+		"oldTest": "Eski test",
+		"rescored": "Yeniden puanlandı",
+		"none": "Doğrulanmış sürüm yok",
+		"note": "Her nokta o günün sonundaki (UTC) en iyi <b>doğrulanmış</b> puandır. Tahmini sürümler hiçbir zaman sayılmaz.",
+		"noteRescore": "Her nokta o günün sonundaki (UTC) en iyi <b>doğrulanmış</b> puandır. Tahmini sürümler hiçbir zaman sayılmaz. {date} tarihinde her sürüm adil testle yeniden puanlandı, bu yüzden çizgi orada kesilir: önceki noktalar eski testten gelir."
+	},
+	"discord": {
+		"title": "{name} Discord'una katıl",
+		"body": "Build'leri konuş, benchmark paylaş ve deponu gönder.",
+		"members": "<b>{members}</b> üye.",
+		"membersOnline": "<b>{members}</b> üye · <b>{online}</b> çevrimiçi.",
+		"join": "Discord'umuza katıl"
+	},
+	"news": {
+		"eyebrow": "Yapımcılardan",
+		"title": "X'te son gelişmeler",
+		"intro": "Haberler ve ilerleme notları, doğrudan actiVIty'nin arkasındaki ekipten.",
+		"replies": "yanıt",
+		"reposts": "yeniden paylaşım",
+		"likes": "beğeni",
+		"readOnX": "Bu gönderiyi X'te oku →",
+		"loadingPost": "Gönderi yükleniyor…",
+		"follow": "@{handle} hesabını takip et →",
+		"seePosts": "Gönderileri X'te gör"
+	},
+	"home": {
+		"title": "actiVIty · GTA VI PC build takipçisi",
+		"unreachable": "Sunucuya ulaşılamadı",
+		"reloadToRetry": "Tekrar denemek için sayfayı yenile.",
+		"createdBy": "Yapımcılar",
+		"eyebrow": {
+			"one": "{date} · {count} build takipte",
+			"other": "{date} · {count} build takipte"
+		},
+		"heroTitle": "Çeviri katmanlarının ilerlemesini takip et",
+		"heroBody": "Çeviri katmanlarındaki ilerlemeyi titizlikle takip ediyoruz; her değişiklik güncellenir ve benchmark'tan geçer.",
+		"seeEveryBuild": "Tüm build'leri gör",
+		"howScoring": "Puanlama nasıl çalışır",
+		"overallTitle": "Genel ilerleme",
+		"overallIntro": "Son 14 günde, her günün sonunda GPU üreticisi başına en iyi doğrulanmış puan.",
+		"raceTitle": "İlerlemeyi takip et",
+		"raceIntro": "actiVIty puanına göre sıralı. Güncelleme: {ago}.",
+		"raceIntroBy": "{by} sırasına göre. {ago} güncellendi.",
+		"sortBy": "Sırala",
+		"layout": "Liste düzeni",
+		"expanded": "Geniş",
+		"expandedTip": "Geniş: indirme ve kaynak düğmelerini göster",
+		"compact": "Sıkı",
+		"compactTip": "Sıkı: sadece sıralama",
+		"lowEnd": "Düşük donanım",
+		"lowEndNote": "actiVIty tarafından 8 GB VRAM ve 16 GB RAM'li bir RTX 5050 üzerinde elle sıralandı. Sıra elle seçildi; puanlar hesaplandı.",
+		"seeAll": {
+			"one": "{count} build'i gör",
+			"other": "{count} build'in hepsini gör"
+		},
+		"leading": "Yarışın lideri",
+		"bestVerified": "En iyi doğrulanmış · {vendor}",
+		"noVerified": "Henüz doğrulanmış build yok",
+		"bestVerifiedScore": "En iyi doğrulanmış {vendor} puanı",
+		"open": "{name} aç",
+		"trustEyebrow": "Bu rakamlara neden güvenmeli",
+		"trustTitle": "Her rakam nereden geldiğini gösterir",
+		"workedOut": "Hesaplanır, elle yazılmaz",
+		"workedOutBody": "Her puan beş ağırlıklı parçadan oluşur. Kimsenin ölçmediği şey tahmin edilmez, dışarıda bırakılır.",
+		"workedOutFact": "{total} build'den {high} tanesi yüksek güvenilirlikte",
+		"kept": "Her değişiklik saklanır",
+		"keptBody": "Her puan değişikliği ne zaman, kim ve neden bilgisiyle, ilk actiVIty commit'ine kadar saklanır.",
+		"keptFact": {
+			"one": "{count} emekli build hâlâ kayıtta",
+			"other": "{count} emekli build hâlâ kayıtta"
+		},
+		"tracked": "Kaynağından takip",
+		"trackedBody": "Commit'ler, sürümler ve fork'lar doğrudan GitHub ve Gitea'dan gelir. Etkinlik puanı asla değiştirmez.",
+		"trackedFact": {
+			"one": "{count} depo takipte",
+			"other": "{count} depo takipte"
+		},
+		"recentEyebrow": "Son etkinlik",
+		"recentTitle": "Son zamanlarda neler değişti",
+		"recentIntro": "Bu hafta {repos} depoda {events} commit, sürüm ve fork.",
+		"seeAllActivity": "Tüm etkinliği gör",
+		"noActivity": "Henüz etkinlik yok",
+		"noActivityRan": "Takipçi çalıştı ama henüz commit veya sürüm görmedi.",
+		"noActivityFirst": "Takipçi ilk senkronizasyonunu bitirmedi. Commit'ler ve sürümler burada görünecek.",
+		"ctaTitle": "Her puanın nasıl hesaplandığını gör.",
+		"ctaBody": "Ağırlıklar, güvenilirlik kuralları ve eski test raporlarıyla aynı fikirde olmadığımız build'ler.",
+		"ctaButton": "Yöntemi oku"
+	},
+	"error": {
+		"notFound": "Sayfa bulunamadı",
+		"couldNotLoad": "Bu sayfa yüklenemedi",
+		"body": "Bir şeyler ters gitti. Tekrar denemek için yenile.",
+		"goHome": "Genel bakışa git"
+	},
+	"builds": {
+		"title": "Build'ler",
+		"eyebrow": {
+			"one": "actiVIty / {count} build",
+			"other": "actiVIty / {count} build"
+		},
+		"heading": "Tüm build'ler",
+		"filter": "İsme veya yapımcıya göre filtrele",
+		"filterLabel": "Build'leri filtrele",
+		"hideRetired": "Emekli build'leri gizle",
+		"showRetired": "Emekli build'leri göster ({count})",
+		"colBuild": "Build",
+		"colFps": "FPS",
+		"colStability": "Kararlılık",
+		"colLastChange": "Son değişiklik",
+		"noneSeen": "Görülmedi"
+	},
+	"review": {
+		"title": "İncelemede",
+		"eyebrow": {
+			"one": "actiVIty / incelemede {count} depo",
+			"other": "actiVIty / incelemede {count} depo"
+		},
+		"heading": "İncelemede",
+		"intro": "Ekibin şu anda kontrol ettiği depolar. Henüz puanları, benchmark'ları veya indirmeleri yok.",
+		"badge": "İncelemede",
+		"added": "eklendi: {ago}",
+		"listLabel": "İncelemedeki depolar",
+		"updated": "Liste güncellendi: {ago}",
+		"emptyTitle": "Şu anda incelemede bir şey yok",
+		"emptyBody": "Depolar, ekip onları kontrol ederken puan almadan önce burada görünür.",
+		"homeTitle": "İncelemede",
+		"homeIntro": "Şu anda kontrol ediliyor. Henüz puan veya indirme yok.",
+		"seeAll": {
+			"one": "İncelemedeki {count} depoyu gör",
+			"other": "İncelemedeki {count} deponun hepsini gör"
+		}
+	},
+	"activity": {
+		"title": "Etkinlik",
+		"eyebrow": {
+			"one": "actiVIty / bu hafta {count} değişiklik",
+			"other": "actiVIty / bu hafta {count} değişiklik"
+		},
+		"intro": "Her build'in kaynak deposundan commit'ler, sürümler, etiketler ve fork'lar, en yeniden eskiye. Etkinlik olduğu gibi gösterilir ve puanı asla değiştirmez.",
+		"commits": "Commit'ler",
+		"releases": "Sürümler",
+		"tags": "Etiketler",
+		"forks": "Fork'lar",
+		"filterByBuild": "Build'e göre filtrele",
+		"loadOlder": "Daha eski etkinliği yükle",
+		"empty": "Gösterilecek etkinlik yok",
+		"emptyFiltered": "Bu filtrelerle henüz eşleşen bir şey yok. Tümü'nü dene.",
+		"emptyFirst": "Takipçi ilk senkronizasyonunu bitirmedi. Commit'ler ve sürümler burada görünecek.",
+		"followTitle": "Neleri takip ediyoruz",
+		"followIntro": "Her build'in kaynağı, {minutes} dakikada bir kontrol edilir.",
+		"lastSync": "Son senkronizasyon: {ago}.",
+		"retiredSuffix": "{name} (emekli)",
+		"github": "GitHub",
+		"gitea": "Gitea",
+		"readError": "Son kontrolde okunamadı",
+		"readAgo": "Okundu: {ago}",
+		"notChecked": "Henüz kontrol edilmedi"
+	},
+	"compare": {
+		"title": "Karşılaştır",
+		"eyebrow": "actiVIty / karşılaştır",
+		"heading": "İki build'i karşılaştır",
+		"intro": "Yan yana, diğer tüm sayfalarla aynı veritabanından. Kalın yazı her satırdaki daha iyi rakamı gösterir.",
+		"swap": "İki build'in yerini değiştir",
+		"first": "Birinci build",
+		"second": "İkinci build",
+		"differentRigs": "Bu benchmark'lar farklı ekran kartlarında ({a} ve {b}) yapıldı, bu yüzden kare hızları birebir karşılaştırılamaz.",
+		"noBenchmark": "Benchmark yok",
+		"pickBuild": "Bir build seç.",
+		"groupScore": "Puan",
+		"groupFrameRate": "Kare hızı",
+		"groupFrameTimes": "Kare süreleri",
+		"average": "Ortalama",
+		"median": "Medyan",
+		"low1": "%1 düşük",
+		"highest": "En yüksek",
+		"medianFrame": "Medyan kare",
+		"p99": "99. yüzdelik",
+		"over50": "50 ms üstü kareler",
+		"framesLogged": "Kaydedilen kareler",
+		"whereFrom": "Her parça nereden geliyor"
+	},
+	"estimate": {
+		"title": "Tahmin",
+		"eyebrow": "actiVIty / tahmin",
+		"heading": "Benim PC'mde çalışır mı?",
+		"loadError": "Tahmin aracı yüklenemedi.",
+		"setup": "Senin sistemin",
+		"build": "Build",
+		"gpu": "Ekran kartı",
+		"cpu": "İşlemci",
+		"ram": "Sistem belleği",
+		"rt": "Işın izleme",
+		"off": "Kapalı",
+		"on": "Açık",
+		"console": "Konsol profili",
+		"vram": "Video belleği: {value} GB, bu kart için olağan miktar.",
+		"projection": "Kaba tahmin",
+		"wouldGuess": "Aşağıdaki formül {low}–{high} FPS tahmin ederdi.",
+		"projectedBody": "{build} için olası ortalama; %1 düşükler {low} FPS civarında. Bu sistemi tam olarak kimse test etmedi, o yüzden bunu bir rehber olarak gör.",
+		"barLabel": "30 FPS hedefine göre",
+		"barNote": "Çubuk, orta değeri 30 FPS hedefine göre gösterir.",
+		"factorsTitle": "Rakamı neler etkiliyor",
+		"factor": {
+			"gpu": "Ekran kartı",
+			"gpuWhy": "{gpu}, test kartının hızının %{pct}'i kadar.",
+			"entry": "Giriş seviyesi kart",
+			"cpu": "İşlemci",
+			"cpuWhy": "Çeviri işi CPU'ya yüklenir; {cpu} için değer {rating}.",
+			"ram": "Sistem belleği",
+			"ramWhy": "Bu build testte yaklaşık {need} GB kullandı.",
+			"vram": "Video belleği",
+			"vramWhy": "Zirvede {need} GB civarına çıktı; senin kartında {have} GB var.",
+			"vendor": "Üretici desteği",
+			"vendorWhy": "Bu build {vendor} kartlar için ayarlandı.",
+			"console": "Konsol profili",
+			"rt": "Işın izleme",
+			"rtWhy": "Işın izlemeyi açmak kare hızının yaklaşık dörtte biri ile üçte biri arasını götürür."
+		}
+	},
+	"method": {
+		"title": "Puanlama nasıl çalışır",
+		"eyebrow": "actiVIty / yöntem",
+		"partsTitle": "Beş parça",
+		"weightLabel": "{label} ağırlığı",
+		"togetherTitle": "Hepsini bir araya getirmek",
+		"togetherIntro": "Ölçülenlerin ağırlıklı ortalaması, başka hiçbir şey değil.",
+		"onlyMeasured": "Sadece ölçülenler",
+		"onlyMeasuredBody": "Puan, ölçülen parçaların ağırlıklı ortalamasıdır. Bir build'in kare süresi kaydı yoksa kare akışı dışarıda bırakılır ve ağırlığı diğer dört parça arasında paylaşılır.",
+		"minCoverage": "Ağırlığın %{pct}'inden azı ölçüldüyse build, bir iki tahmine dayanan bir rakam yerine hiç puan almaz.",
+		"labelled": "Her parça etiketlenir",
+		"measuredHow": "Bir benchmark kaydından okunur",
+		"ratedHow": "Test edenin değerlendirmesi, 0–100",
+		"reportedHow": "Test eden ya da geliştirici tarafından belirtilir",
+		"notMeasuredHow": "Puana dahil edilmez",
+		"confidenceTitle": "Güvenilirlik",
+		"confidenceIntro": "Bir puanın ne kadarının değerlendirme yerine kayıtlara dayandığı.",
+		"confidence": {
+			"high": {
+				"label": "Yüksek",
+				"text": "Bir test eden tarafından doğrulandı, en az {minFrames} karelik kare süresi kaydı var ve ağırlığın %90 veya fazlası ölçüldü."
+			},
+			"medium": {
+				"label": "Orta",
+				"text": "Bir test eden tarafından doğrulandı ve ağırlığın en az %65'i ölçüldü."
+			},
+			"low": {
+				"label": "Düşük",
+				"text": "Tahmini ya da güvenilecek kadar ölçüm yok."
+			}
+		},
+		"disagreeTitle": "Eski test raporlarıyla en çok ayrıştığımız yerler",
+		"disagreeRow": "Burada {here} · eski raporlarda {old} · {diff}",
+		"sourcesTitle": "Veriler nereden geliyor",
+		"sourcesIntro": "Önce aktarılan geçmiş, sonra canlı kaynaklar.",
+		"historyTitle": "Build'ler ve geçmiş",
+		"historyBody": "Build'ler, puanlamalar, benchmark'lar ve tüm puan geçmişi eski test raporlarından aktarıldı; puanı değiştiren her rapordan yeniden oluşturuldu. Yeni değişiklikler burada kimin yaptığı ve nedeniyle birlikte kaydedilir.",
+		"repoTitle": "Depo etkinliği",
+		"repoBody": "Commit'ler, sürümler, etiketler ve fork'lar doğrudan GitHub ve Gitea API'lerinden gelir. Gösterilirler, asla puanlanmazlar.",
+		"droppedTitle": "Neleri çıkardık",
+		"dropped1": "Çıkış tarihi geri sayımı ve \"şu tarihe kadar oynanabilir\" tahmini. O tarihi kimse bilemez.",
+		"dropped2": "Tahmin aracındaki \"yapay zekâ analizi\" adımları. Her zaman sabit bir formüldü; artık bunu açıkça söylüyor ve faktörlerini gösteriyor.",
+		"dropped3": "Sessiz puan düzenlemeleri. Her değişiklik saklanır ve her build'in geçmişinde gösterilir.",
+		"ctaTitle": "Her puanı hesaplanmış hâliyle gör.",
+		"ctaBody": "Herhangi bir build'i aç; parçalarını, benchmark'ını ve ilk kaydedildiğinden beri her değişikliği gör.",
+		"ctaButton": "Tüm build'leri gör"
+	},
+	"detail": {
+		"eyebrow": "Build'ler / {author}",
+		"retiredOn": "{date} tarihinde emekli edildi.",
+		"sourceCode": "Kaynak kod",
+		"openOn": "{host} üzerinde aç",
+		"openSourceOn": "Kaynağı {host} üzerinde aç",
+		"compareWith": "Başka bir build ile karşılaştır",
+		"estimatedNotTested": "Tahmini, test edilmedi",
+		"benchmarked": "Benchmark yapıldı",
+		"lowEndRank": "Düşük donanım #{rank}",
+		"tabOverview": "Genel bakış",
+		"tabBenchmark": "Benchmark",
+		"tabHistory": "Geçmiş",
+		"tabActivity": "Etkinlik",
+		"tabImages": "Görseller",
+		"outOf100": "100 üzerinden",
+		"hadScore": "actiVIty'de {score} idi",
+		"noScoreLower": "puan yok",
+		"howMeasured": "Bu nasıl ölçülüyor →",
+		"about": "Bu build hakkında",
+		"importedNote": "Metin {date} tarihinde eski test raporlarından aktarıldı. Bahsettiği sıralar o raporlara ait, güncel değil.",
+		"works": "Neler çalışıyor",
+		"blocking": "Neler engelliyor",
+		"nothingListed": "Listelenen bir şey yok.",
+		"glance": "Bir bakışta",
+		"glanceIntro": "Bu build'in arkasındaki rakamlar ve kaynağının nerede olduğu.",
+		"facts": "Bilgiler",
+		"fact": {
+			"measuredWeight": "Ölçülen ağırlık",
+			"status": "Durum",
+			"tested": "Test edildi",
+			"vendor": "Üretici",
+			"system": "Sistem",
+			"avgFps": "Ortalama FPS",
+			"stability": "Kararlılık",
+			"story": "Hikâye",
+			"firstRecorded": "İlk kayıt",
+			"lastChanged": "Son değişiklik",
+			"host": "Barındırma",
+			"private": "Özel",
+			"tracking": "Takip",
+			"notPossible": "Mümkün değil",
+			"githubApi": "GitHub API",
+			"giteaApi": "Gitea API",
+			"lastActivity": "Son etkinlik",
+			"lastChecked": "Son kontrol"
+		},
+		"source": "Kaynak",
+		"benchmark": "Benchmark",
+		"verdict": "Sonuç: {verdict}",
+		"rigNotRecorded": "Sistem kaydedilmedi",
+		"fullLog": {
+			"one": "Tam kare süresi kaydı: {frames} kare.",
+			"other": "Tam kare süresi kaydı: {frames} kare."
+		},
+		"smallSample": {
+			"one": "Küçük örnek: {frames} kare, kare akışını değerlendirmek için çok az.",
+			"other": "Küçük örnek: {frames} kare, kare akışını değerlendirmek için çok az."
+		},
+		"noLog": "Kare süresi kaydı yok.",
+		"importedRecorded": "Eski test raporlarından aktarıldı, kayıt tarihi {date}.",
+		"frameRate": "Kare hızı",
+		"average": "Ortalama",
+		"median": "Medyan",
+		"low1": "%1 düşük",
+		"low01": "%0,1 düşük",
+		"lowest": "En düşük",
+		"highest": "En yüksek",
+		"frameTimes": "Kare süreleri",
+		"medianFrame": "Medyan kare",
+		"p90": "90. yüzdelik",
+		"p95": "95. yüzdelik",
+		"p99": "99. yüzdelik",
+		"over50": "50 ms üstü kareler",
+		"over100": "100 ms üstü kareler",
+		"longest": "En uzun kare",
+		"framesLogged": "Kaydedilen kareler",
+		"memoryRun": "Test boyunca bellek",
+		"vramPeak": "VRAM zirvesi {value} GB",
+		"vramPeakOf": "VRAM zirvesi {value} GB / {budget} GB",
+		"ramPeak": "RAM zirvesi {value} GB",
+		"vramSeries": "Video belleği (VRAM)",
+		"ramSeries": "Oyun belleği (RAM)",
+		"memoryAria": "Test boyunca bellek: video belleği zirvesi {vram} GB, oyun belleği zirvesi {ram} GB",
+		"settings": "Test ayarları",
+		"setting": {
+			"console": "Konsol profili",
+			"gpu": "Ekran kartı",
+			"cpu": "İşlemci",
+			"memory": "Bellek",
+			"resolution": "Çözünürlük",
+			"upscaling": "Yükseltme",
+			"frameGen": "Kare oluşturma",
+			"rt": "Işın izleme"
+		},
+		"notes": "Notlar",
+		"rt": "Işın izleme",
+		"rtOn": "Ortalama FPS, ışın izleme açık",
+		"rtOff": "Ortalama FPS, ışın izleme kapalı",
+		"rtCost": "Işın izlemenin maliyeti",
+		"rtCostValue": "Açıkken %{pct} daha az kare",
+		"rtMedian": "Medyan kare, açık / kapalı",
+		"rtP99": "99. yüzdelik, açık / kapalı",
+		"rtVram": "En yüksek video belleği, açık / kapalı",
+		"rtNone": "Bu testte açık/kapalı karşılaştırması yok. Işın izleme ayarı: {setting}.",
+		"notRecorded": "kaydedilmedi",
+		"memoryUse": "Bellek kullanımı",
+		"mem": {
+			"peakVram": "En yüksek video belleği",
+			"avgVram": "Ortalama video belleği",
+			"budgetVram": "Video belleği bütçesi",
+			"peakRam": "En yüksek oyun belleği (çalışma kümesi)",
+			"avgRam": "Ortalama oyun belleği (çalışma kümesi)",
+			"private": "En yüksek özel bellek",
+			"commit": "En yüksek sistem commit'i",
+			"minFree": "En düşük boş sistem belleği"
+		},
+		"notMeasuredRun": "Bu testte ölçülmedi.",
+		"noBenchmark": "Henüz benchmark yok",
+		"noBenchmarkBody": "Bu build'in kare süresi kaydı yok, bu yüzden performans parçası test edenin bildirdiği FPS'i ({fps}) kullanır ve kare akışı ölçülmez.",
+		"scoreOverTime": "Zaman içinde puan",
+		"historyCount": {
+			"one": "{date} tarihinden beri {count} kayıtlı değişiklik",
+			"other": "{date} tarihinden beri {count} kayıtlı değişiklik"
+		},
+		"historyAria": "{name} için zaman içinde actiVIty puanı ve eski puan",
+		"oneRecord": "Şimdilik tek bir kayıt var. Grafik ilk değişiklikten sonra görünür.",
+		"everyChangeKept": "Her değişiklik saklanır. Hiçbir şeyin üzerine yazılmaz.",
+		"col": {
+			"when": "Ne zaman",
+			"score": "Puan",
+			"old": "Eski",
+			"status": "Durum",
+			"fps": "FPS",
+			"stability": "Kararlılık",
+			"story": "Hikâye",
+			"source": "Kaynak"
+		},
+		"sourceName": {
+			"buildwatch-import": "Eski test raporları",
+			"editor": "Editör",
+			"benchmark": "Benchmark"
+		},
+		"untracked": "Kaynak etkinliği takip edilemiyor",
+		"untrackedBody": "Bu build'in herkese açık bir kaynak deposu yok, bu yüzden takip edilecek commit veya sürüm yok.",
+		"stars": "Yıldızlar",
+		"forks": "Fork'lar",
+		"changesWeek": "Bu haftaki değişiklikler",
+		"lastPush": "Son push",
+		"notSeenYet": "Henüz görülmedi",
+		"eventsTitle": "Commit'ler, sürümler ve fork'lar",
+		"repoNotFound": "Depo {date} tarihinde bulunamadı yanıtı verdi. Geçmişi saklanıyor.",
+		"repoLegal": "Depo {date} tarihinde yasal nedenlerle erişilemez yanıtı verdi. Geçmişi saklanıyor.",
+		"noEvents": "Henüz commit, sürüm veya fork görülmedi.",
+		"waitingSync": "Bu deponun ilk senkronizasyonu bekleniyor.",
+		"checked": "Kontrol edildi: {ago}.",
+		"checkedError": "Kontrol edildi: {ago}. Son kontrolde depo okunamadı: {error}",
+		"screenshotAlt": "{name} ekran görüntüsü {n}",
+		"noScreenshots": "Ekran görüntüsü yok",
+		"noScreenshotsBody": "actiVIty'de bu build için ekran görüntüsü yoktu.",
+		"imageTitle": "{name} · {n} / {total}",
+		"openSourceWeb": "Kaynağı web'de aç"
+	}
+}

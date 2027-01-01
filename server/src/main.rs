@@ -1,9 +1,14 @@
 //! actiVIty server: JSON API, repo tracker and the static SvelteKit build, in one binary.
 
 mod api;
+mod bot_publish;
 mod discord;
+mod embed;
 mod news;
 mod og;
+mod progress;
+mod public_api;
+mod review;
 mod score;
 mod seed;
 mod tracker;
@@ -39,7 +44,7 @@ async fn main() -> Result<()> {
     if seed::seed_if_empty(&pool).await? {
         tracing::info!("seeded the database from the BuildWatch import");
     } else if let Some(r) = seed::sync_if_changed(&pool).await? {
-        tracing::info!(added = ?r.added, updated = ?r.updated, retired_benchmarks = r.retired_benchmarks, "synced the database with builds.json");
+        tracing::info!(added = ?r.added, updated = ?r.updated, retired_benchmarks = r.retired_benchmarks, retired_builds = ?r.retired_builds, "synced the database with builds.json");
     }
 
     let github_token = var("GITHUB_TOKEN");
@@ -48,6 +53,9 @@ async fn main() -> Result<()> {
     let tracker_enabled = var("TRACKER").map(|v| v != "off").unwrap_or(true);
     let tracker = tracker::Tracker::new(pool.clone(), github_token.clone());
 
+    if env::args().nth(1).as_deref() == Some("keys") {
+        return keys_cli(&pool, env::args().skip(2).collect()).await;
+    }
     if env::args().nth(1).as_deref() == Some("sync") {
         tracker.run_once().await?;
         return Ok(());
@@ -79,7 +87,10 @@ async fn main() -> Result<()> {
 
     let web_dir = var("WEB_DIR").unwrap_or_else(|| "../web/build".into());
     let og = og::Og { pool: pool.clone(), web_dir: web_dir.clone(), site_url: var("SITE_URL").map(|u| u.trim_end_matches('/').to_string()) };
-    let state = api::AppState { pool, tracker, news, discord, editor_token: var("EDITOR_TOKEN"), poll_secs, tracker_enabled };
+    let site_url = var("SITE_URL").map(|u| u.trim_end_matches('/').to_string());
+    let public = public_api::Public::new(var("API_RATE_LIMIT").and_then(|v| v.parse().ok()).unwrap_or(120));
+    public.clone().spawn_flusher(pool.clone());
+    let state = api::AppState { pool, tracker, news, discord, editor_token: var("EDITOR_TOKEN"), review_token: var("REVIEW_TOKEN"), bot_token: var("BOT_TOKEN"), poll_secs, tracker_enabled, site_url, public, cache: Default::default() };
     // Built files as they are; every page route gets index.html with its link-preview tags (og.rs).
     let spa = ServeDir::new(&web_dir)
         .append_index_html_on_directories(false)
@@ -95,5 +106,32 @@ async fn main() -> Result<()> {
     tracing::info!("listening on http://{addr}");
     let listener = tokio::net::TcpListener::bind(addr).await?;
     axum::serve(listener, app).await?;
+    Ok(())
+}
+
+/// `activity-server keys new [--embed] <name>` / `keys list` / `keys revoke <id>`: manage /api/v1 keys.
+async fn keys_cli(pool: &sqlx::SqlitePool, args: Vec<String>) -> Result<()> {
+    match args.first().map(String::as_str) {
+        Some("new") if args.len() > 1 => {
+            let embed = args[1] == "--embed";
+            let name = args[if embed { 2 } else { 1 }..].join(" ");
+            let scope = if embed { "embed" } else { "data" };
+            if let Err(m) = public_api::check_new_key(name.trim(), scope) {
+                anyhow::bail!(m);
+            }
+            let (id, key) = public_api::create(pool, name.trim(), scope).await?;
+            println!("Key {id} ({scope}) for {name}:\n{key}\nCopy it now; only its hash is stored.");
+        }
+        Some("list") => {
+            for k in public_api::list(pool).await? {
+                println!("{}", serde_json::to_string(&k)?);
+            }
+        }
+        Some("revoke") if args.len() == 2 => {
+            let id: i64 = args[1].parse()?;
+            println!("{}", if public_api::revoke(pool, id).await? { "Revoked." } else { "No active key with that id." });
+        }
+        _ => eprintln!("Usage: activity-server keys new [--embed] <name> | keys list | keys revoke <id>"),
+    }
     Ok(())
 }

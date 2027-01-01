@@ -1,0 +1,661 @@
+{
+	"common": {
+		"notMeasured": "Niet gemeten",
+		"notMeasuredLower": "niet gemeten",
+		"nothingMatches": "Geen resultaten.",
+		"loading": "Laden…",
+		"reload": "Opnieuw laden",
+		"close": "Sluiten",
+		"previous": "Vorige",
+		"next": "Volgende",
+		"verified": "Geverifieerd",
+		"estimated": "Geschat",
+		"verifiedByTester": "Geverifieerd door een tester",
+		"retired": "Gestopt",
+		"unknown": "Onbekend",
+		"all": "Alle",
+		"allBuilds": "Alle builds",
+		"pickBuild": "Kies een build",
+		"score": "Score",
+		"oldScore": "Oude score",
+		"activityScore": "actiVIty-score",
+		"fps": "{value} FPS",
+		"fpsRange": "{low}–{high} FPS",
+		"gb": "{value} GB",
+		"ms": "{value} ms",
+		"mb": "{value} MB",
+		"percent": "{value}%",
+		"seeMore": "{label} →",
+		"never": "nooit",
+		"justNow": "zojuist",
+		"notTrackable": "Niet te volgen",
+		"builds": {
+			"one": "{count} build",
+			"other": "{count} builds"
+		}
+	},
+	"language": {
+		"label": "Taal",
+		"change": "Taal wijzigen",
+		"current": "Taal: {name}"
+	},
+	"accent": {
+		"label": "Accentkleur",
+		"change": "Accentkleur wijzigen",
+		"current": "Accentkleur: {name}",
+		"name": {
+			"pink": "Roze",
+			"red": "Rood",
+			"purple": "Paars",
+			"violet": "Violet",
+			"blue": "Blauw",
+			"cyan": "Cyaan",
+			"teal": "Petrol",
+			"green": "Groen",
+			"lime": "Limoen",
+			"yellow": "Geel",
+			"orange": "Oranje",
+			"white": "Wit"
+		}
+	},
+	"nav": {
+		"main": "Hoofdmenu",
+		"overview": "Overzicht",
+		"builds": "Builds",
+		"activity": "Activiteit",
+		"compare": "Vergelijken",
+		"estimate": "Schatten",
+		"method": "Methode",
+		"howScoringWorks": "Zo werkt de score",
+		"review": "In review"
+	},
+	"shell": {
+		"builtOn": "Gebouwd met Framework5",
+		"home": "actiVIty-home",
+		"search": "Zoeken",
+		"searchTip": "Zoeken · {shortcut}",
+		"lightMode": "Lichte modus",
+		"darkMode": "Donkere modus",
+		"switchToLight": "Naar lichte modus",
+		"switchToDark": "Naar donkere modus",
+		"compareBuilds": "Builds vergelijken",
+		"openMenu": "Menu openen",
+		"menu": "Menu",
+		"breadcrumb": "Kruimelpad",
+		"sync": {
+			"preview": "Preview met een datasnapshot. Live tracking draait op de server.",
+			"off": "Repo-tracking staat uit",
+			"waiting": "Wachten op de eerste sync…",
+			"synced": "Gesynchroniseerd {ago}",
+			"failed": "Gesynchroniseerd {ago} · {failed} van {total} repo's konden niet worden gelezen"
+		},
+		"footer": {
+			"tagline": "Community-builds van GTA VI voor pc, gescoord met gepubliceerde wegingen, met elke wijziging bewaard.",
+			"buildsTitle": "Builds",
+			"toolsTitle": "Tools",
+			"aboutTitle": "Over",
+			"everyBuild": "Alle builds",
+			"willItRun": "Draait het op mijn pc?",
+			"source": "Broncode op GitHub",
+			"copyright": "© 2026 actiVIty · Fanproject. Niet verbonden aan Rockstar Games.",
+			"legal": "Juridische vragen:",
+			"statBuilds": {
+				"one": "<b>{count}</b> build",
+				"other": "<b>{count}</b> builds"
+			},
+			"statRepos": {
+				"one": "<b>{count}</b> repo gevolgd",
+				"other": "<b>{count}</b> repo's gevolgd"
+			},
+			"statChanges": {
+				"one": "<b>{count}</b> wijziging deze week",
+				"other": "<b>{count}</b> wijzigingen deze week"
+			}
+		}
+	},
+	"palette": {
+		"title": "Zoek of ga naar",
+		"placeholder": "Zoek builds, pagina's en acties…",
+		"builds": "Builds",
+		"pages": "Pagina's",
+		"appearance": "Weergave",
+		"language": "Taal",
+		"open": "{name} openen",
+		"switchToLight": "Naar licht",
+		"switchToDark": "Naar donker",
+		"followSystem": "Systeem volgen",
+		"move": "om te bewegen",
+		"enter": "om te openen",
+		"esc": "om te sluiten"
+	},
+	"format": {
+		"nvidia": "NVIDIA",
+		"amd": "AMD",
+		"windows": "Windows",
+		"linux": "Linux",
+		"confidence": {
+			"high": "Hoge betrouwbaarheid",
+			"medium": "Gemiddelde betrouwbaarheid",
+			"low": "Lage betrouwbaarheid"
+		},
+		"basis": {
+			"measured": "Gemeten",
+			"rated": "Testerscore",
+			"reported": "Opgegeven",
+			"estimated": "Geschat"
+		},
+		"link": {
+			"download": "Download",
+			"source": "Broncode",
+			"github": "GitHub",
+			"discord": "Discord",
+			"fluxer": "Fluxer"
+		},
+		"oldReports": {
+			"imported": "Geïmporteerd uit oude benchmarkrapporten.",
+			"removed": "Verwijderd uit de oude benchmarkrapporten.",
+			"lastRecord": "Laatste oude benchmarkrapport vóór verwijdering.",
+			"name": "oude benchmarkrapporten"
+		}
+	},
+	"score": {
+		"parts": {
+			"performance": {
+				"label": "Prestaties"
+			},
+			"pacing": {
+				"label": "Frame pacing",
+				"how": "Aandeel frames dat binnen 50 ms wordt geleverd. Vereist een frametime-log met minstens {minFrames} frames."
+			},
+			"stability": {
+				"label": "Stabiliteit"
+			},
+			"graphics": {},
+			"story": {
+				"label": "Verhaalvoortgang",
+				"how": "Hoeveel van het verhaal je kunt uitspelen, volgens opgave."
+			}
+		},
+		"shareOfScore": "{value}% van de score",
+		"confidenceTip": "{coverage}% van het gewicht van de score is gemeten. {missing} niet gemeten.",
+		"nothing": "Niets",
+		"noScore": "Geen score",
+		"noScoreTip": "Geen score.",
+		"barValue": "{value} van 100",
+		"barLabel": "Score",
+		"deltaUp": "{value} omhoog sinds de laatste wijziging",
+		"deltaDown": "{value} omlaag sinds de laatste wijziging"
+	},
+	"build": {
+		"rank": "Plek {rank}",
+		"notRanked": "Niet gerankt",
+		"details": "Details van {name}",
+		"detailsButton": "Details",
+		"compareButton": "Vergelijken",
+		"scoreFor": "actiVIty-score voor {name}",
+		"lastActivity": "Laatste commit of release {ago}",
+		"activityNotTrackable": "Bronactiviteit niet te volgen",
+		"noActivity": "Nog geen activiteit gezien",
+		"console": {
+			"series-s": "Series S",
+			"series-x": "Series X",
+			"theirs": "Benchmark van een andere tester op diens pc"
+		}
+	},
+	"event": {
+		"kind": {
+			"commit": "Commit",
+			"release": "Release",
+			"tag": "Tag",
+			"fork": "Fork"
+		},
+		"firstSeen": "voor het eerst gezien {ago}"
+	},
+	"chart": {
+		"legend": "Legenda"
+	},
+	"fpsBars": {
+		"targetLine": "De dunne lijn markeert het doel van {target} FPS."
+	},
+	"since": {
+		"short": "Sinds de EXE",
+		"long": "Sinds de EXE uitkwam",
+		"days": "dagen",
+		"hrs": "uur",
+		"min": "min",
+		"sec": "sec"
+	},
+	"progress": {
+		"chartLabel": "{vendor}: beste geverifieerde score per dag van {from} tot {to}, nu {value}%.",
+		"fairTest": "Eerlijke test",
+		"oldTest": "Oude test",
+		"rescored": "Herberekend",
+		"none": "Geen geverifieerde build",
+		"note": "Elk punt is de beste <b>geverifieerde</b> score aan het eind van die dag (UTC). Geschatte builds tellen nooit mee.",
+		"noteRescore": "Elk punt is de beste <b>geverifieerde</b> score aan het eind van die dag (UTC). Geschatte builds tellen nooit mee. Op {date} kreeg elke build een nieuwe score met de eerlijke test, dus de lijn breekt daar: eerdere punten komen uit de oude test."
+	},
+	"discord": {
+		"title": "Join de {name}-Discord",
+		"body": "Praat over builds, deel benchmarks en dien je repo in.",
+		"members": "<b>{members}</b> leden.",
+		"membersOnline": "<b>{members}</b> leden · <b>{online}</b> online.",
+		"join": "Join onze Discord"
+	},
+	"news": {
+		"eyebrow": "Van de makers",
+		"title": "Nieuwste op X",
+		"intro": "Nieuws en voortgangsupdates rechtstreeks van de mensen achter actiVIty.",
+		"replies": "reacties",
+		"reposts": "reposts",
+		"likes": "likes",
+		"readOnX": "Lees deze post op X →",
+		"loadingPost": "Post laden…",
+		"follow": "Volg @{handle} →",
+		"seePosts": "Bekijk posts op X"
+	},
+	"home": {
+		"title": "actiVIty · GTA VI pc-buildtracker",
+		"unreachable": "Kan de server niet bereiken",
+		"reloadToRetry": "Laad de pagina opnieuw om het nog eens te proberen.",
+		"createdBy": "Gemaakt door",
+		"eyebrow": {
+			"one": "{date} · {count} build gevolgd",
+			"other": "{date} · {count} builds gevolgd"
+		},
+		"heroTitle": "Volg de voortgang van vertaallagen",
+		"heroBody": "We volgen de voortgang van vertaallagen nauwkeurig, met elke wijziging bijgewerkt en gebenchmarkt.",
+		"seeEveryBuild": "Bekijk alle builds",
+		"howScoring": "Zo werkt de score",
+		"overallTitle": "Totale voortgang",
+		"overallIntro": "De beste geverifieerde score per GPU-fabrikant aan het eind van elke dag, over de laatste 14 dagen.",
+		"raceTitle": "Volg de voortgang",
+		"raceIntro": "Gerangschikt op actiVIty-score. Bijgewerkt {ago}.",
+		"raceIntroBy": "Gerangschikt op {by}. Bijgewerkt {ago}.",
+		"sortBy": "Sorteren op",
+		"layout": "Lijstweergave",
+		"expanded": "Uitgebreid",
+		"expandedTip": "Uitgebreid: toon download- en broncodeknoppen",
+		"compact": "Compact",
+		"compactTip": "Compact: alleen de ranglijst",
+		"lowEnd": "Low-end",
+		"lowEndNote": "Met de hand gerankt door actiVIty op een RTX 5050 met 8 GB VRAM en 16 GB RAM. De volgorde is handmatig gekozen; de scores zijn berekend.",
+		"seeAll": {
+			"one": "Bekijk {count} build",
+			"other": "Bekijk alle {count} builds"
+		},
+		"leading": "Aan kop",
+		"bestVerified": "Beste geverifieerde · {vendor}",
+		"noVerified": "Nog geen geverifieerde build",
+		"bestVerifiedScore": "Beste geverifieerde {vendor}-score",
+		"open": "{name} openen",
+		"trustEyebrow": "Waarom je deze cijfers kunt vertrouwen",
+		"trustTitle": "Elk cijfer laat zien waar het vandaan komt",
+		"workedOut": "Berekend, niet ingetypt",
+		"workedOutBody": "Elke score bestaat uit vijf gewogen onderdelen. Wat niemand heeft gemeten, wordt weggelaten in plaats van gegokt.",
+		"workedOutFact": "{high} van {total} builds met hoge betrouwbaarheid",
+		"kept": "Elke wijziging bewaard",
+		"keptBody": "Elke scorewijziging wordt opgeslagen met wanneer, wie en waarom, terug tot de eerste actiVIty-commit.",
+		"keptFact": {
+			"one": "{count} gestopte build nog in het archief",
+			"other": "{count} gestopte builds nog in het archief"
+		},
+		"tracked": "Gevolgd bij de bron",
+		"trackedBody": "Commits, releases en forks komen rechtstreeks van GitHub en Gitea. Activiteit verandert nooit een score.",
+		"trackedFact": {
+			"one": "{count} repo gevolgd",
+			"other": "{count} repo's gevolgd"
+		},
+		"recentEyebrow": "Recente activiteit",
+		"recentTitle": "Wat er onlangs veranderde",
+		"recentIntro": "{events} commits, releases en forks deze week in {repos} repo's.",
+		"seeAllActivity": "Bekijk alle activiteit",
+		"noActivity": "Nog geen activiteit",
+		"noActivityRan": "De tracker heeft gedraaid, maar nog geen commits of releases gezien.",
+		"noActivityFirst": "De tracker heeft zijn eerste sync nog niet afgerond. Commits en releases verschijnen hier.",
+		"ctaTitle": "Zie hoe elke score wordt berekend.",
+		"ctaBody": "De wegingen, de betrouwbaarheidsregels en de builds waarbij we het oneens zijn met de oude benchmarkrapporten.",
+		"ctaButton": "Lees de methode"
+	},
+	"error": {
+		"notFound": "Pagina niet gevonden",
+		"couldNotLoad": "Kan deze pagina niet laden",
+		"body": "Er ging iets mis. Laad opnieuw om het nog eens te proberen.",
+		"goHome": "Naar het overzicht"
+	},
+	"builds": {
+		"title": "Builds",
+		"eyebrow": {
+			"one": "actiVIty / {count} build",
+			"other": "actiVIty / {count} builds"
+		},
+		"heading": "Alle builds",
+		"filter": "Filter op naam of auteur",
+		"filterLabel": "Builds filteren",
+		"hideRetired": "Gestopte builds verbergen",
+		"showRetired": "Gestopte builds tonen ({count})",
+		"colBuild": "Build",
+		"colFps": "FPS",
+		"colStability": "Stabiliteit",
+		"colLastChange": "Laatste wijziging",
+		"noneSeen": "Niets gezien"
+	},
+	"review": {
+		"title": "In review",
+		"eyebrow": {
+			"one": "actiVIty / {count} repo in review",
+			"other": "actiVIty / {count} repo's in review"
+		},
+		"heading": "In review",
+		"intro": "Repo's die het team nu controleert. Ze hebben nog geen score, benchmarks of downloads.",
+		"badge": "In review",
+		"added": "toegevoegd {ago}",
+		"listLabel": "Repo's in review",
+		"updated": "Lijst bijgewerkt {ago}",
+		"emptyTitle": "Er is nu niets in review",
+		"emptyBody": "Repo's verschijnen hier zolang het team ze controleert, voordat ze een score krijgen.",
+		"homeTitle": "In review",
+		"homeIntro": "Wordt nu gecontroleerd. Nog geen score of downloads.",
+		"seeAll": {
+			"one": "Bekijk {count} repo in review",
+			"other": "Bekijk alle {count} in review"
+		}
+	},
+	"activity": {
+		"title": "Activiteit",
+		"eyebrow": {
+			"one": "actiVIty / {count} wijziging deze week",
+			"other": "actiVIty / {count} wijzigingen deze week"
+		},
+		"intro": "Commits, releases, tags en forks uit de bronrepository van elke build, nieuwste eerst. Activiteit wordt getoond zoals die gebeurde en verandert nooit een score.",
+		"commits": "Commits",
+		"releases": "Releases",
+		"tags": "Tags",
+		"forks": "Forks",
+		"filterByBuild": "Filter op build",
+		"loadOlder": "Oudere activiteit laden",
+		"empty": "Geen activiteit om te tonen",
+		"emptyFiltered": "Nog niets dat bij deze filters past. Probeer Alle.",
+		"emptyFirst": "De tracker heeft zijn eerste sync nog niet afgerond. Commits en releases verschijnen hier.",
+		"followTitle": "Wat we volgen",
+		"followIntro": "De bron van elke build, elke {minutes} minuten gecontroleerd.",
+		"lastSync": "Laatste sync {ago}.",
+		"retiredSuffix": "{name} (gestopt)",
+		"github": "GitHub",
+		"gitea": "Gitea",
+		"readError": "Kon niet worden gelezen bij de laatste controle",
+		"readAgo": "Gelezen {ago}",
+		"notChecked": "Nog niet gecontroleerd"
+	},
+	"compare": {
+		"title": "Vergelijken",
+		"eyebrow": "actiVIty / vergelijken",
+		"heading": "Vergelijk twee builds",
+		"intro": "Naast elkaar, uit dezelfde database als elke andere pagina. Vetgedrukt is het betere cijfer in elke rij.",
+		"swap": "Wissel de twee builds om",
+		"first": "Eerste build",
+		"second": "Tweede build",
+		"differentRigs": "Deze benchmarks draaiden op verschillende videokaarten ({a} en {b}), dus de framerates zijn niet één-op-één vergelijkbaar.",
+		"noBenchmark": "Geen benchmark",
+		"pickBuild": "Kies een build.",
+		"groupScore": "Score",
+		"groupFrameRate": "Framerate",
+		"groupFrameTimes": "Frametimes",
+		"average": "Gemiddeld",
+		"median": "Mediaan",
+		"low1": "1% low",
+		"highest": "Hoogste",
+		"medianFrame": "Mediaanframe",
+		"p99": "99e percentiel",
+		"over50": "Frames boven 50 ms",
+		"framesLogged": "Gelogde frames",
+		"whereFrom": "Waar elk onderdeel vandaan komt"
+	},
+	"estimate": {
+		"title": "Schatten",
+		"eyebrow": "actiVIty / schatten",
+		"heading": "Draait het op mijn pc?",
+		"loadError": "Kon de schatting niet laden.",
+		"setup": "Jouw setup",
+		"build": "Build",
+		"gpu": "Videokaart",
+		"cpu": "Processor",
+		"ram": "Werkgeheugen",
+		"rt": "Raytracing",
+		"off": "Uit",
+		"on": "Aan",
+		"console": "Consoleprofiel",
+		"vram": "Videogeheugen: {value} GB, de gebruikelijke hoeveelheid voor deze kaart.",
+		"projection": "Ruwe projectie",
+		"wouldGuess": "De formule hieronder zou {low}–{high} FPS hebben geschat.",
+		"projectedBody": "Waarschijnlijk gemiddelde voor {build}, met 1% lows rond {low} FPS. Niemand heeft deze exacte setup getest, dus zie het als richtlijn.",
+		"barLabel": "Tegenover een doel van 30 FPS",
+		"barNote": "De balk toont het middelste cijfer tegenover een doel van 30 FPS.",
+		"factorsTitle": "Wat het cijfer beïnvloedt",
+		"factor": {
+			"gpu": "Videokaart",
+			"gpuWhy": "{gpu} haalt {pct}% van de snelheid van de testkaart.",
+			"entry": "Instapkaart",
+			"cpu": "Processor",
+			"cpuWhy": "Het vertaalwerk leunt op de CPU; {cpu} krijgt een {rating}.",
+			"ram": "Werkgeheugen",
+			"ramWhy": "Deze build gebruikte ongeveer {need} GB tijdens het testen.",
+			"vram": "Videogeheugen",
+			"vramWhy": "De piek lag rond {need} GB; jouw kaart heeft {have} GB.",
+			"vendor": "Fabrikantondersteuning",
+			"vendorWhy": "Deze build is afgestemd op {vendor}-kaarten.",
+			"console": "Consoleprofiel",
+			"rt": "Raytracing",
+			"rtWhy": "Raytracing aanzetten kost ongeveer een kwart tot een derde van de framerate."
+		}
+	},
+	"method": {
+		"title": "Zo werkt de score",
+		"eyebrow": "actiVIty / methode",
+		"partsTitle": "De vijf onderdelen",
+		"weightLabel": "Gewicht {label}",
+		"togetherTitle": "Alles bij elkaar",
+		"togetherIntro": "Een gewogen gemiddelde van wat gemeten is, en verder niets.",
+		"onlyMeasured": "Alleen wat gemeten is",
+		"onlyMeasuredBody": "De score is het gewogen gemiddelde van de gemeten onderdelen. Heeft een build geen frametime-log, dan valt frame pacing weg en verdelen de andere vier onderdelen het gewicht.",
+		"minCoverage": "Is minder dan {pct}% van het gewicht gemeten, dan krijgt de build helemaal geen score in plaats van een cijfer dat op een of twee gokjes rust.",
+		"labelled": "Elk onderdeel heeft een label",
+		"measuredHow": "Uitgelezen uit een benchmarklog",
+		"ratedHow": "Oordeel van een tester, 0 tot 100",
+		"reportedHow": "Opgegeven door de tester of ontwikkelaar",
+		"notMeasuredHow": "Telt niet mee in de score",
+		"confidenceTitle": "Betrouwbaarheid",
+		"confidenceIntro": "Hoeveel van een score op logs rust in plaats van op een oordeel.",
+		"confidence": {
+			"high": {
+				"label": "Hoog",
+				"text": "Geverifieerd door een tester, frametime-log met minstens {minFrames} frames en 90% of meer van het gewicht gemeten."
+			},
+			"medium": {
+				"label": "Gemiddeld",
+				"text": "Geverifieerd door een tester en minstens 65% van het gewicht gemeten."
+			},
+			"low": {
+				"label": "Laag",
+				"text": "Geschat, of te weinig gemeten om op te bouwen."
+			}
+		},
+		"disagreeTitle": "Waar we het het meest oneens zijn met de oude benchmarkrapporten",
+		"disagreeRow": "{here} hier · {old} in de oude rapporten · {diff}",
+		"sourcesTitle": "Waar de data vandaan komt",
+		"sourcesIntro": "Geïmporteerde geschiedenis, daarna live bronnen.",
+		"historyTitle": "Builds en geschiedenis",
+		"historyBody": "Builds, beoordelingen, benchmarks en de volledige scoregeschiedenis zijn geïmporteerd uit oude benchmarkrapporten, opnieuw opgebouwd uit elk rapport dat een score veranderde. Nieuwe wijzigingen worden hier vastgelegd met wie ze maakte en waarom.",
+		"repoTitle": "Repo-activiteit",
+		"repoBody": "Commits, releases, tags en forks komen rechtstreeks uit de API's van GitHub en Gitea. Ze worden getoond, nooit gescoord.",
+		"droppedTitle": "Wat we hebben geschrapt",
+		"dropped1": "De countdown naar de releasedatum en de “speelbaar vanaf”-voorspelling. Niemand kan die datum weten.",
+		"dropped2": "De “AI-analyse”-stappen in de schatting. Het was altijd een vaste formule; dat staat er nu ook bij, met de factoren.",
+		"dropped3": "Stille scorewijzigingen. Elke wijziging wordt bewaard en getoond in de geschiedenis van elke build.",
+		"ctaTitle": "Bekijk elke score, volledig uitgerekend.",
+		"ctaBody": "Open een build om de onderdelen, de benchmark en elke wijziging sinds de eerste registratie te zien.",
+		"ctaButton": "Bekijk alle builds"
+	},
+	"detail": {
+		"eyebrow": "Builds / {author}",
+		"retiredOn": "Gestopt op {date}.",
+		"sourceCode": "Broncode",
+		"openOn": "Openen op {host}",
+		"openSourceOn": "Broncode openen op {host}",
+		"compareWith": "Vergelijk met een andere build",
+		"estimatedNotTested": "Geschat, niet getest",
+		"benchmarked": "Gebenchmarkt",
+		"lowEndRank": "Low-end #{rank}",
+		"tabOverview": "Overzicht",
+		"tabBenchmark": "Benchmark",
+		"tabHistory": "Geschiedenis",
+		"tabActivity": "Activiteit",
+		"tabImages": "Afbeeldingen",
+		"outOf100": "van 100",
+		"hadScore": "actiVIty had {score}",
+		"noScoreLower": "geen score",
+		"howMeasured": "Zo wordt dit gemeten →",
+		"about": "Over deze build",
+		"importedNote": "Tekst geïmporteerd uit oude benchmarkrapporten op {date}. Genoemde posities komen uit die rapporten en zijn niet actueel.",
+		"works": "Wat werkt",
+		"blocking": "Wat nog blokkeert",
+		"nothingListed": "Niets vermeld.",
+		"glance": "In één oogopslag",
+		"glanceIntro": "De cijfers achter deze build en waar de broncode staat.",
+		"facts": "Feiten",
+		"fact": {
+			"measuredWeight": "Gemeten gewicht",
+			"status": "Status",
+			"tested": "Getest",
+			"vendor": "Fabrikant",
+			"system": "Systeem",
+			"avgFps": "Gemiddelde FPS",
+			"stability": "Stabiliteit",
+			"story": "Verhaal",
+			"firstRecorded": "Eerst geregistreerd",
+			"lastChanged": "Laatst gewijzigd",
+			"host": "Host",
+			"private": "Privé",
+			"tracking": "Tracking",
+			"notPossible": "Niet mogelijk",
+			"githubApi": "GitHub-API",
+			"giteaApi": "Gitea-API",
+			"lastActivity": "Laatste activiteit",
+			"lastChecked": "Laatst gecontroleerd"
+		},
+		"source": "Bron",
+		"benchmark": "Benchmark",
+		"verdict": "Oordeel: {verdict}",
+		"rigNotRecorded": "Systeem niet vastgelegd",
+		"fullLog": {
+			"one": "Volledige frametime-log: {frames} frame.",
+			"other": "Volledige frametime-log: {frames} frames."
+		},
+		"smallSample": {
+			"one": "Kleine steekproef: {frames} frame, te weinig om frame pacing te beoordelen.",
+			"other": "Kleine steekproef: {frames} frames, te weinig om frame pacing te beoordelen."
+		},
+		"noLog": "Geen frametime-log.",
+		"importedRecorded": "Geïmporteerd uit oude benchmarkrapporten, vastgelegd op {date}.",
+		"frameRate": "Framerate",
+		"average": "Gemiddeld",
+		"median": "Mediaan",
+		"low1": "1% low",
+		"low01": "0,1% low",
+		"lowest": "Laagste",
+		"highest": "Hoogste",
+		"frameTimes": "Frametimes",
+		"medianFrame": "Mediaanframe",
+		"p90": "90e percentiel",
+		"p95": "95e percentiel",
+		"p99": "99e percentiel",
+		"over50": "Frames boven 50 ms",
+		"over100": "Frames boven 100 ms",
+		"longest": "Langste frame",
+		"framesLogged": "Gelogde frames",
+		"memoryRun": "Geheugen tijdens de run",
+		"vramPeak": "VRAM-piek {value} GB",
+		"vramPeakOf": "VRAM-piek {value} GB van {budget} GB",
+		"ramPeak": "RAM-piek {value} GB",
+		"vramSeries": "Videogeheugen (VRAM)",
+		"ramSeries": "Gamegeheugen (RAM)",
+		"memoryAria": "Geheugen tijdens de run: piek videogeheugen {vram} GB, piek gamegeheugen {ram} GB",
+		"settings": "Testinstellingen",
+		"setting": {
+			"console": "Consoleprofiel",
+			"gpu": "Videokaart",
+			"cpu": "Processor",
+			"memory": "Geheugen",
+			"resolution": "Resolutie",
+			"upscaling": "Upscaling",
+			"frameGen": "Frame generation",
+			"rt": "Raytracing"
+		},
+		"notes": "Notities",
+		"rt": "Raytracing",
+		"rtOn": "Gemiddelde FPS, raytracing aan",
+		"rtOff": "Gemiddelde FPS, raytracing uit",
+		"rtCost": "Kosten van raytracing",
+		"rtCostValue": "{pct}% minder frames als het aan staat",
+		"rtMedian": "Mediaanframe, aan / uit",
+		"rtP99": "99e percentiel, aan / uit",
+		"rtVram": "Piek videogeheugen, aan / uit",
+		"rtNone": "Geen aan/uit-vergelijking in deze run. Raytracing-instelling: {setting}.",
+		"notRecorded": "niet vastgelegd",
+		"memoryUse": "Geheugengebruik",
+		"mem": {
+			"peakVram": "Piek videogeheugen",
+			"avgVram": "Gemiddeld videogeheugen",
+			"budgetVram": "Budget videogeheugen",
+			"peakRam": "Piek gamegeheugen (working set)",
+			"avgRam": "Gemiddeld gamegeheugen (working set)",
+			"private": "Piek privégeheugen",
+			"commit": "Piek systeemcommit",
+			"minFree": "Laagste vrije systeemgeheugen"
+		},
+		"notMeasuredRun": "Niet gemeten in deze run.",
+		"noBenchmark": "Nog geen benchmark",
+		"noBenchmarkBody": "Deze build heeft geen frametime-log, dus het prestatieonderdeel gebruikt de door de tester opgegeven FPS ({fps}) en frame pacing wordt niet gemeten.",
+		"scoreOverTime": "Score door de tijd",
+		"historyCount": {
+			"one": "{count} vastgelegde wijziging sinds {date}",
+			"other": "{count} vastgelegde wijzigingen sinds {date}"
+		},
+		"historyAria": "actiVIty-score en oude score voor {name} door de tijd",
+		"oneRecord": "Tot nu toe maar één registratie. De grafiek verschijnt na de eerste wijziging.",
+		"everyChangeKept": "Elke wijziging wordt bewaard. Niets wordt overschreven.",
+		"col": {
+			"when": "Wanneer",
+			"score": "Score",
+			"old": "Oud",
+			"status": "Status",
+			"fps": "FPS",
+			"stability": "Stabiliteit",
+			"story": "Verhaal",
+			"source": "Bron"
+		},
+		"sourceName": {
+			"buildwatch-import": "Oude benchmarkrapporten",
+			"editor": "Redacteur",
+			"benchmark": "Benchmark"
+		},
+		"untracked": "Bronactiviteit kan niet worden gevolgd",
+		"untrackedBody": "Deze build heeft geen openbare bronrepository, dus er zijn geen commits of releases om te volgen.",
+		"stars": "Sterren",
+		"forks": "Forks",
+		"changesWeek": "Wijzigingen deze week",
+		"lastPush": "Laatste push",
+		"notSeenYet": "Nog niet gezien",
+		"eventsTitle": "Commits, releases en forks",
+		"repoNotFound": "De repository gaf op {date} “niet gevonden” terug. De geschiedenis blijft bewaard.",
+		"repoLegal": "De repository gaf op {date} “om juridische redenen niet beschikbaar” terug. De geschiedenis blijft bewaard.",
+		"noEvents": "Nog geen commits, releases of forks gezien.",
+		"waitingSync": "Wachten op de eerste sync van deze repository.",
+		"checked": "Gecontroleerd {ago}.",
+		"checkedError": "Gecontroleerd {ago}. De laatste controle kon de repository niet lezen: {error}",
+		"screenshotAlt": "{name} screenshot {n}",
+		"noScreenshots": "Geen screenshots",
+		"noScreenshotsBody": "actiVIty had geen screenshots voor deze build.",
+		"imageTitle": "{name} · {n} van {total}",
+		"openSourceWeb": "Broncode openen op het web"
+	}
+}

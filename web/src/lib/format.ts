@@ -1,18 +1,27 @@
-const nf = new Intl.NumberFormat('en-US');
+import { i18n, t } from '#lib/i18n/index.svelte.js';
+
+// Intl formatters follow the interface language (i18n.intl); one of each per locale.
+const cache = new Map<string, unknown>();
+function cached<T>(key: string, make: () => T): T {
+	if (!cache.has(key)) cache.set(key, make());
+	return cache.get(key) as T;
+}
+const nf = () => cached(`n:${i18n.intl}`, () => new Intl.NumberFormat(i18n.intl));
+const rtf = () => cached(`r:${i18n.intl}`, () => new Intl.RelativeTimeFormat(i18n.intl, { numeric: 'auto' }));
 
 export function num(n: number | null | undefined, digits = 0): string {
 	if (n === null || n === undefined || Number.isNaN(n)) return '–';
-	return digits ? n.toFixed(digits) : nf.format(Math.round(n));
+	return digits ? n.toFixed(digits) : nf().format(Math.round(n));
 }
 
 export function fps(n: number | null | undefined): string {
-	if (n === null || n === undefined) return 'Not measured';
-	return `${Number.isInteger(n) ? n : n.toFixed(1)} FPS`;
+	if (n === null || n === undefined) return t('common.notMeasured');
+	return t('common.fps', { value: Number.isInteger(n) ? n : n.toFixed(1) });
 }
 
 export function pct(n: number | null | undefined): string {
-	if (n === null || n === undefined) return 'Not measured';
-	return `${Math.round(n)}%`;
+	if (n === null || n === undefined) return t('common.notMeasured');
+	return t('common.percent', { value: Math.round(n) });
 }
 
 const units: [Intl.RelativeTimeFormatUnit, number][] = [
@@ -23,20 +32,19 @@ const units: [Intl.RelativeTimeFormatUnit, number][] = [
 	['hour', 3600],
 	['minute', 60]
 ];
-const rtf = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });
 
 export function ago(iso: string | null | undefined, now = Date.now()): string {
-	if (!iso) return 'never';
+	if (!iso) return t('common.never');
 	const secs = Math.round((new Date(iso).getTime() - now) / 1000);
 	for (const [unit, s] of units) {
-		if (Math.abs(secs) >= s) return rtf.format(Math.round(secs / s), unit);
+		if (Math.abs(secs) >= s) return rtf().format(Math.round(secs / s), unit);
 	}
-	return 'just now';
+	return t('common.justNow');
 }
 
 export function date(iso: string | null | undefined, withTime = false): string {
 	if (!iso) return '–';
-	return new Date(iso).toLocaleString('en-GB', {
+	return new Date(iso).toLocaleString(i18n.intl, {
 		day: 'numeric',
 		month: 'short',
 		year: 'numeric',
@@ -45,19 +53,19 @@ export function date(iso: string | null | undefined, withTime = false): string {
 }
 
 export function vendorLabel(v: string[]): string {
-	return v.map((x) => (x === 'nvidia' ? 'NVIDIA' : x === 'amd' ? 'AMD' : x)).join(' + ');
+	return v.map((x) => (x === 'nvidia' || x === 'amd' ? t(`format.${x}`) : x)).join(' + ');
 }
 
 export function osLabel(os: string): string {
-	return os === 'windows' ? 'Windows' : os === 'linux' ? 'Linux' : os;
+	return os === 'windows' || os === 'linux' ? t(`format.${os}`) : os;
 }
 
 export function confidenceLabel(c: string | undefined): string {
-	return c === 'high' ? 'High confidence' : c === 'medium' ? 'Medium confidence' : 'Low confidence';
+	return t(`format.confidence.${c === 'high' || c === 'medium' ? c : 'low'}`);
 }
 
 export function basisLabel(b: string | null): string {
-	return b === 'measured' ? 'Measured' : b === 'rated' ? 'Tester rating' : b === 'reported' ? 'Reported' : 'Not measured';
+	return b === 'measured' || b === 'rated' || b === 'reported' || b === 'estimated' ? t(`format.basis.${b}`) : t('common.notMeasured');
 }
 
 export function initials(name: string): string {
@@ -92,9 +100,15 @@ export function isArchive(url: string): boolean {
 	}
 }
 
-/** The graphics penalty note for builds whose "native" is an upscaled low internal resolution (renderRes). */
-export function renderPenalty(renderRes: string | null | undefined): string | null {
-	return renderRes ? `Graphics penalty: "native" is upscaled ${renderRes} instead of native` : null;
+/** Lines the console (Series S) renders; renderRes is compared with it. */
+const CONSOLE_LINES = 720;
+
+/** The render-size note for builds that do not render the console's size (renderRes): below it a penalty, above it a plus. */
+export function renderNote(renderRes: string | null | undefined): { text: string; tone: 'bad' | 'good' } | null {
+	if (!renderRes) return null;
+	return parseInt(renderRes, 10) > CONSOLE_LINES
+		? { text: t('format.renderBonus', { res: renderRes }), tone: 'good' }
+		: { text: t('format.renderPenalty', { res: renderRes }), tone: 'bad' };
 }
 
 /** Outbound links for a build, from real data only. Hosts with a releases page get Download + Source. */
@@ -106,14 +120,14 @@ export function buildLinks(b: {
 	const links: BuildLink[] = [];
 	const repo = b.repo;
 	if (repo && (repo.kind === 'github' || repo.kind === 'gitea')) {
-		links.push({ label: 'Download', href: b.releasesUrl ?? `${repo.webUrl.replace(/\/+$/, '')}/releases`, kind: 'download' });
-		links.push({ label: repo.kind === 'github' ? 'GitHub' : 'Source', href: repo.webUrl, kind: 'source' });
+		links.push({ label: t('format.link.download'), href: b.releasesUrl ?? `${repo.webUrl.replace(/\/+$/, '')}/releases`, kind: 'download' });
+		links.push({ label: t(repo.kind === 'github' ? 'format.link.github' : 'format.link.source'), href: repo.webUrl, kind: 'source' });
 	} else if (b.repoUrl) {
 		const host = repo?.host ?? new URL(b.repoUrl).host;
-		const community: Record<string, string> = { 'discord.gg': 'Discord', 'discord.com': 'Discord', 'fluxer.gg': 'Fluxer' };
-		if (community[host]) links.push({ label: community[host], href: b.repoUrl, kind: 'community' });
-		else if (isArchive(b.repoUrl)) links.push({ label: 'Source', href: b.repoUrl, kind: 'source' });
-		else links.push({ label: 'Download', href: b.repoUrl, kind: 'download' });
+		const community: Record<string, string> = { 'discord.gg': 'discord', 'discord.com': 'discord', 'fluxer.gg': 'fluxer' };
+		if (community[host]) links.push({ label: t(`format.link.${community[host]}`), href: b.repoUrl, kind: 'community' });
+		else if (isArchive(b.repoUrl)) links.push({ label: t('format.link.source'), href: b.repoUrl, kind: 'source' });
+		else links.push({ label: t('format.link.download'), href: b.repoUrl, kind: 'download' });
 	}
 	return links;
 }
@@ -163,8 +177,8 @@ export function progressColor(value: number | null | undefined): string {
 export function oldReportsText(s: string | null | undefined): string {
 	if (!s) return '';
 	return s
-		.replace(/Imported from actiVIty v1 (?:at )?commit \w+\./g, 'Imported from old bench reports.')
-		.replace(/Removed from actiVIty v1 after commit \S+\./g, 'Removed from the old bench reports.')
-		.replace(/Last actiVIty v1 record before removal\./g, 'Last old bench report before removal.')
-		.replace(/actiVIty v1/g, 'old bench reports');
+		.replace(/Imported from actiVIty v1 (?:at )?commit \w+\./g, t('format.oldReports.imported'))
+		.replace(/Removed from actiVIty v1 after commit \S+\./g, t('format.oldReports.removed'))
+		.replace(/Last actiVIty v1 record before removal\./g, t('format.oldReports.lastRecord'))
+		.replace(/actiVIty v1/g, t('format.oldReports.name'));
 }

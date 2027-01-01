@@ -1,0 +1,661 @@
+{
+	"common": {
+		"notMeasured": "Nicht gemessen",
+		"notMeasuredLower": "nicht gemessen",
+		"nothingMatches": "Keine Treffer.",
+		"loading": "Lädt…",
+		"reload": "Neu laden",
+		"close": "Schließen",
+		"previous": "Zurück",
+		"next": "Weiter",
+		"verified": "Verifiziert",
+		"estimated": "Geschätzt",
+		"verifiedByTester": "Von einem Tester verifiziert",
+		"retired": "Eingestellt",
+		"unknown": "Unbekannt",
+		"all": "Alle",
+		"allBuilds": "Alle Builds",
+		"pickBuild": "Build wählen",
+		"score": "Score",
+		"oldScore": "Alter Score",
+		"activityScore": "actiVIty-Score",
+		"fps": "{value} FPS",
+		"fpsRange": "{low}–{high} FPS",
+		"gb": "{value} GB",
+		"ms": "{value} ms",
+		"mb": "{value} MB",
+		"percent": "{value} %",
+		"seeMore": "{label} →",
+		"never": "nie",
+		"justNow": "gerade eben",
+		"notTrackable": "Nicht verfolgbar",
+		"builds": {
+			"one": "{count} Build",
+			"other": "{count} Builds"
+		}
+	},
+	"language": {
+		"label": "Sprache",
+		"change": "Sprache ändern",
+		"current": "Sprache: {name}"
+	},
+	"accent": {
+		"label": "Akzentfarbe",
+		"change": "Akzentfarbe ändern",
+		"current": "Akzentfarbe: {name}",
+		"name": {
+			"pink": "Pink",
+			"red": "Rot",
+			"purple": "Lila",
+			"violet": "Violett",
+			"blue": "Blau",
+			"cyan": "Cyan",
+			"teal": "Petrol",
+			"green": "Grün",
+			"lime": "Limette",
+			"yellow": "Gelb",
+			"orange": "Orange",
+			"white": "Weiß"
+		}
+	},
+	"nav": {
+		"main": "Hauptmenü",
+		"overview": "Übersicht",
+		"builds": "Builds",
+		"activity": "Aktivität",
+		"compare": "Vergleichen",
+		"estimate": "Schätzen",
+		"method": "Methode",
+		"howScoringWorks": "So funktioniert der Score",
+		"review": "In Prüfung"
+	},
+	"shell": {
+		"builtOn": "Erstellt mit Framework5",
+		"home": "actiVIty-Startseite",
+		"search": "Suche",
+		"searchTip": "Suche · {shortcut}",
+		"lightMode": "Hell",
+		"darkMode": "Dunkel",
+		"switchToLight": "Zu hellem Modus wechseln",
+		"switchToDark": "Zu dunklem Modus wechseln",
+		"compareBuilds": "Builds vergleichen",
+		"openMenu": "Menü öffnen",
+		"menu": "Menü",
+		"breadcrumb": "Navigationspfad",
+		"sync": {
+			"preview": "Vorschau mit Daten-Snapshot. Live-Tracking läuft auf dem Server.",
+			"off": "Repo-Tracking ist aus",
+			"waiting": "Warte auf den ersten Sync…",
+			"synced": "Synchronisiert {ago}",
+			"failed": "Synchronisiert {ago} · {failed} von {total} Repos konnten nicht gelesen werden"
+		},
+		"footer": {
+			"tagline": "Community-Builds von GTA VI für PC, nach veröffentlichten Gewichtungen bewertet – jede Änderung bleibt erhalten.",
+			"buildsTitle": "Builds",
+			"toolsTitle": "Tools",
+			"aboutTitle": "Über",
+			"everyBuild": "Alle Builds",
+			"willItRun": "Läuft es auf meinem PC?",
+			"source": "Quellcode auf GitHub",
+			"copyright": "© 2026 actiVIty · Fanprojekt. Nicht mit Rockstar Games verbunden.",
+			"legal": "Rechtliche Anfragen:",
+			"statBuilds": {
+				"one": "<b>{count}</b> Build",
+				"other": "<b>{count}</b> Builds"
+			},
+			"statRepos": {
+				"one": "<b>{count}</b> Repo verfolgt",
+				"other": "<b>{count}</b> Repos verfolgt"
+			},
+			"statChanges": {
+				"one": "<b>{count}</b> Änderung diese Woche",
+				"other": "<b>{count}</b> Änderungen diese Woche"
+			}
+		}
+	},
+	"palette": {
+		"title": "Suchen oder springen",
+		"placeholder": "Builds, Seiten und Aktionen suchen…",
+		"builds": "Builds",
+		"pages": "Seiten",
+		"appearance": "Darstellung",
+		"language": "Sprache",
+		"open": "{name} öffnen",
+		"switchToLight": "Zu hell wechseln",
+		"switchToDark": "Zu dunkel wechseln",
+		"followSystem": "System folgen",
+		"move": "zum Bewegen",
+		"enter": "zum Öffnen",
+		"esc": "zum Schließen"
+	},
+	"format": {
+		"nvidia": "NVIDIA",
+		"amd": "AMD",
+		"windows": "Windows",
+		"linux": "Linux",
+		"confidence": {
+			"high": "Hohe Verlässlichkeit",
+			"medium": "Mittlere Verlässlichkeit",
+			"low": "Geringe Verlässlichkeit"
+		},
+		"basis": {
+			"measured": "Gemessen",
+			"rated": "Testerwertung",
+			"reported": "Angegeben",
+			"estimated": "Geschätzt"
+		},
+		"link": {
+			"download": "Download",
+			"source": "Quellcode",
+			"github": "GitHub",
+			"discord": "Discord",
+			"fluxer": "Fluxer"
+		},
+		"oldReports": {
+			"imported": "Aus alten Benchmark-Berichten importiert.",
+			"removed": "Aus den alten Benchmark-Berichten entfernt.",
+			"lastRecord": "Letzter alter Benchmark-Bericht vor der Entfernung.",
+			"name": "alte Benchmark-Berichte"
+		}
+	},
+	"score": {
+		"parts": {
+			"performance": {
+				"label": "Leistung"
+			},
+			"pacing": {
+				"label": "Frame-Pacing",
+				"how": "Anteil der Frames, die in unter 50 ms ausgegeben werden. Braucht ein Frametime-Log mit mindestens {minFrames} Frames."
+			},
+			"stability": {
+				"label": "Stabilität"
+			},
+			"graphics": {},
+			"story": {
+				"label": "Story-Fortschritt",
+				"how": "Wie viel der Story sich laut Angabe durchspielen lässt."
+			}
+		},
+		"shareOfScore": "{value} % des Scores",
+		"confidenceTip": "{coverage} % der Score-Gewichtung sind gemessen. {missing} nicht gemessen.",
+		"nothing": "Nichts",
+		"noScore": "Kein Score",
+		"noScoreTip": "Kein Score.",
+		"barValue": "{value} von 100",
+		"barLabel": "Score",
+		"deltaUp": "{value} höher seit der letzten Änderung",
+		"deltaDown": "{value} niedriger seit der letzten Änderung"
+	},
+	"build": {
+		"rank": "Platz {rank}",
+		"notRanked": "Ohne Platzierung",
+		"details": "Details zu {name}",
+		"detailsButton": "Details",
+		"compareButton": "Vergleichen",
+		"scoreFor": "actiVIty-Score für {name}",
+		"lastActivity": "Letzter Commit oder Release {ago}",
+		"activityNotTrackable": "Quellcode-Aktivität nicht verfolgbar",
+		"noActivity": "Noch keine Aktivität gesehen",
+		"console": {
+			"series-s": "Series S",
+			"series-x": "Series X",
+			"theirs": "Benchmark eines anderen Testers auf seinem PC"
+		}
+	},
+	"event": {
+		"kind": {
+			"commit": "Commit",
+			"release": "Release",
+			"tag": "Tag",
+			"fork": "Fork"
+		},
+		"firstSeen": "zuerst gesehen {ago}"
+	},
+	"chart": {
+		"legend": "Legende"
+	},
+	"fpsBars": {
+		"targetLine": "Die dünne Linie markiert das Ziel von {target} FPS."
+	},
+	"since": {
+		"short": "Seit der EXE",
+		"long": "Seit die EXE erschienen ist",
+		"days": "Tage",
+		"hrs": "Std.",
+		"min": "Min.",
+		"sec": "Sek."
+	},
+	"progress": {
+		"chartLabel": "{vendor}: bester verifizierter Score pro Tag vom {from} bis {to}, jetzt {value} %.",
+		"fairTest": "Fairer Test",
+		"oldTest": "Alter Test",
+		"rescored": "Neu bewertet",
+		"none": "Kein verifizierter Build",
+		"note": "Jeder Punkt ist der beste <b>verifizierte</b> Score am Ende des Tages (UTC). Geschätzte Builds zählen nie.",
+		"noteRescore": "Jeder Punkt ist der beste <b>verifizierte</b> Score am Ende des Tages (UTC). Geschätzte Builds zählen nie. Am {date} wurde jeder Build mit dem fairen Test neu bewertet, daher bricht die Linie dort ab: frühere Punkte stammen aus dem alten Test."
+	},
+	"discord": {
+		"title": "Tritt dem {name}-Discord bei",
+		"body": "Quatsch über Builds, teil Benchmarks und reich dein Repo ein.",
+		"members": "<b>{members}</b> Mitglieder.",
+		"membersOnline": "<b>{members}</b> Mitglieder · <b>{online}</b> online.",
+		"join": "Unserem Discord beitreten"
+	},
+	"news": {
+		"eyebrow": "Von den Machern",
+		"title": "Neues auf X",
+		"intro": "News und Fortschrittsnotizen direkt von den Leuten hinter actiVIty.",
+		"replies": "Antworten",
+		"reposts": "Reposts",
+		"likes": "Likes",
+		"readOnX": "Diesen Post auf X lesen →",
+		"loadingPost": "Post lädt…",
+		"follow": "@{handle} folgen →",
+		"seePosts": "Posts auf X ansehen"
+	},
+	"home": {
+		"title": "actiVIty · GTA VI PC-Build-Tracker",
+		"unreachable": "Server nicht erreichbar",
+		"reloadToRetry": "Lade die Seite neu, um es nochmal zu versuchen.",
+		"createdBy": "Erstellt von",
+		"eyebrow": {
+			"one": "{date} · {count} Build verfolgt",
+			"other": "{date} · {count} Builds verfolgt"
+		},
+		"heroTitle": "Fortschritt der Übersetzungsschichten verfolgen",
+		"heroBody": "Wir verfolgen den Fortschritt der Übersetzungsschichten genau – jede Änderung wird aktualisiert und gebenchmarkt.",
+		"seeEveryBuild": "Alle Builds ansehen",
+		"howScoring": "So funktioniert der Score",
+		"overallTitle": "Gesamtfortschritt",
+		"overallIntro": "Der beste verifizierte Score pro GPU-Hersteller am Ende jedes Tages, über die letzten 14 Tage.",
+		"raceTitle": "Fortschritt verfolgen",
+		"raceIntro": "Nach actiVIty-Score sortiert. Aktualisiert {ago}.",
+		"raceIntroBy": "Nach {by} sortiert. Aktualisiert {ago}.",
+		"sortBy": "Sortieren nach",
+		"layout": "Listenansicht",
+		"expanded": "Erweitert",
+		"expandedTip": "Erweitert: Download- und Quellcode-Buttons anzeigen",
+		"compact": "Kompakt",
+		"compactTip": "Kompakt: nur das Ranking",
+		"lowEnd": "Low-End",
+		"lowEndNote": "Von actiVIty von Hand gerankt auf einer RTX 5050 mit 8 GB VRAM und 16 GB RAM. Die Reihenfolge ist handverlesen, die Scores sind berechnet.",
+		"seeAll": {
+			"one": "{count} Build ansehen",
+			"other": "Alle {count} Builds ansehen"
+		},
+		"leading": "Vorne im Rennen",
+		"bestVerified": "Bester verifizierter · {vendor}",
+		"noVerified": "Noch kein verifizierter Build",
+		"bestVerifiedScore": "Bester verifizierter {vendor}-Score",
+		"open": "{name} öffnen",
+		"trustEyebrow": "Warum du diesen Zahlen trauen kannst",
+		"trustTitle": "Jede Zahl zeigt, woher sie kommt",
+		"workedOut": "Berechnet, nicht eingetippt",
+		"workedOutBody": "Jeder Score setzt sich aus fünf gewichteten Teilen zusammen. Was niemand gemessen hat, wird weggelassen statt geraten.",
+		"workedOutFact": "{high} von {total} Builds mit hoher Verlässlichkeit",
+		"kept": "Jede Änderung bleibt erhalten",
+		"keptBody": "Jede Score-Änderung wird mit Zeitpunkt, Urheber und Grund gespeichert – zurück bis zum ersten actiVIty-Commit.",
+		"keptFact": {
+			"one": "{count} eingestellter Build weiterhin erfasst",
+			"other": "{count} eingestellte Builds weiterhin erfasst"
+		},
+		"tracked": "Direkt an der Quelle verfolgt",
+		"trackedBody": "Commits, Releases und Forks kommen direkt von GitHub und Gitea. Aktivität verändert nie einen Score.",
+		"trackedFact": {
+			"one": "{count} Repo verfolgt",
+			"other": "{count} Repos verfolgt"
+		},
+		"recentEyebrow": "Letzte Aktivität",
+		"recentTitle": "Was sich zuletzt getan hat",
+		"recentIntro": "{events} Commits, Releases und Forks diese Woche in {repos} Repos.",
+		"seeAllActivity": "Alle Aktivitäten ansehen",
+		"noActivity": "Noch keine Aktivität",
+		"noActivityRan": "Der Tracker ist gelaufen, hat aber noch keine Commits oder Releases gesehen.",
+		"noActivityFirst": "Der Tracker hat seinen ersten Sync noch nicht abgeschlossen. Commits und Releases erscheinen hier.",
+		"ctaTitle": "Sieh dir an, wie jeder Score berechnet wird.",
+		"ctaBody": "Die Gewichtungen, die Regeln zur Verlässlichkeit und die Builds, bei denen wir den alten Benchmark-Berichten widersprechen.",
+		"ctaButton": "Zur Methode"
+	},
+	"error": {
+		"notFound": "Seite nicht gefunden",
+		"couldNotLoad": "Seite konnte nicht geladen werden",
+		"body": "Etwas ist schiefgelaufen. Lade neu, um es nochmal zu versuchen.",
+		"goHome": "Zur Übersicht"
+	},
+	"builds": {
+		"title": "Builds",
+		"eyebrow": {
+			"one": "actiVIty / {count} Build",
+			"other": "actiVIty / {count} Builds"
+		},
+		"heading": "Alle Builds",
+		"filter": "Nach Name oder Autor filtern",
+		"filterLabel": "Builds filtern",
+		"hideRetired": "Eingestellte Builds ausblenden",
+		"showRetired": "Eingestellte Builds anzeigen ({count})",
+		"colBuild": "Build",
+		"colFps": "FPS",
+		"colStability": "Stabilität",
+		"colLastChange": "Letzte Änderung",
+		"noneSeen": "Keine gesehen"
+	},
+	"review": {
+		"title": "In Prüfung",
+		"eyebrow": {
+			"one": "actiVIty / {count} Repo in Prüfung",
+			"other": "actiVIty / {count} Repos in Prüfung"
+		},
+		"heading": "In Prüfung",
+		"intro": "Repos, die das Team gerade prüft. Sie haben noch keinen Score, keine Benchmarks und keine Downloads.",
+		"badge": "In Prüfung",
+		"added": "hinzugefügt {ago}",
+		"listLabel": "Repos in Prüfung",
+		"updated": "Liste aktualisiert {ago}",
+		"emptyTitle": "Gerade ist nichts in Prüfung",
+		"emptyBody": "Repos erscheinen hier, solange das Team sie prüft, bevor sie einen Score bekommen.",
+		"homeTitle": "In Prüfung",
+		"homeIntro": "Wird gerade geprüft. Noch kein Score und keine Downloads.",
+		"seeAll": {
+			"one": "{count} Repo in Prüfung ansehen",
+			"other": "Alle {count} in Prüfung ansehen"
+		}
+	},
+	"activity": {
+		"title": "Aktivität",
+		"eyebrow": {
+			"one": "actiVIty / {count} Änderung diese Woche",
+			"other": "actiVIty / {count} Änderungen diese Woche"
+		},
+		"intro": "Commits, Releases, Tags und Forks aus dem Quell-Repository jedes Builds, neueste zuerst. Aktivität wird so gezeigt, wie sie passiert ist, und verändert nie einen Score.",
+		"commits": "Commits",
+		"releases": "Releases",
+		"tags": "Tags",
+		"forks": "Forks",
+		"filterByBuild": "Nach Build filtern",
+		"loadOlder": "Ältere Aktivität laden",
+		"empty": "Keine Aktivität",
+		"emptyFiltered": "Noch keine Treffer für diese Filter. Probier „Alle“.",
+		"emptyFirst": "Der Tracker hat seinen ersten Sync noch nicht abgeschlossen. Commits und Releases erscheinen hier.",
+		"followTitle": "Was wir verfolgen",
+		"followIntro": "Die Quelle jedes Builds, alle {minutes} Minuten geprüft.",
+		"lastSync": "Letzter Sync {ago}.",
+		"retiredSuffix": "{name} (eingestellt)",
+		"github": "GitHub",
+		"gitea": "Gitea",
+		"readError": "Bei der letzten Prüfung nicht lesbar",
+		"readAgo": "Gelesen {ago}",
+		"notChecked": "Noch nicht geprüft"
+	},
+	"compare": {
+		"title": "Vergleichen",
+		"eyebrow": "actiVIty / vergleichen",
+		"heading": "Zwei Builds vergleichen",
+		"intro": "Nebeneinander, aus derselben Datenbank wie jede andere Seite. Fett markiert den besseren Wert in jeder Zeile.",
+		"swap": "Builds tauschen",
+		"first": "Erster Build",
+		"second": "Zweiter Build",
+		"differentRigs": "Diese Benchmarks liefen auf verschiedenen Grafikkarten ({a} und {b}), die Bildraten sind also nicht direkt vergleichbar.",
+		"noBenchmark": "Kein Benchmark",
+		"pickBuild": "Wähl einen Build.",
+		"groupScore": "Score",
+		"groupFrameRate": "Bildrate",
+		"groupFrameTimes": "Frametimes",
+		"average": "Durchschnitt",
+		"median": "Median",
+		"low1": "1 % Low",
+		"highest": "Höchstwert",
+		"medianFrame": "Median-Frame",
+		"p99": "99. Perzentil",
+		"over50": "Frames über 50 ms",
+		"framesLogged": "Erfasste Frames",
+		"whereFrom": "Woher jeder Teil kommt"
+	},
+	"estimate": {
+		"title": "Schätzen",
+		"eyebrow": "actiVIty / schätzen",
+		"heading": "Läuft es auf meinem PC?",
+		"loadError": "Der Schätzer konnte nicht geladen werden.",
+		"setup": "Dein Setup",
+		"build": "Build",
+		"gpu": "Grafikkarte",
+		"cpu": "Prozessor",
+		"ram": "Arbeitsspeicher",
+		"rt": "Raytracing",
+		"off": "Aus",
+		"on": "An",
+		"console": "Konsolenprofil",
+		"vram": "Grafikspeicher: {value} GB, die übliche Menge für diese Karte.",
+		"projection": "Grobe Hochrechnung",
+		"wouldGuess": "Die Formel unten hätte {low}–{high} FPS geschätzt.",
+		"projectedBody": "Wahrscheinlicher Durchschnitt für {build}, mit 1 % Lows um {low} FPS. Niemand hat genau dieses Setup getestet, nimm es also als Richtwert.",
+		"barLabel": "Gegenüber einem Ziel von 30 FPS",
+		"barNote": "Der Balken zeigt den mittleren Wert gegenüber einem Ziel von 30 FPS.",
+		"factorsTitle": "Was die Zahl beeinflusst",
+		"factor": {
+			"gpu": "Grafikkarte",
+			"gpuWhy": "Die {gpu} hat {pct} % der Leistung der Testkarte.",
+			"entry": "Einsteigerkarte",
+			"cpu": "Prozessor",
+			"cpuWhy": "Die Übersetzung belastet die CPU; {cpu} ist mit {rating} bewertet.",
+			"ram": "Arbeitsspeicher",
+			"ramWhy": "Dieser Build hat im Test etwa {need} GB belegt.",
+			"vram": "Grafikspeicher",
+			"vramWhy": "Spitze bei etwa {need} GB; deine Karte hat {have} GB.",
+			"vendor": "Herstellersupport",
+			"vendorWhy": "Dieser Build ist auf {vendor}-Karten abgestimmt.",
+			"console": "Konsolenprofil",
+			"rt": "Raytracing",
+			"rtWhy": "Raytracing kostet etwa ein Viertel bis ein Drittel der Bildrate."
+		}
+	},
+	"method": {
+		"title": "So funktioniert der Score",
+		"eyebrow": "actiVIty / Methode",
+		"partsTitle": "Die fünf Teile",
+		"weightLabel": "Gewichtung {label}",
+		"togetherTitle": "Alles zusammen",
+		"togetherIntro": "Ein gewichteter Durchschnitt dessen, was gemessen wurde, und sonst nichts.",
+		"onlyMeasured": "Nur was gemessen wurde",
+		"onlyMeasuredBody": "Der Score ist der gewichtete Durchschnitt der gemessenen Teile. Hat ein Build kein Frametime-Log, fällt das Frame-Pacing weg und die anderen vier Teile teilen sich seine Gewichtung.",
+		"minCoverage": "Sind weniger als {pct} % der Gewichtung gemessen, bekommt der Build gar keinen Score statt einer Zahl, die auf ein, zwei Vermutungen beruht.",
+		"labelled": "Jeder Teil ist gekennzeichnet",
+		"measuredHow": "Aus einem Benchmark-Log gelesen",
+		"ratedHow": "Einschätzung eines Testers, 0 bis 100",
+		"reportedHow": "Vom Tester oder Entwickler angegeben",
+		"notMeasuredHow": "Fließt nicht in den Score ein",
+		"confidenceTitle": "Verlässlichkeit",
+		"confidenceIntro": "Wie viel eines Scores auf Logs statt auf Einschätzung beruht.",
+		"confidence": {
+			"high": {
+				"label": "Hoch",
+				"text": "Von einem Tester verifiziert, Frametime-Log mit mindestens {minFrames} Frames und 90 % oder mehr der Gewichtung gemessen."
+			},
+			"medium": {
+				"label": "Mittel",
+				"text": "Von einem Tester verifiziert und mindestens 65 % der Gewichtung gemessen."
+			},
+			"low": {
+				"label": "Gering",
+				"text": "Geschätzt oder zu wenig gemessen, um sich darauf zu verlassen."
+			}
+		},
+		"disagreeTitle": "Wo wir den alten Benchmark-Berichten am stärksten widersprechen",
+		"disagreeRow": "{here} hier · {old} in den alten Berichten · {diff}",
+		"sourcesTitle": "Woher die Daten kommen",
+		"sourcesIntro": "Importierte Historie, dann Live-Quellen.",
+		"historyTitle": "Builds und Historie",
+		"historyBody": "Builds, Wertungen, Benchmarks und die komplette Score-Historie wurden aus alten Benchmark-Berichten importiert und aus jedem Bericht rekonstruiert, der einen Score geändert hat. Neue Änderungen werden hier mit Urheber und Grund erfasst.",
+		"repoTitle": "Repo-Aktivität",
+		"repoBody": "Commits, Releases, Tags und Forks kommen direkt aus den APIs von GitHub und Gitea. Sie werden angezeigt, aber nie bewertet.",
+		"droppedTitle": "Was wir gestrichen haben",
+		"dropped1": "Den Countdown zum Release-Datum und die „spielbar ab“-Vorhersage. Dieses Datum kann niemand kennen.",
+		"dropped2": "Die „KI-Analyse“-Schritte im Schätzer. Das war immer eine feste Formel; jetzt steht das auch da, samt ihrer Faktoren.",
+		"dropped3": "Stille Score-Änderungen. Jede Änderung bleibt erhalten und wird in der Historie jedes Builds gezeigt.",
+		"ctaTitle": "Jeder Score, nachvollziehbar berechnet.",
+		"ctaBody": "Öffne einen Build, um seine Teile, seinen Benchmark und jede Änderung seit der ersten Erfassung zu sehen.",
+		"ctaButton": "Alle Builds ansehen"
+	},
+	"detail": {
+		"eyebrow": "Builds / {author}",
+		"retiredOn": "Eingestellt am {date}.",
+		"sourceCode": "Quellcode",
+		"openOn": "Auf {host} öffnen",
+		"openSourceOn": "Quellcode auf {host} öffnen",
+		"compareWith": "Mit anderem Build vergleichen",
+		"estimatedNotTested": "Geschätzt, nicht getestet",
+		"benchmarked": "Gebenchmarkt",
+		"lowEndRank": "Low-End #{rank}",
+		"tabOverview": "Übersicht",
+		"tabBenchmark": "Benchmark",
+		"tabHistory": "Historie",
+		"tabActivity": "Aktivität",
+		"tabImages": "Bilder",
+		"outOf100": "von 100",
+		"hadScore": "actiVIty hatte {score}",
+		"noScoreLower": "kein Score",
+		"howMeasured": "So wird das gemessen →",
+		"about": "Über diesen Build",
+		"importedNote": "Text am {date} aus alten Benchmark-Berichten importiert. Erwähnte Platzierungen stammen aus diesen Berichten und sind nicht aktuell.",
+		"works": "Was funktioniert",
+		"blocking": "Was noch blockiert",
+		"nothingListed": "Nichts aufgeführt.",
+		"glance": "Auf einen Blick",
+		"glanceIntro": "Die Zahlen hinter diesem Build und wo sein Quellcode liegt.",
+		"facts": "Fakten",
+		"fact": {
+			"measuredWeight": "Gemessene Gewichtung",
+			"status": "Status",
+			"tested": "Getestet",
+			"vendor": "Hersteller",
+			"system": "System",
+			"avgFps": "Durchschnitts-FPS",
+			"stability": "Stabilität",
+			"story": "Story",
+			"firstRecorded": "Zuerst erfasst",
+			"lastChanged": "Zuletzt geändert",
+			"host": "Host",
+			"private": "Privat",
+			"tracking": "Tracking",
+			"notPossible": "Nicht möglich",
+			"githubApi": "GitHub-API",
+			"giteaApi": "Gitea-API",
+			"lastActivity": "Letzte Aktivität",
+			"lastChecked": "Zuletzt geprüft"
+		},
+		"source": "Quelle",
+		"benchmark": "Benchmark",
+		"verdict": "Urteil: {verdict}",
+		"rigNotRecorded": "System nicht erfasst",
+		"fullLog": {
+			"one": "Vollständiges Frametime-Log: {frames} Frame.",
+			"other": "Vollständiges Frametime-Log: {frames} Frames."
+		},
+		"smallSample": {
+			"one": "Kleine Stichprobe: {frames} Frame, zu wenig, um das Frame-Pacing zu beurteilen.",
+			"other": "Kleine Stichprobe: {frames} Frames, zu wenige, um das Frame-Pacing zu beurteilen."
+		},
+		"noLog": "Kein Frametime-Log.",
+		"importedRecorded": "Aus alten Benchmark-Berichten importiert, erfasst am {date}.",
+		"frameRate": "Bildrate",
+		"average": "Durchschnitt",
+		"median": "Median",
+		"low1": "1 % Low",
+		"low01": "0,1 % Low",
+		"lowest": "Tiefstwert",
+		"highest": "Höchstwert",
+		"frameTimes": "Frametimes",
+		"medianFrame": "Median-Frame",
+		"p90": "90. Perzentil",
+		"p95": "95. Perzentil",
+		"p99": "99. Perzentil",
+		"over50": "Frames über 50 ms",
+		"over100": "Frames über 100 ms",
+		"longest": "Längster Frame",
+		"framesLogged": "Erfasste Frames",
+		"memoryRun": "Speicher während des Laufs",
+		"vramPeak": "VRAM-Spitze {value} GB",
+		"vramPeakOf": "VRAM-Spitze {value} GB von {budget} GB",
+		"ramPeak": "RAM-Spitze {value} GB",
+		"vramSeries": "Grafikspeicher (VRAM)",
+		"ramSeries": "Spielspeicher (RAM)",
+		"memoryAria": "Speicher während des Laufs: Grafikspeicher-Spitze {vram} GB, Spielspeicher-Spitze {ram} GB",
+		"settings": "Testeinstellungen",
+		"setting": {
+			"console": "Konsolenprofil",
+			"gpu": "Grafikkarte",
+			"cpu": "Prozessor",
+			"memory": "Speicher",
+			"resolution": "Auflösung",
+			"upscaling": "Upscaling",
+			"frameGen": "Frame Generation",
+			"rt": "Raytracing"
+		},
+		"notes": "Notizen",
+		"rt": "Raytracing",
+		"rtOn": "Durchschnitts-FPS, Raytracing an",
+		"rtOff": "Durchschnitts-FPS, Raytracing aus",
+		"rtCost": "Kosten von Raytracing",
+		"rtCostValue": "{pct} % weniger Frames, wenn an",
+		"rtMedian": "Median-Frame, an / aus",
+		"rtP99": "99. Perzentil, an / aus",
+		"rtVram": "Grafikspeicher-Spitze, an / aus",
+		"rtNone": "Kein An/Aus-Vergleich in diesem Lauf. Raytracing-Einstellung: {setting}.",
+		"notRecorded": "nicht erfasst",
+		"memoryUse": "Speichernutzung",
+		"mem": {
+			"peakVram": "Grafikspeicher-Spitze",
+			"avgVram": "Durchschnittlicher Grafikspeicher",
+			"budgetVram": "Grafikspeicher-Budget",
+			"peakRam": "Spielspeicher-Spitze (Working Set)",
+			"avgRam": "Durchschnittlicher Spielspeicher (Working Set)",
+			"private": "Spitze privater Speicher",
+			"commit": "Spitze System-Commit",
+			"minFree": "Niedrigster freier Systemspeicher"
+		},
+		"notMeasuredRun": "In diesem Lauf nicht gemessen.",
+		"noBenchmark": "Noch kein Benchmark",
+		"noBenchmarkBody": "Dieser Build hat kein Frametime-Log, daher nutzt sein Leistungsteil die vom Tester angegebenen FPS ({fps}) und das Frame-Pacing wird nicht gemessen.",
+		"scoreOverTime": "Score im Zeitverlauf",
+		"historyCount": {
+			"one": "{count} erfasste Änderung seit {date}",
+			"other": "{count} erfasste Änderungen seit {date}"
+		},
+		"historyAria": "actiVIty-Score und alter Score für {name} im Zeitverlauf",
+		"oneRecord": "Bisher nur ein Eintrag. Das Diagramm erscheint nach der ersten Änderung.",
+		"everyChangeKept": "Jede Änderung bleibt erhalten. Nichts wird überschrieben.",
+		"col": {
+			"when": "Wann",
+			"score": "Score",
+			"old": "Alt",
+			"status": "Status",
+			"fps": "FPS",
+			"stability": "Stabilität",
+			"story": "Story",
+			"source": "Quelle"
+		},
+		"sourceName": {
+			"buildwatch-import": "Alte Benchmark-Berichte",
+			"editor": "Editor",
+			"benchmark": "Benchmark"
+		},
+		"untracked": "Quellcode-Aktivität nicht verfolgbar",
+		"untrackedBody": "Dieser Build hat kein öffentliches Quell-Repository, also gibt es keine Commits oder Releases zum Verfolgen.",
+		"stars": "Sterne",
+		"forks": "Forks",
+		"changesWeek": "Änderungen diese Woche",
+		"lastPush": "Letzter Push",
+		"notSeenYet": "Noch nicht gesehen",
+		"eventsTitle": "Commits, Releases und Forks",
+		"repoNotFound": "Das Repository meldete am {date} „nicht gefunden“. Seine Historie bleibt erhalten.",
+		"repoLegal": "Das Repository meldete am {date} „aus rechtlichen Gründen nicht verfügbar“. Seine Historie bleibt erhalten.",
+		"noEvents": "Noch keine Commits, Releases oder Forks gesehen.",
+		"waitingSync": "Warte auf den ersten Sync dieses Repositorys.",
+		"checked": "Geprüft {ago}.",
+		"checkedError": "Geprüft {ago}. Die letzte Prüfung konnte das Repository nicht lesen: {error}",
+		"screenshotAlt": "{name} Screenshot {n}",
+		"noScreenshots": "Keine Screenshots",
+		"noScreenshotsBody": "actiVIty hatte keine Screenshots für diesen Build.",
+		"imageTitle": "{name} · {n} von {total}",
+		"openSourceWeb": "Quellcode im Web öffnen"
+	}
+}

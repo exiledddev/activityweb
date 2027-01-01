@@ -1,5 +1,7 @@
 # UI patterns
 
+> **Superseded on the Framework5 redesign.** This page describes the older NCF Mesh & Grain system, which the site no longer imports. For the current look read [README.md](README.md) (Framework5). Writing rules and layout lessons here still apply where they don't conflict.
+
 The concrete visual patterns the site uses (mesh hero and sections, cards, page headers, tables, badges, score bars, confidence, empty states, charts), which component implements each, plus the writing, icon and accessibility rules that apply to all of them.
 
 > Read this when: you are building or changing a page or component in `web/` and want to reuse an existing pattern instead of inventing one, or you are writing interface copy, adding an icon, or checking a screen before calling it done.
@@ -11,7 +13,7 @@ The concrete visual patterns the site uses (mesh hero and sections, cards, page 
 | `web/src/lib/components/app/AppShell.svelte` | Website shell: sticky top bar (wordmark, centred nav, search and theme icon buttons), `<main>`, footer, mobile menu dialog, command palette. |
 | `web/src/lib/components/app/PageHeader.svelte` | Centred page opening: eyebrow, giant title, one line, actions. |
 | `web/src/lib/components/app/EmptyState.svelte` | `.mesh-empty.grain` block: icon chip, title, body, action. |
-| `web/src/lib/components/app/ScoreBar.svelte` | `.mesh-bar` progress bar for a 0 to 100 score with `role="progressbar"`. |
+| `web/src/lib/components/app/ScoreBar.svelte` | Segmented progress bar (five 8px pills) for a 0 to 100 score with `role="progressbar"`. |
 | `web/src/lib/components/app/ScoreBreakdown.svelte` | Weighted score parts: label, weight, value, bar, basis and note. |
 | `web/src/lib/components/app/Confidence.svelte` | Confidence in words with a tooltip explaining coverage. |
 | `web/src/lib/components/app/Cover.svelte` | Build icon, falling back to a mesh cover with an initial (`coverClass(id)`). |
@@ -20,7 +22,7 @@ The concrete visual patterns the site uses (mesh hero and sections, cards, page 
 | `web/src/lib/components/app/Facts.svelte` | `<dl>` facts list, "Not measured" for missing values. |
 | `web/src/lib/components/app/Metrics.svelte` | Prose with key figures in bold `text-text`. |
 | `web/src/lib/components/app/LineChart.svelte`, `FpsBars.svelte` | Charts: marks in `--chart-N`, monochrome axes, tooltips styled like NCF tooltips. |
-| `web/src/lib/components/app/OverallProgress.svelte` | Per-vendor progress bars with build icons as ticks. |
+| `web/src/lib/components/app/OverallProgress.svelte`, `ProgressChart.svelte` | Per-vendor daily line charts of the best verified score (Framework5 chart classes). |
 | `web/src/lib/components/app/IconTip.svelte` | Wraps any trigger in an NCF tooltip ("Name · Shortcut"). |
 | `web/src/lib/components/app/CommandPalette.svelte` | Ctrl/Cmd+K palette (builds, pages, appearance commands). |
 | `web/src/lib/components/app/LogoMark.svelte` | "AV" monogram SVG next to the wordmark. |
@@ -55,7 +57,7 @@ Colour only appears in these places (R-002). Never write your own gradient (R-03
 | Soft row card | `.race-item` (site class in `app.css`): `panel-2` with faint mesh washes, `line` border, radius 12, `line-strong` on hover | `BuildRow.svelte`, `SinceRelease.svelte`, `CreatorNews.svelte`. Not an NCF class. |
 | Cover | `coverClass(id)` from `mesh.ts` gives `mesh-cover mesh-cover-N grain`; N = FNV-1a hash of the id mod 3, so an item always keeps its cover | `Cover.svelte` (fallback when no build icon loads), sized down with `!h-* !w-*`. |
 | Empty state | `.mesh-empty.grain` + `.mesh-empty-icon` | `EmptyState.svelte`. |
-| Progress | `.mesh-bar > span` with `style:width` | `ScoreBar.svelte`, `ScoreBreakdown.svelte` (both override the fill colour, see Gotchas). |
+| Progress | `.mesh-bar > span` with `style:width`; the score bar is segmented | `ScoreBreakdown.svelte` (overrides the fill colour, see Gotchas); `ScoreBar.svelte` (own five-segment bar, see Gotchas). |
 | App mark / marker | `.mesh-mark`, `.mesh-marker`, `.num-badge` | Available in the kit; not used by the site. The site's mark is `LogoMark.svelte` plus the Unbounded `.wordmark` with `.wordmark-vi`. |
 | Grain | `.grain` on the element (children get `z-index: 1`) | Covers, empty state, `.mesh-section`. |
 
@@ -80,6 +82,8 @@ The mesh never animates (R-033).
 ## Page headers
 
 `PageHeader.svelte`: centred column, max 760px, `gap-3`.
+
+Phone widths (360px up): nothing may be wider than the viewport. Inside `site-page` (a flex column) a centred block with `mx-auto max-w-[...]` shrinks to its content, so one `whitespace-nowrap` child widens the whole page. Give such blocks `w-full`, give flex items that hold a `Tabs.List` `min-w-0 max-w-full` (the list then scrolls sideways, scrollbar hidden), and let long text wrap (`[overflow-wrap:anywhere]`).
 - Eyebrow: `.type-eyebrow`, written in sentence case (CSS upper-cases it). Convention on this site: `actiVIty / <section or count>` or `Builds / <author>`.
 - Title: `h1.type-title` (34px display cut, wide 115%), `break-words` so long build names wrap.
 - Body: `max-w-[62ch] text-[15px] text-text-2`.
@@ -122,9 +126,9 @@ Real use: `routes/builds/[id]/+page.svelte` (vendor, OS, status, verified/estima
 
 ## Score bars
 
-- `ScoreBar.svelte` props: `value: number | null`, `label` (default "Score"), `class`. Renders `.mesh-bar` with `role="progressbar"`, `aria-valuemin/max/now`, and `aria-valuetext` = "N of 100" or "Not measured". `null` gives an empty track.
+- `ScoreBar.svelte` props: `value: number | null`, `label` (default "Score"), `class`. Renders five equal segments (own `.score-bar` styles in the component, 8px pills, 3px gaps); segment i covers (i-1)*20..i*20, full segments are solid in their fixed shade `--score-i`, the partly covered one fills proportionally (`scaleX`, 200 ms ease-out, off under reduced motion), the rest show the `--sunken` track. `role="progressbar"`, `aria-valuemin/max/now`, and `aria-valuetext` = "N of 100" or "Not measured". `null` gives an empty track.
 - `ScoreBreakdown.svelte`: one row per score part: label, "N% of the score" weight in `text-text-3`, value or "Not measured", a bar, then basis ("Measured" / "Tester rating" / "Reported" / "Not measured" from `basisLabel()`) and the note via `Metrics`.
-- `OverallProgress.svelte`: 10 to 12px pill tracks on `bg-sunken`, verified builds as ticks and icons, best score as `.type-number`.
+- `OverallProgress.svelte` / `ProgressChart.svelte`: Framework5 line charts, accent line for the current test, dashed neutral line for days before a rescore.
 - Big score numbers: `.type-number` with optional `use:countUp` (once, 600 ms, real value in `aria-label`).
 - Always pair a bar with the number in words (knowledge/18).
 
@@ -136,7 +140,7 @@ Real use: `routes/builds/[id]/+page.svelte` (vendor, OS, status, verified/estima
 
 - `EmptyState.svelte` props: `title`, `body`, optional `icon` and `action` snippets. Icon goes in the 46px `.mesh-empty-icon` chip (radius 14, `signal-soft`); pass a Lucide icon with `class="size-[22px]" strokeWidth={1.8}`.
 - Copy pattern (R-083): title states the state, one line on how to change it, one button. Examples in the code:
-  - `routes/+error.svelte`: "Page not found" / "Could not load this page", action "Go to the overview".
+  - `routes/+error.svelte`: "Page not found" / "Could not load this page" under the monitor widget, actions "Go to the overview" and "See every build".
   - `routes/+page.svelte`: "Could not reach the server" / "Reload the page to try again."
   - `routes/activity/+page.svelte`: "No activity to show" / "Nothing matches these filters yet. Try All."
 - Inline errors: a paragraph in `text-danger-hi` (e.g. `routes/method/+page.svelte`, `routes/estimate/+page.svelte`).
@@ -232,15 +236,14 @@ Before calling a screen done:
 
 ## Gotchas / known inconsistencies
 
-- `ScoreBar.svelte`, `ScoreBreakdown.svelte` and `OverallProgress.svelte` replace the mesh gradient with `progressColor(value)` from `web/src/lib/format.ts`, an `oklch()` red-to-green hue by value. `OverallProgress` also colours the big number. This conflicts with R-002/R-010 and knowledge/18 ("Don't colour numbers green/red"). The token grep will flag `format.ts`.
+- `ScoreBreakdown.svelte` replaces the mesh gradient with `progressColor(value)` from `web/src/lib/format.ts`, an `oklch()` red-to-green hue by value. `ScoreBar.svelte` instead uses five fixed red-to-green segment shades (`--score-1..5` in `app.css`). This conflicts with R-002/R-010 and knowledge/18 ("Don't colour numbers green/red"). The token grep will flag `format.ts`.
 - `.mesh-section` and `.race-item` (`web/src/app.css`), `.wordmark-vi` and `LogoMark.svelte` build their own gradients from mesh tokens (R-030/R-077 say apps never build gradients). `.mesh-section` uses radius 20px, off the scale.
-- `DiscordBanner.svelte` uses `#5865F2`, a hand-built radial gradient and `rounded-[16px]`.
+- `DiscordBanner.svelte` uses `#5865F2`, a hand-built radial gradient and `rounded-[12px]`.
 - `CreatorNews.svelte` uses `animate-pulse` placeholders (knowledge/16: avoid shimmer, prefer "Loading…").
 - `SinceRelease.svelte` zero-pads timer numbers (`padStart(2, '0')`), against R-085, and uses sub-scale text sizes (`!text-[10px]`, `text-[9.5px]`).
 - Home page hero (`routes/+page.svelte`): Title Case heading "Track Progress of Translation Layers" and a "Track Progress" Title Case section heading; R-052.
 - Build detail tags: `tag-1` / `tag-2` hues mark verified vs estimated status; R-023 keeps tag hues for assigned categories.
 - Some Lucide icons are used without `strokeWidth={1.8}` (default 2), e.g. the action links in `BuildRow.svelte` and the eyebrow icon in `SinceRelease.svelte`.
-- `OverallProgress.svelte` ticks use `bg-white/80 mix-blend-overlay`, a palette colour outside the tokens.
 - Several components use arbitrary sizes off the type scale (`text-[12.5px]`, `text-[11.5px]`, `text-[10.5px]`). The 12.5px status readout matches NCF's status bar; the others are site choices.
 
 ## Related

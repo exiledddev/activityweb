@@ -1,0 +1,646 @@
+{
+	"common": {
+		"notMeasured": "未测量",
+		"notMeasuredLower": "未测量",
+		"nothingMatches": "没有匹配的结果。",
+		"loading": "加载中…",
+		"reload": "重新加载",
+		"close": "关闭",
+		"previous": "上一个",
+		"next": "下一个",
+		"verified": "已验证",
+		"estimated": "估算",
+		"verifiedByTester": "已由测试员验证",
+		"retired": "已下架",
+		"unknown": "未知",
+		"all": "全部",
+		"allBuilds": "全部构建版",
+		"pickBuild": "选择构建版",
+		"score": "评分",
+		"oldScore": "旧评分",
+		"activityScore": "actiVIty 评分",
+		"fps": "{value} FPS",
+		"fpsRange": "{low}–{high} FPS",
+		"gb": "{value} GB",
+		"ms": "{value} ms",
+		"mb": "{value} MB",
+		"percent": "{value}%",
+		"seeMore": "{label} →",
+		"never": "从未",
+		"justNow": "刚刚",
+		"notTrackable": "无法追踪",
+		"builds": {
+			"other": "{count} 个构建版"
+		}
+	},
+	"language": {
+		"label": "语言",
+		"change": "切换语言",
+		"current": "语言：{name}"
+	},
+	"accent": {
+		"label": "强调色",
+		"change": "更改强调色",
+		"current": "强调色：{name}",
+		"name": {
+			"pink": "粉色",
+			"red": "红色",
+			"purple": "紫色",
+			"violet": "紫罗兰",
+			"blue": "蓝色",
+			"cyan": "青色",
+			"teal": "蓝绿色",
+			"green": "绿色",
+			"lime": "青柠",
+			"yellow": "黄色",
+			"orange": "橙色",
+			"white": "白色"
+		}
+	},
+	"nav": {
+		"main": "主导航",
+		"overview": "概览",
+		"builds": "构建版",
+		"activity": "动态",
+		"compare": "对比",
+		"estimate": "估算",
+		"method": "方法",
+		"howScoringWorks": "评分方式",
+		"review": "审核中"
+	},
+	"shell": {
+		"builtOn": "基于 Framework5 构建",
+		"home": "actiVIty 首页",
+		"search": "搜索",
+		"searchTip": "搜索 · {shortcut}",
+		"lightMode": "浅色模式",
+		"darkMode": "深色模式",
+		"switchToLight": "切换到浅色模式",
+		"switchToDark": "切换到深色模式",
+		"compareBuilds": "对比构建版",
+		"openMenu": "打开菜单",
+		"menu": "菜单",
+		"breadcrumb": "面包屑导航",
+		"sync": {
+			"preview": "这是使用数据快照的预览版。实时追踪在服务器上运行。",
+			"off": "仓库追踪已关闭",
+			"waiting": "正在等待首次同步…",
+			"synced": "{ago}已同步",
+			"failed": "{ago}已同步 · {total} 个仓库中有 {failed} 个无法读取"
+		},
+		"footer": {
+			"tagline": "社区 GTA VI PC 构建版，按公开权重评分，每次变动都有记录。",
+			"buildsTitle": "构建版",
+			"toolsTitle": "工具",
+			"aboutTitle": "关于",
+			"everyBuild": "全部构建版",
+			"willItRun": "我的电脑能跑吗？",
+			"source": "GitHub 源码",
+			"copyright": "© 2026 actiVIty · 粉丝自制，与 Rockstar Games 无关。",
+			"legal": "法律事务联系：",
+			"statBuilds": {
+				"other": "<b>{count}</b> 个构建版"
+			},
+			"statRepos": {
+				"other": "追踪 <b>{count}</b> 个仓库"
+			},
+			"statChanges": {
+				"other": "本周 <b>{count}</b> 次变动"
+			}
+		}
+	},
+	"palette": {
+		"title": "搜索或跳转",
+		"placeholder": "搜索构建版、页面和操作…",
+		"builds": "构建版",
+		"pages": "页面",
+		"appearance": "外观",
+		"language": "语言",
+		"open": "打开 {name}",
+		"switchToLight": "切换到浅色",
+		"switchToDark": "切换到深色",
+		"followSystem": "跟随系统",
+		"move": "移动",
+		"enter": "打开",
+		"esc": "关闭"
+	},
+	"format": {
+		"nvidia": "NVIDIA",
+		"amd": "AMD",
+		"windows": "Windows",
+		"linux": "Linux",
+		"confidence": {
+			"high": "高可信度",
+			"medium": "中可信度",
+			"low": "低可信度"
+		},
+		"basis": {
+			"measured": "实测",
+			"rated": "测试员评分",
+			"reported": "自报",
+			"estimated": "估算"
+		},
+		"link": {
+			"download": "下载",
+			"source": "源码",
+			"github": "GitHub",
+			"discord": "Discord",
+			"fluxer": "Fluxer"
+		},
+		"oldReports": {
+			"imported": "导入自旧测试报告。",
+			"removed": "已从旧测试报告中移除。",
+			"lastRecord": "移除前的最后一份旧测试报告。",
+			"name": "旧测试报告"
+		}
+	},
+	"score": {
+		"parts": {
+			"performance": {
+				"label": "性能"
+			},
+			"pacing": {
+				"label": "帧生成节奏",
+				"how": "在 50 ms 内完成的帧所占比例。需要至少 {minFrames} 帧的帧时间日志。"
+			},
+			"stability": {
+				"label": "稳定性"
+			},
+			"graphics": {},
+			"story": {
+				"label": "剧情进度",
+				"how": "按报告，剧情能玩通多少。"
+			}
+		},
+		"shareOfScore": "占评分的 {value}%",
+		"confidenceTip": "评分权重中有 {coverage}% 为实测。{missing}未测量。",
+		"nothing": "无",
+		"noScore": "无评分",
+		"noScoreTip": "无评分。",
+		"barValue": "{value} / 100",
+		"barLabel": "评分",
+		"deltaUp": "比上次变动上升 {value}",
+		"deltaDown": "比上次变动下降 {value}"
+	},
+	"build": {
+		"rank": "第 {rank} 名",
+		"notRanked": "未排名",
+		"details": "{name} 详情",
+		"detailsButton": "详情",
+		"compareButton": "对比",
+		"scoreFor": "{name} 的 actiVIty 评分",
+		"lastActivity": "最近提交或发布：{ago}",
+		"activityNotTrackable": "源码动态无法追踪",
+		"noActivity": "暂无动态",
+		"console": {
+			"series-s": "Series S",
+			"series-x": "Series X",
+			"theirs": "其他测试员在自己电脑上的基准测试"
+		}
+	},
+	"event": {
+		"kind": {
+			"commit": "提交",
+			"release": "发布",
+			"tag": "标签",
+			"fork": "分支"
+		},
+		"firstSeen": "首次发现于 {ago}"
+	},
+	"chart": {
+		"legend": "图例"
+	},
+	"fpsBars": {
+		"targetLine": "细线表示 {target} FPS 目标。"
+	},
+	"since": {
+		"short": "距 EXE 发布",
+		"long": "距 EXE 发布已过",
+		"days": "天",
+		"hrs": "时",
+		"min": "分",
+		"sec": "秒"
+	},
+	"progress": {
+		"chartLabel": "{vendor}：{from} 至 {to} 每天最佳的已验证评分，当前为 {value}%。",
+		"fairTest": "公平测试",
+		"oldTest": "旧测试",
+		"rescored": "重新评分",
+		"none": "没有已验证的构建版",
+		"note": "每个点是当天结束时（UTC）最佳的<b>已验证</b>评分。估算的构建版从不计入。",
+		"noteRescore": "每个点是当天结束时（UTC）最佳的<b>已验证</b>评分。估算的构建版从不计入。{date}所有构建版都按公平测试重新评分，因此折线在此断开：之前的点来自旧测试。"
+	},
+	"discord": {
+		"title": "加入 {name} 的 Discord",
+		"body": "聊构建版、分享基准测试、提交你的仓库。",
+		"members": "<b>{members}</b> 名成员。",
+		"membersOnline": "<b>{members}</b> 名成员 · <b>{online}</b> 人在线。",
+		"join": "加入我们的 Discord"
+	},
+	"news": {
+		"eyebrow": "来自创作者",
+		"title": "X 上的最新动态",
+		"intro": "actiVIty 幕后团队亲自发布的新闻和进度。",
+		"replies": "回复",
+		"reposts": "转发",
+		"likes": "喜欢",
+		"readOnX": "在 X 上查看这条帖子 →",
+		"loadingPost": "正在加载帖子…",
+		"follow": "关注 @{handle} →",
+		"seePosts": "在 X 上查看帖子"
+	},
+	"home": {
+		"title": "actiVIty · GTA VI PC 构建版追踪",
+		"unreachable": "无法连接服务器",
+		"reloadToRetry": "重新加载页面再试一次。",
+		"createdBy": "创建者",
+		"eyebrow": {
+			"other": "{date} · 追踪 {count} 个构建版"
+		},
+		"heroTitle": "追踪转译层的进度",
+		"heroBody": "我们准确追踪转译层的进度，每次变动都会更新并进行基准测试。",
+		"seeEveryBuild": "查看全部构建版",
+		"howScoring": "评分方式",
+		"overallTitle": "总体进度",
+		"overallIntro": "过去 14 天里，每天结束时各 GPU 厂商最佳的已验证评分。",
+		"raceTitle": "进度追踪",
+		"raceIntro": "按 actiVIty 评分排名。{ago}更新。",
+		"raceIntroBy": "按{by}排名。更新于{ago}。",
+		"sortBy": "排序方式",
+		"layout": "列表布局",
+		"expanded": "展开",
+		"expandedTip": "展开：显示下载和源码按钮",
+		"compact": "紧凑",
+		"compactTip": "紧凑：只显示排名",
+		"lowEnd": "低配",
+		"lowEndNote": "由 actiVIty 在 RTX 5050（8 GB 显存、16 GB 内存）上手动排名。顺序为人工挑选，评分为计算得出。",
+		"seeAll": {
+			"other": "查看全部 {count} 个构建版"
+		},
+		"leading": "领跑",
+		"bestVerified": "最佳已验证 · {vendor}",
+		"noVerified": "还没有已验证的构建版",
+		"bestVerifiedScore": "{vendor} 最佳已验证评分",
+		"open": "打开 {name}",
+		"trustEyebrow": "为什么可以相信这些数字",
+		"trustTitle": "每个数字都标明了来源",
+		"workedOut": "计算得出，而非手填",
+		"workedOutBody": "每个评分由五个加权部分组成。没人测过的部分直接排除，不做猜测。",
+		"workedOutFact": "{total} 个构建版中有 {high} 个为高可信度",
+		"kept": "每次变动都有记录",
+		"keptBody": "每次评分变动都会记录时间、人和原因，可追溯到 actiVIty 的第一次提交。",
+		"keptFact": {
+			"other": "{count} 个已下架的构建版仍保留记录"
+		},
+		"tracked": "从源头追踪",
+		"trackedBody": "提交、发布和分支直接来自 GitHub 和 Gitea。动态从不影响评分。",
+		"trackedFact": {
+			"other": "关注 {count} 个仓库"
+		},
+		"recentEyebrow": "近期动态",
+		"recentTitle": "最近有什么变化",
+		"recentIntro": "本周 {repos} 个仓库共有 {events} 次提交、发布和分支。",
+		"seeAllActivity": "查看全部动态",
+		"noActivity": "暂无动态",
+		"noActivityRan": "追踪器已经运行，但还没有发现任何提交或发布。",
+		"noActivityFirst": "追踪器尚未完成首次同步。提交和发布会显示在这里。",
+		"ctaTitle": "看看每个评分是怎么算出来的。",
+		"ctaBody": "权重、可信度规则，以及我们和旧测试报告意见不同的构建版。",
+		"ctaButton": "阅读方法说明"
+	},
+	"error": {
+		"notFound": "页面未找到",
+		"couldNotLoad": "无法加载此页面",
+		"body": "出了点问题。重新加载再试一次。",
+		"goHome": "返回概览"
+	},
+	"builds": {
+		"title": "构建版",
+		"eyebrow": {
+			"other": "actiVIty / {count} 个构建版"
+		},
+		"heading": "全部构建版",
+		"filter": "按名称或作者筛选",
+		"filterLabel": "筛选构建版",
+		"hideRetired": "隐藏已下架的构建版",
+		"showRetired": "显示已下架的构建版（{count}）",
+		"colBuild": "构建版",
+		"colFps": "FPS",
+		"colStability": "稳定性",
+		"colLastChange": "最近变动",
+		"noneSeen": "暂无"
+	},
+	"review": {
+		"title": "审核中",
+		"eyebrow": {
+			"other": "actiVIty / {count} 个仓库审核中"
+		},
+		"heading": "审核中",
+		"intro": "团队正在检查的仓库。它们还没有评分、基准测试或下载。",
+		"badge": "审核中",
+		"added": "{ago}加入",
+		"listLabel": "审核中的仓库",
+		"updated": "列表更新于{ago}",
+		"emptyTitle": "目前没有审核中的仓库",
+		"emptyBody": "团队检查仓库期间，它们会在评分之前出现在这里。",
+		"homeTitle": "审核中",
+		"homeIntro": "正在检查。暂无评分和下载。",
+		"seeAll": {
+			"other": "查看全部 {count} 个审核中的仓库"
+		}
+	},
+	"activity": {
+		"title": "动态",
+		"eyebrow": {
+			"other": "actiVIty / 本周 {count} 次变动"
+		},
+		"intro": "来自每个构建版源码仓库的提交、发布、标签和分支，最新的在前。动态按实际发生情况展示，从不影响评分。",
+		"commits": "提交",
+		"releases": "发布",
+		"tags": "标签",
+		"forks": "分支",
+		"filterByBuild": "按构建版筛选",
+		"loadOlder": "加载更早的动态",
+		"empty": "暂无可显示的动态",
+		"emptyFiltered": "还没有符合这些筛选条件的内容。试试“全部”。",
+		"emptyFirst": "追踪器尚未完成首次同步。提交和发布会显示在这里。",
+		"followTitle": "我们关注的仓库",
+		"followIntro": "每个构建版的源码，每 {minutes} 分钟检查一次。",
+		"lastSync": "上次同步：{ago}。",
+		"retiredSuffix": "{name}（已下架）",
+		"github": "GitHub",
+		"gitea": "Gitea",
+		"readError": "上次检查时无法读取",
+		"readAgo": "{ago}读取",
+		"notChecked": "尚未检查"
+	},
+	"compare": {
+		"title": "对比",
+		"eyebrow": "actiVIty / 对比",
+		"heading": "对比两个构建版",
+		"intro": "并排对比，数据与其他页面来自同一个数据库。每行中更好的数据以粗体标出。",
+		"swap": "交换两个构建版",
+		"first": "第一个构建版",
+		"second": "第二个构建版",
+		"differentRigs": "这些基准测试在不同的显卡上运行（{a} 和 {b}），因此帧率不能直接对比。",
+		"noBenchmark": "无基准测试",
+		"pickBuild": "选择一个构建版。",
+		"groupScore": "评分",
+		"groupFrameRate": "帧率",
+		"groupFrameTimes": "帧时间",
+		"average": "平均",
+		"median": "中位数",
+		"low1": "1% 低帧",
+		"highest": "最高",
+		"medianFrame": "中位帧时间",
+		"p99": "第 99 百分位",
+		"over50": "超过 50 ms 的帧",
+		"framesLogged": "记录帧数",
+		"whereFrom": "各部分数据来源"
+	},
+	"estimate": {
+		"title": "估算",
+		"eyebrow": "actiVIty / 估算",
+		"heading": "我的电脑能跑吗？",
+		"loadError": "无法加载估算器。",
+		"setup": "你的配置",
+		"build": "构建版",
+		"gpu": "显卡",
+		"cpu": "处理器",
+		"ram": "系统内存",
+		"rt": "光线追踪",
+		"off": "关",
+		"on": "开",
+		"console": "主机配置",
+		"vram": "显存：{value} GB，这张显卡的常见容量。",
+		"projection": "粗略推算",
+		"wouldGuess": "下面的公式原本会估算为 {low}–{high} FPS。",
+		"projectedBody": "{build} 的大致平均帧率，1% 低帧约 {low} FPS。还没人测过这套配置，仅供参考。",
+		"barLabel": "对比 30 FPS 目标",
+		"barNote": "进度条以中间值对比 30 FPS 目标。",
+		"factorsTitle": "影响数字的因素",
+		"factor": {
+			"gpu": "显卡",
+			"gpuWhy": "{gpu} 的速度是测试显卡的 {pct}%。",
+			"entry": "入门级显卡",
+			"cpu": "处理器",
+			"cpuWhy": "转译工作很吃 CPU；{cpu} 的评级为 {rating}。",
+			"ram": "系统内存",
+			"ramWhy": "这个构建版在测试中占用约 {need} GB。",
+			"vram": "显存",
+			"vramWhy": "峰值接近 {need} GB；你的显卡有 {have} GB。",
+			"vendor": "厂商支持",
+			"vendorWhy": "这个构建版针对 {vendor} 显卡做了优化。",
+			"console": "主机配置",
+			"rt": "光线追踪",
+			"rtWhy": "开启光线追踪会让帧率下降约四分之一到三分之一。"
+		}
+	},
+	"method": {
+		"title": "评分方式",
+		"eyebrow": "actiVIty / 方法",
+		"partsTitle": "五个部分",
+		"weightLabel": "{label}权重",
+		"togetherTitle": "合在一起",
+		"togetherIntro": "只对实测部分做加权平均，别的一概不算。",
+		"onlyMeasured": "只算实测部分",
+		"onlyMeasuredBody": "评分是已测量部分的加权平均。如果构建版没有帧时间日志，就排除帧生成节奏，其权重由其余四部分分摊。",
+		"minCoverage": "如果实测权重不到 {pct}%，该构建版就完全不给评分，而不是给一个靠一两个猜测得出的数字。",
+		"labelled": "每部分都有标注",
+		"measuredHow": "读取自基准测试日志",
+		"ratedHow": "测试员的判断，0 到 100",
+		"reportedHow": "由测试员或开发者自报",
+		"notMeasuredHow": "不计入评分",
+		"confidenceTitle": "可信度",
+		"confidenceIntro": "评分中有多少是基于日志而非主观判断。",
+		"confidence": {
+			"high": {
+				"label": "高",
+				"text": "已由测试员验证，帧时间日志至少 {minFrames} 帧，且 90% 及以上的权重为实测。"
+			},
+			"medium": {
+				"label": "中",
+				"text": "已由测试员验证，且至少 65% 的权重为实测。"
+			},
+			"low": {
+				"label": "低",
+				"text": "估算，或实测内容太少，不足为据。"
+			}
+		},
+		"disagreeTitle": "我们与旧测试报告分歧最大的地方",
+		"disagreeRow": "本站 {here} · 旧测试报告 {old} · {diff}",
+		"sourcesTitle": "数据来源",
+		"sourcesIntro": "先导入历史，再接入实时来源。",
+		"historyTitle": "构建版与历史",
+		"historyBody": "构建版、评分、基准测试和完整的评分历史均导入自旧测试报告，并根据每份改动过评分的报告重建。新的变动会记录在这里，包括由谁修改以及原因。",
+		"repoTitle": "仓库动态",
+		"repoBody": "提交、发布、标签和分支直接来自 GitHub 和 Gitea 的 API。只展示，不计分。",
+		"droppedTitle": "我们去掉了什么",
+		"dropped1": "发售日倒计时和“何时可玩”预测。没人能知道那个日期。",
+		"dropped2": "估算器里的“AI 分析”步骤。它一直都只是一个固定公式，现在如实说明并展示各项因素。",
+		"dropped3": "悄悄修改评分。每次变动都会保留，并显示在每个构建版的历史中。",
+		"ctaTitle": "看看每个评分是怎么算出来的。",
+		"ctaBody": "打开任意构建版，查看它的各部分、基准测试，以及首次记录以来的每次变动。",
+		"ctaButton": "查看全部构建版"
+	},
+	"detail": {
+		"eyebrow": "构建版 / {author}",
+		"retiredOn": "于 {date} 下架。",
+		"sourceCode": "源码",
+		"openOn": "在 {host} 上打开",
+		"openSourceOn": "在 {host} 上打开源码",
+		"compareWith": "与其他构建版对比",
+		"estimatedNotTested": "估算，未测试",
+		"benchmarked": "已做基准测试",
+		"lowEndRank": "低配 #{rank}",
+		"tabOverview": "概览",
+		"tabBenchmark": "基准测试",
+		"tabHistory": "历史",
+		"tabActivity": "动态",
+		"tabImages": "图片",
+		"outOf100": "满分 100",
+		"hadScore": "actiVIty 曾为 {score}",
+		"noScoreLower": "无评分",
+		"howMeasured": "如何测量 →",
+		"about": "关于这个构建版",
+		"importedNote": "文字于 {date} 导入自旧测试报告。其中提到的排名来自那些报告，并非当前排名。",
+		"works": "可用的部分",
+		"blocking": "卡住的地方",
+		"nothingListed": "未列出任何内容。",
+		"glance": "一览",
+		"glanceIntro": "这个构建版背后的数字，以及源码所在位置。",
+		"facts": "信息",
+		"fact": {
+			"measuredWeight": "实测权重",
+			"status": "状态",
+			"tested": "已测试",
+			"vendor": "厂商",
+			"system": "系统",
+			"avgFps": "平均 FPS",
+			"stability": "稳定性",
+			"story": "剧情",
+			"firstRecorded": "首次记录",
+			"lastChanged": "最近变动",
+			"host": "托管",
+			"private": "私有",
+			"tracking": "追踪",
+			"notPossible": "无法追踪",
+			"githubApi": "GitHub API",
+			"giteaApi": "Gitea API",
+			"lastActivity": "最近动态",
+			"lastChecked": "上次检查"
+		},
+		"source": "来源",
+		"benchmark": "基准测试",
+		"verdict": "结论：{verdict}",
+		"rigNotRecorded": "未记录测试平台",
+		"fullLog": {
+			"other": "完整帧时间日志：{frames} 帧。"
+		},
+		"smallSample": {
+			"other": "样本较少：{frames} 帧，不足以判断帧生成节奏。"
+		},
+		"noLog": "无帧时间日志。",
+		"importedRecorded": "导入自旧测试报告，记录于 {date}。",
+		"frameRate": "帧率",
+		"average": "平均",
+		"median": "中位数",
+		"low1": "1% 低帧",
+		"low01": "0.1% 低帧",
+		"lowest": "最低",
+		"highest": "最高",
+		"frameTimes": "帧时间",
+		"medianFrame": "中位帧时间",
+		"p90": "第 90 百分位",
+		"p95": "第 95 百分位",
+		"p99": "第 99 百分位",
+		"over50": "超过 50 ms 的帧",
+		"over100": "超过 100 ms 的帧",
+		"longest": "最长帧",
+		"framesLogged": "记录帧数",
+		"memoryRun": "测试期间的内存",
+		"vramPeak": "显存峰值 {value} GB",
+		"vramPeakOf": "显存峰值 {value} GB / {budget} GB",
+		"ramPeak": "内存峰值 {value} GB",
+		"vramSeries": "显存（VRAM）",
+		"ramSeries": "游戏内存（RAM）",
+		"memoryAria": "测试期间的内存：显存峰值 {vram} GB，游戏内存峰值 {ram} GB",
+		"settings": "测试设置",
+		"setting": {
+			"console": "主机配置",
+			"gpu": "显卡",
+			"cpu": "处理器",
+			"memory": "内存",
+			"resolution": "分辨率",
+			"upscaling": "超分辨率",
+			"frameGen": "帧生成",
+			"rt": "光线追踪"
+		},
+		"notes": "备注",
+		"rt": "光线追踪",
+		"rtOn": "平均 FPS，光线追踪开",
+		"rtOff": "平均 FPS，光线追踪关",
+		"rtCost": "光线追踪的开销",
+		"rtCostValue": "开启后帧数减少 {pct}%",
+		"rtMedian": "中位帧时间，开 / 关",
+		"rtP99": "第 99 百分位，开 / 关",
+		"rtVram": "显存峰值，开 / 关",
+		"rtNone": "本次测试没有开关对比。光线追踪设置：{setting}。",
+		"notRecorded": "未记录",
+		"memoryUse": "内存占用",
+		"mem": {
+			"peakVram": "显存峰值",
+			"avgVram": "平均显存",
+			"budgetVram": "显存预算",
+			"peakRam": "游戏内存峰值（工作集）",
+			"avgRam": "平均游戏内存（工作集）",
+			"private": "私有内存峰值",
+			"commit": "系统提交内存峰值",
+			"minFree": "系统可用内存最低值"
+		},
+		"notMeasuredRun": "本次测试未测量。",
+		"noBenchmark": "暂无基准测试",
+		"noBenchmarkBody": "这个构建版没有帧时间日志，所以性能部分使用测试员自报的 FPS（{fps}），帧生成节奏未测量。",
+		"scoreOverTime": "评分变化",
+		"historyCount": {
+			"other": "自 {date} 以来记录了 {count} 次变动"
+		},
+		"historyAria": "{name} 的 actiVIty 评分与旧评分随时间的变化",
+		"oneRecord": "目前只有一条记录。首次变动后会显示图表。",
+		"everyChangeKept": "每次变动都会保留，不会覆盖任何内容。",
+		"col": {
+			"when": "时间",
+			"score": "评分",
+			"old": "旧",
+			"status": "状态",
+			"fps": "FPS",
+			"stability": "稳定性",
+			"story": "剧情",
+			"source": "来源"
+		},
+		"sourceName": {
+			"buildwatch-import": "旧测试报告",
+			"editor": "编辑",
+			"benchmark": "基准测试"
+		},
+		"untracked": "源码动态无法追踪",
+		"untrackedBody": "这个构建版没有公开的源码仓库，所以没有可关注的提交或发布。",
+		"stars": "星标",
+		"forks": "分支",
+		"changesWeek": "本周变动",
+		"lastPush": "最近推送",
+		"notSeenYet": "暂未发现",
+		"eventsTitle": "提交、发布和分支",
+		"repoNotFound": "该仓库在 {date} 返回“未找到”。其历史已保留。",
+		"repoLegal": "该仓库在 {date} 因法律原因返回“不可用”。其历史已保留。",
+		"noEvents": "暂未发现提交、发布或分支。",
+		"waitingSync": "正在等待此仓库的首次同步。",
+		"checked": "{ago}检查。",
+		"checkedError": "{ago}检查。上次检查无法读取该仓库：{error}",
+		"screenshotAlt": "{name} 截图 {n}",
+		"noScreenshots": "没有截图",
+		"noScreenshotsBody": "actiVIty 没有这个构建版的截图。",
+		"imageTitle": "{name} · 第 {n} 张，共 {total} 张",
+		"openSourceWeb": "在网页上打开源码"
+	}
+}

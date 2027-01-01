@@ -16,9 +16,10 @@ The actiVIty front end: a client-only SvelteKit 3 + Svelte 5 (runes) + Tailwind 
 | `web/src/app.css` | Tailwind entry: imports `tailwindcss`, `tw-animate-css`, `lib/ncf-mesh/tailwind.css`; adds site utilities and page-level classes. |
 | `web/src/app.d.ts` | Declares the global `__PREVIEW__: boolean`. |
 | `web/src/routes/+layout.ts` | Root loader: fetches `/api/overview` for every page; re-exports page options. |
-| `web/src/routes/+layout.svelte` | Mounts CSS, font preload, `ModeWatcher`, tooltip provider, `AppShell`, `Toaster`, 60 s live refresh, preview link rewriting. |
+| `web/src/routes/+layout.svelte` | Mounts CSS, Urbanist font preload, tooltip provider, `AppShell`, `Toaster`, 60 s live refresh, preview link rewriting. |
 | `web/src/lib/page-options.ts` / `page-options.preview.ts` | `ssr = false`, `prerender = false` (normal build) vs. empty module (preview build). |
 | `web/src/lib/api.ts` | API types and the single `api()` fetch helper. |
+| `web/src/lib/i18n/` | UI text: `locales/<code>.json` message files, `t()`, the `i18n` language state. See [i18n.md](i18n.md). |
 | `web/src/lib/components/app/` | App-specific components (see [components.md](components.md)). |
 | `web/src/lib/components/ui/` | shadcn-svelte primitives, restyled to NCF Mesh. |
 | `web/src/lib/ncf-mesh/` | Copy of the design kit (`design/ncf-mesh/web/`): tokens, Tailwind mapping, `mesh.ts`, fonts. See the design docs. |
@@ -41,9 +42,8 @@ Versions are the ranges in `web/package.json`, with the resolved version from `w
 | `tw-animate-css` | ^1.4.0 | `animate-in` / `fade-in-0` etc. used by dialogs, tooltips, selects. |
 | `bits-ui` | ^2.24.0 | Headless primitives behind shadcn-svelte. |
 | `tailwind-variants`, `tailwind-merge`, `clsx` | ^4.1.0, ^3.7.3, ^2.1.1 | `tv()` variants and `cn()`. |
-| `mode-watcher` | ^1.1.0 | Light/dark/system theme. |
 | `svelte-sonner` | ^1.2.3 | Toaster (mounted, currently unused). |
-| `@lucide/svelte` | ^1.88.0 | Icons, imported per icon: `@lucide/svelte/icons/<name>`. |
+| Material Symbols Rounded | font from the `framework5` package | Icons via `Icon.svelte` (`<Icon name="home" />`), from `framework5/fonts/`. |
 | `motion` | ^15.0.1 | Page-load reveal (`dependencies`). |
 | `gsap` | ^3.15.1 | Number count-up (`dependencies`). |
 
@@ -86,6 +86,7 @@ web/
       api.ts                    API types + api() fetch helper
       estimator.ts              client-side hardware estimate
       format.ts                 number/date/label formatters, build links/icons
+      i18n/                     t(), language state, Rich.svelte, locales/<code>.json messages
       nav.ts                    navigate(): goto() or hash in preview
       prefs.svelte.ts           visitor prefs (race list layout) in localStorage
       utils.ts                  cn() and shadcn helper types
@@ -127,16 +128,17 @@ Run in `web/`:
 - **Page state:** `page` from `$app/state` (not `$app/stores`).
 - **Navigation in code:** use `navigate()` from `#lib/nav.js`, never `goto()` directly, so the hash-routed preview keeps working. Plain `<a href="/...">` links are fine (the layout rewrites them in preview).
 - **API calls:** always through `api<T>(fetch, '/path')` from `#lib/api.js`; inside loaders pass the loader's `fetch`.
+- **No literal UI text.** Visible strings live in `web/src/lib/i18n/locales/en.json` and are read with `t()`; see [i18n.md](i18n.md).
 - **Missing data says so.** Formatters print `Not measured`, `–` or `never` rather than 0. Keep that.
-- **Icons:** `import XIcon from '@lucide/svelte/icons/x'`, usually `strokeWidth={1.8}`.
+- **Icons:** `<Icon name="close" />` from `#lib/components/app/Icon.svelte` (Material Symbols Rounded names), or `Button`'s `icon` / `iconEnd` props.
 - **Styling:** Tailwind utilities mapped to NCF roles (`bg-panel`, `text-text-2`, `border-line`, `phone:` breakpoint at 760px) and type classes (`type-title`, `type-eyebrow`...). Colour and token rules are in the design docs: [../design/README.md](../design/README.md), [../design/tokens-and-theming.md](../design/tokens-and-theming.md), [../design/ui-patterns.md](../design/ui-patterns.md).
-- **Page layout pattern:** `<div use:reveal class="site-container site-page">` → `PageHeader` → content; elements that should animate in get `data-reveal`. Each page sets `<svelte:head><title>X · actiVIty</title></svelte:head>`.
+- **Page layout pattern:** `<div use:reveal class="site-container site-page">` → `PageHeader` → content; elements that should animate in get `data-reveal`. Each page sets `<svelte:head><title>{t('x.title')} · actiVIty</title></svelte:head>`.
 - **ui/ is restyled once** to the Mesh spec; do not restyle primitives per page (see [components.md](components.md)).
 - Comments in code cite design rules as `R-0xx` (`design/ncf-mesh/RULES.md`) and `knowledge/NN` (`design/ncf-mesh/knowledge/`).
 
 ## How to add a page
 
-1. Create `web/src/routes/<name>/+page.svelte`. Start from an existing simple page such as `method/+page.svelte`: `site-container site-page` wrapper with `use:reveal`, a `PageHeader`, `<svelte:head><title>`.
+1. Create `web/src/routes/<name>/+page.svelte`. Start from an existing simple page such as `method/+page.svelte`: `site-container site-page` wrapper with `use:reveal`, a `PageHeader`, `<svelte:head><title>`. Put its text in `en.json` ([i18n.md](i18n.md)).
 2. If it needs data beyond the overview, add `+page.ts` with `export const load: PageLoad = async ({ fetch }) => { try { return { x: await api<X>(fetch, '/x'), error: null }; } catch (e) { return { x: null, error: (e as Error).message }; } }`. Add the response type to `web/src/lib/api.ts`. Throw `error()` instead if the page is meaningless without the data.
 3. If it is a top-level page, add it to `nav` in `web/src/lib/components/app/nav.ts` (top bar, mobile menu and command palette all read it). The footer links are a separate hard-coded list in `AppShell.svelte`.
 4. If the page needs a new endpoint, it must also be added to the server and, for the preview build, to the `get` list in `web/scripts/build-preview.sh` (and possibly `previewFile()` in `api.ts`).
@@ -151,7 +153,7 @@ Run in `web/`:
 
 - There is no `svelte.config.js`; Kit config is in `vite.config.ts`. `tsconfig.json` extends `$app/tsconfig`, not `./.svelte-kit/tsconfig.json`.
 - `package.json` maps `#lib` (bare) to `./src/lib/index.js`, which does not exist. Only `#lib/*` works. `components.json` also names `#lib/hooks`, which does not exist.
-- Theme is handled by `mode-watcher`, not by `prefs.svelte.ts`; `prefs` only stores the home page list layout.
+- The site is dark only (Framework5); there is no theme switch. `prefs` only stores the home page list layout.
 - `app.html` sets static `theme-color` metas from `prefers-color-scheme`, so they do not follow a manual light/dark choice.
 - `pnpm preview` has no `/api` proxy.
 - Several hard-coded values duplicate server config: X handles in `CreatorNews.svelte` (`fallbackHandles`), the Discord invite in `DiscordBanner.svelte`, the import repo URL in `builds/[id]/+page.svelte`. See [routes.md](routes.md) and [components.md](components.md) for the full list.
@@ -164,6 +166,7 @@ Run in `web/`:
 | [components.md](components.md) | Every app component and the shadcn-svelte ui/ set. |
 | [data-and-state.md](data-and-state.md) | `api.ts`, `estimator.ts`, `format.ts`, navigation, prefs, theme, command palette data. |
 | [motion.md](motion.md) | Motion and GSAP usage, CSS transitions, reduced motion. |
+| [i18n.md](i18n.md) | Message files, `t()`, plurals, language switcher, adding a language. |
 
 ## Related
 

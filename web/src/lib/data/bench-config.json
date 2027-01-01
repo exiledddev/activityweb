@@ -1,0 +1,509 @@
+{
+	"game": [
+		{
+			"setting": "Resolution",
+			"s": "1920x1080",
+			"x": "3840x2160"
+		},
+		{
+			"setting": "Frame-rate cap",
+			"s": "60",
+			"x": "60",
+			"console": "30"
+		},
+		{
+			"setting": "Render scale (the game's)",
+			"s": "1/1",
+			"x": "1/1"
+		},
+		{
+			"setting": "Temporal anti-aliasing",
+			"s": "2",
+			"x": "2"
+		},
+		{
+			"setting": "Motion blur",
+			"s": "on",
+			"x": "on"
+		},
+		{
+			"setting": "Motion blur limit",
+			"s": "16",
+			"x": "16"
+		},
+		{
+			"setting": "Motion blur scale",
+			"s": "1",
+			"x": "1"
+		},
+		{
+			"setting": "Gamma",
+			"s": "15",
+			"x": "15"
+		},
+		{
+			"setting": "Sync interval",
+			"s": "1",
+			"x": "1",
+			"console": "2"
+		},
+		{
+			"setting": "Desired frame rate",
+			"s": "60",
+			"x": "60",
+			"console": "30"
+		},
+		{
+			"setting": "Sun shadow quality",
+			"s": "medium",
+			"x": "high"
+		},
+		{
+			"setting": "Global illumination quality",
+			"s": "medium",
+			"x": "medium"
+		},
+		{
+			"setting": "Graphics quality preset",
+			"s": "0",
+			"x": "0"
+		},
+		{
+			"setting": "Lighting quality",
+			"s": "medium",
+			"x": "medium"
+		},
+		{
+			"setting": "Local shadow quality",
+			"s": "low",
+			"x": "high"
+		},
+		{
+			"setting": "Mirror quality",
+			"s": "high",
+			"x": "high"
+		},
+		{
+			"setting": "Particle quality",
+			"s": "medium",
+			"x": "medium"
+		},
+		{
+			"setting": "Reflection quality",
+			"s": "low",
+			"x": "low"
+		},
+		{
+			"setting": "Subsurface scattering",
+			"s": "medium",
+			"x": "medium"
+		},
+		{
+			"setting": "Tessellation",
+			"s": "low",
+			"x": "high"
+		},
+		{
+			"setting": "Texture quality",
+			"s": "medium",
+			"x": "high"
+		},
+		{
+			"setting": "Volumetrics quality",
+			"s": "4",
+			"x": "4"
+		},
+		{
+			"setting": "Water quality",
+			"s": "4",
+			"x": "4"
+		},
+		{
+			"setting": "Asynchronous compute",
+			"s": "on",
+			"x": "on"
+		},
+		{
+			"setting": "Light through thin surfaces",
+			"s": "high",
+			"x": "high"
+		},
+		{
+			"setting": "Ray-tracing structure quality",
+			"s": "low",
+			"x": "high"
+		},
+		{
+			"setting": "Damage models",
+			"s": "on",
+			"x": "on"
+		},
+		{
+			"setting": "Decal quality",
+			"s": "high",
+			"x": "high"
+		},
+		{
+			"setting": "Decoration texture shift",
+			"s": "1",
+			"x": "0"
+		},
+		{
+			"setting": "Deep surface quality",
+			"s": "high",
+			"x": "high"
+		},
+		{
+			"setting": "Sun screen-space shadows",
+			"s": "0",
+			"x": "0"
+		},
+		{
+			"setting": "Fur display quality",
+			"s": "medium",
+			"x": "medium"
+		},
+		{
+			"setting": "Grass detail distance",
+			"s": "0.8",
+			"x": "1"
+		},
+		{
+			"setting": "Hair memory budget",
+			"s": "low",
+			"x": "high"
+		},
+		{
+			"setting": "Hair simulation quality",
+			"s": "low",
+			"x": "high"
+		},
+		{
+			"setting": "Object detail distance",
+			"s": "1",
+			"x": "1"
+		},
+		{
+			"setting": "Texture distance, all",
+			"s": "1",
+			"x": "1"
+		},
+		{
+			"setting": "Texture distance, high mat",
+			"s": "0.25",
+			"x": "0.25"
+		},
+		{
+			"setting": "Texture distance, medium mat",
+			"s": "0.5",
+			"x": "0.5"
+		},
+		{
+			"setting": "Texture distance, low mat",
+			"s": "1",
+			"x": "1"
+		},
+		{
+			"setting": "Texture distance, buildings",
+			"s": "1",
+			"x": "1"
+		},
+		{
+			"setting": "Texture distance, objects",
+			"s": "1",
+			"x": "1"
+		},
+		{
+			"setting": "Texture distance, HD models",
+			"s": "1",
+			"x": "1"
+		},
+		{
+			"setting": "Texture distance, lone HD",
+			"s": "1",
+			"x": "1"
+		},
+		{
+			"setting": "Texture distance, distant",
+			"s": "2",
+			"x": "2"
+		},
+		{
+			"setting": "Texture distance, far 1",
+			"s": "4",
+			"x": "4"
+		},
+		{
+			"setting": "Texture distance, far 2",
+			"s": "8",
+			"x": "8"
+		},
+		{
+			"setting": "Texture distance, far 3",
+			"s": "16",
+			"x": "16"
+		},
+		{
+			"setting": "Texture distance, far 4",
+			"s": "32",
+			"x": "32"
+		},
+		{
+			"setting": "Small object cull size",
+			"s": "1",
+			"x": "1"
+		},
+		{
+			"setting": "Texture upgrades a frame",
+			"s": "5",
+			"x": "5"
+		},
+		{
+			"setting": "Texture streaming quality",
+			"s": "low",
+			"x": "medium"
+		},
+		{
+			"setting": "Lens flare resolution shift",
+			"s": "2",
+			"x": "2"
+		},
+		{
+			"setting": "People texture limit",
+			"s": "ultra",
+			"x": "ultra"
+		},
+		{
+			"setting": "People props texture limit",
+			"s": "ultra",
+			"x": "ultra"
+		},
+		{
+			"setting": "Parallax occlusion quality",
+			"s": "medium",
+			"x": "medium"
+		},
+		{
+			"setting": "Ray-traced sun shadows",
+			"s": "low",
+			"x": "low"
+		},
+		{
+			"setting": "Ray-traced local shadows",
+			"s": "low",
+			"x": "low"
+		},
+		{
+			"setting": "Ray-traced distant lights",
+			"s": "off",
+			"x": "off"
+		},
+		{
+			"setting": "Ray-traced moving shadows",
+			"s": "on",
+			"x": "on"
+		},
+		{
+			"setting": "See-through shadow quality",
+			"s": "low",
+			"x": "medium"
+		},
+		{
+			"setting": "Tinted see-through shadows",
+			"s": "off",
+			"x": "on"
+		},
+		{
+			"setting": "Grass shadows",
+			"s": "low",
+			"x": "medium"
+		},
+		{
+			"setting": "Long shadows",
+			"s": "off",
+			"x": "off"
+		},
+		{
+			"setting": "Particle shadows",
+			"s": "on",
+			"x": "on"
+		},
+		{
+			"setting": "Soft shadows",
+			"s": "high",
+			"x": "high"
+		},
+		{
+			"setting": "Sharpening strength",
+			"s": "1",
+			"x": "1"
+		},
+		{
+			"setting": "Screen-space samples",
+			"s": "2",
+			"x": "2"
+		},
+		{
+			"setting": "Transfer queues",
+			"s": "on",
+			"x": "on"
+		},
+		{
+			"setting": "Tree quality",
+			"s": "low",
+			"x": "medium"
+		},
+		{
+			"setting": "Tree tessellation",
+			"s": "off",
+			"x": "off"
+		},
+		{
+			"setting": "Imposter quality",
+			"s": "low",
+			"x": "medium"
+		},
+		{
+			"setting": "Vehicle detail bias",
+			"s": "0",
+			"x": "0"
+		},
+		{
+			"setting": "Vehicle texture limit",
+			"s": "medium",
+			"x": "ultra"
+		},
+		{
+			"setting": "High-detail vehicles",
+			"s": "0",
+			"x": "2"
+		},
+		{
+			"setting": "Volumetric lighting quality",
+			"s": "low",
+			"x": "medium"
+		},
+		{
+			"setting": "Volumetric full resolution",
+			"s": "off",
+			"x": "off"
+		},
+		{
+			"setting": "Water lighting quality",
+			"s": "high",
+			"x": "high"
+		},
+		{
+			"setting": "Water reflection width",
+			"s": "512",
+			"x": "512"
+		},
+		{
+			"setting": "Water reflection height",
+			"s": "256",
+			"x": "256"
+		},
+		{
+			"setting": "Water screen-space reflection",
+			"s": "on",
+			"x": "on"
+		},
+		{
+			"setting": "Water simulation quality",
+			"s": "medium",
+			"x": "high"
+		},
+		{
+			"setting": "Water wave simulation",
+			"s": "medium",
+			"x": "high"
+		},
+		{
+			"setting": "Water tessellation",
+			"s": "low",
+			"x": "low"
+		},
+		{
+			"setting": "Weapon texture limit",
+			"s": "low",
+			"x": "medium"
+		},
+		{
+			"setting": "Height-map shadow quality",
+			"s": "0",
+			"x": "0"
+		},
+		{
+			"setting": "Map multisampling",
+			"s": "off",
+			"x": "off"
+		},
+		{
+			"setting": "Variable-rate shading",
+			"s": "off",
+			"x": "off"
+		},
+		{
+			"setting": "Time-of-day quality",
+			"s": "low",
+			"x": "medium"
+		},
+		{
+			"setting": "Texture level bias",
+			"s": "-1.5",
+			"x": "0"
+		}
+	],
+	"build": [
+		{
+			"setting": "Upscaler",
+			"s": "the game's own, from 2/3 of the output",
+			"x": "the game's own, from 2/3 of the output"
+		},
+		{
+			"setting": "Frame generation",
+			"s": "off",
+			"x": "off"
+		},
+		{
+			"setting": "NVIDIA Reflex / AMD Anti-Lag",
+			"s": "off",
+			"x": "off"
+		},
+		{
+			"setting": "Texture detail",
+			"s": "full (no levels dropped, no texture memory cap)",
+			"x": "full (no levels dropped, no texture memory cap)"
+		},
+		{
+			"setting": "Draw distance (LOD)",
+			"s": "the game's own",
+			"x": "the game's own"
+		},
+		{
+			"setting": "Ray-tracing structures",
+			"s": "full builds (no fast or reduced builds)",
+			"x": "full builds (no fast or reduced builds)"
+		},
+		{
+			"setting": "Shader math",
+			"s": "the game's own precision (no fast-math or 16-bit options)",
+			"x": "the game's own precision (no fast-math or 16-bit options)"
+		},
+		{
+			"setting": "Screen effects",
+			"s": "all on (vignette, depth of field, lens flare, overlays)",
+			"x": "all on (vignette, depth of field, lens flare, overlays)"
+		},
+		{
+			"setting": "Shaders and draws left out",
+			"s": "none; a draw waits for its shader",
+			"x": "none; a draw waits for its shader"
+		},
+		{
+			"setting": "Console type",
+			"s": "Series S",
+			"x": "Series X"
+		}
+	]
+}

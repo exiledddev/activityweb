@@ -14,7 +14,7 @@ Production shape (one Rust binary + static web build + one SQLite file) and the 
 | `server/src/api.rs` | `router()`: `/api/health` (plain `ok`), the read endpoints, and the editor endpoints (`/api/editor/builds/{id}/snapshots`, `/api/editor/sync`, `/api/editor/news`, `/api/editor/news/{id}`). |
 | `server/src/og.rs` | HTML shell for every page route with Open Graph / Twitter tags; needs `SITE_URL` or forwarded host/proto headers for absolute URLs. |
 | `server/.env.example` | Example production env (paths `/var/lib/activity/activity.db`, `/opt/activity/web`). |
-| `server/migrations/*.sql` | Embedded via `sqlx::migrate!`; pending ones applied at every start (`0001_init` through `0005_console_fps`). |
+| `server/migrations/*.sql` | Embedded via `sqlx::migrate!`; pending ones applied at every start (`0001_init` through `0006_api_keys`). |
 | `research/buildwatch/builds.json` | Embedded via `include_str!` in `server/src/seed.rs`. |
 | `web/vite.config.ts` | adapter-static with `fallback: 'index.html'`, `appDir: '_app'`. |
 
@@ -43,11 +43,13 @@ Read in `server/src/main.rs` via `var()` (empty or whitespace-only values count 
 | `GITHUB_TOKEN` | unset | Fine-grained, public read only. Without it polling is hourly. |
 | `POLL_SECONDS` | 300 with token, 3600 without | |
 | `TRACKER` | on | `off` disables tracker, X news and Discord loops. |
-| `EDITOR_TOKEN` | unset | Enables `/api/editor/*` (snapshots, sync, pinning X posts) with `Authorization: Bearer ...`. Use a long random value. |
+| `EDITOR_TOKEN` | unset | Enables `/api/editor/*` (snapshots, sync, pinning X posts, public API keys) with `Authorization: Bearer ...`. Use a long random value. |
+| `BOT_TOKEN` | unset | The tester bot's own token for its three routes. The nginx rule that lets only the bot in is in [../backend/bot-publish.md](../backend/bot-publish.md#turning-it-on). |
 | `X_BEARER_TOKEN` | unset | Optional; X API bills per post read. Without it, pin posts with `POST /api/editor/news`. |
 | `X_HANDLES` | `nathanRdev,tlafinas` | Comma-separated, `@` stripped. |
 | `X_POLL_SECONDS` | 1800 | |
 | `DISCORD_INVITE` | `V3PH3NQwAy` | Invite code for the banner. |
+| `API_RATE_LIMIT` | `120` | Requests per minute per key on the public `/api/v1` ([../backend/public-api.md](../backend/public-api.md)). |
 | `RUST_LOG` | `info,sqlx=warn` | `tracing_subscriber` env filter. |
 
 `X_BEARER_TOKEN`, `X_HANDLES`, `X_POLL_SECONDS` and `DISCORD_INVITE` are missing from `server/.env.example`; add them to the env file by hand if you need non-defaults.
@@ -169,6 +171,16 @@ server {
         add_header Cache-Control "public, max-age=86400" always;
     }
 
+    # Embeddable cards for other sites: the app sends Cache-Control: public, max-age=60
+    location /api/v1/embed/ {
+        proxy_pass http://127.0.0.1:8080;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
     # Live data: never cache
     location /api/ {
         proxy_pass http://127.0.0.1:8080;
@@ -248,6 +260,7 @@ Downtime is a few seconds. Old browser tabs keep working for the hashed assets t
 
 ## Gotchas / known inconsistencies
 
+- **activity.wtf (as of 2026-12-09):** nginx there allows only `GET`/`HEAD` and `EDITOR_TOKEN` is not set, so the editor routes (`POST`/`DELETE` on `/api/editor/...`, including `/api/editor/keys`) return 405 or 403. Making or revoking keys over the web needs `EDITOR_TOKEN` set and nginx allowing `POST`/`DELETE` on `/api/editor/`. Its nginx also never adds `Cache-Control: no-store` to `/api/`, so the separate `/api/v1/embed/` location above is not needed there: the app's own `public, max-age=60` already gets through.
 - No `.env` loading in the binary; `server/.env.example`'s "Copy to .env" works only via `EnvironmentFile=` or shell export.
 - `server/.env.example` omits `X_BEARER_TOKEN`, `X_HANDLES`, `X_POLL_SECONDS`, `DISCORD_INVITE` (it does have `SITE_URL`).
 - The top-level `README.md` "Why SQLite" says it "backs up by copying one file". With WAL that is only safe when the server is stopped; use `.backup`.

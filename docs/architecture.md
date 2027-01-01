@@ -46,7 +46,7 @@ How the front end, server, database and background pollers fit together, and how
 3. **Background.** The tracker appends `events`, `repo_stats` and `tracker_runs` rows and caches ETags in `http_cache`. Repo activity never changes scores.
 4. **Page request.** `og::shell` reads `WEB_DIR/index.html`, rewrites `<title>` and the og block for the route (build pages look up `builds.name/summary`), and returns it. The browser app then calls the API.
 5. **API request.** A handler loads rows, picks each build's newest `snapshots` row and newest `benchmarks` row, runs `score::compute`, and returns JSON. Scores are never stored.
-6. **Edits.** The only writes from outside are the `/api/editor/*` routes behind `EDITOR_TOKEN`: new snapshots (append-only history), a manual sync, and pinning/unpinning X posts (`news_pins`).
+6. **Edits.** The only writes from outside are the `/api/editor/*` routes behind `EDITOR_TOKEN`: new snapshots (append-only history), a manual sync, pinning/unpinning X posts (`news_pins`), and creating/revoking public API keys (`api_keys`). Other sites read data through the key-protected `/api/v1` (see [backend/public-api.md](backend/public-api.md)).
 
 ## Front-end data flow
 

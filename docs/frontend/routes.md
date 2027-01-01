@@ -9,9 +9,10 @@ Every route in `web/src/routes/`: its URL, what it loads, which components it us
 | Path | What it does |
 |---|---|
 | `web/src/routes/+layout.ts` | Root loader: `/overview` for every page; re-exports `ssr`/`prerender` from `#lib/page-options.js`. |
-| `web/src/routes/+layout.svelte` | App frame: CSS, font preload, `ModeWatcher`, `Tooltip.Provider`, `AppShell`, `Toaster`, 60 s refresh, preview link rewriting. |
+| `web/src/routes/+layout.svelte` | App frame: CSS, font preload, `Tooltip.Provider`, `AppShell`, `Toaster`, 60 s refresh, preview link rewriting. |
 | `web/src/routes/+error.svelte` | Error page (404 and loader errors). |
-| `web/src/routes/+page.svelte` | `/` overview / landing page. |
+| `web/src/routes/+page.{ts,svelte}` | `/` overview / landing page; `+page.ts` loads `/api/review` for the under-review card. |
+| `web/src/routes/review/+page.{ts,svelte}` | `/review` repos under review. |
 | `web/src/routes/builds/+page.svelte` | `/builds` sortable table of every build. |
 | `web/src/routes/builds/[id]/+page.{ts,svelte}` | `/builds/:id` build detail with tabs. |
 | `web/src/routes/activity/+page.{ts,svelte}` | `/activity` repo activity feed. |
@@ -24,7 +25,8 @@ Every route in `web/src/routes/`: its URL, what it loads, which components it us
 | URL | Loader | Endpoints | Main components |
 |---|---|---|---|
 | (all) | `+layout.ts` | `GET /api/overview` | `AppShell`, `CommandPalette` |
-| `/` | none (layout data) | overview; `/api/news`, `/api/discord` from components | `OverallProgress`, `SinceRelease`, `BuildRow`, `DiscordBanner`, `CreatorNews`, `EventRow`, `ScoreBar`, `Confidence` |
+| `/review` | `review/+page.ts` | `/api/review` | `PageHeader`, `ReviewRow`, `EmptyState` |
+| `/` | `+page.ts` (`/api/review`, null on failure) | overview; `/api/news`, `/api/discord` from components | `OverallProgress`, `ProgressChart`, `SinceRelease`, `BuildRow`, `DiscordBanner`, `CreatorNews`, `EventRow`, `ScoreBar`, `Confidence` |
 | `/builds` | none (layout data) | overview; `/api/builds?removed=true` on demand | `PageHeader`, `Cover`, `Confidence`, ui `Table`, `Tabs`, `Input` |
 | `/builds/:id` | `builds/[id]/+page.ts` | `/api/builds/{id}` | `ScoreBreakdown`, `Facts`, `FpsBars`, `LineChart`, `EventRow`, `Badge`, `Dialog` |
 | `/activity` | `activity/+page.ts` | `/api/activity?build=&kind=&limit=50`, then `&before=&beforeId=` | `EventRow`, `EmptyState`, ui `Tabs`, `Select` |
@@ -42,7 +44,7 @@ All routes are client-rendered (`ssr = false`). All loaders call `api()` from `w
 
 `web/src/routes/+layout.svelte`
 - Imports `../app.css`; preloads `#lib/ncf-mesh/fonts/mona-sans-vf.woff2?url` via `<link rel="preload">`.
-- `<ModeWatcher defaultMode="system" lightClassNames={['light']} darkClassNames={['dark']} />`.
+- No theme watcher: `app.html` sets `class="dark"` and `data-f5-accent="pink"`.
 - Wraps everything in `Tooltip.Provider delayDuration={300}` and `AppShell overview={data.overview}`; mounts `<Toaster />`.
 - Live refresh: `$effect` with `setInterval(() => invalidate('app:overview'), 60_000)`. The comment cites knowledge/18: values swap in place, no animation.
 - Preview only (`__PREVIEW__`): a capturing document click listener `previewLinks` turns left-clicks on `<a href="/...">` (no target, no modifier keys) into `location.hash = '#' + href`.
@@ -50,7 +52,7 @@ All routes are client-rendered (`ssr = false`). All loaders call `api()` from `w
 ## `+error.svelte`
 
 - Uses `page.status` and `page.error?.message` from `$app/state`.
-- Renders `EmptyState` with title "Page not found" (404) or "Could not load this page", a compass icon, and a `Button href="/"` "Go to the overview".
+- Illustrated page (classes `.error-page*` and `.error-screen*` in `web/src/lib/framework5/site.css`): a plain `.f5-widget` shaped like a monitor (rounded shell, inset `f5-widget__body` screen) with the status code on the screen in the page accent, then eyebrow "Error {status}", title "Page not found" (404) or "Could not load this page", one line (`error.notFoundBody` for 404, otherwise `page.error?.message`), then `Button href="/"` "Go to the overview" and a ghost `Button href="/builds"` "See every build", all centred. The drawing is `aria-hidden`; the title is the `h1`.
 - Reached when `/builds/[id]` throws, or for unknown paths.
 
 ## `/` Overview (`+page.svelte`)
@@ -58,11 +60,11 @@ All routes are client-rendered (`ssr = false`). All loaders call `api()` from `w
 Data: `data.overview` only (`o`). If `o` is null: `EmptyState` "Could not reach the server" with `data.overviewError` and a Reload button (`location.reload()`).
 
 Sections, top to bottom:
-1. Creator credit: "Created by" + two `CreatorChip small` (handles `tlafinas`, `nathanRdev`, hard-coded).
-2. Hero (`mesh-hero`): date, `o.counts.builds`, heading, links to `/builds` and `/method`, then two buttons, "What happened to BuildWatch?" and "How can I access BuildWatch?", styled like the `/method` link (`hero-secondary`). Each opens one shared `Dialog` (default size, scrolls inside) showing its entry from `notes` in `web/src/lib/buildwatch-notes.ts`. Edit the texts there: one line per paragraph, `# ` for a heading, `• ` for a bullet; `https://` links become anchors (`noteBlocks`, `linkParts`; never rendered as raw HTML).
-3. "Overall progress" card: `OverallProgress builds={o.builds}` and `SinceRelease` (time since the EXE release).
-4. "Track Progress" card: list layout toggle (expanded/compact, stored in `prefs.raceLayout`), `Tabs` with `all` / `nvidia` / `amd` / `lowend` (counts shown on wide screens). Each tab shows the first 8 of its list as `BuildRow build={b} actions={expanded}`. `lowend` is builds with `lowEnd`, sorted by `lowEnd.rank`, with an explanatory note. Footer link "See all N builds" to `/builds` (N follows the active tab).
-5. `DiscordBanner`.
+1. `DiscordBanner` (compact, first block of the page, `mb-4`).
+2. Creator credit: "Created by" + two `CreatorChip small` (handles `tlafinas`, `nathanRdev`, hard-coded).
+3. Hero (`mesh-hero`): date, `o.counts.builds`, heading, links to `/builds` and `/method`.
+4. "Overall progress" card: `OverallProgress progress={o.progress}` and `SinceRelease` (time since the EXE release).
+5. "Track Progress" card: list layout toggle (expanded/compact, stored in `prefs.raceLayout`), `Tabs` with `all` / `nvidia` / `amd` / `lowend` (counts shown on wide screens). Each tab shows the first 8 of its list as `BuildRow build={b} actions={expanded}`. `lowend` is builds with `lowEnd`, sorted by `lowEnd.rank`, with an explanatory note. Footer link "See all N builds" to `/builds` (N follows the active tab).
 6. "Leading the race" (`mesh-section`): `top = o.builds[0]`; summary through `Metrics`; three cards: score (`countUp`, `Confidence`, `ScoreBar`), and best verified NVIDIA / AMD from `o.bestVerified` (each `countUp` + `ScoreBar`, linked to the build).
 7. `CreatorNews` ("Latest on X").
 8. "Why trust these numbers": three cards with counts from `o.counts.highConfidence`, `o.counts.retired`, `o.sync.trackedRepos`.
@@ -77,8 +79,8 @@ Data: `data.overview.builds`; no `+page.ts`.
 
 - Controls: vendor `Tabs` (`all` / `nvidia` / `amd`), `Input` text filter on `name author`, button "Show retired builds (N)".
 - `toggleRetired()` fetches `api(fetch, '/builds?removed=true')` once and keeps builds with `removedAt`, appended to the list.
-- Sort keys (`SortKey`): `score`, `reported` (old score), `fps` (`benchmark.avgFps ?? metrics.fps`), `stability`, `graphics`, `activity` (`repo.lastEventAt`), `name`. Numeric sorts are descending, missing values as -1; `name` ascending. Clicking a column header sets the sort; there is no ascending/descending toggle.
-- Table (`ui/table`): rank, `Cover` + name + meta, score + `Confidence`, then (from `phone:` up) v1, FPS (with `*` when `benchmark.referenceRig` is false), stability, graphics, last change.
+- Sort keys (`SortKey`): `score`, `reported` (old score), `fps` (`benchmark.avgFps ?? metrics.fps`), `stability`, `graphics`, `activity` (`repo.lastEventAt`), `name`. Numeric sorts are descending, missing values as -1; `name` ascending. Clicking a column header sets the sort; there is no ascending/descending toggle. Columns drop out as the screen narrows: stability, graphics and last change show from `xl`, FPS from `lg`, old score from `phone`; phones show rank, name and score in a fixed-layout table.
+- Table (`ui/table`): rank, `Cover` + name + meta (Whiplash, `CHAOS_BUILD`, also gets a fake "Source" button under its name that starts chaos mode), score + `Confidence`, then (from `phone:` up) v1, FPS (the Series S `consoleFps` tag, an RTX 4070 average, with "≈"), stability, graphics, last change.
 - Whole row is clickable via `navigate('/builds/' + id)`; the name link stops propagation.
 - All filter/sort state is local, not in the URL.
 
@@ -86,7 +88,7 @@ Data: `data.overview.builds`; no `+page.ts`.
 
 Loader: `api<BuildDetail>(fetch, '/builds/' + encodeURIComponent(params.id))`. On failure it calls `error(status || 500, message)` (uses `ApiError.status`), so a missing build shows `+error.svelte` as 404.
 
-Header: `PageHeader` (eyebrow `Builds / {author}`), summary via `Metrics` or the retired note; actions: source link (`repo.webUrl ?? repoUrl`; labelled "Source code" for a source archive such as a `.zip`, `gofile.io` or `fluxerusercontent.com` link, else "Open on {host}" / "Open source on {host}") and "Compare with another build" (`/compare?a={id}`). A `renderRes` build ("540p") gets a line under the summary in `text-warn` with a `border-warn` underline: Graphics penalty: "native" is upscaled 540p instead of native (`renderPenalty` in `format.ts`; `BuildRow` shows the same line in lists). Badges: vendor, OS, status, verified (`tag-1`) / estimated (`tag-2`), Benchmarked, Low-end #N.
+Header: `PageHeader` (eyebrow `Builds / {author}`), summary via `Metrics` or the retired note; actions: source link (`repo.webUrl ?? repoUrl`; labelled "Source code" for a source archive such as a `.zip`, `gofile.io` or `fluxerusercontent.com` link, else "Open on {host}" / "Open source on {host}") and "Compare with another build" (`/compare?a={id}`). Whiplash (`CHAOS_BUILD`) has no source, so it gets a fake "Source code" button that switches on chaos mode (`startChaos()`, see `ChaosLayer.svelte` in components.md) until the next page load. A `renderRes` build gets a `PenaltyTag` under the summary (`renderNote` in `format.ts`; `BuildRow` shows the same note in lists): red with a warning icon below the console's 720p ("540p"), green with an up arrow above it ("1080p"). Badges: vendor, OS, status, verified (`tag-1`) / estimated (`tag-2`), Benchmarked, Low-end #N.
 
 Tabs (`view`, local state, default `overview`):
 
@@ -105,8 +107,8 @@ Facts conventions: in `Facts`, `null` prints "Not measured" and `undefined` hide
 Loader: copies `build` and `kind` from the URL query, sets `limit=50`, calls `api<ActivityPage>(fetch, '/activity?' + params)`. Returns `{ page, error }`.
 
 - Filters live in the URL: kind `Tabs` (`all`, `commit`, `release`, `tag`, `fork`) and a build `Select` (only builds whose `repo.kind` is not `untracked`). `setFilter()` edits `page.url` and calls `navigate(path, { reset: false })`, which re-runs the loader.
-- Paging: `next` starts from `data.page.nextBefore` and `nextBeforeId`; "Load older activity" passes both cursor fields to `/activity` and appends to `extra`. An `$effect` resets `extra` and `next` whenever `data.page` changes. The button shows the `.spin` spinner while loading.
-- "What we follow": one card per `data.page.repos` entry linking to `/builds/{buildId}`, showing kind (GitHub / Gitea / Not trackable) and last read / error / untracked reason. Interval text uses `sync.intervalSeconds`.
+- Paging: `next` starts from `data.page.nextBefore` and `nextBeforeId`; "Load older activity" passes both as `before` and `beforeId` to `/activity` (`limit=50`) and appends to `extra`. An `$effect` resets `extra` and `next` whenever `data.page` changes. The button shows the `.spin` spinner while loading.
+- "What we follow": one outer widget holding a `race-item` tile per `data.page.repos` entry linking to `/builds/{buildId}`, showing kind (GitHub / Gitea / Not trackable) and last read / error / untracked reason. Interval text uses `sync.intervalSeconds`.
 
 ## `/compare` Compare (`compare/+page.{ts,svelte}`)
 
@@ -121,10 +123,10 @@ Loader: `const { overview } = await parent()`. `a` = `?a` or the first build; `b
 
 Loader: `api<Model>(fetch, '/estimator')` → `{ model, error }`.
 
-- Only builds with `model.buildBaselines[id]` are selectable. Defaults: first such build, GPU `rtx4060`, CPU `7600x` (or the middle of the list), RAM `32`, ray tracing `off`.
+- Only builds with `model.buildBaselines[id]` are selectable. Defaults: first such build, GPU `rtx5050m`, CPU `7600x` (or the middle of the list), RAM `32`, Series S, ray tracing `off`.
 - Inputs: build, GPU, CPU (grouped by `cpu.group`) `Select`s; RAM `Tabs` 8/16/32/64; RT `Tabs` off/on. VRAM is always the GPU's `defaultVram` (changing GPU resets `vram` to null; there is no control to set it).
 - Calls `estimate(m, buildId, gpu, cpu, Number(ram), vramGb, rt === 'on')` reactively (`$derived`).
-- Result card: measured FPS (when `measuredRtOffMedianFpsByGpu` has this build+GPU and RT is off) with the formula's range for contrast, or the projected `low–high` range and 1% low. A bar shows the value against 30 FPS. Second card lists `factors` (label, `×value`, why).
+- Result card: measured FPS (when `measuredFairFps` has this build, console profile and GPU, RT off) with the formula's range for contrast, or the projected `low–high` range and 1% low. A bar shows the value against 30 FPS. Second card lists `factors` (label, `×value`, why).
 - Formula: see [data-and-state.md](data-and-state.md#estimatorts) and [../tracking/estimator.md](../tracking/estimator.md).
 
 ## `/method` How scoring works (`method/+page.{ts,svelte}`)

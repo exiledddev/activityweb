@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '#lib/i18n/index.svelte.js';
 	// Horizontal bars for one benchmark's FPS figures. One series, one mark colour; labels in text inks.
 	let { rows, target, max }: { rows: { label: string; value: number | null; hint?: string }[]; target?: number | null; max?: number } = $props();
 	const top = $derived(max ?? Math.max(target ?? 0, ...rows.map((r) => r.value ?? 0)) * 1.1);
@@ -16,10 +17,10 @@
 					<span class="absolute -inset-y-1 w-px bg-text-3" style:left="{(target / top) * 100}%" aria-hidden="true"></span>
 				{/if}
 			</span>
-			<span class="text-right text-[13px] font-semibold tabular-nums">{r.value === null ? 'Not measured' : `${r.value} FPS`}</span>
+			<span class="text-right text-[13px] font-semibold tabular-nums">{r.value === null ? t('common.notMeasured') : t('common.fps', { value: r.value })}</span>
 		</div>
 	{/each}
 	{#if target}
-		<p class="m-0 text-[12px] text-text-3">The thin line marks the {target} FPS target.</p>
+		<p class="m-0 font-ui text-[13px] text-text-3">{t('fpsBars.targetLine', { target })}</p>
 	{/if}
 </div>

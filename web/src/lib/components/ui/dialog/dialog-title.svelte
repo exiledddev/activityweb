@@ -5,4 +5,4 @@
 	let { ref = $bindable(null), class: className, ...restProps }: DialogPrimitive.TitleProps = $props();
 </script>
 
-<DialogPrimitive.Title bind:ref data-slot="dialog-title" class={cn('type-dialog m-0', className)} {...restProps} />
+<DialogPrimitive.Title bind:ref data-slot="dialog-title" class={cn('f5-modal__title', className)} {...restProps} />

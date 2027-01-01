@@ -1,0 +1,852 @@
+{
+	"common": {
+		"notMeasured": "Not measured",
+		"notMeasuredLower": "not measured",
+		"nothingMatches": "Nothing matches.",
+		"loading": "Loading…",
+		"reload": "Reload",
+		"close": "Close",
+		"previous": "Previous",
+		"next": "Next",
+		"verified": "Verified",
+		"estimated": "Estimated",
+		"verifiedByTester": "Verified by a tester",
+		"retired": "Retired",
+		"unknown": "Unknown",
+		"all": "All",
+		"allBuilds": "All builds",
+		"pickBuild": "Pick a build",
+		"score": "Score",
+		"oldScore": "Old score",
+		"activityScore": "actiVIty score",
+		"fps": "{value} FPS",
+		"fpsRange": "{low}–{high} FPS",
+		"gb": "{value} GB",
+		"ms": "{value} ms",
+		"mb": "{value} MB",
+		"percent": "{value}%",
+		"seeMore": "{label} →",
+		"never": "never",
+		"justNow": "just now",
+		"notTrackable": "Not trackable",
+		"builds": {
+			"one": "{count} build",
+			"other": "{count} builds"
+		}
+	},
+	"language": {
+		"label": "Language",
+		"change": "Change language",
+		"current": "Language: {name}"
+	},
+	"accent": {
+		"label": "Accent colour",
+		"change": "Change accent colour",
+		"current": "Accent colour: {name}",
+		"name": {
+			"pink": "Pink",
+			"red": "Red",
+			"purple": "Purple",
+			"violet": "Violet",
+			"blue": "Blue",
+			"cyan": "Cyan",
+			"teal": "Teal",
+			"green": "Green",
+			"lime": "Lime",
+			"yellow": "Yellow",
+			"orange": "Orange",
+			"white": "White"
+		}
+	},
+	"nav": {
+		"main": "Main",
+		"overview": "Overview",
+		"builds": "Builds",
+		"activity": "Activity",
+		"compare": "Compare",
+		"estimate": "Estimate",
+		"method": "Method",
+		"howScoringWorks": "How scoring works",
+		"review": "In review"
+	},
+	"shell": {
+		"builtOn": "Built on Framework5",
+		"home": "actiVIty home",
+		"search": "Search",
+		"searchTip": "Search · {shortcut}",
+		"lightMode": "Light mode",
+		"darkMode": "Dark mode",
+		"switchToLight": "Switch to light mode",
+		"switchToDark": "Switch to dark mode",
+		"compareBuilds": "Compare builds",
+		"openMenu": "Open the menu",
+		"menu": "Menu",
+		"breadcrumb": "Breadcrumb",
+		"sync": {
+			"preview": "Preview with a data snapshot. Live tracking runs on the server.",
+			"off": "Repo tracking is off",
+			"waiting": "Waiting for the first sync…",
+			"synced": "Synced {ago}",
+			"failed": "Synced {ago} · {failed} of {total} repos could not be read"
+		},
+		"footer": {
+			"tagline": "Community GTA VI PC builds, scored from published weights, with every change kept.",
+			"buildsTitle": "Builds",
+			"toolsTitle": "Tools",
+			"aboutTitle": "About",
+			"everyBuild": "Every build",
+			"willItRun": "Will it run on my PC?",
+			"source": "Source on GitHub",
+			"copyright": "© 2026 actiVIty · Fan-made. Not affiliated with Rockstar Games.",
+			"legal": "Legal inquiries:",
+			"statBuilds": {
+				"one": "<b>{count}</b> build",
+				"other": "<b>{count}</b> builds"
+			},
+			"statRepos": {
+				"one": "<b>{count}</b> repo tracked",
+				"other": "<b>{count}</b> repos tracked"
+			},
+			"statChanges": {
+				"one": "<b>{count}</b> change this week",
+				"other": "<b>{count}</b> changes this week"
+			}
+		}
+	},
+	"palette": {
+		"title": "Search or jump to",
+		"placeholder": "Search builds, pages and actions…",
+		"builds": "Builds",
+		"pages": "Pages",
+		"appearance": "Appearance",
+		"language": "Language",
+		"open": "Open {name}",
+		"switchToLight": "Switch to light",
+		"switchToDark": "Switch to dark",
+		"followSystem": "Follow the system",
+		"move": "to move",
+		"enter": "to open",
+		"esc": "to close"
+	},
+	"format": {
+		"nvidia": "NVIDIA",
+		"amd": "AMD",
+		"windows": "Windows",
+		"linux": "Linux",
+		"confidence": {
+			"high": "High confidence",
+			"medium": "Medium confidence",
+			"low": "Low confidence"
+		},
+		"basis": {
+			"measured": "Measured",
+			"rated": "Tester rating",
+			"reported": "Reported",
+			"estimated": "Estimated"
+		},
+		"renderPenalty": "By default it renders {res} and upscales it; the console renders 720p",
+		"renderBonus": "Rendered at {res} in the fair run, higher than the console's 720p",
+		"link": {
+			"download": "Download",
+			"source": "Source",
+			"github": "GitHub",
+			"discord": "Discord",
+			"fluxer": "Fluxer"
+		},
+		"oldReports": {
+			"imported": "Imported from old bench reports.",
+			"removed": "Removed from the old bench reports.",
+			"lastRecord": "Last old bench report before removal.",
+			"name": "old bench reports"
+		}
+	},
+	"score": {
+		"parts": {
+			"performance": {
+				"label": "Performance",
+				"how": "Average FPS in the fair test (Series S open world, the console's own settings, ray tracing at its lowest) against the console's {target} FPS, capped at 100. From the benchmark log when there is one, otherwise an estimate. Since 29 Dec 2026 newer runs are a Freecam flight over the city with the console's own ray tracing instead."
+			},
+			"pacing": {
+				"label": "Frame pacing",
+				"how": "Share of frames delivered in under 50 ms, averaged over every Series S open-world frame-time log of the build (ours and testers'), each with at least {minFrames} frames. Freecam flights and open-world runs are never averaged together."
+			},
+			"stability": {
+				"label": "Stability",
+				"how": "Tester rating of crashes, freezes and hitches over longer play. A crash or freeze in the fair test's runs lowers it."
+			},
+			"graphics": {
+				"label": "Fidelity",
+				"how": "How faithfully the build draws what the console's settings ask for: 100, less points for every shortcut. Its default config costs points even where the fair test switches it off (-10 for rendering below the console's 720p, -3 for each other unfair default), and so does what the fair test found (settings not held, switches given back, dropped draws, replacement shaders, its own picture changes left on). A failed runtime-integrity gate costs -3 each for G1 (geometry skipped while pipelines compile) and G2 (ray-tracing geometry missed), and -2 each for G3 (Present runs held work past unmet waits) and G4 (mesh dispatches cut short or loop caps). A fair-tested build whose source we cannot reach has its G1 and G2 counted as failed."
+			},
+			"story": {
+				"label": "Story progress",
+				"how": "How much of the story can be played through, as reported."
+			}
+		},
+		"shareOfScore": "{value}% of the score",
+		"confidenceTip": "{coverage}% of the score's weight is measured. {missing} not measured.",
+		"nothing": "Nothing",
+		"noScore": "No score",
+		"noScoreTip": "No score.",
+		"barValue": "{value} of 100",
+		"barLabel": "Score",
+		"deltaUp": "Up {value} since the last change",
+		"deltaDown": "Down {value} since the last change"
+	},
+	"build": {
+		"rank": "Rank {rank}",
+		"notRanked": "Not ranked",
+		"details": "{name} details",
+		"detailsButton": "Details",
+		"compareButton": "Compare",
+		"scoreFor": "actiVIty score for {name}",
+		"lastActivity": "Last commit or release {ago}",
+		"activityNotTrackable": "Source activity not trackable",
+		"noActivity": "No activity seen yet",
+		"console": {
+			"series-s": "Series S",
+			"series-x": "Series X",
+			"theirs": "Another tester's benchmark on their PC",
+			"estimated": "≈ RTX 4070 estimate: no fair run of this build yet.",
+			"averaged": "RTX 4070: the average of the build's fair runs, each converted to a mid-range card."
+		}
+	},
+	"event": {
+		"kind": {
+			"commit": "Commit",
+			"release": "Release",
+			"tag": "Tag",
+			"fork": "Fork"
+		},
+		"firstSeen": "first seen {ago}"
+	},
+	"chart": {
+		"legend": "Legend"
+	},
+	"fpsBars": {
+		"targetLine": "The thin line marks the {target} FPS target."
+	},
+	"since": {
+		"short": "Since EXE",
+		"long": "Since EXE was released",
+		"days": "days",
+		"hrs": "hrs",
+		"min": "min",
+		"sec": "sec"
+	},
+	"progress": {
+		"chartLabel": "{vendor}: best verified score each day from {from} to {to}, now {value}%.",
+		"fairTest": "Fair test",
+		"oldTest": "Old test",
+		"rescored": "Rescored",
+		"none": "No verified build",
+		"note": "Each point is the best <b>verified</b> score at the end of that day (UTC). Estimated builds never count.",
+		"noteRescore": "Each point is the best <b>verified</b> score at the end of that day (UTC). Estimated builds never count. On {date} every build was rescored with the fair test, so the line breaks there: earlier points come from the old test."
+	},
+	"discord": {
+		"title": "Join the {name} Discord",
+		"body": "Talk builds, share benchmarks and submit your repo.",
+		"members": "<b>{members}</b> members.",
+		"membersOnline": "<b>{members}</b> members · <b>{online}</b> online.",
+		"join": "Join our Discord"
+	},
+	"news": {
+		"eyebrow": "From the creators",
+		"title": "Latest on X",
+		"intro": "News and progress notes straight from the people behind actiVIty.",
+		"replies": "replies",
+		"reposts": "reposts",
+		"likes": "likes",
+		"readOnX": "Read this post on X →",
+		"loadingPost": "Loading post…",
+		"follow": "Follow @{handle} →",
+		"seePosts": "See posts on X"
+	},
+	"home": {
+		"title": "actiVIty · GTA VI PC build tracker",
+		"unreachable": "Could not reach the server",
+		"reloadToRetry": "Reload the page to try again.",
+		"createdBy": "Created by",
+		"eyebrow": {
+			"one": "{date} · {count} build tracked",
+			"other": "{date} · {count} builds tracked"
+		},
+		"heroTitle": "Track Progress of Translation Layers",
+		"heroBody": "We track the progress on translation layers accurately, with every change updated and benchmarked.",
+		"seeEveryBuild": "See every build",
+		"howScoring": "How scoring works",
+		"overallTitle": "Overall progress",
+		"overallIntro": "The best verified score per GPU vendor at the end of each day, over the last 14 days.",
+		"raceTitle": "Track Progress",
+		"raceIntro": "Ranked by actiVIty score. Updated {ago}.",
+		"raceIntroBy": "Ranked by {by}. Updated {ago}.",
+		"sortBy": "Sort by",
+		"layout": "List layout",
+		"expanded": "Expanded",
+		"expandedTip": "Expanded: show download and source buttons",
+		"compact": "Compact",
+		"compactTip": "Compact: just the ranking",
+		"lowEnd": "Low-end",
+		"lowEndNote": "Hand-ranked by actiVIty on an RTX 5050 with 8 GB of VRAM and 16 GB of RAM. Order is hand-picked; scores are worked out.",
+		"seeAll": {
+			"one": "See {count} build",
+			"other": "See all {count} builds"
+		},
+		"leading": "Leading the race",
+		"bestVerified": "Best verified · {vendor}",
+		"noVerified": "No verified build yet",
+		"bestVerifiedScore": "Best verified {vendor} score",
+		"open": "Open {name}",
+		"trustEyebrow": "Why trust these numbers",
+		"trustTitle": "Every number shows where it came from",
+		"workedOut": "Worked out, not typed",
+		"workedOutBody": "Four weighted parts make each score. Anything nobody measured is left out, not guessed.",
+		"workedOutFact": "{high} of {total} builds at high confidence",
+		"kept": "Every change kept",
+		"keptBody": "Each score change is stored with when, who and why, back to the first actiVIty commit.",
+		"keptFact": {
+			"one": "{count} retired build still on record",
+			"other": "{count} retired builds still on record"
+		},
+		"tracked": "Tracked at the source",
+		"trackedBody": "Commits, releases and forks come straight from GitHub and Gitea. Activity never moves a score.",
+		"trackedFact": {
+			"one": "{count} repo followed",
+			"other": "{count} repos followed"
+		},
+		"recentEyebrow": "Recent activity",
+		"recentTitle": "What changed lately",
+		"recentIntro": "{events} commits, releases and forks this week across {repos} repos.",
+		"seeAllActivity": "See all activity",
+		"noActivity": "No activity yet",
+		"noActivityRan": "The tracker has run but has not seen any commits or releases yet.",
+		"noActivityFirst": "The tracker has not finished its first sync. Commits and releases show up here.",
+		"ctaTitle": "See how every score is worked out.",
+		"ctaBody": "The weights, the confidence rules and the builds where we disagree with the old bench reports.",
+		"ctaButton": "Read the method"
+	},
+	"error": {
+		"notFound": "Page not found",
+		"couldNotLoad": "Could not load this page",
+		"body": "Something went wrong. Reload to try again.",
+		"goHome": "Go to the overview",
+		"eyebrow": "Error {status}",
+		"notFoundBody": "This page doesn't exist, or it moved. Check the address, or start again from the overview.",
+		"seeBuilds": "See every build"
+	},
+	"builds": {
+		"title": "Builds",
+		"eyebrow": {
+			"one": "actiVIty / {count} build",
+			"other": "actiVIty / {count} builds"
+		},
+		"heading": "Every build",
+		"intro": "Ranked by the actiVIty score. The old score column is the score from the old bench reports, before the fair test, kept so you can see where the two disagree.",
+		"filter": "Filter by name or author",
+		"filterLabel": "Filter builds",
+		"hideRetired": "Hide retired builds",
+		"showRetired": "Show retired builds ({count})",
+		"colBuild": "Build",
+		"colFps": "FPS",
+		"colStability": "Stability",
+		"colGraphics": "Fidelity",
+		"colLastChange": "Last change",
+		"noneSeen": "None seen",
+		"otherRigNote": "= FPS on an RTX 4070: every fair run of the build converted to that card and averaged. ≈ An estimate: no fair run of the build yet. Each run, as measured, is on the build's Benchmark tab.",
+		"estimatedFps": "≈ RTX 4070 estimate: no fair run of this build yet.",
+		"averagedFps": "= RTX 4070: the average of the build's fair runs, each converted to a mid-range card."
+	},
+	"review": {
+		"title": "Under review",
+		"eyebrow": {
+			"one": "actiVIty / {count} repo in review",
+			"other": "actiVIty / {count} repos in review"
+		},
+		"heading": "Under review",
+		"intro": "Repos the team is checking right now. They have no score, benchmarks or downloads yet.",
+		"badge": "In review",
+		"added": "added {ago}",
+		"listLabel": "Repos under review",
+		"updated": "List updated {ago}",
+		"emptyTitle": "Nothing in review right now",
+		"emptyBody": "Repos show up here while the team checks them, before they get a score.",
+		"homeTitle": "Under review",
+		"homeIntro": "Being checked right now. No score or downloads yet.",
+		"seeAll": {
+			"one": "See {count} repo in review",
+			"other": "See all {count} in review"
+		}
+	},
+	"activity": {
+		"title": "Activity",
+		"eyebrow": {
+			"one": "actiVIty / {count} change this week",
+			"other": "actiVIty / {count} changes this week"
+		},
+		"intro": "Commits, releases, tags and forks from every build's source repository, newest first. Activity is shown as it happened and never moves a score.",
+		"commits": "Commits",
+		"releases": "Releases",
+		"tags": "Tags",
+		"forks": "Forks",
+		"filterByBuild": "Filter by build",
+		"loadOlder": "Load older activity",
+		"empty": "No activity to show",
+		"emptyFiltered": "Nothing matches these filters yet. Try All.",
+		"emptyFirst": "The tracker has not finished its first sync. Commits and releases show up here.",
+		"followTitle": "What we follow",
+		"followIntro": "Every build's source, checked every {minutes} minutes.",
+		"lastSync": "Last sync {ago}.",
+		"retiredSuffix": "{name} (retired)",
+		"github": "GitHub",
+		"gitea": "Gitea",
+		"readError": "Could not read it on the last check",
+		"readAgo": "Read {ago}",
+		"notChecked": "Not checked yet"
+	},
+	"compare": {
+		"title": "Compare",
+		"eyebrow": "actiVIty / compare",
+		"heading": "Compare two builds",
+		"intro": "Side by side, from the same database as every other page. Bold marks the better figure in each row.",
+		"swap": "Swap the two builds",
+		"first": "First build",
+		"second": "Second build",
+		"differentRigs": "These benchmarks ran on different graphics cards ({a} and {b}), so frame rates are not a like-for-like comparison.",
+		"noBenchmark": "No benchmark",
+		"pickBuild": "Pick a build.",
+		"groupScore": "Score",
+		"groupFrameRate": "Frame rate",
+		"groupFrameTimes": "Frame times",
+		"average": "Average",
+		"median": "Median",
+		"low1": "1% low",
+		"highest": "Highest",
+		"medianFrame": "Median frame",
+		"p99": "99th percentile",
+		"over50": "Frames over 50 ms",
+		"framesLogged": "Frames logged",
+		"whereFrom": "Where each part comes from"
+	},
+	"estimate": {
+		"title": "Estimate",
+		"eyebrow": "actiVIty / estimate",
+		"heading": "Will it run on my PC?",
+		"intro": "A rough projection from each build's fair-test runs (Series S, the console's own settings, ray tracing at its lowest), scaled by your hardware. It is a formula, not a test, so it gives a range. Where we or one of our testers made a fair run on your exact card and console profile, that number is shown instead.",
+		"loadError": "Could not load the estimator.",
+		"setup": "Your setup",
+		"build": "Build",
+		"buildHint": "Every build on the site. Builds without a fair run start from an estimate, so their range is rougher.",
+		"gpu": "Graphics card",
+		"cpu": "Processor",
+		"ram": "System memory",
+		"rt": "Ray tracing",
+		"off": "Off",
+		"on": "On",
+		"console": "Console profile",
+		"consoleHint": "Series S is the fair test's profile. Series X is heavier, and on cards with less than 10 GB of video memory it runs out of memory.",
+		"vram": "Video memory: {value} GB, the usual amount for this card.",
+		"measured": "Measured in the fair test on this card",
+		"projection": "Rough projection",
+		"measuredBody": "Fair-test frame rate for {build} on a {gpu}: open world on this console profile, the console's own settings, ray tracing at its lowest. From fair runs sent with the fair-test kit.",
+		"wouldGuess": "The formula below would have guessed {low}–{high} FPS.",
+		"projectedBody": "Likely average for {build}, with 1% lows near {low} FPS. Nobody has tested this exact setup, so treat it as a guide.",
+		"barLabel": "Against a 30 FPS target",
+		"barNote": "Bar shows the middle figure against a 30 FPS target.",
+		"factorsTitle": "What moves the number",
+		"factorsNote": "Starts from the build's fair-test FPS and multiplies by each factor, capped at the fair test's 60 FPS. The graphics-card scaling is fitted to the testers' fair runs, which it matches within about 16%. The range is ±25%.",
+		"factor": {
+			"gpu": "Graphics card",
+			"gpuWhy": "{gpu} is {pct}% of the test card's speed.",
+			"entry": "Entry-level card",
+			"entryWhy": "Cards slower than an RTX 4060 lose extra frames in these builds.",
+			"cpu": "Processor",
+			"cpuWhy": "Translation work leans on the CPU; {cpu} is rated {rating}.",
+			"ram": "System memory",
+			"ramWhy": "This build used about {need} GB in testing.",
+			"vram": "Video memory",
+			"vramWhy": "It peaked near {need} GB; your card has {have} GB.",
+			"vendor": "Vendor support",
+			"vendorWhy": "This build is tuned for {vendor} cards.",
+			"console": "Console profile",
+			"consoleWhy": "On the same PC, Series X ran at about {pct}% of the Series S frame rate in testers' fair runs.",
+			"rt": "Ray tracing",
+			"rtWhy": "Turning ray tracing on costs about a quarter to a third of the frame rate.",
+			"consoleSmallVramWhy": "With less than {gb} GB of video memory, Series X ran at about {pct}% of the Series S frame rate in fair runs: it runs out of video memory."
+		},
+		"basis": {
+			"ours": "Starts from a fair run of this build.",
+			"tester": "Starts from a fair run of this build.",
+			"old": "No fair run yet: starts from the old frame rate x 0.86, so treat it as rougher."
+		}
+	},
+	"method": {
+		"title": "How scoring works",
+		"eyebrow": "actiVIty / method",
+		"intro": "The old bench reports gave each build one score from default-config runs. actiVIty now works it out from parts, says where each part came from, and leaves out what nobody measured instead of guessing.",
+		"partsTitle": "The four parts",
+		"partsIntro": "Each build is scored on five things in the fair test: it runs with the console's own settings, with its frame-rate cap raised to 60 and its shortcuts switched off. Performance is measured against the console's 30 FPS. The share of the score each one carries is fixed and published.",
+		"weightLabel": "{label} weight",
+		"togetherTitle": "Putting it together",
+		"togetherIntro": "A weighted average of what was measured, and nothing else.",
+		"onlyMeasured": "Only what was measured",
+		"onlyMeasuredBody": "The score is the weighted average of the parts that were measured. If a build has no frame-time log, frame pacing is left out and the other four parts share its weight.",
+		"minCoverage": "If less than {pct}% of the weight is measured, the build gets no score at all rather than a number built on one or two guesses.",
+		"labelled": "Every part is labelled",
+		"measuredHow": "Read from a benchmark log",
+		"ratedHow": "A tester's judgement, 0 to 100",
+		"reportedHow": "Stated by the tester or developer",
+		"notMeasuredHow": "Left out of the score",
+		"confidenceTitle": "Confidence",
+		"confidenceIntro": "How much of a score rests on logs rather than judgement.",
+		"confidence": {
+			"high": {
+				"label": "High",
+				"text": "Verified by a tester, frame-time log with at least {minFrames} frames, and 90% or more of the weight measured."
+			},
+			"medium": {
+				"label": "Medium",
+				"text": "Verified by a tester and at least 65% of the weight measured."
+			},
+			"low": {
+				"label": "Low",
+				"text": "Estimated, or too little measured to lean on."
+			}
+		},
+		"pacingNote": "Frame pacing needs at least {minFrames} logged frames.",
+		"disagreeTitle": "Where we disagree with the old bench reports most",
+		"disagreeIntro": "Fair-test scores against the scores from the old bench reports, which mostly came from default-config runs on faster PCs.",
+		"disagreeRow": "{here} here · {old} in the old reports · {diff}",
+		"sourcesTitle": "Where the data comes from",
+		"sourcesIntro": "Imported history, then live sources.",
+		"historyTitle": "Builds and history",
+		"historyBody": "Builds, ratings, benchmarks and the full score history were imported from old bench reports, rebuilt from every report that changed a score. New changes are recorded here with who made them and why.",
+		"repoTitle": "Repo activity",
+		"repoBody": "Commits, releases, tags and forks come straight from the GitHub and Gitea APIs. They are shown, never scored.",
+		"droppedTitle": "What we dropped",
+		"dropped1": "The release-date countdown and the \"playable by\" prediction. Nobody can know that date.",
+		"dropped2": "The \"AI analysis\" steps in the estimator. It was always a fixed formula; it now says so and shows its factors.",
+		"dropped3": "Silent score edits. Every change is kept and shown in each build's history.",
+		"ctaTitle": "See every score, worked out.",
+		"ctaBody": "Open any build to see its parts, its benchmark and every change since it was first recorded.",
+		"ctaButton": "See every build",
+		"fair": {
+			"title": "The fair test",
+			"intro": "Since 11 Dec 2026 every score comes from one test that runs each build the same way, so a build cannot score well by quietly drawing less than the console does.",
+			"run": {
+				"title": "How a build is run",
+				"1": "The Series S profile with the console's own settings: 1920 × 1080 output from a 1280 × 720 render, the game's own upscaler, all 90 graphics values the console uses.",
+				"2": "Its frame-rate cap is raised from 30 to 60, so faster builds are not held back. Performance is still measured against the console's 30 FPS.",
+				"3": "About 40 of the build's own shortcuts are switched off: other upscalers and their scale, frame generation, lower detail and level-of-detail tweaks, leaving out shaders or pipelines, 16-bit or fast shader math, turning off vignette or depth of field.",
+				"4": "Five minutes in the open world with ray tracing at its lowest, every frame logged. Since 29 Dec 2026 newer runs are a Freecam flight instead: a fixed camera path over six city zones, about 5.6 minutes, with the console's own ray tracing. The two are different scenes, so compare frame rates only within the same kind of run.",
+				"5": "The build's own read-back of its settings is checked against the console's. A switch it cannot run without is given back and costs points.",
+				"6": "A run that draws a black picture does not count."
+			},
+			"penalties": {
+				"title": "Fidelity: points taken off",
+				"1": "Default config, -10: renders below the console's 720p (most render 540p) when left on its own settings.",
+				"2": "Default config, -3 each: every other unfair default, such as another upscaler, frame generation, lower shadows or detail, replacement shaders, sharpening or turning effects off. Each build page lists them.",
+				"3": "These count even though the fair test switches them off: they are what players get by default.",
+				"4": "Fair run, -5: each console setting the build does not hold.",
+				"5": "Fair run, -10: each shortcut it had to be given back to run or to draw a picture.",
+				"6": "Fair run, -1 to -10: draws left out while pipelines are made (-2 per average draw a frame).",
+				"7": "Fair run, -2: replacement shaders still on; -2 each: its own picture switches the kit cannot turn off.",
+				"8": "Builds without a fair run start from their old graphics rating instead of 100.",
+				"9": "Runtime integrity, -3 each: a failed G1 (geometry skipped while pipelines compile) or G2 (ray-tracing geometry missed); -2 each: a failed G3 (Present runs held work past unmet waits) or G4 (mesh dispatches cut short or loop caps). G3 and G4 cost points since 17 Dec 2026."
+			},
+			"stability": {
+				"title": "Stability",
+				"1": "The testers' rating from longer play. A five-minute run proves too little to rate a build higher.",
+				"2": "A crash or freeze in a fair run lowers it.",
+				"3": "Where we set a part by hand, the build page says so and why, under \"Set by hand\"."
+			},
+			"estimates": {
+				"title": "Fair runs and estimates",
+				"1": "Every fair run is shown on the build's Benchmark tab with the frame rate it got.",
+				"2": "A build with no fair run at all uses its old frame rate × 0.86, the usual drop from old runs to fair runs.",
+				"3": "Estimates are not verified, so their confidence is always low, and their frame pacing is not measured.",
+				"4": "Their default-config list is filled in where we have read the build's source or launcher.",
+				"5": "The FPS tags and the builds list show an RTX 4070, a mid-range card: every fair run of the build converted with the estimator's curve and averaged (\"=\"). A build with no fair run shows an estimate (\"≈\")."
+			}
+		},
+		"why": {
+			"button": "Why did the scores go down?",
+			"title": "Why the scores went down, and what changed in the test",
+			"intro": "On 11 Dec 2026 every build was scored again with the fair test. Most scores dropped, many by 10 to 25 points, and a few rose. The builds did not get worse: the old test let each build run its own way, and the new one makes them all draw what the console draws.",
+			"whyTitle": "Why the scores are lower",
+			"why": {
+				"1": "More pixels. Most builds render 540p by default; the fair test makes them render the console's 720p, about 1.8 times as many pixels. In fair runs that alone cost about 14% of the frame rate.",
+				"2": "No shortcuts. Other upscalers, frame generation, lower detail, skipped shaders and fast shader math are switched off, so frame rates are what the full picture costs.",
+				"3": "Same settings for everyone. Old scores came from each build's own settings; now every fair run uses the console's own, and each run is shown as it was sent.",
+				"4": "Fidelity is counted, not eyeballed. Every unfair default costs points, even though the fair test turns it off, because that is what players get out of the box.",
+				"5": "Stability is the testers' rating from longer play, not a short run without crashes.",
+				"6": "Builds without a fair run are estimates and are marked low confidence."
+			},
+			"example": "Example: one build ran at 28.2 FPS on its own settings in the old test and 22.7 FPS in the fair test, and loses 22 fidelity points for its defaults (540p, sharpening, replacement shaders, dropped draws). It went from 84 to 77.",
+			"kitTitle": "The old test and the fair test",
+			"oldKit": "Old test (bench reports, to 10 Dec)",
+			"newKit": "Fair test (from 11 Dec)",
+			"rows": {
+				"settings": {
+					"label": "Settings",
+					"old": "The build's own defaults, chosen by its author",
+					"new": "The console's own 90 graphics values, checked against the build's read-back"
+				},
+				"render": {
+					"label": "Render size",
+					"old": "Whatever the build picks: often 540p with DLSS or FSR",
+					"new": "720p with the game's own upscaler, like Series S"
+				},
+				"shortcuts": {
+					"label": "Shortcuts",
+					"old": "Left on: frame generation, lower detail, skipped shaders, effects turned off",
+					"new": "About 40 switched off; any it cannot run without is given back and costs points"
+				},
+				"cap": {
+					"label": "Frame-rate cap",
+					"old": "The build's own",
+					"new": "Raised to 60; performance is still measured against 30 FPS"
+				},
+				"run": {
+					"label": "Scene",
+					"old": "Prologue and open world, ray tracing as the author set it, mostly Series X",
+					"new": "Five minutes in the Series S open world, ray tracing at its lowest, every frame logged"
+				},
+				"pc": {
+					"label": "PC",
+					"old": "Each tester's own, from mid-range cards to an RTX 5090",
+					"new": "Fair runs with the fair-test kit, shown as they were sent"
+				},
+				"fidelity": {
+					"label": "Graphics",
+					"old": "A tester's 0-100 rating by eye",
+					"new": "100 less a listed penalty for each shortcut, in the build's default config and in the fair run"
+				},
+				"stability": {
+					"label": "Stability",
+					"old": "A tester's rating",
+					"new": "The testers' rating; a crash or freeze in a fair run lowers it"
+				},
+				"score": {
+					"label": "Score",
+					"old": "The old bench reports, from default-config runs",
+					"new": "Worked out from the four parts"
+				}
+			},
+			"outro": "Scores from the old test stay in each build's history. A build without a fair run yet keeps an estimate until we test it.",
+			"more": "Read the fair test rules"
+		},
+		"benchConfig": {
+			"title": "The bench config",
+			"intro": "Every fair benchmark on this site runs with these settings, on every build and every PC: the game's own settings for each console, with the frame-rate cap raised to 60 for every build (the consoles run at 30), and every shortcut a build adds switched off. The FPS shown comes from the open-world pass with ray tracing at its lowest; the other passes keep the console's ray tracing.",
+			"build": "Set by the bench on every build",
+			"game": "The game's own settings (the console's values)",
+			"setting": "Setting",
+			"seriesS": "Series S",
+			"seriesX": "Series X",
+			"console": "(console: {value})"
+		}
+	},
+	"detail": {
+		"eyebrow": "Builds / {author}",
+		"retiredOn": "Retired on {date}.",
+		"sourceCode": "Source code",
+		"openOn": "Open on {host}",
+		"openSourceOn": "Open source on {host}",
+		"compareWith": "Compare with another build",
+		"estimatedNotTested": "Estimated, not tested",
+		"benchmarked": "Benchmarked",
+		"lowEndRank": "Low-end #{rank}",
+		"tabOverview": "Overview",
+		"tabBenchmark": "Benchmark",
+		"pcSwitch": "Test PC",
+		"pcN": "PC {n}",
+		"consoleSwitch": "Console",
+		"seriesS": "Series S",
+		"seriesX": "Series X",
+		"noSeriesXPass": "This PC has no Series X pass in this run.",
+		"noSeriesSPass": "This PC has no Series S pass in this run.",
+		"lowEndSeriesX": "The RTX 5050 Laptop is a low-end card with 8 GB of video memory, too little for Series X. Its Series X runs are shown for reference only: they are not used in any score, ranking or FPS label.",
+		"pcRecorded": "Run {date}.",
+		"tabHistory": "History",
+		"tabActivity": "Activity",
+		"tabImages": "Images",
+		"outOf100": "out of 100",
+		"hadScore": "actiVIty had {score}",
+		"noScoreLower": "no score",
+		"howMeasured": "How this is measured →",
+		"about": "About this build",
+		"importedNote": "Text imported from old bench reports on {date}. Ranks it mentions are from those reports, not current.",
+		"works": "What works",
+		"blocking": "What's blocking",
+		"nothingListed": "Nothing listed.",
+		"glance": "At a glance",
+		"glanceIntro": "The numbers behind this build and where its source lives.",
+		"facts": "Facts",
+		"fact": {
+			"measuredWeight": "Measured weight",
+			"status": "Status",
+			"tested": "Tested",
+			"vendor": "Vendor",
+			"system": "System",
+			"avgFps": "Average FPS",
+			"stability": "Stability",
+			"graphics": "Fidelity",
+			"story": "Story",
+			"firstRecorded": "First recorded",
+			"lastChanged": "Last changed",
+			"host": "Host",
+			"private": "Private",
+			"tracking": "Tracking",
+			"notPossible": "Not possible",
+			"githubApi": "GitHub API",
+			"giteaApi": "Gitea API",
+			"lastActivity": "Last activity",
+			"lastChecked": "Last checked"
+		},
+		"source": "Source",
+		"benchmark": "Benchmark",
+		"verdict": "Verdict: {verdict}",
+		"rigNotRecorded": "Rig not recorded",
+		"fullLog": {
+			"one": "Full frame-time log: {frames} frame.",
+			"other": "Full frame-time log: {frames} frames."
+		},
+		"smallSample": {
+			"one": "Small sample: {frames} frame, too few to judge frame pacing.",
+			"other": "Small sample: {frames} frames, too few to judge frame pacing."
+		},
+		"noLog": "No frame-time log.",
+		"importedRecorded": "Imported from old bench reports, recorded {date}.",
+		"frameRate": "Frame rate",
+		"average": "Average",
+		"median": "Median",
+		"low1": "1% low",
+		"low01": "0.1% low",
+		"lowest": "Lowest",
+		"highest": "Highest",
+		"frameTimes": "Frame times",
+		"medianFrame": "Median frame",
+		"p90": "90th percentile",
+		"p95": "95th percentile",
+		"p99": "99th percentile",
+		"over50": "Frames over 50 ms",
+		"over100": "Frames over 100 ms",
+		"longest": "Longest frame",
+		"framesLogged": "Frames logged",
+		"memoryRun": "Memory over the run",
+		"vramPeak": "VRAM peak {value} GB",
+		"vramPeakOf": "VRAM peak {value} GB of {budget} GB",
+		"ramPeak": "RAM peak {value} GB",
+		"vramSeries": "Video memory (VRAM)",
+		"ramSeries": "Game memory (RAM)",
+		"memoryAria": "Memory over the run: video memory peak {vram} GB, game memory peak {ram} GB",
+		"settings": "Test settings",
+		"setting": {
+			"console": "Console profile",
+			"gpu": "Graphics card",
+			"cpu": "Processor",
+			"memory": "Memory",
+			"resolution": "Resolution",
+			"upscaling": "Upscaling",
+			"frameGen": "Frame generation",
+			"rt": "Ray tracing"
+		},
+		"notes": "Notes",
+		"rt": "Ray tracing",
+		"rtOn": "Average FPS, ray tracing on",
+		"rtOff": "Average FPS, ray tracing off",
+		"rtCost": "Cost of ray tracing",
+		"rtCostValue": "{pct}% fewer frames with it on",
+		"rtMedian": "Median frame, on / off",
+		"rtP99": "99th percentile, on / off",
+		"rtVram": "Peak video memory, on / off",
+		"rtNone": "No on/off comparison in this run. Ray tracing setting: {setting}.",
+		"notRecorded": "not recorded",
+		"memoryUse": "Memory use",
+		"mem": {
+			"peakVram": "Peak video memory",
+			"avgVram": "Average video memory",
+			"budgetVram": "Video memory budget",
+			"peakRam": "Peak game memory (working set)",
+			"avgRam": "Average game memory (working set)",
+			"private": "Peak private memory",
+			"commit": "Peak system commit",
+			"minFree": "Lowest free system memory"
+		},
+		"notMeasuredRun": "Not measured in this run.",
+		"noBenchmark": "No benchmark yet",
+		"noBenchmarkBody": "This build has no frame-time log, so its performance part uses the tester's reported FPS ({fps}) and frame pacing is not measured.",
+		"scoreOverTime": "Score over time",
+		"historyCount": {
+			"one": "{count} recorded change since {date}",
+			"other": "{count} recorded changes since {date}"
+		},
+		"oldScoreSeries": "Old score (old bench reports)",
+		"historyAria": "actiVIty score and old score for {name} over time",
+		"oneRecord": "Only one record so far. The chart appears after the first change.",
+		"everyChangeKept": "Every change is kept. Nothing is overwritten.",
+		"col": {
+			"when": "When",
+			"score": "Score",
+			"old": "Old",
+			"status": "Status",
+			"fps": "FPS",
+			"stability": "Stability",
+			"graphics": "Graphics / fidelity",
+			"story": "Story",
+			"source": "Source"
+		},
+		"sourceName": {
+			"buildwatch-import": "Old bench reports",
+			"editor": "Editor",
+			"benchmark": "Benchmark"
+		},
+		"untracked": "Source activity can't be tracked",
+		"untrackedBody": "This build has no public source repository, so there are no commits or releases to follow.",
+		"stars": "Stars",
+		"forks": "Forks",
+		"changesWeek": "Changes this week",
+		"lastPush": "Last push",
+		"notSeenYet": "Not seen yet",
+		"eventsTitle": "Commits, releases and forks",
+		"repoNotFound": "The repository answered not found on {date}. Its history is kept.",
+		"repoLegal": "The repository answered unavailable for legal reasons on {date}. Its history is kept.",
+		"noEvents": "No commits, releases or forks seen yet.",
+		"waitingSync": "Waiting for the first sync of this repository.",
+		"checked": "Checked {ago}.",
+		"checkedError": "Checked {ago}. Last check could not read the repository: {error}",
+		"screenshotAlt": "{name} screenshot {n}",
+		"noScreenshots": "No screenshots",
+		"noScreenshotsBody": "actiVIty had no screenshots for this build.",
+		"imageTitle": "{name} · {n} of {total}",
+		"openSourceWeb": "Open source on the web",
+		"defaultConfigTitle": "Its own launcher vs the bench",
+		"defaultConfigIntro": "What this build's own launcher and defaults set differently from the bench config. The bench replaced these with its own settings, except where a line says it stayed on; the points it cost are under Fair test on the Overview tab.",
+		"fairTitle": "Fair test",
+		"fairBasis": "Score basis: {basis}",
+		"fairNone": "Nothing taken off.",
+		"fairPointsTitle": "Fidelity points taken off",
+		"fairAdjustTitle": "Set by hand",
+		"integrityTitle": "Runtime integrity (4 gates)",
+		"integrityVersion": "Checked on {version}.",
+		"integrityCheckedBy": " Checked by {by}.",
+		"integrityFailed": "Integrity: {gates} failed",
+		"integrityRejected": "Integrity: rejected",
+		"integrityPassed": "Integrity: all 4 gates passed",
+		"integrityTagHint": "This build takes runtime shortcuts the benchmark rules do not allow. See Runtime integrity on its Overview tab.",
+		"integrityRule": "Each failed gate costs fidelity points: -3 for G1 or G2, -2 for G3 or G4 (since 17 Dec 2026). Not checked yet: no penalty until it is.",
+		"gate": {
+			"g1": "G1 · Waits for pipelines (no geometry skipped while compiling)",
+			"g2": "G2 · Ray-tracing geometry built before rays use it",
+			"g3": "G3 · No GPU waits bypassed at Present",
+			"g4": "G4 · Shader loops and mesh dispatches run in full"
+		},
+		"gateResult": { "pass": "Pass", "fail": "Fail", "hold": "Not checked yet" },
+		"pcOldTest": "A run from the old test, on the build's own settings, before the fair test of 11 Dec 2026. Shown for reference, not scored.",
+		"pcRun": "A fair run with the fair-test kit: open world, the console's own settings, ray tracing at its lowest.",
+		"pcRunFreecam": "A Freecam flight: a fixed camera path over six city zones, with the console's own settings and ray tracing. Do not compare it with open-world runs.",
+		"pcRunRtOn": "A fair run with the fair-test kit: open world, the console's own settings, ray tracing on. Other Series X runs on this site have ray tracing at its lowest, so they usually show a higher FPS.",
+		"benchConfigLink": "See the bench config",
+		"defaultConfigNone": "Not checked yet: we have not read this build's launcher."
+	}
+}

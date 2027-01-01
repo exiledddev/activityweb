@@ -26,18 +26,21 @@ Numbers that fail to parse silently fall back to the default (`.parse().ok()`). 
 | `BIND` | `127.0.0.1:8080` | Listen address, parsed as `SocketAddr` (must be `ip:port`, not a hostname). | yes | yes |
 | `DATABASE_URL` | `sqlite://activity.db` (relative to working dir) | SQLite file, created if missing, migrated on start. Example uses `sqlite:///var/lib/activity/activity.db`. | yes | yes |
 | `WEB_DIR` | `../web/build` (relative to working dir) | Built front end served by `ServeDir`; `og::shell` reads `WEB_DIR/index.html` for every page route. | yes | yes |
-| `SITE_URL` | unset | Public origin, e.g. `https://activity.example` (trailing `/` trimmed). Used by `og.rs` for absolute `og:url` / `og:image` URLs in link previews. Unset = built from `X-Forwarded-Host` or `Host` plus `X-Forwarded-Proto` (default `http`). | yes | yes |
+| `SITE_URL` | unset | Public origin, e.g. `https://activity.example` (trailing `/` trimmed). Used by `og.rs` for absolute `og:url` / `og:image` URLs in link previews, and by `public_api.rs` for the `url` links in `/api/v1` responses and embeds (`AppState.site_url`). Unset = built from `X-Forwarded-Host` or `Host` plus `X-Forwarded-Proto` (default `http`). | yes | yes |
 | `GITHUB_TOKEN` | unset | Bearer token for GitHub API calls in `tracker.rs`. Also changes the `POLL_SECONDS` default. Not sent to Gitea hosts. | yes | yes |
 | `POLL_SECONDS` | `300` if `GITHUB_TOKEN` set, else `3600` | Seconds between tracker runs (sleep after each run). Also reported as `sync.intervalSeconds`. | yes | yes |
 | `TRACKER` | on | Any value except exactly `off` = on. `off` disables the tracker loop **and** the X and Discord pollers. `sync` subcommand and `POST /api/editor/sync` still work. | yes | yes |
-| `EDITOR_TOKEN` | unset | Enables `/api/editor/*` (snapshots, sync, news pins). Unset = 403 on those routes. Compared exactly against `Authorization: Bearer <token>`. | yes | yes |
+| `EDITOR_TOKEN` | unset | Enables `/api/editor/*` (snapshots, sync, news pins, API keys). Unset = 403 on those routes. Compared exactly against `Authorization: Bearer <token>`. | yes | yes |
+| `REVIEW_TOKEN` | unset | Bearer token the Discord bot sends to `PUT /api/editor/review` (the under-review list). `EDITOR_TOKEN` works there too. Neither set = 403. See [../tracking/under-review.md](../tracking/under-review.md). | no | yes |
+| `BOT_TOKEN` | unset | Bearer token the tester bot publishes results with: `/api/editor/builds`, `.../benchmarks` and `.../integrity` only. `EDITOR_TOKEN` works there too. Neither set = 403. See [bot-publish.md](bot-publish.md). | no | yes |
 | `X_BEARER_TOKEN` | unset | X API v2 app token. Unset = news poller never starts, `/api/news` has `enabled: false` and the site shows editor-pinned posts instead. | no | yes |
 | `X_HANDLES` | `nathanRdev,tlafinas` | Comma-separated X handles; whitespace and leading `@` stripped, empties dropped. | no | yes |
 | `X_POLL_SECONDS` | `1800` | Seconds between X refreshes. | no | yes |
 | `DISCORD_INVITE` | `V3PH3NQwAy` | Invite code for `/api/discord` and the banner. Refresh interval is hard-coded at 1800 s. | no | yes |
+| `API_RATE_LIMIT` | `120` | Requests per minute per key on the public `/api/v1` (`public_api::Public`, minimum 1). Non-numbers fall back to 120. Cached embed hits do not count. See [public-api.md](public-api.md#rate-limit). | no | no |
 | `RUST_LOG` | `info,sqlx=warn` | `tracing_subscriber::EnvFilter` directives. | yes | no |
 
-Not configurable (hard-coded): DB pool size 8, busy timeout 5 s, Discord refresh 1800 s, HTTP timeouts (tracker 20 s, X 20 s, Discord 15 s), tracker retry (3 attempts, 2 s/4 s backoff), X posts kept (12), `/api/activity` limit max 200.
+Not configurable (hard-coded): DB pool size 8, busy timeout 5 s, Discord refresh 1800 s, HTTP timeouts (tracker 20 s, X 20 s, Discord 15 s), tracker retry (3 attempts, 2 s/4 s backoff), X posts kept (12), `/api/activity` limit max 200, `/api/v1/activity` limit max 100, embed cache 60 s.
 
 Build-time inputs (not env): `research/buildwatch/builds.json` and `research/buildwatch/estimator-model.json` are compiled in via `include_str!`; `server/migrations/` via `sqlx::migrate!`.
 
@@ -67,7 +70,9 @@ From `server/Cargo.toml` (package `activity-server` 0.1.0, edition 2024). `serve
 | `serde_json` | 1.0.157 | `Value`/`json!` for responses and the seed JSON. |
 | `sqlx` | 0.9.1, no default features; `runtime-tokio`, `sqlite`, `migrate`, `macros`, `chrono`, `json` | SQLite pool, `query`/`query_as`, `FromRow` derive, `migrate!`. `AssertSqlSafe` wraps the dynamic SQL strings. |
 | `tokio` | 1.54.1, `full` | Runtime, `spawn`, `sleep`, `RwLock`, `TcpListener`. |
-| `tower-http` | 0.7.1; `fs`, `cors`, `trace`, `compression-gzip`, `set-header` | `ServeDir`/`ServeFile`, `TraceLayer`, `CompressionLayer`. `cors` and `set-header` are enabled but unused. |
+| `tower-http` | 0.7.1; `fs`, `cors`, `trace`, `compression-gzip`, `set-header` | `ServeDir`/`ServeFile`, `TraceLayer`, `CompressionLayer`, `CorsLayer` (on `/api/v1` only). `set-header` is enabled but unused. |
+| `sha2` | 0.11 | SHA-256 of API keys (`public_api::hash_key`). |
+| `getrandom` | 0.4 | Random bytes for new API keys (`public_api::generate_key`). |
 | `tracing` | 0.1.44 | Log macros. |
 | `tracing-subscriber` | 0.3.23, `env-filter` | Log output and `RUST_LOG` filtering. |
 
@@ -85,6 +90,7 @@ No dev-dependencies; tests use only the crate itself.
 
 - [README.md](README.md) - startup sequence that consumes these
 - [api.md](api.md) - editor endpoints gated by `EDITOR_TOKEN`
+- [public-api.md](public-api.md) - `API_RATE_LIMIT`, `SITE_URL` links
 - [database.md](database.md) - `DATABASE_URL`, backups
 - [../tracking/tracker.md](../tracking/tracker.md), [../tracking/x-feed.md](../tracking/x-feed.md), [../tracking/discord-banner.md](../tracking/discord-banner.md)
 - [../ops/local-dev.md](../ops/local-dev.md), [../ops/deploy.md](../ops/deploy.md)

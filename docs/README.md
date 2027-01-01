@@ -21,6 +21,7 @@ Agent-oriented documentation for every part of the site. Each file opens with a 
 | [frontend/components.md](frontend/components.md) | Every `components/app/` component and the shadcn-svelte `ui/` set. |
 | [frontend/data-and-state.md](frontend/data-and-state.md) | `api.ts`, types, `estimator.ts`, `format.ts`, navigation, prefs and theme. |
 | [frontend/motion.md](frontend/motion.md) | Motion and GSAP usage, `motion.ts` actions, reduced motion. |
+| [frontend/i18n.md](frontend/i18n.md) | Interface languages: message files, `t()`, plurals, the language switcher, adding a language. |
 
 ## Design system ([design/](design/README.md))
 
@@ -37,6 +38,8 @@ Agent-oriented documentation for every part of the site. Each file opens with a 
 |---|---|
 | [backend/README.md](backend/README.md) | Module map, startup sequence, `sync` subcommand, errors, tests, adding endpoints/migrations. |
 | [backend/api.md](backend/api.md) | Every HTTP route with params, JSON shapes, tables read and front-end caller. |
+| [backend/public-api.md](backend/public-api.md) | The key-protected public data API `/api/v1`: keys, endpoints, rate limit, embed snippets, key management. |
+| [backend/bot-publish.md](backend/bot-publish.md) | What the tester bot publishes: new builds, testers' runs, integrity checks. Contract and limits. |
 | [backend/database.md](backend/database.md) | Full SQLite schema, relationships, who writes/reads each table, backups. |
 | [backend/config.md](backend/config.md) | Every environment variable and Cargo dependency. |
 
@@ -51,6 +54,7 @@ Agent-oriented documentation for every part of the site. Each file opens with a 
 | [tracking/estimator.md](tracking/estimator.md) | Hardware estimator formula and model file; the home-page release timer. |
 | [tracking/x-feed.md](tracking/x-feed.md) | "From the creators" X API integration and fallback. |
 | [tracking/discord-banner.md](tracking/discord-banner.md) | Discord invite data and banner. |
+| [tracking/under-review.md](tracking/under-review.md) | Repos under review: Discord bot sync, `/review`. |
 | [tracking/seed-data.md](tracking/seed-data.md) | `research/buildwatch/` data set schemas and the seed import. |
 
 ## Operations and brand ([ops/](ops/README.md))

@@ -24,11 +24,50 @@ pub struct AppState {
     pub news: crate::news::News,
     pub discord: crate::discord::Discord,
     pub editor_token: Option<String>,
+    /// Token the Discord bot sends to replace the under-review list (REVIEW_TOKEN).
+    pub review_token: Option<String>,
+    /// Token the tester bot publishes results with (BOT_TOKEN). Good for the routes in bot_publish.rs only.
+    pub bot_token: Option<String>,
     pub poll_secs: u64,
     pub tracker_enabled: bool,
+    /// Public origin (SITE_URL), used for links in /api/v1 responses and embeds.
+    pub site_url: Option<String>,
+    pub public: crate::public_api::Public,
+    pub cache: JsonCache,
 }
 
-pub struct ApiError(StatusCode, String);
+/// Finished JSON of the heavy read endpoints (/api/overview, /api/builds), kept for [`CACHE_TTL`].
+/// One request computes a key at a time; the others wait for it on the lock and reuse its answer.
+#[derive(Clone, Default)]
+pub struct JsonCache(std::sync::Arc<tokio::sync::Mutex<HashMap<String, CacheEntry>>>);
+
+type CacheEntry = (std::time::Instant, std::sync::Arc<str>);
+
+pub const CACHE_TTL: std::time::Duration = std::time::Duration::from_secs(10);
+
+impl JsonCache {
+    async fn get_or_compute<F: std::future::Future<Output = Result<Value, sqlx::Error>>>(&self, key: &str, f: impl FnOnce() -> F) -> Result<std::sync::Arc<str>, ApiError> {
+        let mut map = self.0.lock().await;
+        if let Some((at, body)) = map.get(key) && at.elapsed() < CACHE_TTL {
+            return Ok(body.clone());
+        }
+        let body: std::sync::Arc<str> = serde_json::to_string(&f().await?)?.into();
+        map.insert(key.to_string(), (std::time::Instant::now(), body.clone()));
+        Ok(body)
+    }
+}
+
+fn cached_json(body: std::sync::Arc<str>) -> Response {
+    (
+        [
+            (axum::http::header::CONTENT_TYPE, "application/json"),
+            (axum::http::header::CACHE_CONTROL, "public, max-age=10"),
+        ],
+        body.to_string(),
+    ).into_response()
+}
+
+pub struct ApiError(pub StatusCode, pub String);
 
 impl IntoResponse for ApiError {
     fn into_response(self) -> Response {
@@ -56,11 +95,15 @@ pub fn router(state: AppState) -> Router {
         .route("/api/estimator", get(estimator))
         .route("/api/news", get(news))
         .route("/api/discord", get(discord))
+        .route("/api/review", get(crate::review::list))
+        .route("/api/editor/review", axum::routing::put(crate::review::replace))
         .route("/api/editor/builds/{id}/snapshots", post(add_snapshot))
         .route("/api/editor/sync", post(sync_now))
         .route("/api/editor/news", post(pin_post))
         .route("/api/editor/news/{id}", axum::routing::delete(unpin_post))
-        .with_state(state)
+        .merge(crate::bot_publish::router())
+        .with_state(state.clone())
+        .merge(crate::public_api::router(state))
 }
 
 async fn discord(State(st): State<AppState>) -> Json<Value> {
@@ -124,12 +167,12 @@ async fn unpin_post(State(st): State<AppState>, h: HeaderMap, Path(id): Path<Str
 // ---------------------------------------------------------------- rows
 
 #[derive(sqlx::FromRow, Clone)]
-struct BuildRow {
-    id: String,
-    name: String,
+pub(crate) struct BuildRow {
+    pub(crate) id: String,
+    pub(crate) name: String,
     author: String,
     avatar_url: Option<String>,
-    vendors: String,
+    pub(crate) vendors: String,
     os: String,
     repo_url: Option<String>,
     releases_url: Option<String>,
@@ -142,89 +185,98 @@ struct BuildRow {
     low_end_rank: Option<i64>,
     render_res: Option<String>,
     console_fps: Option<String>,
+    fair: Option<String>,
     created_at: String,
     updated_at: String,
-    removed_at: Option<String>,
+    pub(crate) removed_at: Option<String>,
     removed_note: Option<String>,
 }
 
 #[derive(sqlx::FromRow, Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
-struct SnapRow {
-    id: i64,
-    build_id: String,
-    recorded_at: String,
-    source: String,
-    source_ref: Option<String>,
-    editor: Option<String>,
-    reason: Option<String>,
-    reported_score: Option<i64>,
-    status: String,
-    verified: bool,
-    fps: Option<f64>,
-    stability: Option<f64>,
-    graphics: Option<f64>,
-    story: Option<f64>,
-}
-
-#[derive(sqlx::FromRow, Clone, Serialize)]
-#[serde(rename_all = "camelCase")]
-struct BenchRow {
-    id: i64,
-    build_id: String,
-    recorded_at: String,
-    source: String,
-    title: Option<String>,
-    verdict: Option<String>,
-    gpu: Option<String>,
-    cpu: Option<String>,
-    ram: Option<String>,
-    resolution: Option<String>,
-    upscaling: Option<String>,
-    frame_gen: Option<String>,
-    ray_tracing: Option<String>,
-    console_profile: Option<String>,
-    target_fps: Option<f64>,
-    avg_fps: Option<f64>,
-    median_fps: Option<f64>,
-    low1_fps: Option<f64>,
-    low01_fps: Option<f64>,
-    min_fps: Option<f64>,
-    max_fps: Option<f64>,
-    total_frames: Option<i64>,
-    median_ms: Option<f64>,
-    p90_ms: Option<f64>,
-    p95_ms: Option<f64>,
-    p99_ms: Option<f64>,
-    over50_ms: Option<i64>,
-    over100_ms: Option<i64>,
-    longest_ms: Option<f64>,
-    duration: Option<String>,
-    note: Option<String>,
+pub(crate) struct SnapRow {
+    pub(crate) id: i64,
+    pub(crate) build_id: String,
+    pub(crate) recorded_at: String,
+    pub(crate) source: String,
+    pub(crate) source_ref: Option<String>,
+    pub(crate) editor: Option<String>,
+    pub(crate) reason: Option<String>,
+    pub(crate) reported_score: Option<i64>,
+    pub(crate) status: String,
+    pub(crate) verified: bool,
+    pub(crate) fps: Option<f64>,
+    pub(crate) stability: Option<f64>,
+    pub(crate) graphics: Option<f64>,
+    pub(crate) story: Option<f64>,
+    /// When the row went live, if later than `recorded_at` (migration 0010).
     #[serde(skip)]
-    detail: String,
+    pub(crate) added_at: Option<String>,
 }
 
 #[derive(sqlx::FromRow, Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
-struct RepoRow {
-    key: String,
-    build_id: Option<String>,
-    host: String,
-    kind: String,
-    owner: String,
-    name: String,
-    web_url: String,
-    untracked_reason: Option<String>,
-    last_checked_at: Option<String>,
-    last_ok_at: Option<String>,
-    last_error: Option<String>,
-    unavailable_status: Option<i64>,
+pub(crate) struct BenchRow {
+    pub(crate) id: i64,
+    pub(crate) build_id: String,
+    pub(crate) recorded_at: String,
+    pub(crate) source: String,
+    pub(crate) title: Option<String>,
+    pub(crate) verdict: Option<String>,
+    pub(crate) gpu: Option<String>,
+    pub(crate) cpu: Option<String>,
+    pub(crate) ram: Option<String>,
+    pub(crate) resolution: Option<String>,
+    pub(crate) upscaling: Option<String>,
+    pub(crate) frame_gen: Option<String>,
+    pub(crate) ray_tracing: Option<String>,
+    pub(crate) console_profile: Option<String>,
+    pub(crate) target_fps: Option<f64>,
+    pub(crate) avg_fps: Option<f64>,
+    pub(crate) median_fps: Option<f64>,
+    pub(crate) low1_fps: Option<f64>,
+    pub(crate) low01_fps: Option<f64>,
+    pub(crate) min_fps: Option<f64>,
+    pub(crate) max_fps: Option<f64>,
+    pub(crate) total_frames: Option<i64>,
+    pub(crate) median_ms: Option<f64>,
+    pub(crate) p90_ms: Option<f64>,
+    pub(crate) p95_ms: Option<f64>,
+    pub(crate) p99_ms: Option<f64>,
+    pub(crate) over50_ms: Option<i64>,
+    pub(crate) over100_ms: Option<i64>,
+    pub(crate) longest_ms: Option<f64>,
+    pub(crate) duration: Option<String>,
+    pub(crate) note: Option<String>,
+    #[serde(skip)]
+    pub(crate) detail: String,
+    #[serde(skip)]
+    pub(crate) added_at: Option<String>,
+    #[sqlx(skip)]
+    #[serde(skip)]
+    pub(crate) parsed: std::sync::OnceLock<Parsed>,
 }
 
 #[derive(sqlx::FromRow, Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
-struct StatRow {
+pub(crate) struct RepoRow {
+    pub(crate) key: String,
+    pub(crate) build_id: Option<String>,
+    pub(crate) host: String,
+    pub(crate) kind: String,
+    pub(crate) owner: String,
+    pub(crate) name: String,
+    pub(crate) web_url: String,
+    pub(crate) untracked_reason: Option<String>,
+    pub(crate) last_checked_at: Option<String>,
+    pub(crate) last_ok_at: Option<String>,
+    pub(crate) last_error: Option<String>,
+    pub(crate) unavailable_status: Option<i64>,
+}
+
+#[derive(sqlx::FromRow, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub(crate) struct StatRow {
     repo_key: String,
     observed_at: String,
     stars: Option<i64>,
@@ -236,7 +288,7 @@ struct StatRow {
 
 #[derive(sqlx::FromRow, Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
-struct EventRow {
+pub(crate) struct EventRow {
     id: String,
     repo_key: String,
     kind: String,
@@ -244,19 +296,86 @@ struct EventRow {
     title: String,
     body: Option<String>,
     url: Option<String>,
-    created_at: String,
+    pub(crate) created_at: String,
     seen_at: String,
     time_is_estimate: bool,
     build_id: Option<String>,
     build_name: Option<String>,
 }
 
-const EVENT_SELECT: &str = "SELECT e.id, e.repo_key, e.kind, e.actor, e.title, e.body, e.url, e.created_at, e.seen_at, e.time_is_estimate,
+pub(crate) const EVENT_SELECT: &str = "SELECT e.id, e.repo_key, e.kind, e.actor, e.title, e.body, e.url, e.created_at, e.seen_at, e.time_is_estimate,
     r.build_id, b.name AS build_name FROM events e JOIN repos r ON r.key = e.repo_key LEFT JOIN builds b ON b.id = r.build_id";
 
 // ---------------------------------------------------------------- shaping
 
-fn inputs(s: &SnapRow, b: Option<&BenchRow>) -> Inputs {
+/// A Freecam flight (29 Dec 2026) and an open-world run are different scenes, so their frame-time logs are never averaged.
+fn freecam(title: &str) -> bool {
+    title.contains("Freecam flight")
+}
+
+/// What the score reads from a benchmark's `detail` JSON, worked out once per loaded row.
+#[derive(Clone, Default)]
+pub(crate) struct Parsed {
+    scored: bool,
+    fair_run: bool,
+    pacing_runs: Vec<(i64, i64)>,
+    pacing_estimate: Option<f64>,
+}
+
+impl BenchRow {
+    pub(crate) fn parsed(&self) -> &Parsed {
+        self.parsed.get_or_init(|| parse_detail(self))
+    }
+}
+
+fn parse_detail(b: &BenchRow) -> Parsed {
+    let d: Value = serde_json::from_str(&b.detail).unwrap_or(Value::Null);
+    // A frame-time block worked out from per-second FPS samples says so ("Estimated ..."); everything else is a log.
+    let real = |sub: &Value| !sub.as_str().is_some_and(|s| s.starts_with("Estimated"));
+    let mut pacing_runs = Vec::new();
+    if real(&d["frameTimeSubtitle"]) {
+        if let (Some(t), Some(o)) = (b.total_frames, b.over50_ms) {
+            pacing_runs.push((t, o));
+        }
+    }
+    let own_scene = freecam(b.title.as_deref().unwrap_or_default());
+    for r in d["otherRuns"].as_array().into_iter().flatten() {
+        let series_s = r["title"].as_str().is_some_and(|t| t.contains("(Series S)") && freecam(t) == own_scene);
+        if series_s && real(&r["detail"]["frameTimeSubtitle"]) {
+            if let (Some(t), Some(o)) = (r["totalFrames"].as_i64(), r["over50Ms"].as_i64()) {
+                pacing_runs.push((t, o));
+            }
+        }
+    }
+    Parsed {
+        scored: d["specs"]["scored"].as_bool() != Some(false),
+        fair_run: d["specs"]["fair"].as_bool() == Some(true),
+        pacing_runs,
+        pacing_estimate: d["pacingEstimate"].as_f64(),
+    }
+}
+
+/// A benchmark marked `"scored": false` in its specs (a tester's run on their own PC, or a run from the old test) is
+/// shown on the site but left out of the score, which then uses the snapshot's FPS.
+pub(crate) fn scored(b: &BenchRow) -> bool {
+    b.parsed().scored
+}
+
+/// A tester's fair-test run (`"fair": true` in its specs): not scored as it is, but shown with its real FPS, as sent.
+pub(crate) fn fair_run(b: &BenchRow) -> bool {
+    b.parsed().fair_run
+}
+
+/// Real per-frame logs (not estimated from per-second samples) of a benchmark's Series S open-world
+/// runs: its own run and the testers' runs beside it, as (total frames, frames over 50 ms).
+pub(crate) fn pacing_runs(b: &BenchRow) -> Vec<(i64, i64)> {
+    b.parsed().pacing_runs.clone()
+}
+
+pub(crate) fn inputs(s: &SnapRow, b: Option<&BenchRow>) -> Inputs {
+    let pacing_runs = b.map(pacing_runs).unwrap_or_default();
+    let b = b.filter(|b| scored(b));
+    let pacing_estimate = b.and_then(|b| b.parsed().pacing_estimate);
     Inputs {
         fps: s.fps,
         stability: s.stability,
@@ -264,6 +383,8 @@ fn inputs(s: &SnapRow, b: Option<&BenchRow>) -> Inputs {
         story: s.story,
         verified: s.verified,
         bench: b.map(|b| BenchInput { avg_fps: b.avg_fps, total_frames: b.total_frames, over50_ms: b.over50_ms, gpu: b.gpu.clone() }),
+        pacing_runs,
+        pacing_estimate,
     }
 }
 
@@ -276,18 +397,18 @@ fn bench_json(b: &BenchRow) -> Value {
     v
 }
 
-struct World {
-    builds: Vec<BuildRow>,
-    snaps: HashMap<String, Vec<SnapRow>>,
-    bench: HashMap<String, BenchRow>,
-    repos: HashMap<String, RepoRow>,
-    stats: HashMap<String, StatRow>,
-    last_event: HashMap<String, String>,
-    events_7d: HashMap<String, i64>,
-    images: HashMap<String, i64>,
+pub(crate) struct World {
+    pub(crate) builds: Vec<BuildRow>,
+    pub(crate) snaps: HashMap<String, Vec<SnapRow>>,
+    pub(crate) bench: HashMap<String, BenchRow>,
+    pub(crate) repos: HashMap<String, RepoRow>,
+    pub(crate) stats: HashMap<String, StatRow>,
+    pub(crate) last_event: HashMap<String, String>,
+    pub(crate) events_7d: HashMap<String, i64>,
+    pub(crate) images: HashMap<String, i64>,
 }
 
-async fn load_world(pool: &SqlitePool) -> Result<World, sqlx::Error> {
+pub(crate) async fn load_world(pool: &SqlitePool) -> Result<World, sqlx::Error> {
     let builds: Vec<BuildRow> = sqlx::query_as("SELECT * FROM builds").fetch_all(pool).await?;
     let mut snaps: HashMap<String, Vec<SnapRow>> = HashMap::new();
     for s in sqlx::query_as::<_, SnapRow>("SELECT * FROM snapshots ORDER BY recorded_at, id").fetch_all(pool).await? {
@@ -297,7 +418,10 @@ async fn load_world(pool: &SqlitePool) -> Result<World, sqlx::Error> {
         // Newest benchmark per build that has not been retired (benchmark_retirements).
         "SELECT * FROM benchmarks b WHERE id = (SELECT id FROM benchmarks WHERE build_id=b.build_id
            AND id NOT IN (SELECT benchmark_id FROM benchmark_retirements) ORDER BY recorded_at DESC, id DESC LIMIT 1)",
-    ).fetch_all(pool).await?.into_iter().map(|b| (b.build_id.clone(), b)).collect();
+    ).fetch_all(pool).await?.into_iter().map(|b| {
+        b.parsed();
+        (b.build_id.clone(), b)
+    }).collect();
     let repos = sqlx::query_as::<_, RepoRow>("SELECT * FROM repos").fetch_all(pool).await?
         .into_iter().filter_map(|r| Some((r.build_id.clone()?, r))).collect();
     let stats = sqlx::query_as::<_, StatRow>(
@@ -339,10 +463,11 @@ fn summary(w: &World, b: &BuildRow) -> Value {
         "reportedScore": cur.and_then(|s| s.reported_score),
         "metrics": cur.map(|s| json!({"fps": s.fps, "stability": s.stability, "graphics": s.graphics, "story": s.story})),
         "score": sc, "scoreDelta": delta,
-        "benchmark": bench.map(|b| json!({"gpu": b.gpu, "avgFps": b.avg_fps, "totalFrames": b.total_frames, "referenceRig": b.gpu.as_deref().map(|g| g.contains(score::REFERENCE_GPU)).unwrap_or(false)})),
+        "benchmark": bench.filter(|b| scored(b) || fair_run(b)).map(|b| json!({"gpu": b.gpu, "avgFps": b.avg_fps, "totalFrames": b.total_frames, "referenceRig": b.gpu.as_deref().map(|g| g.contains(score::REFERENCE_GPU)).unwrap_or(false)})),
         "lowEnd": b.low_end_rank.map(|r| json!({"rank": r, "score": b.low_end_score})),
         "renderRes": b.render_res,
         "consoleFps": b.console_fps.as_deref().and_then(|s| serde_json::from_str::<Value>(s).ok()),
+        "fair": b.fair.as_deref().and_then(|s| serde_json::from_str::<Value>(s).ok()),
         "repo": repo.map(|r| json!({
             "key": r.key, "kind": r.kind, "host": r.host, "webUrl": r.web_url, "untrackedReason": r.untracked_reason,
             "unavailableStatus": r.unavailable_status, "lastCheckedAt": r.last_checked_at,
@@ -356,11 +481,12 @@ fn summary(w: &World, b: &BuildRow) -> Value {
     })
 }
 
-fn ranked(w: &World, include_removed: bool) -> Vec<Value> {
+pub(crate) fn ranked(w: &World, include_removed: bool) -> Vec<Value> {
     let mut list: Vec<Value> = w.builds.iter().filter(|b| include_removed || b.removed_at.is_none()).map(|b| summary(w, b)).collect();
     list.sort_by(|a, b| {
         let key = |v: &Value| (v["removedAt"].is_null(), v["score"]["value"].as_i64().unwrap_or(-1), (v["score"]["coverage"].as_f64().unwrap_or(0.0) * 100.0) as i64);
-        key(b).cmp(&key(a)).then_with(|| a["name"].as_str().cmp(&b["name"].as_str()))
+        let exact = |v: &Value| v["score"]["exact"].as_f64().unwrap_or(-1.0);
+        key(b).cmp(&key(a)).then_with(|| exact(b).total_cmp(&exact(a))).then_with(|| a["name"].as_str().cmp(&b["name"].as_str()))
     });
     let mut rank = 0;
     for v in list.iter_mut() {
@@ -380,12 +506,16 @@ struct ListQuery {
     removed: Option<bool>,
 }
 
-async fn list_builds(State(st): State<AppState>, Query(q): Query<ListQuery>) -> ApiResult<Value> {
-    let w = load_world(&st.pool).await?;
-    Ok(Json(json!({ "builds": ranked(&w, q.removed.unwrap_or(false)) })))
+async fn list_builds(State(st): State<AppState>, Query(q): Query<ListQuery>) -> Result<Response, ApiError> {
+    let removed = q.removed.unwrap_or(false);
+    let body = st.cache.get_or_compute(&format!("builds:{removed}"), || async {
+        let w = load_world(&st.pool).await?;
+        Ok(json!({ "builds": ranked(&w, removed) }))
+    }).await?;
+    Ok(cached_json(body))
 }
 
-async fn sync_state(pool: &SqlitePool, st: &AppState) -> Result<Value, sqlx::Error> {
+async fn sync_state(pool: &SqlitePool, tracker_enabled: bool, poll_secs: u64) -> Result<Value, sqlx::Error> {
     let last: Option<(String, Option<String>, i64, i64, String)> = sqlx::query_as(
         "SELECT started_at, finished_at, repos_checked, events_added, errors FROM tracker_runs WHERE finished_at IS NOT NULL ORDER BY id DESC LIMIT 1",
     ).fetch_optional(pool).await?;
@@ -394,8 +524,8 @@ async fn sync_state(pool: &SqlitePool, st: &AppState) -> Result<Value, sqlx::Err
     ).fetch_one(pool).await?;
     let seeded: Option<(String,)> = sqlx::query_as("SELECT value FROM meta WHERE key='seeded_from'").fetch_optional(pool).await?;
     Ok(json!({
-        "enabled": st.tracker_enabled,
-        "intervalSeconds": st.poll_secs,
+        "enabled": tracker_enabled,
+        "intervalSeconds": poll_secs,
         "lastRun": last.map(|(s, f, c, a, e)| json!({"startedAt": s, "finishedAt": f, "reposChecked": c, "eventsAdded": a,
             "errors": serde_json::from_str::<Value>(&e).unwrap_or(json!([]))})),
         "trackedRepos": tracked, "untrackedRepos": untracked,
@@ -403,8 +533,14 @@ async fn sync_state(pool: &SqlitePool, st: &AppState) -> Result<Value, sqlx::Err
     }))
 }
 
-async fn overview(State(st): State<AppState>) -> ApiResult<Value> {
-    let w = load_world(&st.pool).await?;
+async fn overview(State(st): State<AppState>) -> Result<Response, ApiError> {
+    let body = st.cache.get_or_compute("overview", || overview_value(&st.pool, st.tracker_enabled, st.poll_secs)).await?;
+    Ok(cached_json(body))
+}
+
+// overview_value here,,,
+pub(crate) async fn overview_value(pool: &SqlitePool, tracker_enabled: bool, poll_secs: u64) -> Result<Value, sqlx::Error> {
+    let w = load_world(pool).await?;
     let builds = ranked(&w, false);
     let best = |vendor: &str| {
         builds.iter().filter(|b| b["verified"] == json!(true) && b["vendors"].as_array().map(|a| a.contains(&json!(vendor))).unwrap_or(false))
@@ -413,11 +549,11 @@ async fn overview(State(st): State<AppState>) -> ApiResult<Value> {
     };
     let count = |f: &dyn Fn(&Value) -> bool| builds.iter().filter(|b| f(b)).count();
     let week_ago = (Utc::now() - chrono::Duration::days(7)).to_rfc3339_opts(chrono::SecondsFormat::Secs, true);
-    let (events_7d,): (i64,) = sqlx::query_as("SELECT COUNT(*) FROM events WHERE baseline=0 AND created_at >= ?").bind(&week_ago).fetch_one(&st.pool).await?;
-    let (active_7d,): (i64,) = sqlx::query_as("SELECT COUNT(DISTINCT repo_key) FROM events WHERE baseline=0 AND created_at >= ?").bind(&week_ago).fetch_one(&st.pool).await?;
-    let recent = sqlx::query_as::<_, EventRow>(AssertSqlSafe(format!("{EVENT_SELECT} WHERE e.baseline=0 ORDER BY e.created_at DESC LIMIT 8"))).fetch_all(&st.pool).await?;
-    let (retired,): (i64,) = sqlx::query_as("SELECT COUNT(*) FROM builds WHERE removed_at IS NOT NULL").fetch_one(&st.pool).await?;
-    Ok(Json(json!({
+    let (events_7d,): (i64,) = sqlx::query_as("SELECT COUNT(*) FROM events WHERE baseline=0 AND created_at >= ?").bind(&week_ago).fetch_one(pool).await?;
+    let (active_7d,): (i64,) = sqlx::query_as("SELECT COUNT(DISTINCT repo_key) FROM events WHERE baseline=0 AND created_at >= ?").bind(&week_ago).fetch_one(pool).await?;
+    let recent = sqlx::query_as::<_, EventRow>(AssertSqlSafe(format!("{EVENT_SELECT} WHERE e.baseline=0 ORDER BY e.created_at DESC LIMIT 8"))).fetch_all(pool).await?;
+    let (retired,): (i64,) = sqlx::query_as("SELECT COUNT(*) FROM builds WHERE removed_at IS NOT NULL").fetch_one(pool).await?;
+    Ok(json!({
         "counts": {
             "builds": builds.len(),
             "verified": count(&|b| b["verified"] == json!(true)),
@@ -429,10 +565,11 @@ async fn overview(State(st): State<AppState>) -> ApiResult<Value> {
             "reposActiveLast7d": active_7d,
         },
         "bestVerified": { "nvidia": best("nvidia"), "amd": best("amd") },
+        "progress": crate::progress::daily(pool, &w).await?,
         "builds": builds,
         "recentActivity": recent,
-        "sync": sync_state(&st.pool, &st).await?,
-    })))
+        "sync": sync_state(pool, tracker_enabled, poll_secs).await?,
+    }))
 }
 
 async fn build_detail(State(st): State<AppState>, Path(id): Path<String>) -> ApiResult<Value> {
@@ -465,6 +602,7 @@ async fn build_detail(State(st): State<AppState>, Path(id): Path<String>) -> Api
     s["repoDetail"] = json!(repo);
     s["repoStats"] = json!(stats);
     s["events"] = json!(events);
+    crate::bot_publish::add_to_detail(&st.pool, &id, &mut s).await?;
     Ok(Json(s))
 }
 
@@ -517,7 +655,7 @@ async fn activity(State(st): State<AppState>, Query(q): Query<ActivityQuery>) ->
         "nextBefore": if more { events.last().map(|e| e.created_at.clone()) } else { None },
         "nextBeforeId": if more { events.last().map(|e| e.id.clone()) } else { None },
         "repos": repos,
-        "sync": sync_state(&st.pool, &st).await?,
+        "sync": sync_state(&st.pool, st.tracker_enabled, st.poll_secs).await?,
     })))
 }
 
@@ -536,7 +674,7 @@ async fn method(State(st): State<AppState>) -> ApiResult<Value> {
         "minimumCoverage": 0.5,
         "testRigs": { "primary": data["siteConstants"]["testRigPrimary"], "lowEnd": data["siteConstants"]["testRigLowEnd"] },
         "importedFrom": data["source"],
-        "sync": sync_state(&st.pool, &st).await?,
+        "sync": sync_state(&st.pool, st.tracker_enabled, st.poll_secs).await?,
     })))
 }
 
@@ -549,7 +687,7 @@ async fn estimator() -> Response {
 
 // ---------------------------------------------------------------- editor
 
-fn check_editor(st: &AppState, h: &HeaderMap) -> Result<(), ApiError> {
+pub(crate) fn check_editor(st: &AppState, h: &HeaderMap) -> Result<(), ApiError> {
     let Some(token) = &st.editor_token else {
         return Err(ApiError(StatusCode::FORBIDDEN, "Editing is turned off. Set EDITOR_TOKEN on the server to turn it on.".into()));
     };
@@ -613,4 +751,125 @@ async fn sync_now(State(st): State<AppState>, h: HeaderMap) -> ApiResult<Value> 
         }
     });
     Ok(Json(json!({ "started": true })))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    async fn seeded() -> SqlitePool {
+        let pool = sqlx::sqlite::SqlitePoolOptions::new().max_connections(1).connect("sqlite::memory:").await.unwrap();
+        sqlx::migrate!("./migrations").run(&pool).await.unwrap();
+        crate::seed::seed_if_empty(&pool).await.unwrap();
+        pool
+    }
+
+    // legacy part, the parse-per-call code before 15 Dec
+    /// A benchmark marked `"scored": false` in its specs (a tester's run on their own PC, or a run from the old test) is
+    /// shown on the site but left out of the score, which then uses the snapshot's FPS.
+    fn legacy_scored(b: &BenchRow) -> bool {
+        serde_json::from_str::<Value>(&b.detail).ok().and_then(|d| d["specs"]["scored"].as_bool()) != Some(false)
+    }
+
+    /// A tester's fair-test run (`"fair": true` in its specs): not scored as it is, but shown with its real FPS, as sent.
+    fn legacy_fair_run(b: &BenchRow) -> bool {
+        serde_json::from_str::<Value>(&b.detail).ok().and_then(|d| d["specs"]["fair"].as_bool()) == Some(true)
+    }
+
+    /// Real per-frame logs (not estimated from per-second samples) of a benchmark's Series S open-world
+    /// runs: its own run and the testers' runs beside it, as (total frames, frames over 50 ms).
+    fn legacy_pacing_runs(b: &BenchRow) -> Vec<(i64, i64)> {
+        let d: Value = serde_json::from_str(&b.detail).unwrap_or(Value::Null);
+        // A frame-time block worked out from per-second FPS samples says so ("Estimated ..."); everything else is a log.
+        let real = |sub: &Value| !sub.as_str().is_some_and(|s| s.starts_with("Estimated"));
+        let mut out = Vec::new();
+        if real(&d["frameTimeSubtitle"]) {
+            if let (Some(t), Some(o)) = (b.total_frames, b.over50_ms) {
+                out.push((t, o));
+            }
+        }
+        for r in d["otherRuns"].as_array().into_iter().flatten() {
+            let same = b.title.as_deref().unwrap_or_default().contains("Freecam flight");
+            let series_s = r["title"].as_str().is_some_and(|t| t.contains("(Series S)") && t.contains("Freecam flight") == same);
+            if series_s && real(&r["detail"]["frameTimeSubtitle"]) {
+                if let (Some(t), Some(o)) = (r["totalFrames"].as_i64(), r["over50Ms"].as_i64()) {
+                    out.push((t, o));
+                }
+            }
+        }
+        out
+    }
+
+    fn legacy_inputs(s: &SnapRow, b: Option<&BenchRow>) -> Inputs {
+        let pacing_runs = b.map(legacy_pacing_runs).unwrap_or_default();
+        let b = b.filter(|b| legacy_scored(b));
+        Inputs {
+            fps: s.fps, stability: s.stability, graphics: s.graphics, story: s.story, verified: s.verified,
+            bench: b.map(|b| BenchInput { avg_fps: b.avg_fps, total_frames: b.total_frames, over50_ms: b.over50_ms, gpu: b.gpu.clone() }),
+            pacing_runs,
+            pacing_estimate: b.and_then(|b| serde_json::from_str::<Value>(&b.detail).ok()?["pacingEstimate"].as_f64()),
+        }
+    }
+
+    #[tokio::test]
+    async fn parsed_detail_scores_like_parsing_every_call() {
+        let pool = seeded().await;
+        let rows: Vec<BenchRow> = sqlx::query_as("SELECT * FROM benchmarks").fetch_all(&pool).await.unwrap();
+        let snaps: Vec<SnapRow> = sqlx::query_as("SELECT * FROM snapshots").fetch_all(&pool).await.unwrap();
+        assert!(rows.len() > 20, "{}", rows.len());
+        let mut checked = 0;
+        for b in &rows {
+            assert_eq!(scored(b), legacy_scored(b), "bench {}", b.id);
+            assert_eq!(fair_run(b), legacy_fair_run(b), "bench {}", b.id);
+            assert_eq!(pacing_runs(b), legacy_pacing_runs(b), "bench {}", b.id);
+            for s in snaps.iter().filter(|s| s.build_id == b.build_id) {
+                let new = serde_json::to_value(score::compute(&inputs(s, Some(b)))).unwrap();
+                let old = serde_json::to_value(score::compute(&legacy_inputs(s, Some(b)))).unwrap();
+                assert_eq!(new, old, "bench {} snapshot {}", b.id, s.id);
+                checked += 1;
+            }
+        }
+        assert!(checked > 20, "{checked}");
+    }
+
+    #[tokio::test]
+    async fn cache_computes_once_for_concurrent_requests() {
+        let cache = JsonCache::default();
+        let runs = std::sync::Arc::new(std::sync::atomic::AtomicUsize::new(0));
+        let tasks: Vec<_> = (0..16).map(|_| {
+            let (cache, runs) = (cache.clone(), runs.clone());
+            tokio::spawn(async move {
+                cache.get_or_compute("overview", || async {
+                    runs.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+                    tokio::time::sleep(std::time::Duration::from_millis(20)).await;
+                    Ok(json!({"ok": true}))
+                }).await.ok().unwrap().to_string()
+            })
+        }).collect();
+        for t in tasks {
+            assert_eq!(t.await.unwrap(), r#"{"ok":true}"#);
+        }
+        assert_eq!(runs.load(std::sync::atomic::Ordering::SeqCst), 1);
+    }
+
+    // overview timing here,,,
+    #[tokio::test]
+    async fn overview_from_real_seed_is_fast() {
+        let pool = seeded().await;
+        let first = overview_value(&pool, false, 900).await.unwrap();
+        let n = 20;
+        let t = std::time::Instant::now();
+        for _ in 0..n {
+            let v = overview_value(&pool, false, 900).await.unwrap();
+            assert_eq!(v["builds"], first["builds"]);
+        }
+        let ms = t.elapsed().as_secs_f64() * 1000.0 / n as f64;
+        eprintln!("overview_value: {ms:.1} ms per call ({} builds)", first["builds"].as_array().unwrap().len());
+        if let Ok(p) = std::env::var("OVERVIEW_DUMP") {
+            std::fs::write(p, serde_json::to_string_pretty(&first).unwrap()).unwrap();
+        }
+        if !cfg!(debug_assertions) {
+            assert!(ms < 100.0, "overview took {ms:.1} ms");
+        }
+    }
 }
