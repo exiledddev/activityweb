@@ -289,7 +289,7 @@ pub(crate) struct StatRow {
 #[derive(sqlx::FromRow, Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub(crate) struct EventRow {
-    id: String,
+    pub(crate) id: String,
     repo_key: String,
     kind: String,
     actor: Option<String>,
@@ -616,30 +616,41 @@ struct ActivityQuery {
     limit: Option<i64>,
 }
 
-async fn activity(State(st): State<AppState>, Query(q): Query<ActivityQuery>) -> ApiResult<Value> {
-    let limit = q.limit.unwrap_or(50).clamp(1, 200);
+/// One page of the feed, newest first, and whether older events remain. Shared by /api/activity and /api/v1/activity.
+/// `before` alone skips events that share its timestamp; with `before_id` (the last event's id) none are skipped.
+pub(crate) async fn event_page(
+    pool: &SqlitePool,
+    build: Option<&str>,
+    kind: Option<&str>,
+    before: Option<&str>,
+    before_id: Option<&str>,
+    limit: i64,
+) -> Result<(Vec<EventRow>, bool), sqlx::Error> {
     let mut sql = format!("{EVENT_SELECT} WHERE e.baseline=0");
-    if q.build.is_some() { sql.push_str(" AND r.build_id = ?"); }
-    if q.kind.is_some() { sql.push_str(" AND e.kind = ?"); }
-    if q.before.is_some() && q.before_id.is_some() {
-        sql.push_str(" AND (e.created_at < ? OR (e.created_at = ? AND e.id < ?))");
-    } else if q.before.is_some() {
-        sql.push_str(" AND e.created_at < ?");
+    if build.is_some() { sql.push_str(" AND r.build_id = ?"); }
+    if kind.is_some() { sql.push_str(" AND e.kind = ?"); }
+    match (before, before_id) {
+        (Some(_), Some(_)) => sql.push_str(" AND (e.created_at < ? OR (e.created_at = ? AND e.id < ?))"),
+        (Some(_), None) => sql.push_str(" AND e.created_at < ?"),
+        _ => {}
     }
     sql.push_str(" ORDER BY e.created_at DESC, e.id DESC LIMIT ?");
     let mut query = sqlx::query_as::<_, EventRow>(AssertSqlSafe(sql));
-    if let Some(b) = &q.build { query = query.bind(b); }
-    if let Some(k) = &q.kind { query = query.bind(k); }
-    if let Some(b) = &q.before {
-        if let Some(id) = &q.before_id {
-            query = query.bind(b).bind(b).bind(id);
-        } else {
-            query = query.bind(b);
-        }
+    if let Some(b) = build { query = query.bind(b); }
+    if let Some(k) = kind { query = query.bind(k); }
+    if let Some(b) = before {
+        query = query.bind(b);
+        if let Some(id) = before_id { query = query.bind(b).bind(id); }
     }
-    let events = query.bind(limit + 1).fetch_all(&st.pool).await?;
+    let mut events = query.bind(limit + 1).fetch_all(pool).await?;
     let more = events.len() as i64 > limit;
-    let events: Vec<EventRow> = events.into_iter().take(limit as usize).collect();
+    events.truncate(limit as usize);
+    Ok((events, more))
+}
+
+async fn activity(State(st): State<AppState>, Query(q): Query<ActivityQuery>) -> ApiResult<Value> {
+    let limit = q.limit.unwrap_or(50).clamp(1, 200);
+    let (events, more) = event_page(&st.pool, q.build.as_deref(), q.kind.as_deref(), q.before.as_deref(), q.before_id.as_deref(), limit).await?;
     let names: HashMap<String, (String, bool)> = sqlx::query_as::<_, (String, String, bool)>("SELECT id, name, removed_at IS NOT NULL FROM builds")
         .fetch_all(&st.pool).await?.into_iter().map(|(i, n, r)| (i, (n, r))).collect();
     let mut repos: Vec<Value> = sqlx::query_as::<_, RepoRow>("SELECT r.* FROM repos r JOIN builds b ON b.id = r.build_id ORDER BY b.removed_at IS NOT NULL, LOWER(b.name)")
@@ -756,6 +767,32 @@ async fn sync_now(State(st): State<AppState>, h: HeaderMap) -> ApiResult<Value> 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[tokio::test]
+    async fn event_pages_keep_events_that_share_a_timestamp() {
+        let pool = sqlx::sqlite::SqlitePoolOptions::new().max_connections(1).idle_timeout(None).max_lifetime(None)
+            .connect("sqlite::memory:").await.unwrap();
+        sqlx::migrate!("./migrations").run(&pool).await.unwrap();
+        crate::seed::seed_if_empty(&pool).await.unwrap();
+        sqlx::query("DELETE FROM events").execute(&pool).await.unwrap();
+        let repo: String = sqlx::query_scalar("SELECT key FROM repos LIMIT 1").fetch_one(&pool).await.unwrap();
+        for i in 0..7 {
+            sqlx::query("INSERT INTO events (id,repo_key,kind,title,created_at,seen_at,baseline) VALUES (?,?,'commit','t','2026-12-20T00:00:00Z','2026-12-20T00:00:00Z',0)")
+                .bind(format!("e{i}")).bind(&repo).execute(&pool).await.unwrap();
+        }
+        let (mut seen, mut cursor) = (vec![], None::<(String, String)>);
+        loop {
+            let (at, id) = (cursor.as_ref().map(|c| c.0.as_str()), cursor.as_ref().map(|c| c.1.as_str()));
+            let (events, more) = event_page(&pool, None, Some("commit"), at, id, 3).await.unwrap();
+            seen.extend(events.iter().map(|e| e.id.clone()));
+            if !more { break; }
+            cursor = events.last().map(|e| (e.created_at.clone(), e.id.clone()));
+        }
+        assert_eq!(seen, ["e6", "e5", "e4", "e3", "e2", "e1", "e0"]);
+        // Clients that only send `before` keep the old meaning.
+        let (events, _) = event_page(&pool, None, None, Some("2026-12-20T00:00:00Z"), None, 3).await.unwrap();
+        assert!(events.is_empty());
+    }
 
     async fn seeded() -> SqlitePool {
         let pool = sqlx::sqlite::SqlitePoolOptions::new().max_connections(1).connect("sqlite::memory:").await.unwrap();

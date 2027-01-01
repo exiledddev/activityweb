@@ -72,7 +72,7 @@ All settings are environment variables; see `server/.env.example`.
 | `GET /api/overview` | Counts, best verified build per vendor, ranked builds, recent activity, sync state. |
 | `GET /api/builds[?removed=true]` | Ranked build summaries (optionally with retired builds). |
 | `GET /api/builds/{id}` | One build: score breakdown, benchmarks, full history, images, repo stats and events. |
-| `GET /api/activity?build=&kind=&before=&limit=` | Activity feed, newest first, paged by `before`. |
+| `GET /api/activity?build=&kind=&before=&beforeId=&limit=` | Activity feed, newest first, paged by `before` and `beforeId`. |
 | `GET /api/method` | Weights, thresholds and test rigs. |
 | `GET /api/estimator` | The hardware estimator model. |
 | `POST /api/editor/builds/{id}/snapshots` | Record a new state for a build. Needs `Authorization: Bearer $EDITOR_TOKEN` and a `reason`. |

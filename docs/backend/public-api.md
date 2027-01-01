@@ -179,15 +179,17 @@ PublicBuild & {
 | `build` | string | none | Only events from this build's repo. |
 | `kind` | string | none | `commit`, `release`, `tag` or `fork` (not validated). |
 | `before` | string | none | Cursor: only events with `createdAt` before this. |
+| `beforeId` | string | none | Send with `before` (URL-encoded) so events that share its timestamp are not skipped. Without `before` it does nothing. |
 | `limit` | int | 25 | Clamped to 1..100. |
 
 ```ts
 { events: PublicEvent[],          // newest first
   nextBefore: string | null,      // pass as ?before= for the next page; null = no more
+  nextBeforeId: string | null,    // pass as &beforeId= along with before
   url: string }                   // {origin}/activity, or {origin}/activity?build={id}
 ```
 
-Events sharing the exact boundary `createdAt` can be skipped between pages (strict `<`, same as `/api/activity`).
+Pass both cursor fields back to get every event. `before` alone still works, but skips events that share the boundary `createdAt`. Both activity endpoints use `event_page()` in `server/src/api.rs`.
 
 ## Embeds
 
@@ -295,7 +297,7 @@ Locally, from `server/`: `cargo run -- keys new "Test"` (uses `./activity.db`).
 - The rate-limit counters and the embed cache live in memory in one process. A restart clears both.
 - The embed cache key does not include the key, so for up to 60 seconds two sites can see the same rendered card. Cards hold no per-key data, so this is only a freshness note.
 - `uses` counts cached embed hits too, so it measures page views of an embed, not renders. It lags by up to a minute.
-- `kind` and `before` on `/api/v1/activity` are not validated; a bad value just returns no events.
+- `kind`, `before` and `beforeId` on `/api/v1/activity` are not validated; a bad value just returns no events.
 
 ## Related
 
