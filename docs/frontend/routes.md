@@ -108,7 +108,7 @@ Loader: copies `build` and `kind` from the URL query, sets `limit=50`, calls `ap
 
 - Filters live in the URL: kind `Tabs` (`all`, `commit`, `release`, `tag`, `fork`) and a build `Select` (only builds whose `repo.kind` is not `untracked`). `setFilter()` edits `page.url` and calls `navigate(path, { reset: false })`, which re-runs the loader.
 - Paging: `next` starts from `data.page.nextBefore` and `nextBeforeId`; "Load older activity" passes both as `before` and `beforeId` to `/activity` (`limit=50`) and appends to `extra`. An `$effect` resets `extra` and `next` whenever `data.page` changes. The button shows the `.spin` spinner while loading.
-- "What we follow": one outer widget holding a `race-item` tile per `data.page.repos` entry linking to `/builds/{buildId}`, showing kind (GitHub / Gitea / Not trackable) and last read / error / untracked reason. Interval text uses `sync.intervalSeconds`.
+- "What we follow": one outer widget holding a `race-item` tile per `data.page.repos` entry linking to `/builds/{buildId}`, showing kind (GitHub / Gitea / GitLab / Not trackable) and last read / error / untracked reason. Interval text uses `sync.intervalSeconds`.
 
 ## `/compare` Compare (`compare/+page.{ts,svelte}`)
 

@@ -131,7 +131,7 @@
 				>
 					<span class="flex justify-between gap-3 text-[16px]">
 						<span class="truncate font-bold">{r.retired ? t('activity.retiredSuffix', { name: r.buildName ?? nameFor(r.buildId) }) : (r.buildName ?? nameFor(r.buildId))}</span>
-						<span class="f5-badge shrink-0">{r.kind === 'github' ? t('activity.github') : r.kind === 'gitea' ? t('activity.gitea') : t('common.notTrackable')}</span>
+						<span class="f5-badge shrink-0">{r.kind === 'github' ? t('activity.github') : r.kind === 'gitea' ? t('activity.gitea') : r.kind === 'gitlab' ? t('activity.gitlab') : t('common.notTrackable')}</span>
 					</span>
 					<span class="line-clamp-2 font-ui text-[13px] text-text-3" title={r.lastError ?? r.untrackedReason ?? ''}>
 						{#if r.kind === 'untracked'}{r.untrackedReason}{:else if r.lastError}{t('activity.readError')}{:else if r.lastOkAt}{t('activity.readAgo', { ago: ago(r.lastOkAt) })}{:else}{t('activity.notChecked')}{/if}

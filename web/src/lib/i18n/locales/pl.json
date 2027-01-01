@@ -314,7 +314,7 @@
 			"other": "{count} wycofanego buildu wciąż w archiwum"
 		},
 		"tracked": "Śledzone u źródła",
-		"trackedBody": "Commity, wydania i forki pochodzą prosto z GitHuba i Gitei. Aktywność nigdy nie zmienia wyniku.",
+		"trackedBody": "Commity, wydania i forki pochodzą prosto z GitHuba, GitLaba i Gitei. Aktywność nigdy nie zmienia wyniku.",
 		"trackedFact": {
 			"one": "{count} obserwowane repozytorium",
 			"few": "{count} obserwowane repozytoria",
@@ -406,6 +406,7 @@
 		"retiredSuffix": "{name} (wycofany)",
 		"github": "GitHub",
 		"gitea": "Gitea",
+		"gitlab": "GitLab",
 		"readError": "Nie udało się odczytać przy ostatnim sprawdzeniu",
 		"readAgo": "Odczytano {ago}",
 		"notChecked": "Jeszcze nie sprawdzono"
@@ -512,7 +513,7 @@
 		"historyTitle": "Buildy i historia",
 		"historyBody": "Buildy, oceny, benchmarki i pełna historia wyników zostały zaimportowane ze starych raportów z testów i odtworzone z każdego raportu, który zmieniał wynik. Nowe zmiany zapisujemy tutaj razem z tym, kto je wprowadził i dlaczego.",
 		"repoTitle": "Aktywność repozytorium",
-		"repoBody": "Commity, wydania, tagi i forki pochodzą prosto z API GitHuba i Gitei. Są pokazywane, ale nigdy nie wpływają na wynik.",
+		"repoBody": "Commity, wydania, tagi i forki pochodzą prosto z API GitHuba, GitLaba i Gitei. Są pokazywane, ale nigdy nie wpływają na wynik.",
 		"droppedTitle": "Co usunęliśmy",
 		"dropped1": "Odliczanie do daty premiery i prognozę „grywalne do”. Nikt nie może znać tej daty.",
 		"dropped2": "Kroki „analizy AI” w kalkulatorze. To zawsze był stały wzór; teraz mówi o tym wprost i pokazuje swoje czynniki.",
@@ -565,6 +566,7 @@
 			"notPossible": "Niemożliwe",
 			"githubApi": "API GitHuba",
 			"giteaApi": "API Gitei",
+			"gitlabApi": "API GitLaba",
 			"lastActivity": "Ostatnia aktywność",
 			"lastChecked": "Ostatnio sprawdzono"
 		},

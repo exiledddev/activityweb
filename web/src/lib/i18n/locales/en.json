@@ -309,7 +309,7 @@
 			"other": "{count} retired builds still on record"
 		},
 		"tracked": "Tracked at the source",
-		"trackedBody": "Commits, releases and forks come straight from GitHub and Gitea. Activity never moves a score.",
+		"trackedBody": "Commits, releases and forks come straight from GitHub, GitLab and Gitea. Activity never moves a score.",
 		"trackedFact": {
 			"one": "{count} repo followed",
 			"other": "{count} repos followed"
@@ -399,6 +399,7 @@
 		"retiredSuffix": "{name} (retired)",
 		"github": "GitHub",
 		"gitea": "Gitea",
+		"gitlab": "GitLab",
 		"readError": "Could not read it on the last check",
 		"readAgo": "Read {ago}",
 		"notChecked": "Not checked yet"
@@ -523,7 +524,7 @@
 		"historyTitle": "Builds and history",
 		"historyBody": "Builds, ratings, benchmarks and the full score history were imported from old bench reports, rebuilt from every report that changed a score. New changes are recorded here with who made them and why.",
 		"repoTitle": "Repo activity",
-		"repoBody": "Commits, releases, tags and forks come straight from the GitHub and Gitea APIs. They are shown, never scored.",
+		"repoBody": "Commits, releases, tags and forks come straight from the GitHub, GitLab and Gitea APIs. They are shown, never scored.",
 		"droppedTitle": "What we dropped",
 		"dropped1": "The release-date countdown and the \"playable by\" prediction. Nobody can know that date.",
 		"dropped2": "The \"AI analysis\" steps in the estimator. It was always a fixed formula; it now says so and shows its factors.",
@@ -702,6 +703,7 @@
 			"notPossible": "Not possible",
 			"githubApi": "GitHub API",
 			"giteaApi": "Gitea API",
+			"gitlabApi": "GitLab API",
 			"lastActivity": "Last activity",
 			"lastChecked": "Last checked"
 		},

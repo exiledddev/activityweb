@@ -293,7 +293,7 @@
 			"other": "{count} 个已下架的构建版仍保留记录"
 		},
 		"tracked": "从源头追踪",
-		"trackedBody": "提交、发布和分支直接来自 GitHub 和 Gitea。动态从不影响评分。",
+		"trackedBody": "提交、发布和分支直接来自 GitHub、GitLab 和 Gitea。动态从不影响评分。",
 		"trackedFact": {
 			"other": "关注 {count} 个仓库"
 		},
@@ -370,6 +370,7 @@
 		"retiredSuffix": "{name}（已下架）",
 		"github": "GitHub",
 		"gitea": "Gitea",
+		"gitlab": "GitLab",
 		"readError": "上次检查时无法读取",
 		"readAgo": "{ago}读取",
 		"notChecked": "尚未检查"
@@ -476,7 +477,7 @@
 		"historyTitle": "构建版与历史",
 		"historyBody": "构建版、评分、基准测试和完整的评分历史均导入自旧测试报告，并根据每份改动过评分的报告重建。新的变动会记录在这里，包括由谁修改以及原因。",
 		"repoTitle": "仓库动态",
-		"repoBody": "提交、发布、标签和分支直接来自 GitHub 和 Gitea 的 API。只展示，不计分。",
+		"repoBody": "提交、发布、标签和分支直接来自 GitHub、GitLab 和 Gitea 的 API。只展示，不计分。",
 		"droppedTitle": "我们去掉了什么",
 		"dropped1": "发售日倒计时和“何时可玩”预测。没人能知道那个日期。",
 		"dropped2": "估算器里的“AI 分析”步骤。它一直都只是一个固定公式，现在如实说明并展示各项因素。",
@@ -529,6 +530,7 @@
 			"notPossible": "无法追踪",
 			"githubApi": "GitHub API",
 			"giteaApi": "Gitea API",
+			"gitlabApi": "GitLab API",
 			"lastActivity": "最近动态",
 			"lastChecked": "上次检查"
 		},

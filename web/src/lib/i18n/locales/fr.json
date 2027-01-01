@@ -307,7 +307,7 @@
 			"other": "{count} builds retirées toujours archivées"
 		},
 		"tracked": "Suivi à la source",
-		"trackedBody": "Commits, releases et forks viennent directement de GitHub et Gitea. L'activité ne fait jamais bouger un score.",
+		"trackedBody": "Commits, releases et forks viennent directement de GitHub, GitLab et Gitea. L'activité ne fait jamais bouger un score.",
 		"trackedFact": {
 			"one": "{count} dépôt suivi",
 			"many": "{count} de dépôts suivis",
@@ -392,6 +392,7 @@
 		"retiredSuffix": "{name} (retirée)",
 		"github": "GitHub",
 		"gitea": "Gitea",
+		"gitlab": "GitLab",
 		"readError": "Illisible lors de la dernière vérification",
 		"readAgo": "Lu {ago}",
 		"notChecked": "Pas encore vérifié"
@@ -498,7 +499,7 @@
 		"historyTitle": "Builds et historique",
 		"historyBody": "Les builds, notes, benchmarks et tout l'historique des scores ont été importés des anciens rapports de bench, reconstruits à partir de chaque rapport qui a modifié un score. Les nouveaux changements sont enregistrés ici avec qui les a faits et pourquoi.",
 		"repoTitle": "Activité du dépôt",
-		"repoBody": "Commits, releases, tags et forks viennent directement des API GitHub et Gitea. Ils sont affichés, jamais notés.",
+		"repoBody": "Commits, releases, tags et forks viennent directement des API GitHub, GitLab et Gitea. Ils sont affichés, jamais notés.",
 		"droppedTitle": "Ce qu'on a abandonné",
 		"dropped1": "Le compte à rebours de la date de sortie et la prédiction « jouable d'ici ». Personne ne peut connaître cette date.",
 		"dropped2": "Les étapes « analyse IA » de l'estimateur. Ça a toujours été une formule fixe ; maintenant elle le dit et montre ses facteurs.",
@@ -551,6 +552,7 @@
 			"notPossible": "Impossible",
 			"githubApi": "API GitHub",
 			"giteaApi": "API Gitea",
+			"gitlabApi": "API GitLab",
 			"lastActivity": "Dernière activité",
 			"lastChecked": "Dernière vérification"
 		},

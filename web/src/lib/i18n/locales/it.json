@@ -307,7 +307,7 @@
 			"other": "{count} build ritirate ancora in archivio"
 		},
 		"tracked": "Tracciato alla fonte",
-		"trackedBody": "Commit, release e fork arrivano direttamente da GitHub e Gitea. L'attività non sposta mai un punteggio.",
+		"trackedBody": "Commit, release e fork arrivano direttamente da GitHub, GitLab e Gitea. L'attività non sposta mai un punteggio.",
 		"trackedFact": {
 			"one": "{count} repo seguito",
 			"many": "{count} di repo seguiti",
@@ -392,6 +392,7 @@
 		"retiredSuffix": "{name} (ritirata)",
 		"github": "GitHub",
 		"gitea": "Gitea",
+		"gitlab": "GitLab",
 		"readError": "Non leggibile all'ultimo controllo",
 		"readAgo": "Letto {ago}",
 		"notChecked": "Non ancora controllato"
@@ -498,7 +499,7 @@
 		"historyTitle": "Build e storico",
 		"historyBody": "Build, voti, benchmark e l'intero storico dei punteggi sono stati importati dai vecchi report dei benchmark, ricostruiti da ogni report che ha cambiato un punteggio. Le nuove modifiche vengono registrate qui con chi le ha fatte e perché.",
 		"repoTitle": "Attività del repo",
-		"repoBody": "Commit, release, tag e fork arrivano direttamente dalle API di GitHub e Gitea. Vengono mostrati, mai valutati.",
+		"repoBody": "Commit, release, tag e fork arrivano direttamente dalle API di GitHub, GitLab e Gitea. Vengono mostrati, mai valutati.",
 		"droppedTitle": "Cosa abbiamo tolto",
 		"dropped1": "Il conto alla rovescia per la data di uscita e la previsione “giocabile entro”. Nessuno può sapere quella data.",
 		"dropped2": "I passaggi di “analisi IA” nella stima. È sempre stata una formula fissa; ora lo dice e mostra i suoi fattori.",
@@ -551,6 +552,7 @@
 			"notPossible": "Non possibile",
 			"githubApi": "API di GitHub",
 			"giteaApi": "API di Gitea",
+			"gitlabApi": "API di GitLab",
 			"lastActivity": "Ultima attività",
 			"lastChecked": "Ultimo controllo"
 		},

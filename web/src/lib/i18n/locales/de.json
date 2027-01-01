@@ -300,7 +300,7 @@
 			"other": "{count} eingestellte Builds weiterhin erfasst"
 		},
 		"tracked": "Direkt an der Quelle verfolgt",
-		"trackedBody": "Commits, Releases und Forks kommen direkt von GitHub und Gitea. Aktivität verändert nie einen Score.",
+		"trackedBody": "Commits, Releases und Forks kommen direkt von GitHub, GitLab und Gitea. Aktivität verändert nie einen Score.",
 		"trackedFact": {
 			"one": "{count} Repo verfolgt",
 			"other": "{count} Repos verfolgt"
@@ -382,6 +382,7 @@
 		"retiredSuffix": "{name} (eingestellt)",
 		"github": "GitHub",
 		"gitea": "Gitea",
+		"gitlab": "GitLab",
 		"readError": "Bei der letzten Prüfung nicht lesbar",
 		"readAgo": "Gelesen {ago}",
 		"notChecked": "Noch nicht geprüft"
@@ -488,7 +489,7 @@
 		"historyTitle": "Builds und Historie",
 		"historyBody": "Builds, Wertungen, Benchmarks und die komplette Score-Historie wurden aus alten Benchmark-Berichten importiert und aus jedem Bericht rekonstruiert, der einen Score geändert hat. Neue Änderungen werden hier mit Urheber und Grund erfasst.",
 		"repoTitle": "Repo-Aktivität",
-		"repoBody": "Commits, Releases, Tags und Forks kommen direkt aus den APIs von GitHub und Gitea. Sie werden angezeigt, aber nie bewertet.",
+		"repoBody": "Commits, Releases, Tags und Forks kommen direkt aus den APIs von GitHub, GitLab und Gitea. Sie werden angezeigt, aber nie bewertet.",
 		"droppedTitle": "Was wir gestrichen haben",
 		"dropped1": "Den Countdown zum Release-Datum und die „spielbar ab“-Vorhersage. Dieses Datum kann niemand kennen.",
 		"dropped2": "Die „KI-Analyse“-Schritte im Schätzer. Das war immer eine feste Formel; jetzt steht das auch da, samt ihrer Faktoren.",
@@ -541,6 +542,7 @@
 			"notPossible": "Nicht möglich",
 			"githubApi": "GitHub-API",
 			"giteaApi": "Gitea-API",
+			"gitlabApi": "GitLab-API",
 			"lastActivity": "Letzte Aktivität",
 			"lastChecked": "Zuletzt geprüft"
 		},

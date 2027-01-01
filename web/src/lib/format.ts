@@ -119,8 +119,9 @@ export function buildLinks(b: {
 }): BuildLink[] {
 	const links: BuildLink[] = [];
 	const repo = b.repo;
-	if (repo && (repo.kind === 'github' || repo.kind === 'gitea')) {
-		links.push({ label: t('format.link.download'), href: b.releasesUrl ?? `${repo.webUrl.replace(/\/+$/, '')}/releases`, kind: 'download' });
+	if (repo && ['github', 'gitea', 'gitlab'].includes(repo.kind)) {
+		const releases = repo.kind === 'gitlab' ? '/-/releases' : '/releases';
+		links.push({ label: t('format.link.download'), href: b.releasesUrl ?? `${repo.webUrl.replace(/\/+$/, '')}${releases}`, kind: 'download' });
 		links.push({ label: t(repo.kind === 'github' ? 'format.link.github' : 'format.link.source'), href: repo.webUrl, kind: 'source' });
 	} else if (b.repoUrl) {
 		const host = repo?.host ?? new URL(b.repoUrl).host;

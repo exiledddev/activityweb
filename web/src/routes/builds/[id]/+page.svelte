@@ -327,7 +327,7 @@
 							<Facts
 			items={[
 				[t('detail.fact.host'), b.repoHost ?? t('detail.fact.private')],
-				[t('detail.fact.tracking'), t(!b.repo || b.repo.kind === 'untracked' ? 'detail.fact.notPossible' : b.repo.kind === 'github' ? 'detail.fact.githubApi' : 'detail.fact.giteaApi')],
+				[t('detail.fact.tracking'), t(!b.repo || b.repo.kind === 'untracked' ? 'detail.fact.notPossible' : b.repo.kind === 'github' ? 'detail.fact.githubApi' : b.repo.kind === 'gitlab' ? 'detail.fact.gitlabApi' : 'detail.fact.giteaApi')],
 				[t('detail.fact.lastActivity'), b.repo?.lastEventAt ? ago(b.repo.lastEventAt) : '–'],
 				[t('detail.fact.lastChecked'), b.repo?.lastCheckedAt ? ago(b.repo.lastCheckedAt) : '–']
 			]}

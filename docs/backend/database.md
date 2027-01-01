@@ -1,6 +1,6 @@
 # Database
 
-The SQLite schema in `server/migrations/` (`0001_init.sql` through `0011_bot_bundles.sql`), table by table, with which code writes and reads each table.
+The SQLite schema in `server/migrations/` (`0001_init.sql` through `0013_gitlab_repos.sql`), table by table, with which code writes and reads each table.
 
 > Read this when: you query or change the schema, add a migration, debug data on a live server, or set up backups.
 
@@ -132,7 +132,7 @@ Source repositories the tracker watches. At most one per build (the API assumes 
 | `key` | TEXT PK | `host/owner/name`, e.g. `github.com/owner/name`. For untracked hosts, `host/<rest of path>`. Not changed when the repo is renamed. |
 | `build_id` | TEXT FK, nullable | |
 | `host` | TEXT NOT NULL | |
-| `kind` | TEXT NOT NULL | `github`, `gitea` (any other host with owner/name, includes Forgejo) or `untracked`. |
+| `kind` | TEXT NOT NULL | `github`, `gitlab`, `gitea` (any other host with owner/name, includes Forgejo) or `untracked`. Migration 0013 moved GitLab hosts from `gitea`. |
 | `owner`, `name`, `web_url` | TEXT NOT NULL | Updated by the tracker when GitHub reports a rename. |
 | `untracked_reason` | TEXT | Shown to users for `untracked`. |
 | `last_checked_at`, `last_ok_at`, `last_error` | TEXT | Per tracker run. `last_ok_at` NULL = never synced (first run marks tags as baseline). |

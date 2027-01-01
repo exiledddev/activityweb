@@ -1,11 +1,11 @@
 //! The repo tracker. Replaces BuildWatch's GitHub Action (tools/monitor-github.js):
-//! same endpoints and de-duplication, plus Gitea/Forgejo hosts, ETags, repo stats over
+//! same endpoints and de-duplication, plus Gitea/Forgejo and GitLab hosts, ETags, repo stats over
 //! time, and a record of every run so the site can say when it last synced.
 
 use anyhow::{anyhow, Result};
 use chrono::Utc;
 use reqwest::{header, StatusCode};
-use serde_json::Value;
+use serde_json::{json, Value};
 use sqlx::SqlitePool;
 use std::time::Duration;
 
@@ -61,6 +61,77 @@ fn first_line(msg: &str) -> (String, Option<String>) {
     (title, body)
 }
 
+/// GitLab's project numbers under the names `record_stats` reads from Gitea.
+fn gitlab_stats(v: &Value) -> Value {
+    json!({
+        "stars_count": v["star_count"], "forks_count": v["forks_count"], "open_issues_count": v["open_issues_count"],
+        "default_branch": v["default_branch"], "updated_at": v["last_activity_at"],
+    })
+}
+
+fn gitlab_commits(key: &str, list: &[Value]) -> Vec<NewEvent> {
+    list.iter().filter_map(|c| {
+        let (title, body) = first_line(c["message"].as_str().or(c["title"].as_str()).unwrap_or(""));
+        Some(NewEvent {
+            id: format!("{key}:commit:{}", c["id"].as_str()?),
+            kind: "commit",
+            actor: s(&c["author_name"]),
+            title, body,
+            url: s(&c["web_url"]),
+            created_at: to_utc(c["committed_date"].as_str().or(c["created_at"].as_str()).unwrap_or_default()),
+            time_is_estimate: false, baseline: false,
+        })
+    }).collect()
+}
+
+/// GitLab releases have no id of their own; the tag identifies one. Releases dated ahead are left for later.
+fn gitlab_releases(key: &str, list: &[Value]) -> Vec<NewEvent> {
+    list.iter().filter(|r| r["upcoming_release"].as_bool() != Some(true)).filter_map(|r| {
+        let tag = s(&r["tag_name"])?;
+        Some(NewEvent {
+            id: format!("{key}:release:{tag}"),
+            kind: "release",
+            actor: s(&r["author"]["username"]),
+            title: s(&r["name"]).unwrap_or_else(|| tag.clone()),
+            body: s(&r["description"]).map(|b| b.chars().take(600).collect()),
+            url: s(&r["_links"]["self"]),
+            created_at: to_utc(r["released_at"].as_str().or(r["created_at"].as_str()).unwrap_or_default()),
+            time_is_estimate: false, baseline: false,
+        })
+    }).collect()
+}
+
+/// Tags without a release. Like GitHub's they get the time we first saw them, marked as an estimate.
+fn gitlab_tags(key: &str, web: &str, list: &[Value], first_run: bool) -> Vec<NewEvent> {
+    list.iter().filter(|t| !t["release"].is_object()).filter_map(|t| {
+        let name = s(&t["name"])?;
+        Some(NewEvent {
+            id: format!("{key}:tag:{name}:{}", t["commit"]["id"].as_str().unwrap_or_default()),
+            kind: "tag",
+            actor: None,
+            url: Some(format!("{web}/-/tags/{name}")),
+            title: name,
+            body: None,
+            created_at: now(),
+            time_is_estimate: true,
+            baseline: first_run,
+        })
+    }).collect()
+}
+
+fn gitlab_forks(key: &str, list: &[Value]) -> Vec<NewEvent> {
+    list.iter().map(|f| NewEvent {
+        id: format!("{key}:fork:{}", f["id"]),
+        kind: "fork",
+        actor: s(&f["owner"]["username"]).or(s(&f["namespace"]["path"])),
+        title: s(&f["path_with_namespace"]).unwrap_or_default(),
+        body: None,
+        url: s(&f["web_url"]),
+        created_at: to_utc(f["created_at"].as_str().unwrap_or_default()),
+        time_is_estimate: false, baseline: false,
+    }).collect()
+}
+
 impl Tracker {
     pub fn new(pool: SqlitePool, github_token: Option<String>) -> Self {
         let http = reqwest::Client::builder()
@@ -95,6 +166,7 @@ impl Tracker {
             checked += 1;
             let res = match r.kind.as_str() {
                 "github" => self.github(r).await,
+                "gitlab" => self.gitlab(r).await,
                 _ => self.gitea(r).await,
             };
             let t = now();
@@ -303,7 +375,7 @@ impl Tracker {
         self.insert_events(&r.key, evs).await
     }
 
-    /// Gitea and Forgejo share the /api/v1 shape (git.gtahub.st, git.leonida.now ...).
+    /// Gitea and Forgejo share the /api/v1 shape (git.gtahub.st, git.getmandy.ch ...).
     async fn gitea(&self, r: &RepoRow) -> Result<i64> {
         let base = format!("https://{}/api/v1/repos/{}/{}", r.host, r.owner, r.name);
         match self.get(&base, false).await {
@@ -365,5 +437,75 @@ impl Tracker {
             }
         }
         self.insert_events(&r.key, evs).await
+    }
+
+    /// GitLab (gitgud.io, gitlab.com ...): `/api/v4`, the project addressed by its URL-encoded path.
+    async fn gitlab(&self, r: &RepoRow) -> Result<i64> {
+        let path = format!("{}/{}", r.owner, r.name).replace('/', "%2F");
+        let base = format!("https://{}/api/v4/projects/{path}", r.host);
+        match self.get(&base, false).await? {
+            Fetch::Gone(code) => return self.mark_gone(&r.key, code).await,
+            Fetch::Fresh(v) => {
+                let Some(full) = v["path_with_namespace"].as_str() else {
+                    return Err(anyhow!("{} does not look like a GitLab server", r.host));
+                };
+                // Follow renames, as for GitHub.
+                if let Some((o, n)) = full.rsplit_once('/') {
+                    if o != r.owner || n != r.name {
+                        sqlx::query("UPDATE repos SET owner=?, name=?, web_url=? WHERE key=?")
+                            .bind(o).bind(n).bind(format!("https://{}/{full}", r.host)).bind(&r.key).execute(&self.pool).await?;
+                    }
+                }
+                sqlx::query("UPDATE repos SET unavailable_status=NULL WHERE key=?").bind(&r.key).execute(&self.pool).await?;
+                self.record_stats(&r.key, &gitlab_stats(&v), true).await?;
+            }
+            Fetch::NotModified => {}
+        }
+        let web = format!("https://{}/{}/{}", r.host, r.owner, r.name);
+        let mut evs = vec![];
+        if let Fetch::Fresh(Value::Array(l)) = self.get(&format!("{base}/repository/commits?per_page=50"), false).await? {
+            evs.extend(gitlab_commits(&r.key, &l));
+        }
+        if let Fetch::Fresh(Value::Array(l)) = self.get(&format!("{base}/releases?per_page=30"), false).await? {
+            evs.extend(gitlab_releases(&r.key, &l));
+        }
+        if let Fetch::Fresh(Value::Array(l)) = self.get(&format!("{base}/repository/tags?per_page=100"), false).await? {
+            evs.extend(gitlab_tags(&r.key, &web, &l, r.last_ok_at.is_none()));
+        }
+        if let Fetch::Fresh(Value::Array(l)) = self.get(&format!("{base}/forks?per_page=30"), false).await? {
+            evs.extend(gitlab_forks(&r.key, &l));
+        }
+        self.insert_events(&r.key, evs).await
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn reads_gitlab_lists() {
+        let c = gitlab_commits("k", &[json!({"id": "abc", "title": "Fix", "message": "Fix\n\nWhy.\n", "author_name": "Jo",
+            "committed_date": "2026-12-31T03:34:40.000-06:00", "web_url": "https://h/o/n/-/commit/abc"})]);
+        assert_eq!((c[0].id.as_str(), c[0].title.as_str(), c[0].body.as_deref()), ("k:commit:abc", "Fix", Some("Why.")));
+        assert_eq!(c[0].created_at, "2026-12-31T09:34:40Z");
+
+        let r = gitlab_releases("k", &[
+            json!({"tag_name": "v2", "name": "Two", "upcoming_release": true, "released_at": "2030-01-01T00:00:00Z"}),
+            json!({"tag_name": "v1", "name": "", "author": {"username": "jo"}, "released_at": "2026-12-31T10:00:00.000Z", "_links": {"self": "https://h/o/n/-/releases/v1"}}),
+        ]);
+        assert_eq!(r.len(), 1);
+        assert_eq!((r[0].id.as_str(), r[0].title.as_str(), r[0].url.as_deref()), ("k:release:v1", "v1", Some("https://h/o/n/-/releases/v1")));
+
+        // A tag that has a release is already in the feed as that release.
+        let t = gitlab_tags("k", "https://h/o/n", &[
+            json!({"name": "v1", "release": {"tag_name": "v1"}, "commit": {"id": "a"}}),
+            json!({"name": "beta", "release": null, "commit": {"id": "b"}}),
+        ], true);
+        assert_eq!(t.len(), 1);
+        assert_eq!((t[0].id.as_str(), t[0].url.as_deref(), t[0].baseline, t[0].time_is_estimate), ("k:tag:beta:b", Some("https://h/o/n/-/tags/beta"), true, true));
+
+        let f = gitlab_forks("k", &[json!({"id": 7, "path_with_namespace": "al/n", "namespace": {"path": "al"}, "created_at": "2026-12-30T00:00:00Z"})]);
+        assert_eq!((f[0].id.as_str(), f[0].actor.as_deref(), f[0].title.as_str()), ("k:fork:7", Some("al"), "al/n"));
     }
 }
