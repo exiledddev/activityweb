@@ -32,6 +32,7 @@ A build's state is never updated in place. Each change is a new `snapshots` row;
 | `status` | `Playable`, `In-Game`, `Private`, `Boots`, `Menus`, `Not Booting` |
 | `verified` | 1 = tested, 0 = estimated |
 | `fps`, `stability`, `graphics`, `story` | Score inputs; NULL = not measured |
+| `added_at` | When the row went live, if later than `recorded_at` (migration 0010). `seed::sync` sets it on rows it appends, because `recorded_at` comes from the project's `updated` stamp, which a change can leave as it was (the 11 Dec 2026 fair-test rows are dated 7-8 Dec). NULL = live from `recorded_at`. Read by the home page's daily progress (`server/src/progress.rs`). Benchmarks have the same column. |
 
 The derived score is not stored. `build_detail` adds `derivedScore` to each history row by running `score::compute` on that row plus the build's **newest** benchmark.
 

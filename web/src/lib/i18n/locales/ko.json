@@ -38,6 +38,25 @@
 		"change": "언어 변경",
 		"current": "언어: {name}"
 	},
+	"accent": {
+		"label": "강조 색상",
+		"change": "강조 색상 변경",
+		"current": "강조 색상: {name}",
+		"name": {
+			"pink": "핑크",
+			"red": "레드",
+			"purple": "퍼플",
+			"violet": "바이올렛",
+			"blue": "블루",
+			"cyan": "시안",
+			"teal": "틸",
+			"green": "그린",
+			"lime": "라임",
+			"yellow": "옐로",
+			"orange": "오렌지",
+			"white": "화이트"
+		}
+	},
 	"nav": {
 		"main": "메인",
 		"overview": "개요",
@@ -46,9 +65,11 @@
 		"compare": "비교",
 		"estimate": "예측",
 		"method": "방법",
-		"howScoringWorks": "점수 산정 방식"
+		"howScoringWorks": "점수 산정 방식",
+		"review": "검토 중"
 	},
 	"shell": {
+		"builtOn": "Framework5로 제작",
 		"home": "actiVIty 홈",
 		"search": "검색",
 		"searchTip": "검색 · {shortcut}",
@@ -59,6 +80,7 @@
 		"compareBuilds": "빌드 비교",
 		"openMenu": "메뉴 열기",
 		"menu": "메뉴",
+		"breadcrumb": "탐색 경로",
 		"sync": {
 			"preview": "데이터 스냅샷으로 보는 미리보기예요. 실시간 추적은 서버에서 돌아가요.",
 			"off": "저장소 추적이 꺼져 있어요",
@@ -115,9 +137,9 @@
 		"basis": {
 			"measured": "측정됨",
 			"rated": "테스터 평가",
-			"reported": "보고됨"
+			"reported": "보고됨",
+			"estimated": "추정치"
 		},
-		"renderPenalty": "그래픽 감점: “네이티브”가 실제로는 {res}에서 업스케일된 화면이에요",
 		"link": {
 			"download": "다운로드",
 			"source": "소스",
@@ -135,21 +157,16 @@
 	"score": {
 		"parts": {
 			"performance": {
-				"label": "성능",
-				"how": "{target} FPS 목표 대비 평균 FPS로, 최대 100이에요. 벤치마크 로그가 있으면 로그에서, 없으면 테스터가 보고한 FPS를 써요."
+				"label": "성능"
 			},
 			"pacing": {
 				"label": "프레임 페이싱",
 				"how": "50 ms 안에 출력된 프레임의 비율이에요. 최소 {minFrames}프레임짜리 프레임 타임 로그가 필요해요."
 			},
 			"stability": {
-				"label": "안정성",
-				"how": "테스트 중 크래시, 멈춤, 끊김에 대한 테스터 평가예요."
+				"label": "안정성"
 			},
-			"graphics": {
-				"label": "그래픽",
-				"how": "콘솔 버전과 얼마나 비슷하게 보이는지에 대한 테스터 평가예요."
-			},
+			"graphics": {},
 			"story": {
 				"label": "스토리 진행",
 				"how": "보고된 기준으로 스토리를 얼마나 진행할 수 있는지예요."
@@ -178,7 +195,6 @@
 		"console": {
 			"series-s": "Series S",
 			"series-x": "Series X",
-			"ours": "자체 벤치",
 			"theirs": "다른 테스터가 자기 PC에서 돌린 벤치마크"
 		}
 	},
@@ -206,9 +222,13 @@
 		"sec": "초"
 	},
 	"progress": {
-		"barLabel": "{vendor} 전체 진행도",
-		"phoneNote": "제조사별 최고 <b>검증된</b> 점수예요. 눈금은 검증된 빌드예요.",
-		"note": "각 막대는 해당 제조사의 최고 <b>검증된</b> actiVIty 점수예요. 눈금 하나하나가 검증된 빌드예요. 추정 빌드는 막대를 움직이지 않아요."
+		"chartLabel": "{vendor}: {from}부터 {to}까지 매일의 최고 검증 점수, 현재 {value}%.",
+		"fairTest": "공정 테스트",
+		"oldTest": "이전 테스트",
+		"rescored": "재채점",
+		"none": "검증된 빌드 없음",
+		"note": "각 점은 그날 마감(UTC) 시점의 최고 <b>검증된</b> 점수예요. 추정 빌드는 포함되지 않아요.",
+		"noteRescore": "각 점은 그날 마감(UTC) 시점의 최고 <b>검증된</b> 점수예요. 추정 빌드는 포함되지 않아요. {date}에 모든 빌드가 공정 테스트로 재채점되어 선이 거기서 끊겨요. 그 이전 점은 이전 테스트 결과예요."
 	},
 	"discord": {
 		"title": "{name} Discord 참여하기",
@@ -227,7 +247,7 @@
 		"readOnX": "X에서 이 게시물 보기 →",
 		"loadingPost": "게시물 불러오는 중…",
 		"follow": "@{handle} 팔로우 →",
-		"seePosts": "X에서 게시물 보기 →"
+		"seePosts": "X에서 게시물 보기"
 	},
 	"home": {
 		"title": "actiVIty · GTA VI PC 빌드 트래커",
@@ -242,9 +262,11 @@
 		"seeEveryBuild": "모든 빌드 보기",
 		"howScoring": "점수 산정 방식",
 		"overallTitle": "전체 진행도",
-		"overallIntro": "GPU 제조사별로, 최고의 검증된 빌드가 완전히 플레이 가능한 수준에 얼마나 가까운지 보여줘요.",
+		"overallIntro": "지난 14일 동안 매일 마감 시점의 GPU 제조사별 최고 검증 점수예요.",
 		"raceTitle": "진행 상황 추적",
 		"raceIntro": "actiVIty 점수 순위예요. {ago} 업데이트됨.",
+		"raceIntroBy": "{by} 순위. {ago} 업데이트됨.",
+		"sortBy": "정렬 기준",
 		"layout": "목록 레이아웃",
 		"expanded": "펼침",
 		"expandedTip": "펼침: 다운로드 및 소스 버튼 표시",
@@ -253,7 +275,7 @@
 		"lowEnd": "저사양",
 		"lowEndNote": "actiVIty가 RTX 5050(VRAM 8 GB, RAM 16 GB)에서 직접 매긴 순위예요. 순서는 직접 정했고, 점수는 계산된 값이에요.",
 		"seeAll": {
-			"other": "빌드 {count}개 모두 보기 →"
+			"other": "빌드 {count}개 모두 보기"
 		},
 		"leading": "선두",
 		"bestVerified": "최고 검증 빌드 · {vendor}",
@@ -278,24 +300,13 @@
 		"recentEyebrow": "최근 활동",
 		"recentTitle": "최근에 바뀐 것",
 		"recentIntro": "이번 주 저장소 {repos}개에서 커밋, 릴리스, 포크 {events}건이 있었어요.",
-		"seeAllActivity": "모든 활동 보기 →",
+		"seeAllActivity": "모든 활동 보기",
 		"noActivity": "아직 활동 없음",
 		"noActivityRan": "트래커가 실행됐지만 아직 커밋이나 릴리스를 찾지 못했어요.",
 		"noActivityFirst": "트래커가 아직 첫 동기화를 마치지 않았어요. 커밋과 릴리스가 여기에 표시돼요.",
 		"ctaTitle": "모든 점수가 어떻게 계산되는지 확인해 보세요.",
 		"ctaBody": "가중치, 신뢰도 규칙, 그리고 이전 벤치 보고서와 의견이 다른 빌드까지.",
-		"ctaButton": "방법 읽기",
-		"noteAuthor": "@{handle} · actiVIty 제작자"
-	},
-	"notes": {
-		"happened": {
-			"title": "BuildWatch에 무슨 일이 있었나요?",
-			"body": "# BuildwatchVI를 떠나요\n지난 4일 동안 Traizer와 계속 다퉜어요. 제 벤치마크 테스트(원래 점수의 기준이 됐던 바로 그 테스트)를 반영하길 거부했기 때문이에요. 웹사이트의 대부분을 제가 열심히 개발했지만, 어쩔 수 없죠.\n제 생각에 Traizer는 Buildwatch를 우리가 원래 의도했던 것과 정반대 방향으로 끌고 갔어요. 우리가 원했던 건 사용자에 대한 정직함, 공정한 순위, 특정 빌드를 편애하지 않는 객관적인 벤치마크였어요.\nCNF는 실제 렌더링 해상도를 투명하게 공개하지 않아요. “1080p”라고 광고하지만, 실제로는 540p로 렌더링하고 FSR로 1080p까지 업스케일해요.\n이건 예전 Victory 빌드와 달라요. 그 빌드들은 Series S의 네이티브 720p로 렌더링한 뒤 1080p로 업스케일했어요. CNF 빌드의 화질이 더 흐릿하다는 걸 이미 눈치챈 분도 있을 거예요.\n저와 다른 모더레이터/개발자 세 명이 이 사실을 Traizer에게 알렸지만, 그는 점수를 그에 맞게 조정하길 거부했어요. 또 제 테스트에서 상당한 잠재력을 보인 다른 빌드 몇 개를 순위에 추가하지 못하게 막았어요.\n그 대신 CNF와 그 포크들은 여전히 순위 최상위를 차지하고 있어요.\n결과가 특정 취향과 맞지 않을 때마다 자기 테스트 방법론을 무시하는 벤치마크 플랫폼은 지지할 수 없어요.\n\n# Buildwatch와 Portwatch에 대해\nBuildwatch의 현재 방향에서 또 하나 문제라고 생각하는 건 Portwatch를 향한 적대감이에요.\nTraizer는 Buildwatch와 Portwatch 사이의 경쟁 구도도 부추겨 왔어요. 이건 경쟁이 아니고, 경쟁이 되어서도 안 돼요.\nBuildwatch의 X 계정과 이 Discord 서버는 꽤 오랫동안 Portwatch를 조롱해 왔어요. 저는 이런 행동이 유치하고, 불필요하고, 제가 함께하고 싶은 커뮤니티와 완전히 반대라고 생각해요.\nactiVIty는 절대 이런 행동을 하지 않을 거예요.\nactiVIty, Buildwatch, Portwatch 세 프로젝트는 서로 다른 생각과 우선순위를 가지고 있어요. 당연히 모순도 있고, 의견도 다르고, 접근 방식도 달라요.\n하지만 그렇다고 한 프로젝트가 다른 프로젝트보다 본질적으로 더 나아야 하는 건 아니에요. 같은 주제를 서로 다르게 접근할 뿐이고, 각자 나름의 우선순위와 철학이 있어요.\n모든 걸 경쟁으로 만들지 않고도 의견이 다를 수 있어야 해요.\n\n# 그래서 이렇게 하려고 해요\nNathan Reed와 저, 그리고 이 서버의 모더레이터 여러 명이 Nathan과 제가 개발한 새 웹사이트로 옮겨 가요.\n우리의 목표는 Buildwatch의 원래 가치를 지키는 거예요. 객관적인 테스트, 투명한 결과, 공정한 순위, 사용자와의 정직한 소통이요.\n실제 결과가 뒷받침하지 않는데 90%에 가까워지고 있다고 계속 말하고 싶지 않아요. 우리는 아직 거기에 도달하지 않았고, 당분간 도달하지 못할 수도 있어요.\n순위를 인위적으로 부풀리거나, 공개하지 않은 기법으로 빌드를 실제보다 좋아 보이게 만드는 건 인정받을 만한 일이 아니에요.\n\n# 사과드려요\n• Traizer에게, 프로젝트를 떠나게 된 것에 대해 사과해요. 물론 저는 불공정하고 편향됐다고 생각하는 결정들에 대해 여러 번 우려를 제기했고, 계속 그러면 떠날 수밖에 없다고 경고했어요.\n• 제가 웹사이트에 빌드를 추가하려 했던 개발자분들(Bogdy, Vodka, Luna, OceanPort, 그리고 제가 빌드를 테스트한 다른 분들)께, 제 커밋이 Traizer에 의해 되돌려진 것에 대해 사과해요.\n• Buildwatch 커뮤니티에, 이 상황을 둘러싼 모든 혼란과 난장판에 대해 사과해요.\n• 그리고 저 자신에게도요. Traizer를 믿고, 그가 “불안해한다”는 이유로 서버 소유권까지 넘겨줬으니까요(저는 인류를 너무 믿나 봐요).\n\n# 새 프로젝트 actiVIty가 공개됐어요!\nBuildwatch가 원래 세워졌던 원칙 그대로, 투명성과 공정성에서 타협하지 않고 앞으로 나아갈 거예요.\n원한다면 함께해 주세요.\nDiscord: https://discord.gg/V3PH3NQwAy\n웹사이트: https://activity.wtf/?v=2"
-		},
-		"access": {
-			"title": "BuildWatch에 어떻게 접속하나요?",
-			"body": "현재 Buildwatch 상황에 대해 더 공유할 수 있는 정보는 없어요. 확인해 드릴 수 있는 건, 호스팅을 저희가 제공해 왔기 때문에 서버를 회수했다는 것뿐이에요.\nTraizer가 새 호스팅 환경을 마련하면 Buildwatch는 다시 온라인으로 돌아올 가능성이 높아요."
-		}
+		"ctaButton": "방법 읽기"
 	},
 	"error": {
 		"notFound": "페이지를 찾을 수 없어요",
@@ -309,7 +320,6 @@
 			"other": "actiVIty / 빌드 {count}개"
 		},
 		"heading": "모든 빌드",
-		"intro": "actiVIty 점수 순위예요. 이전 점수 열은 이전 벤치 보고서에 직접 입력된 숫자로, 두 점수가 어디서 갈리는지 볼 수 있게 남겨 뒀어요.",
 		"filter": "이름 또는 제작자로 필터",
 		"filterLabel": "빌드 필터",
 		"hideRetired": "은퇴한 빌드 숨기기",
@@ -317,11 +327,27 @@
 		"colBuild": "빌드",
 		"colFps": "FPS",
 		"colStability": "안정성",
-		"colGraphics": "그래픽",
 		"colLastChange": "마지막 변경",
-		"otherRig": "기준 시스템이 아닌 {gpu}에서 측정됨",
-		"noneSeen": "없음",
-		"otherRigNote": "* 기준 시스템인 RTX 5060 Ti가 아닌 다른 그래픽카드에서 측정한 FPS라서 직접 비교할 수 없어요."
+		"noneSeen": "없음"
+	},
+	"review": {
+		"title": "검토 중",
+		"eyebrow": {
+			"other": "actiVIty / 검토 중인 저장소 {count}개"
+		},
+		"heading": "검토 중",
+		"intro": "팀이 지금 확인하고 있는 저장소예요. 아직 점수, 벤치마크, 다운로드가 없어요.",
+		"badge": "검토 중",
+		"added": "{ago} 추가됨",
+		"listLabel": "검토 중인 저장소",
+		"updated": "목록 업데이트: {ago}",
+		"emptyTitle": "지금 검토 중인 저장소가 없어요",
+		"emptyBody": "팀이 확인하는 동안, 점수를 받기 전의 저장소가 여기에 표시돼요.",
+		"homeTitle": "검토 중",
+		"homeIntro": "지금 확인 중이에요. 아직 점수와 다운로드가 없어요.",
+		"seeAll": {
+			"other": "검토 중인 {count}개 모두 보기"
+		}
 	},
 	"activity": {
 		"title": "활동",
@@ -376,32 +402,29 @@
 		"title": "예측",
 		"eyebrow": "actiVIty / 예측",
 		"heading": "내 PC에서 돌아갈까?",
-		"intro": "각 빌드의 벤치마크를 내 하드웨어에 맞게 환산한 대략적인 예측이에요. 테스트가 아니라 공식이라서 범위로 보여줘요. 테스터가 내 그래픽카드와 똑같은 카드로 빌드를 돌려 봤다면 그 수치를 대신 보여줘요.",
 		"loadError": "예측기를 불러올 수 없어요.",
 		"setup": "내 사양",
 		"build": "빌드",
-		"buildHint": "벤치마크 기준값이 있는 빌드만 예측할 수 있어요.",
 		"gpu": "그래픽카드",
 		"cpu": "프로세서",
 		"ram": "시스템 메모리",
 		"rt": "레이 트레이싱",
 		"off": "끔",
 		"on": "켬",
+		"console": "콘솔 프로필",
 		"vram": "비디오 메모리 (GB)",
-		"measured": "테스터가 이 카드에서 측정",
+		"vramHint": "이 카드에 장착된 용량을 정수 GB로 입력하세요(1~64). 예상치에 반영됩니다.",
+		"measuredVramNote": "테스터 결과는 이 GPU 모델에 대한 값이며, 선택한 VRAM은 아래 계산 범위에만 영향을 줍니다.",
 		"projection": "대략적인 예측",
-		"measuredBody": "{gpu}에서 {build}의 보고된 중앙값 프레임 레이트예요. 레이 트레이싱 꺼짐. 이전 벤치 보고서에서 가져왔어요.",
 		"wouldGuess": "아래 공식으로는 {low}–{high} FPS로 예측했을 거예요.",
 		"projectedBody": "{build}의 예상 평균이에요. 1% 최저는 {low} FPS 정도예요. 이 사양으로 테스트한 사람은 아직 없으니 참고용으로만 봐 주세요.",
 		"barLabel": "30 FPS 목표 대비",
 		"barNote": "막대는 중간값을 30 FPS 목표와 비교해 보여줘요.",
 		"factorsTitle": "수치에 영향을 주는 요소",
-		"factorsNote": "빌드의 벤치마크 평균에서 시작해 각 요소를 곱해요. 아직 약 35 FPS 이상을 유지한 빌드가 없어서 26 FPS를 넘는 수치는 낮춰서 계산해요. 범위는 ±25%예요.",
 		"factor": {
 			"gpu": "그래픽카드",
 			"gpuWhy": "{gpu}는 테스트 카드 속도의 {pct}%예요.",
 			"entry": "보급형 카드",
-			"entryWhy": "RTX 4060보다 느린 카드는 이 빌드들에서 프레임이 더 떨어져요.",
 			"cpu": "프로세서",
 			"cpuWhy": "변환 작업은 CPU 부담이 커요. {cpu}의 등급은 {rating}이에요.",
 			"ram": "시스템 메모리",
@@ -410,18 +433,15 @@
 			"vramWhy": "최대 약 {need} GB까지 썼어요. 내 카드는 {have} GB예요.",
 			"vendor": "제조사 지원",
 			"vendorWhy": "이 빌드는 {vendor} 카드에 맞춰 최적화돼 있어요.",
+			"console": "콘솔 프로필",
 			"rt": "레이 트레이싱",
 			"rtWhy": "레이 트레이싱을 켜면 프레임 레이트가 약 4분의 1에서 3분의 1 정도 줄어요."
-		},
-		"vramHint": "이 카드에 장착된 용량을 정수 GB로 입력하세요(1~64). 예상치에 반영됩니다.",
-		"measuredVramNote": "테스터 결과는 이 GPU 모델에 대한 값이며, 선택한 VRAM은 아래 계산 범위에만 영향을 줍니다."
+		}
 	},
 	"method": {
 		"title": "점수 산정 방식",
 		"eyebrow": "actiVIty / 방법",
-		"intro": "이전 벤치 보고서는 빌드마다 직접 입력한 점수 하나를 줬어요. actiVIty는 이제 항목별로 계산하고, 각 항목의 출처를 밝히고, 아무도 측정하지 않은 건 추측하지 않고 빼요.",
 		"partsTitle": "다섯 가지 항목",
-		"partsIntro": "각 빌드는 다섯 가지 항목으로 점수가 매겨져요. 각 항목이 점수에서 차지하는 비중은 고정돼 있고 공개돼요.",
 		"weightLabel": "{label} 가중치",
 		"togetherTitle": "합쳐서 계산하기",
 		"togetherIntro": "측정된 항목만으로 낸 가중 평균이에요.",
@@ -449,9 +469,7 @@
 				"text": "추정이거나, 측정된 게 너무 적어서 믿기 어려움."
 			}
 		},
-		"pacingNote": "프레임 페이싱에는 최소 {minFrames}개의 기록된 프레임이 필요해요. {gpu} 기준 시스템이 아닌 다른 카드에서 측정한 FPS는 표시돼요. 더 빠른 카드에서는 빌드가 실제보다 좋아 보이기 때문이에요.",
 		"disagreeTitle": "이전 벤치 보고서와 가장 크게 다른 부분",
-		"disagreeIntro": "같은 입력값을 직접 입력 대신 공개된 가중치로 점수 매겼어요.",
 		"disagreeRow": "여기서 {here} · 이전 보고서에서 {old} · {diff}",
 		"sourcesTitle": "데이터 출처",
 		"sourcesIntro": "가져온 기록에 실시간 소스를 더했어요.",
@@ -459,10 +477,6 @@
 		"historyBody": "빌드, 평가, 벤치마크, 전체 점수 기록은 이전 벤치 보고서에서 가져왔고, 점수를 바꾼 모든 보고서를 바탕으로 다시 구성했어요. 새 변경은 누가, 왜 했는지와 함께 여기에 기록돼요.",
 		"repoTitle": "저장소 활동",
 		"repoBody": "커밋, 릴리스, 태그, 포크는 GitHub와 Gitea API에서 바로 가져와요. 보여주기만 하고 점수에는 넣지 않아요.",
-		"rigsTitle": "테스트 시스템",
-		"mainRig": "메인 시스템",
-		"lowEndRig": "저사양 시스템",
-		"rigsNote": "actiVIty가 밝힌 사양이에요. 일부 벤치마크는 다른 카드에서 실행됐고, 각각 어떤 카드인지 표시돼 있어요.",
 		"droppedTitle": "없앤 것들",
 		"dropped1": "출시일 카운트다운과 “언제쯤 플레이 가능” 예측. 그 날짜는 아무도 알 수 없어요.",
 		"dropped2": "예측기의 “AI 분석” 단계. 원래부터 고정된 공식이었고, 이제는 그렇다고 밝히고 요소들을 보여줘요.",
@@ -506,7 +520,6 @@
 			"system": "시스템",
 			"avgFps": "평균 FPS",
 			"stability": "안정성",
-			"graphics": "그래픽",
 			"story": "스토리",
 			"firstRecorded": "처음 기록",
 			"lastChanged": "마지막 변경",
@@ -523,8 +536,6 @@
 		"benchmark": "벤치마크",
 		"verdict": "평가: {verdict}",
 		"rigNotRecorded": "시스템 기록 없음",
-		"referenceRig": " · 기준 시스템",
-		"notReferenceRig": " · 기준 시스템이 아니라서 FPS를 다른 빌드와 직접 비교할 수 없어요",
 		"fullLog": {
 			"other": "전체 프레임 타임 로그: {frames}프레임."
 		},
@@ -596,7 +607,6 @@
 		"historyCount": {
 			"other": "{date} 이후 기록된 변경 {count}건"
 		},
-		"oldScoreSeries": "이전 점수(직접 입력)",
 		"historyAria": "{name}의 actiVIty 점수와 이전 점수 추이",
 		"oneRecord": "아직 기록이 하나뿐이에요. 첫 변경 후에 차트가 나타나요.",
 		"everyChangeKept": "모든 변경이 보존돼요. 덮어쓰는 건 없어요.",
@@ -607,7 +617,6 @@
 			"status": "상태",
 			"fps": "FPS",
 			"stability": "안정성",
-			"graphics": "그래픽",
 			"story": "스토리",
 			"source": "출처"
 		},

@@ -54,7 +54,6 @@ Bugs, doc/code mismatches and design-rule violations found while these docs were
 - `countUp` (GSAP) sets `node.textContent` and has no `update`, so animated numbers likely go stale after the 60 s overview refresh or build-to-build navigation (not verified in a browser).
 - `/activity` "What we follow" cards link to `/builds/null` when `buildId` is null.
 - `/activity` `more()` and `/builds` `toggleRetired()` have no `catch`; `/compare` and `/builds` fail silently.
-- `/estimate` has `vram` state but no input to change it.
 - `BuildDetail.repoDetail` in `api.ts` is typed with fields the server doesn't send; `BuildDetail.repoStats` is fetched but never rendered.
 - Values duplicated from server config: X handles in `CreatorNews` and the home credits, the Discord invite in `DiscordBanner`.
 - `package.json` maps `#lib` to a missing `src/lib/index.js`; `components.json` names a missing `#lib/hooks`.
@@ -64,14 +63,14 @@ Bugs, doc/code mismatches and design-rule violations found while these docs were
 
 ## Design-rule violations
 
-- `progressColor()` in `format.ts` returns red-to-green `oklch()`; used by `ScoreBar`, `ScoreBreakdown`, `OverallProgress` (against R-002, R-010).
+- `progressColor()` in `format.ts` returns red-to-green `oklch()`; used by `ScoreBreakdown` (against R-002, R-010). `ScoreBar` uses five fixed red-to-green segment shades (`--score-1..5` in `app.css`) instead.
 - Home-made gradients in `app.css` (`.wordmark-vi`, `.mesh-section` with off-scale 20px radius, `.race-item`) and `LogoMark.svelte` (R-030, R-077).
-- `DiscordBanner` uses hex `#5865F2`, its own gradient and `rounded-[16px]`.
+- `DiscordBanner` uses hex `#5865F2`, its own gradient and `rounded-[12px]`.
 - `CreatorNews` skeleton uses looping `animate-pulse`; `reveal` stagger runs past the 600 ms cap on long lists.
 - `SinceRelease` zero-pads numbers (R-085) and uses off-scale text sizes.
 - Home hero heading uses Title Case (R-052).
 - `/builds/[id]` uses `tag-1`/`tag-2` for verified/estimated status (R-023).
-- Some Lucide icons lack `strokeWidth={1.8}`; `OverallProgress` uses `bg-white/80`.
+- Some Lucide icons lack `strokeWidth={1.8}`.
 
 ## Naming and brand
 

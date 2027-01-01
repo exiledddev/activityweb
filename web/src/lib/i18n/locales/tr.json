@@ -39,6 +39,25 @@
 		"change": "Dili değiştir",
 		"current": "Dil: {name}"
 	},
+	"accent": {
+		"label": "Vurgu rengi",
+		"change": "Vurgu rengini değiştir",
+		"current": "Vurgu rengi: {name}",
+		"name": {
+			"pink": "Pembe",
+			"red": "Kırmızı",
+			"purple": "Mor",
+			"violet": "Menekşe",
+			"blue": "Mavi",
+			"cyan": "Camgöbeği",
+			"teal": "Deniz mavisi",
+			"green": "Yeşil",
+			"lime": "Limon yeşili",
+			"yellow": "Sarı",
+			"orange": "Turuncu",
+			"white": "Beyaz"
+		}
+	},
 	"nav": {
 		"main": "Ana menü",
 		"overview": "Genel bakış",
@@ -47,9 +66,11 @@
 		"compare": "Karşılaştır",
 		"estimate": "Tahmin",
 		"method": "Yöntem",
-		"howScoringWorks": "Puanlama nasıl çalışır"
+		"howScoringWorks": "Puanlama nasıl çalışır",
+		"review": "İncelemede"
 	},
 	"shell": {
+		"builtOn": "Framework5 ile yapıldı",
 		"home": "actiVIty ana sayfa",
 		"search": "Ara",
 		"searchTip": "Ara · {shortcut}",
@@ -60,6 +81,7 @@
 		"compareBuilds": "Build'leri karşılaştır",
 		"openMenu": "Menüyü aç",
 		"menu": "Menü",
+		"breadcrumb": "Gezinti yolu",
 		"sync": {
 			"preview": "Veri anlık görüntüsüyle önizleme. Canlı takip sunucuda çalışır.",
 			"off": "Depo takibi kapalı",
@@ -119,9 +141,9 @@
 		"basis": {
 			"measured": "Ölçüldü",
 			"rated": "Test eden puanı",
-			"reported": "Bildirildi"
+			"reported": "Bildirildi",
+			"estimated": "Tahmini"
 		},
-		"renderPenalty": "Grafik cezası: \"yerel\" çözünürlük aslında {res} üzerinden yükseltiliyor",
 		"link": {
 			"download": "İndir",
 			"source": "Kaynak",
@@ -139,21 +161,16 @@
 	"score": {
 		"parts": {
 			"performance": {
-				"label": "Performans",
-				"how": "{target} FPS hedefine göre ortalama FPS, en fazla 100. Varsa benchmark kaydından, yoksa test edenin bildirdiği FPS'ten alınır."
+				"label": "Performans"
 			},
 			"pacing": {
 				"label": "Kare akışı",
 				"how": "50 ms'nin altında gelen karelerin oranı. En az {minFrames} karelik bir kare süresi kaydı gerekir."
 			},
 			"stability": {
-				"label": "Kararlılık",
-				"how": "Test boyunca çökme, donma ve takılmalara göre test eden puanı."
+				"label": "Kararlılık"
 			},
-			"graphics": {
-				"label": "Grafik",
-				"how": "Konsol sürümüyle görsel benzerliğe göre test eden puanı."
-			},
+			"graphics": {},
 			"story": {
 				"label": "Hikâye ilerlemesi",
 				"how": "Bildirildiğine göre hikâyenin ne kadarı oynanabiliyor."
@@ -182,7 +199,6 @@
 		"console": {
 			"series-s": "Series S",
 			"series-x": "Series X",
-			"ours": "Bizim testimiz",
 			"theirs": "Başka bir test edenin kendi PC'sindeki benchmark'ı"
 		}
 	},
@@ -210,9 +226,13 @@
 		"sec": "sn"
 	},
 	"progress": {
-		"barLabel": "{vendor} genel ilerleme",
-		"phoneNote": "Üretici başına en iyi <b>doğrulanmış</b> puan. İşaretler doğrulanmış build'lerdir.",
-		"note": "Her çubuk o üretici için en iyi <b>doğrulanmış</b> actiVIty puanıdır. Her işaret doğrulanmış bir build'dir. Tahmini build'ler çubuğu asla oynatmaz."
+		"chartLabel": "{vendor}: {from} ile {to} arasında her günün en iyi doğrulanmış puanı, şu an %{value}.",
+		"fairTest": "Adil test",
+		"oldTest": "Eski test",
+		"rescored": "Yeniden puanlandı",
+		"none": "Doğrulanmış sürüm yok",
+		"note": "Her nokta o günün sonundaki (UTC) en iyi <b>doğrulanmış</b> puandır. Tahmini sürümler hiçbir zaman sayılmaz.",
+		"noteRescore": "Her nokta o günün sonundaki (UTC) en iyi <b>doğrulanmış</b> puandır. Tahmini sürümler hiçbir zaman sayılmaz. {date} tarihinde her sürüm adil testle yeniden puanlandı, bu yüzden çizgi orada kesilir: önceki noktalar eski testten gelir."
 	},
 	"discord": {
 		"title": "{name} Discord'una katıl",
@@ -231,7 +251,7 @@
 		"readOnX": "Bu gönderiyi X'te oku →",
 		"loadingPost": "Gönderi yükleniyor…",
 		"follow": "@{handle} hesabını takip et →",
-		"seePosts": "Gönderileri X'te gör →"
+		"seePosts": "Gönderileri X'te gör"
 	},
 	"home": {
 		"title": "actiVIty · GTA VI PC build takipçisi",
@@ -247,9 +267,11 @@
 		"seeEveryBuild": "Tüm build'leri gör",
 		"howScoring": "Puanlama nasıl çalışır",
 		"overallTitle": "Genel ilerleme",
-		"overallIntro": "GPU üreticisine göre en iyi doğrulanmış build'in tamamen oynanabilir olmaya ne kadar yakın olduğu.",
+		"overallIntro": "Son 14 günde, her günün sonunda GPU üreticisi başına en iyi doğrulanmış puan.",
 		"raceTitle": "İlerlemeyi takip et",
 		"raceIntro": "actiVIty puanına göre sıralı. Güncelleme: {ago}.",
+		"raceIntroBy": "{by} sırasına göre. {ago} güncellendi.",
+		"sortBy": "Sırala",
 		"layout": "Liste düzeni",
 		"expanded": "Geniş",
 		"expandedTip": "Geniş: indirme ve kaynak düğmelerini göster",
@@ -258,8 +280,8 @@
 		"lowEnd": "Düşük donanım",
 		"lowEndNote": "actiVIty tarafından 8 GB VRAM ve 16 GB RAM'li bir RTX 5050 üzerinde elle sıralandı. Sıra elle seçildi; puanlar hesaplandı.",
 		"seeAll": {
-			"one": "{count} build'i gör →",
-			"other": "{count} build'in hepsini gör →"
+			"one": "{count} build'i gör",
+			"other": "{count} build'in hepsini gör"
 		},
 		"leading": "Yarışın lideri",
 		"bestVerified": "En iyi doğrulanmış · {vendor}",
@@ -286,24 +308,13 @@
 		"recentEyebrow": "Son etkinlik",
 		"recentTitle": "Son zamanlarda neler değişti",
 		"recentIntro": "Bu hafta {repos} depoda {events} commit, sürüm ve fork.",
-		"seeAllActivity": "Tüm etkinliği gör →",
+		"seeAllActivity": "Tüm etkinliği gör",
 		"noActivity": "Henüz etkinlik yok",
 		"noActivityRan": "Takipçi çalıştı ama henüz commit veya sürüm görmedi.",
 		"noActivityFirst": "Takipçi ilk senkronizasyonunu bitirmedi. Commit'ler ve sürümler burada görünecek.",
 		"ctaTitle": "Her puanın nasıl hesaplandığını gör.",
 		"ctaBody": "Ağırlıklar, güvenilirlik kuralları ve eski test raporlarıyla aynı fikirde olmadığımız build'ler.",
-		"ctaButton": "Yöntemi oku",
-		"noteAuthor": "@{handle} · actiVIty'nin yapımcısı"
-	},
-	"notes": {
-		"happened": {
-			"title": "BuildWatch'a ne oldu?",
-			"body": "# BuildwatchVI'dan ayrılıyorum\nSon 4 gündür Traizer ile sürekli tartışıyorum, çünkü benchmark testlerimi (puanların başta dayandığı testlerin ta kendisi) dikkate almayı reddediyor. Sitenin büyük kısmını geliştirmek için çok uğraştım ama olan oldu.\nBence Traizer, Buildwatch'ı başta amaçladığımızın tam tersi bir yöne götürdü: kullanıcılara dürüstlük, adil sıralamalar ve belirli build'leri kayırmak yerine objektif benchmark.\nCNF, gerçek render çözünürlüğü konusunda şeffaf değil. \"1080p\" olarak tanıtılmasına rağmen aslında 540p'de render ediyor ve görüntüyü 1080p'ye yükseltmek için FSR kullanıyor.\nBu, Series S'in yerel 720p çözünürlüğünde render edip ardından 1080p'ye yükselten eski Victory build'lerinden farklı. Bazılarınız CNF build'lerindeki daha bulanık görüntü kalitesini zaten fark etmiş olabilir.\nBen ve diğer üç moderatör/geliştirici bu bulguları Traizer'ın dikkatine sunduk ama puanları buna göre düzeltmeyi reddetti. Ayrıca testlerim ciddi potansiyel gösterdiği hâlde birkaç başka build'i sıralamaya eklememi engelledi.\nBunun yerine CNF ve fork'ları sıralamanın en üstünde kalmaya devam ediyor.\nSonuçlar belirli tercihlerle örtüşmediğinde kendi test yöntemini hiçe sayan bir benchmark platformunu destekleyemem.\n\n# Buildwatch ve Portwatch hakkında\nBuildwatch'ın şu anki gidişatıyla ilgili bir diğer sorunum da Portwatch'a yönelik düşmanlık.\nTraizer, Buildwatch ile Portwatch arasındaki rekabeti de körüklüyor. BU BİR YARIŞ DEĞİL VE ASLA OLMAMALI.\nBuildwatch'ın X hesabı ve bu Discord sunucusu uzun zamandır Portwatch ile dalga geçiyor. Bu davranışı çocukça, gereksiz ve parçası olmak istediğim topluluğun tam tersi buluyorum.\nactiVIty asla böyle bir davranışa girmeyecek.\nÜç projenin üçü de, actiVIty, Buildwatch ve Portwatch, farklı bakış açılarını ve öncelikleri temsil ediyor. Doğal olarak çelişkiler olacak, fikirler ayrışacak ve yaklaşımlar değişecek.\nAma bu, bir projenin diğerinden özünde daha iyi olması gerektiği anlamına gelmiyor. Bunlar sadece aynı genel konuya farklı yaklaşımlar, her birinin kendi öncelikleri ve felsefesi var.\nHer şeyi bir yarışa çevirmeden de aynı fikirde olmayabilmeliyiz.\n\n# Peki ben ne yapacağım\nNathan Reed, ben ve bu sunucudaki birkaç moderatörle birlikte, Nathan'la benim geliştirdiğimiz yeni bir siteye taşınıyoruz.\nAmacımız Buildwatch'ın asıl değerlerini korumak: objektif testler, şeffaf sonuçlar, adil sıralamalar ve kullanıcılarla dürüst iletişim.\nGerçek sonuçlar bunu desteklemezken kullanıcılara %90'a yaklaştığımızı söylemeye devam etmek istemiyorum. Henüz orada değiliz ve yakın zamanda da orada olmayabiliriz.\nSıralamaları yapay olarak şişirmek ya da build'leri olduğundan daha iyi göstermek için açıklanmamış tekniklere başvurmak takdiri hak eden bir şey değil.\n\n# Özür dilerim\n• Traizer'dan, projeden ayrıldığım için; oysa adil olmadığını ve taraflı olduğunu düşündüğüm kararlarla ilgili endişelerimi defalarca dile getirdim ve devam ederse ayrılmak zorunda kalacağım konusunda onu uyardım.\n• Build'lerini siteye eklemeye çalıştığım geliştiricilerden (Bogdy, Vodka, Luna, OceanPort ve build'lerini test ettiğim diğerleri), commit'lerim Traizer tarafından geri alındığı için.\n• Buildwatch topluluğundan, bu durumu saran tüm kafa karışıklığı ve karmaşa için.\n• Ve kendimden, Traizer'a güvendiğim ve \"güvensiz\" hissettiği için sunucunun sahipliğini ona devrettiğim için (insanlığa fazla inancım var).\n\n# Yeni projemiz actiVIty artık yayında!\nBuildwatch'ın başta üzerine kurulduğu ilkelerle, şeffaflık ve adaletten ödün vermeden yola devam ediyoruz.\nİstersen sen de bize katılabilirsin.\nDiscord: https://discord.gg/V3PH3NQwAy\nWeb sitesi: https://activity.wtf/?v=2"
-		},
-		"access": {
-			"title": "BuildWatch'a nasıl erişebilirim?",
-			"body": "Buildwatch'ın durumuyla ilgili şu an paylaşabileceğimiz başka bir bilgi yok. Doğrulayabileceğimiz tek şey, barındırmayı biz sağladığımız için sunucuları geri aldığımız.\nBuildwatch büyük ihtimalle Traizer yeni bir barındırma ortamı kurduğunda tekrar yayına dönecek."
-		}
+		"ctaButton": "Yöntemi oku"
 	},
 	"error": {
 		"notFound": "Sayfa bulunamadı",
@@ -318,7 +329,6 @@
 			"other": "actiVIty / {count} build"
 		},
 		"heading": "Tüm build'ler",
-		"intro": "actiVIty puanına göre sıralı. Eski puan sütunu, eski test raporlarındaki elle yazılmış rakamdır; ikisinin nerede ayrıştığını görebilmen için tutuluyor.",
 		"filter": "İsme veya yapımcıya göre filtrele",
 		"filterLabel": "Build'leri filtrele",
 		"hideRetired": "Emekli build'leri gizle",
@@ -326,11 +336,29 @@
 		"colBuild": "Build",
 		"colFps": "FPS",
 		"colStability": "Kararlılık",
-		"colGraphics": "Grafik",
 		"colLastChange": "Son değişiklik",
-		"otherRig": "Referans sistemde değil, {gpu} üzerinde ölçüldü",
-		"noneSeen": "Görülmedi",
-		"otherRigNote": "* FPS, referans RTX 5060 Ti sisteminden farklı bir ekran kartında ölçüldü, bu yüzden doğrudan karşılaştırılamaz."
+		"noneSeen": "Görülmedi"
+	},
+	"review": {
+		"title": "İncelemede",
+		"eyebrow": {
+			"one": "actiVIty / incelemede {count} depo",
+			"other": "actiVIty / incelemede {count} depo"
+		},
+		"heading": "İncelemede",
+		"intro": "Ekibin şu anda kontrol ettiği depolar. Henüz puanları, benchmark'ları veya indirmeleri yok.",
+		"badge": "İncelemede",
+		"added": "eklendi: {ago}",
+		"listLabel": "İncelemedeki depolar",
+		"updated": "Liste güncellendi: {ago}",
+		"emptyTitle": "Şu anda incelemede bir şey yok",
+		"emptyBody": "Depolar, ekip onları kontrol ederken puan almadan önce burada görünür.",
+		"homeTitle": "İncelemede",
+		"homeIntro": "Şu anda kontrol ediliyor. Henüz puan veya indirme yok.",
+		"seeAll": {
+			"one": "İncelemedeki {count} depoyu gör",
+			"other": "İncelemedeki {count} deponun hepsini gör"
+		}
 	},
 	"activity": {
 		"title": "Etkinlik",
@@ -386,32 +414,29 @@
 		"title": "Tahmin",
 		"eyebrow": "actiVIty / tahmin",
 		"heading": "Benim PC'mde çalışır mı?",
-		"intro": "Her build'in benchmark'ından, donanımına göre ölçeklenmiş kaba bir tahmin. Bu bir test değil formül olduğu için bir aralık verir. Test edenler build'i tam senin kartında çalıştırdıysa onun yerine o rakam gösterilir.",
 		"loadError": "Tahmin aracı yüklenemedi.",
 		"setup": "Senin sistemin",
 		"build": "Build",
-		"buildHint": "Sadece benchmark referansı olan build'ler tahmin edilebilir.",
 		"gpu": "Ekran kartı",
 		"cpu": "İşlemci",
 		"ram": "Sistem belleği",
 		"rt": "Işın izleme",
 		"off": "Kapalı",
 		"on": "Açık",
+		"console": "Konsol profili",
 		"vram": "Video belleği (GB)",
-		"measured": "Test edenler tarafından bu kartta ölçüldü",
+		"vramHint": "Bu karta takılı kapasiteyi tam GB olarak girin (1–64). Bu değer tahmini etkiler.",
+		"measuredVramNote": "Test sonucu bu GPU modeli içindir; seçilen VRAM yalnızca aşağıdaki formül aralığını değiştirir.",
 		"projection": "Kaba tahmin",
-		"measuredBody": "{gpu} üzerinde {build} için bildirilen medyan kare hızı, ışın izleme kapalı. Eski test raporlarından aktarıldı.",
 		"wouldGuess": "Aşağıdaki formül {low}–{high} FPS tahmin ederdi.",
 		"projectedBody": "{build} için olası ortalama; %1 düşükler {low} FPS civarında. Bu sistemi tam olarak kimse test etmedi, o yüzden bunu bir rehber olarak gör.",
 		"barLabel": "30 FPS hedefine göre",
 		"barNote": "Çubuk, orta değeri 30 FPS hedefine göre gösterir.",
 		"factorsTitle": "Rakamı neler etkiliyor",
-		"factorsNote": "Build'in benchmark ortalamasından başlar ve her faktörle çarpar. Hiçbir build yaklaşık 35 FPS'in üstünde kalamadığı için 26 FPS'in üstündeki değerler aşağı çekilir. Aralık ±%25'tir.",
 		"factor": {
 			"gpu": "Ekran kartı",
 			"gpuWhy": "{gpu}, test kartının hızının %{pct}'i kadar.",
 			"entry": "Giriş seviyesi kart",
-			"entryWhy": "RTX 4060'tan yavaş kartlar bu build'lerde fazladan kare kaybeder.",
 			"cpu": "İşlemci",
 			"cpuWhy": "Çeviri işi CPU'ya yüklenir; {cpu} için değer {rating}.",
 			"ram": "Sistem belleği",
@@ -420,18 +445,15 @@
 			"vramWhy": "Zirvede {need} GB civarına çıktı; senin kartında {have} GB var.",
 			"vendor": "Üretici desteği",
 			"vendorWhy": "Bu build {vendor} kartlar için ayarlandı.",
+			"console": "Konsol profili",
 			"rt": "Işın izleme",
 			"rtWhy": "Işın izlemeyi açmak kare hızının yaklaşık dörtte biri ile üçte biri arasını götürür."
-		},
-		"vramHint": "Bu karta takılı kapasiteyi tam GB olarak girin (1–64). Bu değer tahmini etkiler.",
-		"measuredVramNote": "Test sonucu bu GPU modeli içindir; seçilen VRAM yalnızca aşağıdaki formül aralığını değiştirir."
+		}
 	},
 	"method": {
 		"title": "Puanlama nasıl çalışır",
 		"eyebrow": "actiVIty / yöntem",
-		"intro": "Eski test raporları her build'e elle yazılmış tek bir puan veriyordu. actiVIty artık puanı parçalardan hesaplıyor, her parçanın nereden geldiğini söylüyor ve kimsenin ölçmediği şeyi tahmin etmek yerine dışarıda bırakıyor.",
 		"partsTitle": "Beş parça",
-		"partsIntro": "Her build beş şeye göre puanlanır. Her birinin puandaki payı sabittir ve yayınlanmıştır.",
 		"weightLabel": "{label} ağırlığı",
 		"togetherTitle": "Hepsini bir araya getirmek",
 		"togetherIntro": "Ölçülenlerin ağırlıklı ortalaması, başka hiçbir şey değil.",
@@ -459,9 +481,7 @@
 				"text": "Tahmini ya da güvenilecek kadar ölçüm yok."
 			}
 		},
-		"pacingNote": "Kare akışı en az {minFrames} kaydedilmiş kare gerektirir. {gpu} referans sistemi dışındaki herhangi bir karttan gelen FPS işaretlenir, çünkü daha hızlı bir kart build'i olduğundan daha iyi gösterir.",
 		"disagreeTitle": "Eski test raporlarıyla en çok ayrıştığımız yerler",
-		"disagreeIntro": "Aynı girdiler, elle değil yayınlanmış ağırlıklarla puanlandı.",
 		"disagreeRow": "Burada {here} · eski raporlarda {old} · {diff}",
 		"sourcesTitle": "Veriler nereden geliyor",
 		"sourcesIntro": "Önce aktarılan geçmiş, sonra canlı kaynaklar.",
@@ -469,10 +489,6 @@
 		"historyBody": "Build'ler, puanlamalar, benchmark'lar ve tüm puan geçmişi eski test raporlarından aktarıldı; puanı değiştiren her rapordan yeniden oluşturuldu. Yeni değişiklikler burada kimin yaptığı ve nedeniyle birlikte kaydedilir.",
 		"repoTitle": "Depo etkinliği",
 		"repoBody": "Commit'ler, sürümler, etiketler ve fork'lar doğrudan GitHub ve Gitea API'lerinden gelir. Gösterilirler, asla puanlanmazlar.",
-		"rigsTitle": "Test sistemleri",
-		"mainRig": "Ana sistem",
-		"lowEndRig": "Düşük donanımlı sistem",
-		"rigsNote": "actiVIty'nin belirttiği şekilde. Bazı benchmark'lar başka kartlarda yapıldı; her biri hangisi olduğunu belirtir.",
 		"droppedTitle": "Neleri çıkardık",
 		"dropped1": "Çıkış tarihi geri sayımı ve \"şu tarihe kadar oynanabilir\" tahmini. O tarihi kimse bilemez.",
 		"dropped2": "Tahmin aracındaki \"yapay zekâ analizi\" adımları. Her zaman sabit bir formüldü; artık bunu açıkça söylüyor ve faktörlerini gösteriyor.",
@@ -516,7 +532,6 @@
 			"system": "Sistem",
 			"avgFps": "Ortalama FPS",
 			"stability": "Kararlılık",
-			"graphics": "Grafik",
 			"story": "Hikâye",
 			"firstRecorded": "İlk kayıt",
 			"lastChanged": "Son değişiklik",
@@ -533,8 +548,6 @@
 		"benchmark": "Benchmark",
 		"verdict": "Sonuç: {verdict}",
 		"rigNotRecorded": "Sistem kaydedilmedi",
-		"referenceRig": " · referans sistem",
-		"notReferenceRig": " · referans sistem değil, bu yüzden FPS diğer build'lerle doğrudan karşılaştırılamaz",
 		"fullLog": {
 			"one": "Tam kare süresi kaydı: {frames} kare.",
 			"other": "Tam kare süresi kaydı: {frames} kare."
@@ -609,7 +622,6 @@
 			"one": "{date} tarihinden beri {count} kayıtlı değişiklik",
 			"other": "{date} tarihinden beri {count} kayıtlı değişiklik"
 		},
-		"oldScoreSeries": "Eski puan (elle yazılmış)",
 		"historyAria": "{name} için zaman içinde actiVIty puanı ve eski puan",
 		"oneRecord": "Şimdilik tek bir kayıt var. Grafik ilk değişiklikten sonra görünür.",
 		"everyChangeKept": "Her değişiklik saklanır. Hiçbir şeyin üzerine yazılmaz.",
@@ -620,7 +632,6 @@
 			"status": "Durum",
 			"fps": "FPS",
 			"stability": "Kararlılık",
-			"graphics": "Grafik",
 			"story": "Hikâye",
 			"source": "Kaynak"
 		},

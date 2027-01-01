@@ -1,11 +1,14 @@
 //! actiVIty server: JSON API, repo tracker and the static SvelteKit build, in one binary.
 
 mod api;
+mod bot_publish;
 mod discord;
 mod embed;
 mod news;
 mod og;
+mod progress;
 mod public_api;
+mod review;
 mod score;
 mod seed;
 mod tracker;
@@ -41,7 +44,7 @@ async fn main() -> Result<()> {
     if seed::seed_if_empty(&pool).await? {
         tracing::info!("seeded the database from the BuildWatch import");
     } else if let Some(r) = seed::sync_if_changed(&pool).await? {
-        tracing::info!(added = ?r.added, updated = ?r.updated, retired_benchmarks = r.retired_benchmarks, "synced the database with builds.json");
+        tracing::info!(added = ?r.added, updated = ?r.updated, retired_benchmarks = r.retired_benchmarks, retired_builds = ?r.retired_builds, "synced the database with builds.json");
     }
 
     let github_token = var("GITHUB_TOKEN");
@@ -87,7 +90,7 @@ async fn main() -> Result<()> {
     let site_url = var("SITE_URL").map(|u| u.trim_end_matches('/').to_string());
     let public = public_api::Public::new(var("API_RATE_LIMIT").and_then(|v| v.parse().ok()).unwrap_or(120));
     public.clone().spawn_flusher(pool.clone());
-    let state = api::AppState { pool, tracker, news, discord, editor_token: var("EDITOR_TOKEN"), poll_secs, tracker_enabled, site_url, public };
+    let state = api::AppState { pool, tracker, news, discord, editor_token: var("EDITOR_TOKEN"), review_token: var("REVIEW_TOKEN"), bot_token: var("BOT_TOKEN"), poll_secs, tracker_enabled, site_url, public, cache: Default::default() };
     // Built files as they are; every page route gets index.html with its link-preview tags (og.rs).
     let spa = ServeDir::new(&web_dir)
         .append_index_html_on_directories(false)

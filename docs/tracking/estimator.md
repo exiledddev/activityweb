@@ -1,6 +1,6 @@
 # Hardware estimator
 
-The `/estimate` page ("Will it run on my PC?") projects a build's FPS on the visitor's GPU, CPU, RAM and ray-tracing choice, from a fixed model file, entirely in the browser. Also covers the home page's "Since EXE was released" timer, which is not the estimator.
+The `/estimate` page ("Will it run on my PC?") projects a build's FPS on the visitor's GPU, CPU, RAM, console profile (Series S / Series X) and ray-tracing choice, from a fixed model file, entirely in the browser. Also covers the home page's "Since EXE was released" timer, which is not the estimator.
 
 > Read this when: you change `web/src/lib/estimator.ts`, the estimate page, or `research/buildwatch/estimator-model.json`, or someone asks how the "prediction" is made.
 
@@ -8,61 +8,44 @@ The `/estimate` page ("Will it run on my PC?") projects a build's FPS on the vis
 
 | Path | What it does |
 |---|---|
-| `research/buildwatch/estimator-model.json` | The model: `gpus`, `cpus`, `buildBaselines`, `measuredRtOffMedianFpsByGpu`, plus documentation-only keys. |
+| `research/buildwatch/estimator-model.json` | The model: `gpus`, `cpus`, `buildBaselines`, `consoleProfile`, `measuredFairFps`, plus documentation-only keys. |
 | `server/src/api.rs` `estimator()` | `GET /api/estimator`: returns the model file verbatim (`include_str!`, `Content-Type: application/json`). |
 | `web/src/lib/estimator.ts` | Types (`Gpu`, `Cpu`, `Baseline`, `Model`, `Factor`, `Estimate`) and `estimate()`. |
 | `web/src/routes/estimate/+page.ts` | Loads the model from `/api/estimator`. |
-| `web/src/routes/estimate/+page.svelte` | Form (build, GPU, CPU, RAM 8/16/32/64, VRAM 1–64 GB, RT off/on), result card, factor list. |
+| `web/src/routes/estimate/+page.svelte` | Form (build, GPU, CPU, RAM 8/16/32/64, VRAM 1–64 GB, console profile Series S/X, RT off/on), result card, factor list. |
 | `web/src/lib/components/app/SinceRelease.svelte` | Home-page release timer (hard-coded, unrelated to the estimator). |
 
 ## Where it runs
 
-All computation is client-side in `estimate()`. The server only serves the JSON. In the static preview build the model is the snapshot `data/estimator.json` (`web/scripts/build-preview.sh`). The page lists only builds from `/api/overview` whose `id` has an entry in `buildBaselines` (9 today: `cnf`, `darner`, `foxhound`, `jaxe`, `revictory`, `mandy`, `vesper`, `victory-xmem`, `leila`). Defaults: GPU `rtx4060`, CPU `7600x`, RAM 32 GB, RT off, and VRAM set to the selected GPU's `defaultVram`. The VRAM field can be changed to any whole-GB value from 1 to 64; changing the GPU resets it to that GPU's catalog default.
+All computation is client-side in `estimate()`. The server only serves the JSON. In the static preview build the model is the snapshot `data/estimator.json` (`web/scripts/build-preview.sh`). Since the fair-test rescore (11 Dec 2026) `buildBaselines` has every build on the site (32), so the page lists them all. Defaults: GPU `rtx5050m` (the reference card), CPU `7600x`, RAM 32 GB, Series S, RT off, VRAM = the GPU's `defaultVram`.
 
-## Formula (`estimate(m, buildId, gpu, cpu, ramGb, vramGb, rt)`)
+## Formula (`estimate(m, buildId, gpu, cpu, ramGb, vramGb, rt, profile)`)
 
-Returns `null` if the build has no baseline. `base = m.buildBaselines[buildId]`.
+Every baseline is the build's fair-test FPS on our RTX 5050 Laptop (`gpuPerf 0.5`): Series S, the console's own settings, frame-rate cap 60, ray tracing at its lowest. It is the same FPS the site score uses (`basis`: `ours` = our fair run, `tester` = a Discord tester's fair run scaled to our PC, `old` = old FPS x 0.86).
 
-| Factor (label) | Value | Shown when |
-|---|---|---|
-| Graphics card | `gpuF = (gpu.perf / base.gpuPerf) ^ base.gpuW` | always |
-| Entry-level card | `sub = gpu.perf < 0.66 ? max(0.54, (gpu.perf / 0.66) ^ 0.78) : 1` (0.66 = RTX 4060) | `sub < 1` |
-| Processor | `cpu.perf < 0.85 ? max(0.56, (cpu.perf / 0.85) ^ 0.72) : min(1.08, (cpu.perf / base.cpuPerf) ^ 0.22)` | always |
-| System memory | `ram <= 8: 0.58`; `< 16: 0.75`; `< base.ramNeed: max(0.84, 1 - (ramNeed - ram) * 0.01)`; else 1 | `< 1` |
-| Video memory | `short = max(0, base.vramNeed - vramGb)`; `short > 0 ? max(0.52, 1 - short * 0.052) : 1` | `< 1` |
-| Vendor support | `gpu.vendor === 'amd' ? base.amdPenalty : base.nvPenalty` | `!= 1` |
-| Ray tracing | RT on: 0.66 AMD, 0.74 otherwise | RT on |
+| Factor | Value |
+|---|---|
+| Graphics card | `(gpu.perf / 0.5) ^ 0.42`. `gpuW 0.42` is fitted to the four same-build, same-version pairs of our fair runs and testers' (funk RTX 5070 Ti, larpcity and oceandrive RTX 5090, oceandrive RTX 5080): misses -16%, -6%, +4%, +8% (`_fairFit`). |
+| Entry-level card | `entry(gpu.perf) / entry(base.gpuPerf)` with `entry(p) = p < 0.66 ? max(0.54, (p/0.66)^0.78) : 1`. Relative, because the reference card is entry-level itself: a faster card gains the reference's penalty back. |
+| Processor, RAM, VRAM, vendor | As before (`ramNeed 16`; `vramNeed` from the fair run's peak VRAM, else 7.5 GB). |
+| Console profile | Series S (the baseline): 1. Series X: `seriesXOverS` 0.78 (mean of the testers' 9 same-PC pairs), or `seriesXOverSSmallVram` 0.29 on cards under `smallVramGb` 10 GB (our 8 GB card runs out of video memory on Series X: 0.14-0.52). |
+| Ray tracing | On: 0.74 NVIDIA / 0.66 AMD. |
 
-```ts
-avg = base.avg * gpuF * sub * cpuF * ramF * vramF * vendorF * rtF;
-if (avg > 26) avg = 26 + 9 * (1 - Math.exp(-(avg - 26) / 9));   // soft cap
-avg = clamp(avg, 1, 35);
-onePercent = max(0.4, min(avg * 0.72, avg * (base.low / base.avg) * ramF));
-low  = avg * 0.75;  high = avg * 1.25;                           // the ±25% range
-measured = !rt ? m.measuredRtOffMedianFpsByGpu[buildId]?.[gpu.id] ?? null : null;
-kind = measured !== null ? 'measured' : 'projected';
-```
+`avg` is clamped to 1..60 (the fair test's cap); there is no soft cap any more. The range is ±25%.
 
-All outputs are rounded to 1 decimal. `vramShortGb` is returned too.
+`measured = !rt ? m.measuredFairFps[buildId]?.[profile]?.[gpu.id] ?? null : null`: a fair run on that exact card and console profile (our RTX 5050 Laptop, or a tester's RTX 5070 Ti, 5080, 5090 or RX 9070 XT, Series S or X) is shown as measured. Starting the projection from the nearest measured card instead of the baseline was tried (11 Dec 2026) and dropped: leave-one-out over the 23 measured runs gave a median miss of 15% against 10% for the baseline path.
+
+### Accuracy (11 Dec 2026)
+
+Against all 27 fair runs (ours and testers', both consoles): median miss 9%. On testers' cards, which the baselines are not taken from, within 16% except MiniXS Series X (-25%). Series X on 8 GB cards is the weak spot: our own runs there range from 3 to 10 FPS (oceandrive +103%, larpcity -44%).
 
 ### What the page shows
 
-- `kind === 'measured'`: the tester-measured median FPS associated with that GPU id (RT off), labelled "Imported from old bench reports", plus "The formula below would have guessed {low}-{high} FPS."
-- If the entered VRAM differs from `gpu.defaultVram`, the measured result also says that the tester number is for the GPU model and that the selected VRAM only changes the formula range. The measurement table is keyed by GPU id and does not distinguish capacity variants.
-- `kind === 'projected'`: "{low}-{high} FPS" and "1% lows near {onePercent}".
-- A bar of the middle figure against 30 FPS, and the factor list with each `value` and `why`.
+The measured FPS or the projected range, the 1% low, a line saying where the build's baseline comes from (`estimate.basis.*`), and the factors. If the entered VRAM differs from `gpu.defaultVram`, a measured result also says it is for the GPU model and that the VRAM only changes the formula range: `measuredFairFps` is keyed by GPU id and does not tell capacity variants apart.
 
 ### VRAM input
 
-The form starts from `gpu.defaultVram`, then passes the selected capacity to `estimate()` as `vramGb`. The input accepts whole GB from 1 through 64, is clamped and rounded when it loses focus, and resets to the catalog default when the GPU changes. An empty field returns to that default. The existing VRAM penalty formula is unchanged: it compares the selected capacity with `base.vramNeed`, applies the current shortfall factor to the projected range, and does not alter a tester-reported median. `defaultVram` remains the fallback and initial value; it is not a claim that every card of that model has the same capacity.
-
-### Example
-
-Darner on an RTX 3060 (`perf 0.56`, 12 GB), Ryzen 5 7600X (`perf 0.96`), 32 GB, RT off. Baseline `avg 18.0, gpuPerf 1.0, gpuW 0.55, cpuPerf 1.0, vramNeed 11.1, ramNeed 24`.
-
-- Graphics card `0.56^0.55 = 0.727`, Entry-level `(0.56/0.66)^0.78 = 0.880`, Processor `min(1.08, 0.96^0.22) = 0.991`, RAM 1, VRAM 1, vendor 1.
-- `avg = 18.0 x 0.727 x 0.880 x 0.991 = 11.4`, range 8.6-14.3, 1% low about 5.7.
-- `measuredRtOffMedianFpsByGpu.darner.rtx3060 = 15.0` exists, so the page shows **15 FPS, measured**, and notes the formula would have said 8.6-14.3.
+Starts at `gpu.defaultVram` and resets to it when the GPU changes. Accepts whole GB from 1 to 64; it is rounded and clamped when it loses focus, and an empty field returns to the default. The value goes to `estimate()` as `vramGb`, where it drives the VRAM shortfall factor and, below `smallVramGb` (10 GB), which Series X ratio is used.
 
 ## The model file
 
@@ -70,11 +53,12 @@ See [seed-data.md](seed-data.md) for the full schema. In short:
 
 | Key | Type | Used by `estimator.ts` |
 |---|---|---|
-| `gpus` | 42 x `{id, name, vendor ('nvidia'/'amd'), perf, defaultVram}`; `perf` relative to RTX 5060 Ti = 1.0 | yes; `defaultVram` seeds the editable VRAM field |
+| `gpus` | 43 x `{id, name, vendor ('nvidia'/'amd'), perf, defaultVram}`; `perf` relative to RTX 5060 Ti = 1.0 | yes; `defaultVram` seeds the VRAM field |
 | `cpus` | 57 x `{id, name, group, perf}` | yes |
-| `buildBaselines` | 9 x `{avg, low, peak, gpuPerf, cpuPerf, cpuW, gpuW, vramNeed, ramNeed, amdPenalty, nvPenalty, baseStab}` keyed by build id | yes (`peak`, `cpuW`, `baseStab` are not used) |
-| `measuredRtOffMedianFpsByGpu` | `{buildId: {gpuId: fps}}` for 6 builds | yes, exact GPU match only |
-| `_about`, `fallbackBaseline`, `formula` | strings / object of strings describing BuildWatch's original estimator | no (documentation) |
+| `buildBaselines` | 15 x `{avg, low, peak, gpuPerf, cpuPerf, cpuW, gpuW, vramNeed, ramNeed, amdPenalty, nvPenalty, baseStab}` keyed by build id | yes (`peak`, `cpuW`, `baseStab` are not used) |
+| `consoleProfile` | `{baseline: 'series-s', seriesXOverS: 0.78, smallVramGb: 10, seriesXOverSSmallVram: 0.29, _basis}` | yes |
+| `measuredFairFps` | `{buildId: {'series-s'/'series-x': {gpuId: fps}}}`: fair runs (RT lowest) on an exact card, 10 builds; runs on older versions, broken-looking runs and passes on the build's own settings are left out (see gen notes) | yes, exact GPU and profile match only |
+| `_about`, `_dec9Basis`, `fallbackBaseline`, `formula` | strings / object of strings describing BuildWatch's original estimator | no (documentation) |
 
 ## Differences from BuildWatch's original estimator (`formula` in the model)
 
@@ -89,7 +73,7 @@ actiVIty kept the core multiplication but dropped or simplified parts:
 
 ## How to update the model
 
-1. Edit `research/buildwatch/estimator-model.json` (add a GPU/CPU, a baseline keyed by the build's `builds.id`, or measured FPS keyed by build id then GPU id).
+1. Edit `research/buildwatch/estimator-model.json` (add a GPU/CPU, a baseline keyed by the build's `builds.id`, or a fair-run FPS in `measuredFairFps` keyed by build id, console profile, then GPU id). After a rescore, baselines should match the FPS the build's score uses.
 2. Keep `gpu.vendor` to `nvidia` or `amd` (the TS type also allows `intel`; RT then uses the 0.74 multiplier).
 3. Rebuild and restart the server: the file is compiled in with `include_str!`, so a running server keeps the old model.
 4. If you change the shape, update the interfaces in `web/src/lib/estimator.ts`.
@@ -103,8 +87,8 @@ actiVIty kept the core multiplication but dropped or simplified parts:
 
 - `cpuW` exists in every baseline but the CPU factor ignores it; `gpuW` is used.
 - The "Vendor support" text says "tuned for AMD" or "tuned for NVIDIA" based only on whether `nvPenalty < 1`.
-- Measured numbers are medians; the projection is an average. The page labels them, but they are not the same statistic.
-- `larpcity` and `oceandrive` (the top builds) have no baseline, so they cannot be selected.
+- Baselines with `basis: 'old'` are old FPS x 0.86 on mixed rigs, not fair runs; the page says so under the result.
+- The tester scaling in the site scores (x 0.43 RTX 5070 Ti, x 0.38 RTX 5090, x 0.45 RX 9070 XT) is measured per card, while the estimator uses the fitted `gpuW 0.42`; they differ by up to about 15%. Since 12 Dec 2026 the FPS tags (not scored) convert every fair run to an RTX 4070 with the estimator's curve (x 1.689 from our laptop).
 - `_about` says "Purely client-side heuristic; no server." That still holds for computation; the server only serves the file.
 
 ## Related

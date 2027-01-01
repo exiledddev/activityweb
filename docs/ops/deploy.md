@@ -44,6 +44,7 @@ Read in `server/src/main.rs` via `var()` (empty or whitespace-only values count 
 | `POLL_SECONDS` | 300 with token, 3600 without | |
 | `TRACKER` | on | `off` disables tracker, X news and Discord loops. |
 | `EDITOR_TOKEN` | unset | Enables `/api/editor/*` (snapshots, sync, pinning X posts, public API keys) with `Authorization: Bearer ...`. Use a long random value. |
+| `BOT_TOKEN` | unset | The tester bot's own token for its three routes. The nginx rule that lets only the bot in is in [../backend/bot-publish.md](../backend/bot-publish.md#turning-it-on). |
 | `X_BEARER_TOKEN` | unset | Optional; X API bills per post read. Without it, pin posts with `POST /api/editor/news`. |
 | `X_HANDLES` | `nathanRdev,tlafinas` | Comma-separated, `@` stripped. |
 | `X_POLL_SECONDS` | 1800 | |
@@ -259,6 +260,7 @@ Downtime is a few seconds. Old browser tabs keep working for the hashed assets t
 
 ## Gotchas / known inconsistencies
 
+- **activity.wtf (as of 2026-12-09):** nginx there allows only `GET`/`HEAD` and `EDITOR_TOKEN` is not set, so the editor routes (`POST`/`DELETE` on `/api/editor/...`, including `/api/editor/keys`) return 405 or 403. Making or revoking keys over the web needs `EDITOR_TOKEN` set and nginx allowing `POST`/`DELETE` on `/api/editor/`. Its nginx also never adds `Cache-Control: no-store` to `/api/`, so the separate `/api/v1/embed/` location above is not needed there: the app's own `public, max-age=60` already gets through.
 - No `.env` loading in the binary; `server/.env.example`'s "Copy to .env" works only via `EnvironmentFile=` or shell export.
 - `server/.env.example` omits `X_BEARER_TOKEN`, `X_HANDLES`, `X_POLL_SECONDS`, `DISCORD_INVITE` (it does have `SITE_URL`).
 - The top-level `README.md` "Why SQLite" says it "backs up by copying one file". With WAL that is only safe when the server is stopped; use `.backup`.

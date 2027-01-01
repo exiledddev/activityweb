@@ -1,13 +1,11 @@
 <script lang="ts">
+	import Icon from '#lib/components/app/Icon.svelte';
 	import { onMount } from 'svelte';
-	import { mode } from 'mode-watcher';
+	const mode = { current: 'dark' as const }; // Framework5 is dark only
 	import { api } from '#lib/api.js';
 	import { ago } from '#lib/format.js';
 	import { t } from '#lib/i18n/index.svelte.js';
 	import CreatorChip from './CreatorChip.svelte';
-	import HeartIcon from '@lucide/svelte/icons/heart';
-	import RepeatIcon from '@lucide/svelte/icons/repeat-2';
-	import MessageIcon from '@lucide/svelte/icons/message-circle';
 
 	interface Post {
 		id: string;
@@ -82,44 +80,44 @@
 	}
 </script>
 
-<section class="flex flex-col items-center gap-3 pt-24 text-center" data-reveal>
+<section class="mt-16 flex flex-col items-center gap-4 text-center" data-reveal>
 	<p class="type-eyebrow">{t('news.eyebrow')}</p>
 	<h2 class="type-title m-0">{t('news.title')}</h2>
-	<p class="m-0 max-w-[56ch] text-[15px] text-text-2">{t('news.intro')}</p>
+	<p class="f5-lead m-0 max-w-[56ch] !text-[18px]">{t('news.intro')}</p>
 </section>
 
 {#if feed === null}
-	<div class="mx-auto mt-8 grid w-full max-w-[1000px] grid-cols-1 gap-[18px] md:grid-cols-2" aria-busy="true">
-		{#each [0, 1] as i (i)}<div class="race-item h-40 animate-pulse"></div>{/each}
+	<div class="mx-auto mt-2 grid w-full max-w-[1000px] grid-cols-1 gap-6 md:grid-cols-2" aria-busy="true">
+		{#each [0, 1] as i (i)}<div class="f5-widget f5-skeleton h-40"></div>{/each}
 	</div>
 {:else if native}
-	<div class="mx-auto mt-8 grid w-full max-w-[1000px] grid-cols-1 gap-[18px] md:grid-cols-2" data-reveal>
+	<div class="mx-auto mt-2 grid w-full max-w-[1000px] grid-cols-1 gap-6 md:grid-cols-2" data-reveal>
 		{#each feed.posts.slice(0, 6) as p (p.id)}
-			<a href={p.url} target="_blank" rel="noopener noreferrer" class="race-item flex flex-col gap-3 p-4 text-left">
+			<a href={p.url} target="_blank" rel="noopener noreferrer" class="f5-widget f5-widget--flush text-left">
 				<span class="flex items-center gap-2.5">
 					{#if p.avatarUrl}
 						<img src={p.avatarUrl} alt="" width="36" height="36" loading="lazy" referrerpolicy="no-referrer" class="size-9 rounded-full bg-sunken object-cover" />
 					{/if}
 					<span class="flex min-w-0 flex-col">
 						<span class="truncate text-[14px] font-semibold text-text">{p.name}</span>
-						<span class="truncate text-[12px] text-text-3">@{p.handle} · {ago(p.createdAt)}</span>
+						<span class="truncate font-ui text-[13px] text-text-3">@{p.handle} · {ago(p.createdAt)}</span>
 					</span>
 				</span>
 				<p class="m-0 whitespace-pre-line break-words text-[14px] text-text-2">{p.text}</p>
-				<span class="mt-auto flex gap-4 text-[12px] text-text-3 [&_svg]:size-3.5">
-					<span class="inline-flex items-center gap-1"><MessageIcon aria-hidden="true" />{short(p.replies)}<span class="sr-only">{t('news.replies')}</span></span>
-					<span class="inline-flex items-center gap-1"><RepeatIcon aria-hidden="true" />{short(p.reposts)}<span class="sr-only">{t('news.reposts')}</span></span>
-					<span class="inline-flex items-center gap-1"><HeartIcon aria-hidden="true" />{short(p.likes)}<span class="sr-only">{t('news.likes')}</span></span>
+				<span class="mt-auto flex gap-4 font-ui text-[13px] text-text-3 [--f5-icon-size:14px]">
+					<span class="inline-flex items-center gap-1"><Icon name="chat_bubble" />{short(p.replies)}<span class="sr-only">{t('news.replies')}</span></span>
+					<span class="inline-flex items-center gap-1"><Icon name="repeat" />{short(p.reposts)}<span class="sr-only">{t('news.reposts')}</span></span>
+					<span class="inline-flex items-center gap-1"><Icon name="favorite" />{short(p.likes)}<span class="sr-only">{t('news.likes')}</span></span>
 				</span>
 			</a>
 		{/each}
 	</div>
 {:else if pins.length}
-	<div bind:this={embedHost} class="news-pins mx-auto mt-8 w-full max-w-[1000px] columns-1 gap-[18px] md:columns-2" data-reveal>
+	<div bind:this={embedHost} class="news-pins mx-auto mt-2 w-full max-w-[1000px] columns-1 gap-6 md:columns-2" data-reveal>
 		{#each pins as p (p.id)}
-			<div class="mb-[18px] break-inside-avoid">
+			<div class="mb-6 break-inside-avoid">
 				{#key mode.current}
-					<blockquote class="twitter-tweet race-item m-0 flex flex-col gap-2 p-4 text-left" data-theme={mode.current === 'dark' ? 'dark' : 'light'} data-dnt="true" data-conversation="none">
+					<blockquote class="twitter-tweet f5-widget f5-widget--flush m-0 text-left" data-theme={mode.current === 'dark' ? 'dark' : 'light'} data-dnt="true" data-conversation="none">
 						<CreatorChip handle={p.handle} />
 						<a href={p.url} target="_blank" rel="noopener noreferrer" class="w-fit text-[13px] font-semibold text-signal-hi">
 							{t(embedsFailed ? 'news.readOnX' : 'news.loadingPost')}
@@ -135,11 +133,11 @@
 		{/each}
 	</p>
 {:else}
-	<div class="mx-auto mt-8 grid w-full max-w-[1000px] grid-cols-1 gap-[18px] md:grid-cols-2" data-reveal>
+	<div class="mx-auto mt-2 grid w-full max-w-[1000px] grid-cols-1 gap-6 md:grid-cols-2" data-reveal>
 		{#each handles as handle (handle)}
-			<a href="https://x.com/{handle}" target="_blank" rel="noopener noreferrer" class="race-item flex items-center justify-between gap-3 p-4">
+			<a href="https://x.com/{handle}" target="_blank" rel="noopener noreferrer" class="f5-widget f5-widget--flush !flex-row items-center justify-between gap-3 !py-4 !pl-4">
 				<CreatorChip {handle} />
-				<span class="text-[13px] font-semibold text-signal-hi">{t('news.seePosts')}</span>
+				<span class="inline-flex items-center gap-1.5 font-semibold text-text-2">{t('news.seePosts')}<Icon name="arrow_forward" size={20} /></span>
 			</a>
 		{/each}
 	</div>
