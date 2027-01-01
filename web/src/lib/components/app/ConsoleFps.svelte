@@ -2,7 +2,7 @@
 	import type { ConsoleFps } from '#lib/api.js';
 	import { t } from '#lib/i18n/index.svelte.js';
 
-	// FPS per console profile under a build's name, on an RTX 4070: "=" the average of the build's fair runs,
+	// FPS per console profile under a build's name, on an RTX 5070 Ti: "=" the average of the build's fair runs,
 	// "≈" (dotted border) an estimate for a build with no fair run. The note says where each number comes from.
 	// Series S before Series X.
 	// compact: smaller chips that sit on the same line as the build name (BuildRow).

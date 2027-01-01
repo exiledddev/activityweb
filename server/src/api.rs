@@ -884,6 +884,28 @@ mod tests {
         assert!(ranked(&w, false).iter().any(|b| b["id"] == json!("whiplash") && b["score"]["value"].is_i64() && b["rank"].is_i64()));
     }
 
+    /// The FPS tags are RTX 5070 Ti figures: one made only from runs on that card is their plain average.
+    #[test]
+    fn fps_tags_are_for_the_rtx_5070_ti() {
+        let data: Value = serde_json::from_str(include_str!("../../research/buildwatch/builds.json")).unwrap();
+        let mut checked = 0;
+        for p in data["projects"].as_array().unwrap() {
+            for c in p["consoleFps"].as_array().into_iter().flatten() {
+                let note = c["note"].as_str().unwrap();
+                assert!(note.trim_start_matches("\u{2248} ").starts_with("RTX 5070 Ti"), "{}: {note}", p["id"]);
+                let Some((_, rest)) = note.split_once('(').filter(|_| c["averaged"] == json!(true)) else { continue };
+                let runs: Vec<&str> = rest.split(')').next().unwrap().split(", ").collect();
+                let own: Vec<f64> = runs.iter().filter_map(|r| r.strip_prefix("RTX 5070 Ti ")?.parse().ok()).collect();
+                if own.len() == runs.len() {
+                    let avg = own.iter().sum::<f64>() / own.len() as f64;
+                    assert!((avg - c["fps"].as_f64().unwrap()).abs() < 0.06, "{} {note}", p["id"]);
+                    checked += 1;
+                }
+            }
+        }
+        assert!(checked >= 10, "{checked}");
+    }
+
     /// The data file was pushed, reverted and pushed again (1 Jan 2027): the revert's rows are old-test results.
     #[tokio::test]
     async fn a_reverted_data_file_leaves_only_old_test_rows() {

@@ -208,8 +208,8 @@
 			"series-s": "Series S",
 			"series-x": "Series X",
 			"theirs": "Another tester's benchmark on their PC",
-			"estimated": "≈ RTX 4070 estimate: no fair run of this build yet.",
-			"averaged": "RTX 4070: the average of the build's fair runs, each converted to a mid-range card."
+			"estimated": "≈ RTX 5070 Ti estimate: no fair run of this build yet.",
+			"averaged": "RTX 5070 Ti: the average of the build's fair runs, each converted to that card."
 		}
 	},
 	"event": {
@@ -353,9 +353,9 @@
 		"colGraphics": "Fidelity",
 		"colLastChange": "Last change",
 		"noneSeen": "None seen",
-		"otherRigNote": "= FPS on an RTX 4070: every fair run of the build converted to that card and averaged. ≈ An estimate: no fair run of the build yet. Each run, as measured, is on the build's Benchmark tab.",
-		"estimatedFps": "≈ RTX 4070 estimate: no fair run of this build yet.",
-		"averagedFps": "= RTX 4070: the average of the build's fair runs, each converted to a mid-range card."
+		"otherRigNote": "= FPS on an RTX 5070 Ti: every fair run of the build converted to that card and averaged. ≈ An estimate: no fair run of the build yet. Each run, as measured, is on the build's Benchmark tab.",
+		"estimatedFps": "≈ RTX 5070 Ti estimate: no fair run of this build yet.",
+		"averagedFps": "= RTX 5070 Ti: the average of the build's fair runs, each converted to that card."
 	},
 	"review": {
 		"title": "Under review",
@@ -569,7 +569,7 @@
 				"2": "A build with no fair run at all has no score or rank. Its old-test results stay in its history.",
 				"3": "Estimates are not verified, so their confidence is always low, and their frame pacing is not measured.",
 				"4": "Their default-config list is filled in where we have read the build's source or launcher.",
-				"5": "The FPS tags and the builds list show an RTX 4070, a mid-range card: every fair run of the build converted with the estimator's curve and averaged (\"=\"). A build with no fair run has no tag."
+				"5": "The FPS tags and the builds list show an RTX 5070 Ti, the card most testers use: every fair run of the build converted to that card and averaged (\"=\"). A build with no fair run has no tag."
 			}
 		},
 		"why": {

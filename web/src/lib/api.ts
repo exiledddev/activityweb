@@ -45,9 +45,9 @@ export interface ConsoleFps {
 	console: 'series-s' | 'series-x';
 	fps: number;
 	ours: boolean;
-	/** An RTX 4070 estimate for a build with no fair run. Shown with "≈". */
+	/** An RTX 5070 Ti estimate for a build with no fair run. Shown with "≈". */
 	estimated?: boolean;
-	/** The average of the build's fair runs, each converted to an RTX 4070. Shown with "=". */
+	/** The average of the build's fair runs, each converted to an RTX 5070 Ti. Shown with "=". */
 	averaged?: boolean;
 	note?: string;
 }
