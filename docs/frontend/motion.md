@@ -52,12 +52,12 @@ Used on: the home page "Leading the race" score and the two best-verified scores
 
 | Where | What | Mechanism |
 |---|---|---|
-| ui `button` | Colour transitions, 1px press nudge (`active:translate-y-px`), `duration-150 ease-ncf-out` | Tailwind transitions |
+| ui `button` | Framework5 `.f5-btn`: on hover a carved button's icon circle and pill melt into one pill: the label slides to the icon side and the icon moves to the far end (480 ms, `--f5-melt`); press scales down. Reduced motion: no movement | `framework5` npm package |
 | ui `dialog` content / overlay | Fade + zoom from 97% in 200 ms; fade out 150 ms | tw-animate-css (`animate-in fade-in-0 zoom-in-[0.97]`) via bits-ui `data-state` |
 | ui `tooltip`, `select` content | Fade in 200 ms | tw-animate-css |
 | ui `tabs` trigger, nav links, rows, cards with `href`, `race-item` | Hover colour/border fades, 150 ms | Tailwind `transition-colors` / CSS in `app.css` |
 | ui `sonner` | Toast enter/leave | svelte-sonner defaults (no toasts are currently raised) |
-| `OverallProgress` | Build icon rises 2px on hover (`group-hover:-translate-y-0.5`) | Tailwind transition |
+| `ProgressChart` | Lines draw in once (Framework5 `.f5-chart.is-entering`, 380 ms), off for reduced motion | Framework5 CSS |
 | `/activity` "Load older" button | `.spin` spinner while loading | `mesh.css` `ncf-spin` keyframes, `--m-spin` (800 ms) |
 | `CreatorNews` loading | Skeleton cards with `animate-pulse` | Tailwind animation (a loop) |
 | `SinceRelease` | Timer digits change every second | `setInterval`, no transition |
@@ -88,7 +88,6 @@ The check is made when the action runs; changing the OS setting mid-visit applie
 - `countUp` has no `update`, so a new value is never re-animated either.
 - `reveal` runs only on mount. Navigating from `/builds/a` to `/builds/b` reuses the page component, so the second build does not re-reveal.
 - `animate-pulse` in `CreatorNews` and the per-second `SinceRelease` timer conflict with "nothing loops".
-- The `OverallProgress` hover lift contradicts knowledge/06 "Cards have no shadow, so nothing lifts" (it is an icon, not a card, so this may be intended).
 
 ## Related
 

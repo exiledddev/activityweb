@@ -39,6 +39,25 @@
 		"change": "Taal wijzigen",
 		"current": "Taal: {name}"
 	},
+	"accent": {
+		"label": "Accentkleur",
+		"change": "Accentkleur wijzigen",
+		"current": "Accentkleur: {name}",
+		"name": {
+			"pink": "Roze",
+			"red": "Rood",
+			"purple": "Paars",
+			"violet": "Violet",
+			"blue": "Blauw",
+			"cyan": "Cyaan",
+			"teal": "Petrol",
+			"green": "Groen",
+			"lime": "Limoen",
+			"yellow": "Geel",
+			"orange": "Oranje",
+			"white": "Wit"
+		}
+	},
 	"nav": {
 		"main": "Hoofdmenu",
 		"overview": "Overzicht",
@@ -47,9 +66,11 @@
 		"compare": "Vergelijken",
 		"estimate": "Schatten",
 		"method": "Methode",
-		"howScoringWorks": "Zo werkt de score"
+		"howScoringWorks": "Zo werkt de score",
+		"review": "In review"
 	},
 	"shell": {
+		"builtOn": "Gebouwd met Framework5",
 		"home": "actiVIty-home",
 		"search": "Zoeken",
 		"searchTip": "Zoeken · {shortcut}",
@@ -60,6 +81,7 @@
 		"compareBuilds": "Builds vergelijken",
 		"openMenu": "Menu openen",
 		"menu": "Menu",
+		"breadcrumb": "Kruimelpad",
 		"sync": {
 			"preview": "Preview met een datasnapshot. Live tracking draait op de server.",
 			"off": "Repo-tracking staat uit",
@@ -119,9 +141,9 @@
 		"basis": {
 			"measured": "Gemeten",
 			"rated": "Testerscore",
-			"reported": "Opgegeven"
+			"reported": "Opgegeven",
+			"estimated": "Geschat"
 		},
-		"renderPenalty": "Graphics-aftrek: “native” is opgeschaald {res} in plaats van native",
 		"link": {
 			"download": "Download",
 			"source": "Broncode",
@@ -139,21 +161,16 @@
 	"score": {
 		"parts": {
 			"performance": {
-				"label": "Prestaties",
-				"how": "Gemiddelde FPS tegenover een doel van {target} FPS, gemaximeerd op 100. Uit de benchmarklog als die er is, anders de door de tester opgegeven FPS."
+				"label": "Prestaties"
 			},
 			"pacing": {
 				"label": "Frame pacing",
 				"how": "Aandeel frames dat binnen 50 ms wordt geleverd. Vereist een frametime-log met minstens {minFrames} frames."
 			},
 			"stability": {
-				"label": "Stabiliteit",
-				"how": "Testerscore voor crashes, freezes en haperingen tijdens de testrun."
+				"label": "Stabiliteit"
 			},
-			"graphics": {
-				"label": "Graphics",
-				"how": "Testerscore voor hoe dicht de beelden bij de consoleversie zitten."
-			},
+			"graphics": {},
 			"story": {
 				"label": "Verhaalvoortgang",
 				"how": "Hoeveel van het verhaal je kunt uitspelen, volgens opgave."
@@ -182,7 +199,6 @@
 		"console": {
 			"series-s": "Series S",
 			"series-x": "Series X",
-			"ours": "Onze benchmark",
 			"theirs": "Benchmark van een andere tester op diens pc"
 		}
 	},
@@ -210,9 +226,13 @@
 		"sec": "sec"
 	},
 	"progress": {
-		"barLabel": "Totale voortgang {vendor}",
-		"phoneNote": "Beste <b>geverifieerde</b> score per fabrikant. Streepjes zijn geverifieerde builds.",
-		"note": "Elke balk is de beste <b>geverifieerde</b> actiVIty-score voor die fabrikant. Elk streepje is een geverifieerde build. Geschatte builds verschuiven nooit een balk."
+		"chartLabel": "{vendor}: beste geverifieerde score per dag van {from} tot {to}, nu {value}%.",
+		"fairTest": "Eerlijke test",
+		"oldTest": "Oude test",
+		"rescored": "Herberekend",
+		"none": "Geen geverifieerde build",
+		"note": "Elk punt is de beste <b>geverifieerde</b> score aan het eind van die dag (UTC). Geschatte builds tellen nooit mee.",
+		"noteRescore": "Elk punt is de beste <b>geverifieerde</b> score aan het eind van die dag (UTC). Geschatte builds tellen nooit mee. Op {date} kreeg elke build een nieuwe score met de eerlijke test, dus de lijn breekt daar: eerdere punten komen uit de oude test."
 	},
 	"discord": {
 		"title": "Join de {name}-Discord",
@@ -231,7 +251,7 @@
 		"readOnX": "Lees deze post op X →",
 		"loadingPost": "Post laden…",
 		"follow": "Volg @{handle} →",
-		"seePosts": "Bekijk posts op X →"
+		"seePosts": "Bekijk posts op X"
 	},
 	"home": {
 		"title": "actiVIty · GTA VI pc-buildtracker",
@@ -247,9 +267,11 @@
 		"seeEveryBuild": "Bekijk alle builds",
 		"howScoring": "Zo werkt de score",
 		"overallTitle": "Totale voortgang",
-		"overallIntro": "Hoe dicht de beste geverifieerde build bij volledig speelbaar zit, per GPU-fabrikant.",
+		"overallIntro": "De beste geverifieerde score per GPU-fabrikant aan het eind van elke dag, over de laatste 14 dagen.",
 		"raceTitle": "Volg de voortgang",
 		"raceIntro": "Gerangschikt op actiVIty-score. Bijgewerkt {ago}.",
+		"raceIntroBy": "Gerangschikt op {by}. Bijgewerkt {ago}.",
+		"sortBy": "Sorteren op",
 		"layout": "Lijstweergave",
 		"expanded": "Uitgebreid",
 		"expandedTip": "Uitgebreid: toon download- en broncodeknoppen",
@@ -258,8 +280,8 @@
 		"lowEnd": "Low-end",
 		"lowEndNote": "Met de hand gerankt door actiVIty op een RTX 5050 met 8 GB VRAM en 16 GB RAM. De volgorde is handmatig gekozen; de scores zijn berekend.",
 		"seeAll": {
-			"one": "Bekijk {count} build →",
-			"other": "Bekijk alle {count} builds →"
+			"one": "Bekijk {count} build",
+			"other": "Bekijk alle {count} builds"
 		},
 		"leading": "Aan kop",
 		"bestVerified": "Beste geverifieerde · {vendor}",
@@ -286,24 +308,13 @@
 		"recentEyebrow": "Recente activiteit",
 		"recentTitle": "Wat er onlangs veranderde",
 		"recentIntro": "{events} commits, releases en forks deze week in {repos} repo's.",
-		"seeAllActivity": "Bekijk alle activiteit →",
+		"seeAllActivity": "Bekijk alle activiteit",
 		"noActivity": "Nog geen activiteit",
 		"noActivityRan": "De tracker heeft gedraaid, maar nog geen commits of releases gezien.",
 		"noActivityFirst": "De tracker heeft zijn eerste sync nog niet afgerond. Commits en releases verschijnen hier.",
 		"ctaTitle": "Zie hoe elke score wordt berekend.",
 		"ctaBody": "De wegingen, de betrouwbaarheidsregels en de builds waarbij we het oneens zijn met de oude benchmarkrapporten.",
-		"ctaButton": "Lees de methode",
-		"noteAuthor": "@{handle} · Maker van actiVIty"
-	},
-	"notes": {
-		"happened": {
-			"title": "Wat is er met BuildWatch gebeurd?",
-			"body": "# Ik stop met BuildwatchVI\nDe afgelopen 4 dagen heb ik constant ruzie gehad met Traizer, omdat hij weigert mijn benchmarktests (dezelfde tests waarop de scores oorspronkelijk gebaseerd waren) mee te nemen. Ik heb hard gewerkt aan het grootste deel van de website, maar het is wat het is.\nVolgens mij heeft Traizer Buildwatch een richting op gestuurd die het tegenovergestelde is van wat we oorspronkelijk wilden: eerlijkheid naar gebruikers, eerlijke ranglijsten en objectief benchmarken in plaats van bepaalde builds voor te trekken.\nCNF is niet transparant over de werkelijke renderresolutie. Hoewel het wordt geadverteerd als “1080p”, rendert het eigenlijk op 540p en gebruikt het FSR om het beeld op te schalen naar 1080p.\nDat is anders dan bij de oudere Victory-builds, die renderden op de native 720p van de Series S voordat ze werden opgeschaald naar 1080p. Sommigen van jullie hebben de wazigere beeldkwaliteit in CNF-builds misschien al opgemerkt.\nIk en drie andere moderators/ontwikkelaars hebben Traizer op deze bevindingen gewezen, maar hij weigerde de scores daarop aan te passen. Ook hield hij me tegen toen ik verschillende andere builds aan de ranglijst wilde toevoegen, ook al lieten mijn tests zien dat ze flink wat potentie hadden.\nIn plaats daarvan staan CNF en zijn forks nog steeds bovenaan de ranglijst.\nIk kan geen benchmarkplatform steunen dat zijn eigen testmethode negeert zodra de resultaten niet passen bij bepaalde voorkeuren.\n\n# Over Buildwatch en Portwatch\nNog een probleem dat ik heb met de huidige koers van Buildwatch is de vijandigheid tegenover Portwatch.\nTraizer heeft ook de rivaliteit tussen Buildwatch en Portwatch aangewakkerd. DIT IS GEEN WEDSTRIJD, EN DAT MOET HET OOK NOOIT WORDEN.\nHet X-account van Buildwatch en deze Discord-server maken Portwatch al een tijd belachelijk. Ik vind dat gedrag kinderachtig, onnodig en precies het tegenovergestelde van het soort community waar ik bij wil horen.\nactiVIty zal zich nooit zo gedragen.\nAlle drie de projecten, actiVIty, Buildwatch en Portwatch, staan voor verschillende denkwijzen en prioriteiten. Natuurlijk zullen er tegenstrijdigheden zijn, meningen verschillen en aanpakken variëren.\nMaar dat betekent niet dat het ene project per se beter moet zijn dan het andere. Het zijn gewoon verschillende benaderingen van hetzelfde onderwerp, elk met eigen prioriteiten en filosofie.\nWe moeten het oneens kunnen zijn zonder van alles een wedstrijd te maken.\n\n# Dit is wat ik ga doen\nNathan Reed, ik en verschillende andere moderators van deze server verhuizen naar een nieuwe website die Nathan en ik hebben ontwikkeld.\nOns doel is de oorspronkelijke waarden van Buildwatch te behouden: objectief testen, transparante resultaten, eerlijke ranglijsten en eerlijke communicatie met gebruikers.\nIk wil gebruikers niet blijven vertellen dat we bijna op 90% zitten als de echte resultaten dat niet ondersteunen. We zijn er nog niet, en misschien voorlopig ook niet.\nRanglijsten kunstmatig opblazen of geheime technieken gebruiken om builds beter te laten lijken dan ze echt zijn, verdient geen erkenning.\n\n# Mijn excuses\n• Aan Traizer, voor het verlaten van het project, ook al heb ik herhaaldelijk mijn zorgen geuit over wat ik oneerlijke en bevooroordeelde beslissingen vind en heb ik hem gewaarschuwd dat ik zou moeten vertrekken als hij zo doorging.\n• Aan de ontwikkelaars wiens builds ik aan de website probeerde toe te voegen (Bogdy, Vodka, Luna, OceanPort en anderen wiens builds ik heb getest), waarna Traizer mijn commits terugdraaide.\n• Aan de Buildwatch-community, voor alle verwarring en chaos rond deze situatie.\n• En aan mezelf, omdat ik Traizer vertrouwde en hem eigenaar van de server maakte omdat hij zich “onzeker” voelde (ik heb te veel vertrouwen in de mensheid).\n\n# Ons nieuwe project actiVIty is nu beschikbaar!\nWe gaan verder met dezelfde principes waarop Buildwatch oorspronkelijk was gebouwd, zonder in te leveren op transparantie of eerlijkheid.\nJe bent welkom om je bij ons aan te sluiten.\nDiscord: https://discord.gg/V3PH3NQwAy\nWebsite: https://activity.wtf/?v=2"
-		},
-		"access": {
-			"title": "Hoe kom ik bij BuildWatch?",
-			"body": "We hebben op dit moment geen verdere informatie over de situatie van Buildwatch. Het enige wat we kunnen bevestigen is dat we de servers hebben teruggenomen, omdat wij verantwoordelijk waren voor de hosting.\nBuildwatch komt waarschijnlijk weer online zodra Traizer een nieuwe hostingomgeving heeft opgezet."
-		}
+		"ctaButton": "Lees de methode"
 	},
 	"error": {
 		"notFound": "Pagina niet gevonden",
@@ -318,7 +329,6 @@
 			"other": "actiVIty / {count} builds"
 		},
 		"heading": "Alle builds",
-		"intro": "Gerangschikt op actiVIty-score. De kolom oude score is het handmatig ingetypte cijfer uit de oude benchmarkrapporten, bewaard zodat je ziet waar de twee verschillen.",
 		"filter": "Filter op naam of auteur",
 		"filterLabel": "Builds filteren",
 		"hideRetired": "Gestopte builds verbergen",
@@ -326,11 +336,29 @@
 		"colBuild": "Build",
 		"colFps": "FPS",
 		"colStability": "Stabiliteit",
-		"colGraphics": "Graphics",
 		"colLastChange": "Laatste wijziging",
-		"otherRig": "Gemeten op {gpu}, niet op het referentiesysteem",
-		"noneSeen": "Niets gezien",
-		"otherRigNote": "* FPS gemeten op een andere videokaart dan het referentiesysteem met RTX 5060 Ti, dus niet direct vergelijkbaar."
+		"noneSeen": "Niets gezien"
+	},
+	"review": {
+		"title": "In review",
+		"eyebrow": {
+			"one": "actiVIty / {count} repo in review",
+			"other": "actiVIty / {count} repo's in review"
+		},
+		"heading": "In review",
+		"intro": "Repo's die het team nu controleert. Ze hebben nog geen score, benchmarks of downloads.",
+		"badge": "In review",
+		"added": "toegevoegd {ago}",
+		"listLabel": "Repo's in review",
+		"updated": "Lijst bijgewerkt {ago}",
+		"emptyTitle": "Er is nu niets in review",
+		"emptyBody": "Repo's verschijnen hier zolang het team ze controleert, voordat ze een score krijgen.",
+		"homeTitle": "In review",
+		"homeIntro": "Wordt nu gecontroleerd. Nog geen score of downloads.",
+		"seeAll": {
+			"one": "Bekijk {count} repo in review",
+			"other": "Bekijk alle {count} in review"
+		}
 	},
 	"activity": {
 		"title": "Activiteit",
@@ -386,32 +414,27 @@
 		"title": "Schatten",
 		"eyebrow": "actiVIty / schatten",
 		"heading": "Draait het op mijn pc?",
-		"intro": "Een ruwe projectie op basis van de benchmark van elke build, geschaald naar jouw hardware. Het is een formule, geen test, dus je krijgt een bereik. Als testers de build op precies jouw kaart hebben gedraaid, zie je dat cijfer in plaats daarvan.",
 		"loadError": "Kon de schatting niet laden.",
 		"setup": "Jouw setup",
 		"build": "Build",
-		"buildHint": "Alleen builds met een benchmarkbasis kunnen worden geprojecteerd.",
 		"gpu": "Videokaart",
 		"cpu": "Processor",
 		"ram": "Werkgeheugen",
 		"rt": "Raytracing",
 		"off": "Uit",
 		"on": "Aan",
+		"console": "Consoleprofiel",
 		"vram": "Videogeheugen: {value} GB, de gebruikelijke hoeveelheid voor deze kaart.",
-		"measured": "Gemeten door testers op deze kaart",
 		"projection": "Ruwe projectie",
-		"measuredBody": "Mediane framerate opgegeven voor {build} op een {gpu}, raytracing uit. Geïmporteerd uit oude benchmarkrapporten.",
 		"wouldGuess": "De formule hieronder zou {low}–{high} FPS hebben geschat.",
 		"projectedBody": "Waarschijnlijk gemiddelde voor {build}, met 1% lows rond {low} FPS. Niemand heeft deze exacte setup getest, dus zie het als richtlijn.",
 		"barLabel": "Tegenover een doel van 30 FPS",
 		"barNote": "De balk toont het middelste cijfer tegenover een doel van 30 FPS.",
 		"factorsTitle": "Wat het cijfer beïnvloedt",
-		"factorsNote": "Begint bij het benchmarkgemiddelde van de build en vermenigvuldigt met elke factor. Cijfers boven 26 FPS worden omlaag gehaald omdat geen enkele build meer dan ongeveer 35 FPS heeft vastgehouden. Het bereik is ±25%.",
 		"factor": {
 			"gpu": "Videokaart",
 			"gpuWhy": "{gpu} haalt {pct}% van de snelheid van de testkaart.",
 			"entry": "Instapkaart",
-			"entryWhy": "Kaarten die trager zijn dan een RTX 4060 verliezen extra frames in deze builds.",
 			"cpu": "Processor",
 			"cpuWhy": "Het vertaalwerk leunt op de CPU; {cpu} krijgt een {rating}.",
 			"ram": "Werkgeheugen",
@@ -420,6 +443,7 @@
 			"vramWhy": "De piek lag rond {need} GB; jouw kaart heeft {have} GB.",
 			"vendor": "Fabrikantondersteuning",
 			"vendorWhy": "Deze build is afgestemd op {vendor}-kaarten.",
+			"console": "Consoleprofiel",
 			"rt": "Raytracing",
 			"rtWhy": "Raytracing aanzetten kost ongeveer een kwart tot een derde van de framerate."
 		}
@@ -427,9 +451,7 @@
 	"method": {
 		"title": "Zo werkt de score",
 		"eyebrow": "actiVIty / methode",
-		"intro": "De oude benchmarkrapporten gaven elke build één handmatig ingetypte score. actiVIty berekent die nu uit onderdelen, vertelt waar elk onderdeel vandaan komt en laat weg wat niemand heeft gemeten in plaats van te gokken.",
 		"partsTitle": "De vijf onderdelen",
-		"partsIntro": "Elke build wordt op vijf dingen beoordeeld. Het aandeel dat elk onderdeel in de score heeft, staat vast en is openbaar.",
 		"weightLabel": "Gewicht {label}",
 		"togetherTitle": "Alles bij elkaar",
 		"togetherIntro": "Een gewogen gemiddelde van wat gemeten is, en verder niets.",
@@ -457,9 +479,7 @@
 				"text": "Geschat, of te weinig gemeten om op te bouwen."
 			}
 		},
-		"pacingNote": "Frame pacing vereist minstens {minFrames} gelogde frames. FPS van een andere kaart dan het {gpu}-referentiesysteem wordt gemarkeerd, omdat een snellere kaart een build beter laat lijken dan hij is.",
 		"disagreeTitle": "Waar we het het meest oneens zijn met de oude benchmarkrapporten",
-		"disagreeIntro": "Dezelfde invoer, gescoord met de gepubliceerde wegingen in plaats van met de hand.",
 		"disagreeRow": "{here} hier · {old} in de oude rapporten · {diff}",
 		"sourcesTitle": "Waar de data vandaan komt",
 		"sourcesIntro": "Geïmporteerde geschiedenis, daarna live bronnen.",
@@ -467,10 +487,6 @@
 		"historyBody": "Builds, beoordelingen, benchmarks en de volledige scoregeschiedenis zijn geïmporteerd uit oude benchmarkrapporten, opnieuw opgebouwd uit elk rapport dat een score veranderde. Nieuwe wijzigingen worden hier vastgelegd met wie ze maakte en waarom.",
 		"repoTitle": "Repo-activiteit",
 		"repoBody": "Commits, releases, tags en forks komen rechtstreeks uit de API's van GitHub en Gitea. Ze worden getoond, nooit gescoord.",
-		"rigsTitle": "Testsystemen",
-		"mainRig": "Hoofdsysteem",
-		"lowEndRig": "Low-end-systeem",
-		"rigsNote": "Zoals opgegeven door actiVIty. Verschillende benchmarks draaiden op andere kaarten; bij elke staat welke.",
 		"droppedTitle": "Wat we hebben geschrapt",
 		"dropped1": "De countdown naar de releasedatum en de “speelbaar vanaf”-voorspelling. Niemand kan die datum weten.",
 		"dropped2": "De “AI-analyse”-stappen in de schatting. Het was altijd een vaste formule; dat staat er nu ook bij, met de factoren.",
@@ -514,7 +530,6 @@
 			"system": "Systeem",
 			"avgFps": "Gemiddelde FPS",
 			"stability": "Stabiliteit",
-			"graphics": "Graphics",
 			"story": "Verhaal",
 			"firstRecorded": "Eerst geregistreerd",
 			"lastChanged": "Laatst gewijzigd",
@@ -531,8 +546,6 @@
 		"benchmark": "Benchmark",
 		"verdict": "Oordeel: {verdict}",
 		"rigNotRecorded": "Systeem niet vastgelegd",
-		"referenceRig": " · referentiesysteem",
-		"notReferenceRig": " · niet het referentiesysteem, dus FPS is niet direct vergelijkbaar met andere builds",
 		"fullLog": {
 			"one": "Volledige frametime-log: {frames} frame.",
 			"other": "Volledige frametime-log: {frames} frames."
@@ -607,7 +620,6 @@
 			"one": "{count} vastgelegde wijziging sinds {date}",
 			"other": "{count} vastgelegde wijzigingen sinds {date}"
 		},
-		"oldScoreSeries": "Oude score (handmatig ingetypt)",
 		"historyAria": "actiVIty-score en oude score voor {name} door de tijd",
 		"oneRecord": "Tot nu toe maar één registratie. De grafiek verschijnt na de eerste wijziging.",
 		"everyChangeKept": "Elke wijziging wordt bewaard. Niets wordt overschreven.",
@@ -618,7 +630,6 @@
 			"status": "Status",
 			"fps": "FPS",
 			"stability": "Stabiliteit",
-			"graphics": "Graphics",
 			"story": "Verhaal",
 			"source": "Bron"
 		},

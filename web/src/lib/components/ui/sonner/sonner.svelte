@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Toaster as Sonner, type ToasterProps } from 'svelte-sonner';
-	import { mode } from 'mode-watcher';
+	const mode = { current: 'dark' as const }; // Framework5 is dark only
 
 	let { ...restProps }: ToasterProps = $props();
 </script>

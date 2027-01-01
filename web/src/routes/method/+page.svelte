@@ -1,5 +1,6 @@
 <script lang="ts">
 	import * as Card from '#lib/components/ui/card/index.js';
+	import * as Dialog from '#lib/components/ui/dialog/index.js';
 	import PageHeader from '#lib/components/app/PageHeader.svelte';
 	import Facts from '#lib/components/app/Facts.svelte';
 	import { Button } from '#lib/components/ui/button/index.js';
@@ -7,8 +8,19 @@
 	import { num } from '#lib/format.js';
 	import type { PageProps } from './$types';
 	import { t } from '#lib/i18n/index.svelte.js';
+	import { Table } from '#lib/components/ui/table/index.js';
+	import benchConfig from '#lib/data/bench-config.json';
+
+	type ConfigRow = { setting: string; s: string; x: string; console?: string };
+	const configGroups: [string, ConfigRow[]][] = [
+		['build', benchConfig.build],
+		['game', benchConfig.game]
+	];
 
 	let { data }: PageProps = $props();
+	let whyOpen = $state(false);
+	const kitRows = ['settings', 'render', 'shortcuts', 'cap', 'run', 'pc', 'fidelity', 'stability', 'score'];
+	const whyItems = [1, 2, 3, 4, 5, 6];
 	const m = $derived(data.method);
 	const o = $derived(data.overview);
 	const disagreements = $derived(
@@ -26,6 +38,9 @@
 	<div class="mx-auto flex w-full max-w-[880px] flex-col gap-[18px]">
 		<PageHeader eyebrow={t('method.eyebrow')} title={t('method.title')}>
 			{t('method.intro')}
+			{#snippet actions()}
+				<Button variant="secondary" icon="help" onclick={() => (whyOpen = true)}>{t('method.why.button')}</Button>
+			{/snippet}
 		</PageHeader>
 	</div>
 
@@ -52,8 +67,7 @@
 		<section class="mx-auto mt-10 flex w-full max-w-[880px] flex-col gap-[18px]" aria-labelledby="together-heading">
 			{@render sectionHead('together-heading', t('method.togetherTitle'), t('method.togetherIntro'))}
 			<div class="grid grid-cols-1 gap-[18px] md:grid-cols-2">
-				<Card.Root data-reveal>
-					<Card.Title>{t('method.onlyMeasured')}</Card.Title>
+				<Card.Root data-reveal title={t('method.onlyMeasured')}>
 					<p class="m-0 text-text-2">
 						{t('method.onlyMeasuredBody')}
 					</p>
@@ -61,8 +75,7 @@
 						{t('method.minCoverage', { pct: Math.round(m.minimumCoverage * 100) })}
 					</p>
 				</Card.Root>
-				<Card.Root data-reveal>
-					<Card.Title>{t('method.labelled')}</Card.Title>
+				<Card.Root data-reveal title={t('method.labelled')}>
 					<Facts
 						items={[
 							[t('format.basis.measured'), t('method.measuredHow')],
@@ -73,6 +86,45 @@
 					/>
 				</Card.Root>
 			</div>
+		</section>
+
+		<section class="mx-auto mt-10 flex w-full max-w-[880px] flex-col gap-[18px]" aria-labelledby="fair-heading">
+			{@render sectionHead('fair-heading', t('method.fair.title'), t('method.fair.intro'))}
+			<div class="grid grid-cols-1 gap-[18px] md:grid-cols-2">
+				{#each [['run', 6], ['penalties', 9], ['stability', 3], ['estimates', 5]] as [key, n] (key)}
+					<Card.Root data-reveal title={t(`method.fair.${key}.title`)}>
+						<ul class="m-0 flex list-disc flex-col gap-1.5 pl-5 text-text-2">
+							{#each Array.from({ length: Number(n) }, (_, i) => i + 1) as i (i)}<li>{t(`method.fair.${key}.${i}`)}</li>{/each}
+						</ul>
+					</Card.Root>
+				{/each}
+			</div>
+		</section>
+
+		<section id="bench-config" class="mx-auto mt-10 flex w-full max-w-[880px] scroll-mt-24 flex-col gap-[18px]" aria-labelledby="bench-config-heading">
+			{@render sectionHead('bench-config-heading', t('method.benchConfig.title'), t('method.benchConfig.intro'))}
+			{#each configGroups as [key, rows] (key)}
+				<Card.Root data-reveal title={t(`method.benchConfig.${key}`)} bodyClass="max-phone:!px-1">
+					<Table class="max-phone:table-fixed max-phone:[&_td]:[overflow-wrap:break-word]">
+						<thead>
+							<tr>
+								<th class="max-phone:w-[40%]">{t('method.benchConfig.setting')}</th>
+								<th>{t('method.benchConfig.seriesS')}</th>
+								<th>{t('method.benchConfig.seriesX')}</th>
+							</tr>
+						</thead>
+						<tbody>
+							{#each rows as r (r.setting)}
+								<tr>
+									<td>{r.setting}</td>
+									<td>{r.s}{#if r.console}{' '}<span class="text-text-3">{t('method.benchConfig.console', { value: r.console })}</span>{/if}</td>
+									<td>{r.x}{#if r.console}{' '}<span class="text-text-3">{t('method.benchConfig.console', { value: r.console })}</span>{/if}</td>
+								</tr>
+							{/each}
+						</tbody>
+					</Table>
+				</Card.Root>
+			{/each}
 		</section>
 
 		<section class="mx-auto mt-10 flex w-full max-w-[880px] flex-col gap-[18px]" aria-labelledby="confidence-heading">
@@ -105,25 +157,17 @@
 		<section class="mx-auto mt-10 flex w-full max-w-[880px] flex-col gap-[18px]" aria-labelledby="sources-heading">
 			{@render sectionHead('sources-heading', t('method.sourcesTitle'), t('method.sourcesIntro'))}
 			<div class="grid grid-cols-1 gap-[18px] md:grid-cols-2">
-				<Card.Root data-reveal>
-					<Card.Title>{t('method.historyTitle')}</Card.Title>
+				<Card.Root data-reveal title={t('method.historyTitle')}>
 					<p class="m-0 text-text-2">
 						{t('method.historyBody')}
 					</p>
 				</Card.Root>
-				<Card.Root data-reveal>
-					<Card.Title>{t('method.repoTitle')}</Card.Title>
+				<Card.Root data-reveal title={t('method.repoTitle')}>
 					<p class="m-0 text-text-2">
 						{t('method.repoBody')}
 					</p>
 				</Card.Root>
-				<Card.Root data-reveal>
-					<Card.Title>{t('method.rigsTitle')}</Card.Title>
-					<Facts items={[[t('method.mainRig'), m.testRigs.primary], [t('method.lowEndRig'), m.testRigs.lowEnd]]} />
-					<p class="m-0 text-[12px] text-text-3">{t('method.rigsNote')}</p>
-				</Card.Root>
-				<Card.Root data-reveal>
-					<Card.Title>{t('method.droppedTitle')}</Card.Title>
+				<Card.Root data-reveal title={t('method.droppedTitle')}>
 					<ul class="m-0 flex list-disc flex-col gap-1.5 pl-5 text-text-2">
 						<li>{t('method.dropped1')}</li>
 						<li>{t('method.dropped2')}</li>
@@ -134,17 +178,49 @@
 		</section>
 
 		<!-- Closing call to action -->
-		<section class="mx-auto mt-12 flex w-full max-w-[880px] flex-col items-center gap-4 rounded-lg border border-line bg-panel px-6 py-12 text-center" data-reveal>
-			<h2 class="type-title m-0 text-[30px]">{t('method.ctaTitle')}</h2>
-			<p class="m-0 max-w-[52ch] text-[15px] text-text-2">{t('method.ctaBody')}</p>
-			<Button href="/builds" size="lg">{t('method.ctaButton')}</Button>
+		<section class="mesh-section mx-auto mt-12 flex w-full max-w-[880px] flex-col items-center gap-5 text-center" data-reveal>
+			<h2 class="type-title m-0">{t('method.ctaTitle')}</h2>
+			<p class="f5-lead m-0 max-w-[52ch] !text-[18px]">{t('method.ctaBody')}</p>
+			<Button href="/builds" size="lg" icon="arrow_forward">{t('method.ctaButton')}</Button>
 		</section>
 	{/if}
 </div>
 
+<Dialog.Root bind:open={whyOpen}>
+	<Dialog.Content size="wide">
+		<Dialog.Header>
+			<Dialog.Title>{t('method.why.title')}</Dialog.Title>
+		</Dialog.Header>
+		<Dialog.Body class="max-h-[70vh] !gap-4 text-text-2">
+			<p class="m-0">{t('method.why.intro')}</p>
+			<h3 class="type-tile-title m-0 text-text">{t('method.why.whyTitle')}</h3>
+			<ul class="m-0 flex list-disc flex-col gap-1.5 pl-5">
+				{#each whyItems as i (i)}<li>{t(`method.why.why.${i}`)}</li>{/each}
+			</ul>
+			<p class="m-0 text-[14px]">{t('method.why.example')}</p>
+			<h3 class="type-tile-title m-0 text-text">{t('method.why.kitTitle')}</h3>
+			<div class="grid grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)_minmax(0,1fr)] text-[13px]">
+				<span class="border-b border-line py-2 pr-3 font-semibold text-text"></span>
+				<span class="border-b border-line py-2 pr-3 font-semibold text-text">{t('method.why.oldKit')}</span>
+				<span class="border-b border-line py-2 font-semibold text-text">{t('method.why.newKit')}</span>
+				{#each kitRows as r (r)}
+					<span class="border-b border-line py-2 pr-3 font-semibold text-text">{t(`method.why.rows.${r}.label`)}</span>
+					<span class="border-b border-line py-2 pr-3">{t(`method.why.rows.${r}.old`)}</span>
+					<span class="border-b border-line py-2">{t(`method.why.rows.${r}.new`)}</span>
+				{/each}
+			</div>
+			<p class="m-0 text-[13px] text-text-3">{t('method.why.outro')}</p>
+		</Dialog.Body>
+		<Dialog.Footer>
+			<Button variant="ghost" icon="arrow_downward" href="#fair-heading" onclick={() => (whyOpen = false)}>{t('method.why.more')}</Button>
+			<Button variant="secondary" onclick={() => (whyOpen = false)}>{t('common.close')}</Button>
+		</Dialog.Footer>
+	</Dialog.Content>
+</Dialog.Root>
+
 {#snippet sectionHead(id: string, title: string, intro: string)}
-	<div class="mx-auto flex max-w-[640px] flex-col items-center gap-2 text-center" data-reveal>
-		<h2 {id} class="type-title m-0 text-[28px]">{title}</h2>
-		<p class="m-0 text-[15px] text-text-2">{intro}</p>
+	<div class="mx-auto flex w-full max-w-[640px] flex-col items-center [overflow-wrap:anywhere] gap-3 pt-8 text-center" data-reveal>
+		<h2 {id} class="type-title m-0">{title}</h2>
+		<p class="m-0 text-[18px] leading-[1.45] text-text-2">{intro}</p>
 	</div>
 {/snippet}

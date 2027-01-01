@@ -14,6 +14,7 @@ The client-side data layer: the API helper and types, the hardware estimator, fo
 | `web/src/lib/nav.ts` | `navigate()`: `goto()` normally, `location.hash` in the preview build. |
 | `web/src/lib/components/app/nav.ts` | Menu data: `home`, `nav`, `allPages`, `isActive()`. |
 | `web/src/lib/prefs.svelte.ts` | `prefs.raceLayout` (home list layout) persisted in `localStorage`. |
+| `web/src/lib/accent.svelte.ts` | `accent.value` / `accent.set()`: the accent colour, `ACCENTS`, persisted in `localStorage['activity:accent']` and applied as `data-f5-accent` on `<html>`. The inline script in `app.html` applies it before first paint and must list the same names. |
 | `web/src/lib/utils.ts` | `cn()` and shadcn helper types. |
 | `web/src/lib/ncf-mesh/mesh.ts` | `coverFor`/`coverClass`, `MOTION` constants, `reducedMotion()` (design kit). |
 | `web/src/lib/components/app/CommandPalette.svelte` | Palette items (builds, pages, appearance). |
@@ -68,7 +69,7 @@ Not used by the front end: `/api/health` (used by the preview script), `GET /api
 | `BuildSummary` | `id`, `rank?`, `name`, `author`, `avatarUrl`, `vendors: ('nvidia'\|'amd')[]`, `os`, `summary`, `status`, `verified`, `reportedScore` (v1 hand score), `metrics`, `score`, `scoreDelta`, `benchmark { gpu, avgFps, totalFrames, referenceRig }`, `lowEnd { rank, score }`, `renderRes` (`"540p"` or null), `consoleFps` (`ConsoleFps[]` or null: `console`, `fps`, `ours`, `note?`), `repo`, `repoUrl`, `releasesUrl`, `repoHost`, `imageCount`, `updatedAt`, `createdAt`, `removedAt`, `removedNote` |
 | `ActivityEvent` | `id`, `repoKey`, `kind` (`commit`/`release`/`tag`/`fork`), `actor`, `title`, `body`, `url`, `createdAt`, `seenAt`, `timeIsEstimate`, `buildId`, `buildName` |
 | `SyncState` | `enabled`, `intervalSeconds`, `lastRun { startedAt, finishedAt, reposChecked, eventsAdded, errors[] } \| null`, `trackedRepos`, `untrackedRepos`, `seededFrom` |
-| `Overview` | `counts { builds, verified, estimated, benchmarked, highConfidence, retired, eventsLast7d, reposActiveLast7d }`, `bestVerified: Record<'nvidia'\|'amd', { id, name, score } \| null>`, `builds: BuildSummary[]` (ranked), `recentActivity`, `sync` |
+| `Overview` | `counts { builds, verified, estimated, benchmarked, highConfidence, retired, eventsLast7d, reposActiveLast7d }`, `bestVerified: Record<'nvidia'\|'amd', { id, name, score } \| null>`, `progress: Progress` (`days: ProgressDay[]`, `rescores`), `builds: BuildSummary[]` (ranked), `recentActivity`, `sync` |
 | `Snapshot` | One history row: `id`, `recordedAt`, `source`, `sourceRef`, `editor`, `reason`, `reportedScore`, `status`, `verified`, `fps`, `stability`, `graphics`, `story`, `derivedScore` |
 | `Benchmark` | Rig (`gpu`, `cpu`, `ram`, `resolution`, `upscaling`, `frameGen`, `rayTracing`, `consoleProfile`), FPS (`targetFps`, `avgFps`, `medianFps`, `low1Fps`, `low01Fps`, `minFps`, `maxFps`), frame times (`totalFrames`, `medianMs`, `p90Ms`, `p95Ms`, `p99Ms`, `over50Ms`, `over100Ms`, `longestMs`), `duration`, `note`, `sample` (`full`/`small`/`none`), `referenceRig`, free-form `detail` (`specs`, `vramGrowth`, `memory`, `memoryTables`, `memoryTimeline`, `performance`, `frameTimeSubtitle`, `rayTracing`) |
 | `RepoStat` | `observedAt`, `stars`, `forks`, `openIssues`, `watchers`, `pushedAt` |
@@ -82,7 +83,7 @@ Not used by the front end: `/api/health` (used by the preview script), `GET /api
 
 Client-side only: `/estimate` fetches the model once from `/api/estimator`, and every input change re-runs `estimate()` in the browser. No server call per estimate.
 
-Types: `Gpu { id, name, vendor: 'nvidia'|'amd'|'intel', perf, defaultVram }`, `Cpu { id, name, group, perf }`, `Baseline { avg, low, peak, gpuPerf, cpuPerf, cpuW, gpuW, vramNeed, ramNeed, amdPenalty, nvPenalty, baseStab }`, `Model { gpus, cpus, buildBaselines: Record<buildId, Baseline>, measuredRtOffMedianFpsByGpu: Record<buildId, Record<gpuId, number>> }`, `Factor { label, value, why }`, `Estimate { kind: 'measured'|'projected', avg, low, high, onePercent, factors, measuredFps, vramShortGb }`.
+Types: `Gpu { id, name, vendor: 'nvidia'|'amd'|'intel', perf, defaultVram }`, `Cpu { id, name, group, perf }`, `Baseline { avg, low, peak, gpuPerf, cpuPerf, cpuW, gpuW, vramNeed, ramNeed, amdPenalty, nvPenalty, baseStab }`, `Model { gpus, cpus, buildBaselines: Record<buildId, Baseline>, measuredFairFps: Record<buildId, {'series-s'?, 'series-x'?: Record<gpuId, number>}>, consoleProfile } (Baseline also has basis: 'ours'|'tester'|'old')`, `Factor { label, value, why }`, `Estimate { kind: 'measured'|'projected', avg, low, high, onePercent, factors, measuredFps, vramShortGb }`.
 
 ```ts
 estimate(m: Model, buildId, gpu: Gpu, cpu: Cpu, ramGb: number, vramGb: number, rt: boolean): Estimate | null
@@ -93,7 +94,7 @@ Summary of the formula (full description and the model's origin: [../tracking/es
 - `avg = base.avg × gpuF × entry-level penalty × cpuF × ramF × vramF × vendorF × rtF`, where `gpuF = (gpu.perf / base.gpuPerf) ^ base.gpuW`; extra penalty for `gpu.perf < 0.66`; CPU, RAM and VRAM shortfall factors with floors; `amdPenalty`/`nvPenalty` from the baseline; ray tracing ×0.66 (AMD) / ×0.74 (NVIDIA).
 - Soft cap: above 26 FPS, `avg = 26 + 9 × (1 − e^(−(avg−26)/9))`; then clamped to 1–35.
 - Range is `avg × 0.75` to `avg × 1.25`; `onePercent` from the baseline's low/avg ratio. All rounded to 0.1.
-- `kind = 'measured'` when RT is off and `measuredRtOffMedianFpsByGpu[buildId][gpu.id]` exists; the page then shows that number instead of the range.
+- `kind = 'measured'` when RT is off and `measuredFairFps[buildId][profile][gpu.id]` exists (either console profile); the page then shows that number instead of the range.
 - Factors equal to 1 are not listed (except GPU and CPU, which are always listed).
 
 ## format.ts
@@ -113,7 +114,7 @@ Summary of the formula (full description and the model's origin: [../tracking/es
 | `buildIcons(b)` | Candidate icon URLs: `avatarUrl` if it is `http(s):`, `./` or `/`, then `https://avatars.githubusercontent.com/{owner}?s=96` for GitHub repo URLs. Consumed by `Cover`. |
 | `buildLinks(b)` → `BuildLink[]` | GitHub/Gitea repos: Download (`releasesUrl` or `{webUrl}/releases`) + GitHub/Source. Other `repoUrl`: Discord / Fluxer community link for `discord.gg`, `discord.com`, `fluxer.gg`, else Download. `kind` is `'download' \| 'source' \| 'community'`. |
 | `metricParts(text)` | Splits prose into `{ text, metric }` parts using the `METRIC` regex (ranks, FPS, ms, %, frame counts, resolutions, RTX/RX/Ryzen names, GB, version numbers). Used by `Metrics.svelte`. |
-| `progressColor(value)` | `oklch(0.72 0.17 hue)` with hue 25 → 145 as value goes 0 → 100 (red → green). Used by `ScoreBar`, `ScoreBreakdown`, `OverallProgress`. |
+| `progressColor(value)` | `oklch(0.72 0.17 hue)` with hue 25 → 145 as value goes 0 → 100 (red → green). Used by `ScoreBreakdown` (`ScoreBar` uses the fixed `--score-1..5` segment shades instead). |
 
 Convention: a missing value is never shown as 0. Use these helpers rather than formatting inline. Words come from `t()` and Intl formatters from `i18n.intl`, so every helper follows the chosen language (see [i18n.md](i18n.md)); the examples above are the English output.
 

@@ -11,7 +11,7 @@ A tracker for community GTA VI PC port builds: who is ahead, why, and what chang
 
 ## What is different from BuildWatch
 
-- **Scores are worked out, not typed.** Five weighted parts (performance 30%, frame pacing 15%, stability 25%, graphics 20%, story 10%). Parts nobody measured are left out instead of guessed, and every part says whether it was measured from a log, rated by a tester or reported. See `server/src/score.rs` and the site's "How scoring works" page.
+- **Scores are worked out, not typed.** Four weighted parts (performance 32.5%, frame pacing 12.5%, stability 27.5%, fidelity 27.5%; story progress is shown but no longer scored, since 15 Dec 2026). Parts nobody measured are left out instead of guessed, and every part says whether it was measured from a log, rated by a tester or reported. See `server/src/score.rs` and the site's "How scoring works" page.
 - **Confidence is shown.** High needs a verified build, a frame-time log of at least 1,000 frames and 90% of the weight measured.
 - **Benchmarks are flagged when they are not comparable**: FPS from a card other than the reference RTX 5060 Ti is marked.
 - **History is kept.** Every change is a new row with a time, a source, who made it and why. The 138-commit score history from websiteport is imported, including builds that were renamed or removed.
@@ -63,6 +63,7 @@ All settings are environment variables; see `server/.env.example`.
 | `DISCORD_INVITE` | `V3PH3NQwAy` | Invite code for the "Join our Discord" banner. The server icon and member count come from Discord's public invite endpoint. |
 | `TRACKER` | `on` | `off` turns the tracker off. |
 | `EDITOR_TOKEN` | none | Turns on the editor API. |
+| `BOT_TOKEN` | none | Lets the tester bot publish results, nothing else. |
 
 ## API
 
@@ -75,6 +76,7 @@ All settings are environment variables; see `server/.env.example`.
 | `GET /api/method` | Weights, thresholds and test rigs. |
 | `GET /api/estimator` | The hardware estimator model. |
 | `POST /api/editor/builds/{id}/snapshots` | Record a new state for a build. Needs `Authorization: Bearer $EDITOR_TOKEN` and a `reason`. |
+| `POST /api/editor/builds`, `POST .../{id}/benchmarks`, `PUT .../{id}/integrity` | Results the tester bot publishes. See [docs/backend/bot-publish.md](docs/backend/bot-publish.md). |
 | `POST /api/editor/sync` | Start a tracker run now. Needs the editor token. |
 | `POST /api/editor/news` | Pin a creator post to "Latest on X": `{"url":"https://x.com/<handle>/status/<id>"}`. Needs the editor token. |
 | `DELETE /api/editor/news/{id}` | Unpin a post by its id. Needs the editor token. |

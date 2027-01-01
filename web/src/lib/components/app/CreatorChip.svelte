@@ -13,7 +13,7 @@
 		: 'h-9 gap-2 border border-line bg-panel py-1 pl-1 pr-3 text-[13px] text-text hover:border-line-strong hover:bg-hover'}"
 >
 	{#if failed}
-		<span class="grid {small ? 'size-[18px] text-[9px]' : 'size-7 text-[12px]'} place-items-center rounded-full bg-sunken text-text-2" aria-hidden="true">{handle.charAt(0).toUpperCase()}</span>
+		<span class="grid {small ? 'size-[18px] text-[9px]' : 'size-7 font-ui text-[13px]'} place-items-center rounded-full bg-sunken text-text-2" aria-hidden="true">{handle.charAt(0).toUpperCase()}</span>
 	{:else}
 		<img
 			src="https://unavatar.io/x/{handle}?fallback=false"

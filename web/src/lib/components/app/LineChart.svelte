@@ -93,7 +93,7 @@
 
 <div class="flex flex-col gap-2">
 	{#if series.length > 1}
-		<ul class="m-0 flex list-none flex-wrap gap-4 p-0 text-[12px] text-text-2" aria-label={t('chart.legend')}>
+		<ul class="m-0 flex list-none flex-wrap gap-4 p-0 font-ui text-[13px] text-text-2" aria-label={t('chart.legend')}>
 			{#each series as s (s.name)}
 				<li class="flex items-center gap-1.5">
 					<svg width="18" height="8" aria-hidden="true"><line x1="0" y1="4" x2="18" y2="4" stroke={s.color} stroke-width="2" stroke-dasharray={s.dashed ? '4 3' : undefined} /></svg>
@@ -136,7 +136,7 @@
 		</svg>
 		{#if hx !== null}
 			<div
-				class="pointer-events-none absolute top-0 z-10 flex min-w-[140px] flex-col gap-1 rounded-xs bg-tooltip px-[9px] py-[7px] text-[12px] font-medium text-tooltip-text"
+				class="pointer-events-none absolute top-0 z-10 flex min-w-[140px] flex-col gap-1 rounded-[12px] bg-tooltip px-3 py-2 text-[14px] font-semibold text-tooltip-text shadow-[0_8px_24px_-8px_rgba(0,0,0,.6)]"
 				style:left="{Math.min(Math.max(sx(hx) + 12, 0), width - 170)}px"
 			>
 				<span class="opacity-75">{hoverRows.find((r) => r.p?.label)?.p?.label ?? xFormat(hx)}</span>

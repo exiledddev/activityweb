@@ -1,0 +1,379 @@
+/*
+  actiVIty site layer on Framework5.
+  Page structure, the wordmark, and the old type-* / mesh-* class names the app
+  uses, re-drawn with Framework5 tokens: flat opaque surfaces, concentric corners,
+  one accent (pink), no gradients or grain. Loaded after framework5.css.
+*/
+
+/* ---- Page structure ------------------------------------------------------ */
+
+@utility site-container {
+	width: 100%;
+	max-width: var(--f5-container);
+	margin-inline: auto;
+	padding-inline: var(--f5-gutter);
+}
+@utility site-page {
+	display: flex;
+	flex-direction: column;
+	gap: var(--f5-space-5);
+	padding-block: var(--f5-space-5) var(--f5-space-8);
+}
+
+/* ---- Wordmark: live text, Urbanist 800, the VI in the accent ------------- */
+
+.wordmark {
+	font-family: var(--f5-font);
+	font-weight: 800;
+	font-size: 22px;
+	line-height: 1;
+	letter-spacing: -0.02em;
+	white-space: nowrap;
+	color: var(--f5-text);
+}
+.wordmark-vi {
+	color: var(--f5-accent);
+}
+
+/* ---- Type roles (Framework5 scale) --------------------------------------- */
+
+.type-hero { font: 800 var(--f5-fs-5xl)/0.98 var(--f5-font-display); letter-spacing: -0.035em; text-wrap: balance; }
+.type-title { font: 700 var(--f5-fs-3xl)/var(--f5-lh-tight) var(--f5-font-display); letter-spacing: var(--f5-tracking-tight); text-wrap: balance; }
+.type-number { font: 700 var(--f5-fs-3xl)/1 var(--f5-font-display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums lining-nums; }
+.type-tile-title { font: 700 var(--f5-fs-lg)/1.2 var(--f5-font); letter-spacing: var(--f5-tracking-snug); }
+.type-dialog { font: 700 var(--f5-fs-lg)/1.2 var(--f5-font); letter-spacing: var(--f5-tracking-snug); }
+.type-section { font: 700 var(--f5-fs-lg)/1.2 var(--f5-font); letter-spacing: var(--f5-tracking-snug); }
+.type-heading { font: 700 var(--f5-fs-md)/1.2 var(--f5-font); letter-spacing: var(--f5-tracking-snug); }
+.type-lane { font: 700 15px/1.2 var(--f5-font); }
+.type-body { font: 400 var(--f5-fs-sm)/1.5 var(--f5-font); }
+.type-label { font: 400 var(--f5-fs-xs)/1.3 var(--f5-font-ui); color: var(--f5-text-2); }
+.type-caption { font: 400 var(--f5-fs-xs)/1.4 var(--f5-font-ui); color: var(--f5-text-3); }
+.type-eyebrow { font: 400 var(--f5-fs-xs)/1.3 var(--f5-font-eyebrow); letter-spacing: var(--f5-tracking-wide); text-transform: uppercase; color: var(--f5-text-2); margin: 0; }
+.type-group { font: 400 12px/1.3 var(--f5-font-eyebrow); letter-spacing: var(--f5-tracking-wide); text-transform: uppercase; color: var(--f5-text-3); }
+
+body {
+	font-family: var(--f5-font);
+	font-size: var(--f5-fs-sm);
+	line-height: 1.5;
+	font-variant-numeric: tabular-nums;
+}
+
+kbd, .kbd {
+	font: 400 12px/1 var(--f5-font-ui);
+	padding: 4px 7px;
+	border-radius: var(--f5-radius-xs);
+	background: var(--f5-surface-2);
+	color: var(--f5-text-2);
+	box-shadow: inset 0 0 0 1px var(--f5-line);
+	white-space: nowrap;
+}
+
+/* ---- Old mesh classes, re-drawn flat ------------------------------------- */
+
+/* Grain is gone: Framework5 keeps working surfaces free of texture. */
+.grain { position: relative; }
+
+/* Letter tile used when a build has no icon: an opaque neutral square. */
+.mesh-cover {
+	width: 40px;
+	height: 40px;
+	border-radius: var(--f5-radius-sm);
+	display: grid;
+	place-items: center;
+	font: 800 17px/1 var(--f5-font);
+	color: var(--f5-text);
+	flex: none;
+	background: var(--f5-surface-3);
+}
+.mesh-cover-0, .mesh-cover-1, .mesh-cover-2 { background: var(--f5-surface-3); }
+
+/* Icon circle (feature columns, empty states): the Framework5 round backing. */
+.mesh-empty-icon {
+	width: 56px;
+	height: 56px;
+	border-radius: 50%;
+	display: grid;
+	place-items: center;
+	flex: none;
+	background: var(--f5-surface-3);
+	color: var(--f5-text);
+	-webkit-mask: var(--f5-round-mask);
+	mask: var(--f5-round-mask);
+	--f5-icon-size: 28px;
+}
+
+/* Weight bar (method page): a Framework5 progress track with an inset fill. */
+.mesh-bar {
+	--p: 2px;
+	height: 12px;
+	padding: var(--p);
+	border-radius: 999px;
+	background: var(--f5-surface-2);
+	overflow: hidden;
+}
+.mesh-bar > span { display: block; height: 100%; min-width: 8px; border-radius: 999px; background: var(--f5-text); }
+
+.spin { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--f5-line-strong); border-top-color: var(--f5-accent); animation: site-spin 0.8s linear infinite; flex: none; }
+@keyframes site-spin { to { transform: rotate(360deg); } }
+
+/* ---- Rows inside a widget body (race list, review list, events) ---------- */
+
+/* A row is a nested shape in a tight widget body: concentric radius r - p. */
+.race-item {
+	border-radius: var(--f5-child-r, 16px);
+	background: var(--f5-surface-1);
+	box-shadow: inset 0 0 0 1px var(--f5-line);
+	transition: background-color var(--f5-dur) var(--f5-ease), box-shadow var(--f5-dur) var(--f5-ease);
+}
+.race-item:hover {
+	background: var(--f5-surface-2);
+	box-shadow: inset 0 0 0 1px var(--f5-line-strong);
+}
+
+/* Feature section: open space on the page background (no band, no gradient). */
+.mesh-section {
+	padding-block: var(--f5-space-5);
+}
+
+/* ---- Card = Framework5 widget: link widgets get a hover hairline --------- */
+
+a.f5-widget { transition: box-shadow var(--f5-dur) var(--f5-ease), background-color var(--f5-dur) var(--f5-ease); }
+a.f5-widget:hover { box-shadow: inset 0 0 0 1px var(--f5-line-strong); background: color-mix(in oklab, var(--f5-surface-1) 92%, #fff); }
+
+/* Body copy inside widgets is a touch smaller than Framework5's 18px default,
+   the site is data-dense. */
+.f5-widget__body { font-size: var(--f5-fs-sm); }
+
+/* Navbar items are links rendered by Svelte; keep the label from wrapping. */
+.f5-navbar__label { white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after {
+		animation-duration: 0.01ms !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}
+
+/* Phones and tablets: a tab track wider than the screen scrolls sideways instead of being cut off. */
+@media (max-width: 1024px) {
+	.f5-tabs {
+		max-width: 100%;
+		overflow-x: auto;
+		scrollbar-width: none;
+		overscroll-behavior-x: contain;
+	}
+	.f5-tabs::-webkit-scrollbar {
+		display: none;
+	}
+	.f5-tabs:not(.f5-tabs--block) > .f5-tab {
+		flex-shrink: 0;
+	}
+}
+
+/*
+ * Popup menus (selects, dropdowns): Framework5's menu shape without its JS.
+ * Rim (surface-2, 8px) around a darker inset body (6px padding) holding 44px pill items,
+ * so every corner is concentric: items 22, inset 22 + 6 = 28, rim 28 + 8 = 36.
+ */
+.popup-menu {
+	--popup-p: 8px;
+	--popup-inset-p: 6px;
+	--popup-item-h: 44px;
+	--popup-r: calc(var(--popup-item-h) / 2 + var(--popup-inset-p) + var(--popup-p));
+	display: flex;
+	flex-direction: column;
+	padding: var(--popup-p);
+	border-radius: var(--popup-r);
+	background: var(--f5-surface-2);
+	color: var(--f5-text);
+	box-shadow:
+		inset 0 0 0 1px color-mix(in oklab, #fff 10%, var(--f5-surface-2)),
+		0 18px 40px rgba(0, 0, 0, 0.45),
+		0 2px 6px rgba(0, 0, 0, 0.3);
+}
+.popup-menu__inset {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-height: 0;
+	padding: var(--popup-inset-p);
+	border-radius: calc(var(--popup-r) - var(--popup-p));
+	background: var(--f5-surface-1);
+	box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(0, 0, 0, 0.25);
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	scrollbar-width: none;
+}
+.popup-menu__inset::-webkit-scrollbar {
+	display: none;
+}
+.popup-menu__item {
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	min-height: var(--popup-item-h);
+	padding: 0 18px;
+	border-radius: calc(var(--popup-item-h) / 2);
+	font-size: 16px;
+	font-weight: 550;
+	line-height: 1.2;
+	color: var(--f5-text);
+	outline: none;
+	cursor: default;
+	user-select: none;
+	transition: background var(--f5-dur-fast, 120ms) var(--f5-ease, ease);
+	--f5-icon-size: 20px;
+}
+.popup-menu__item[data-highlighted] {
+	background: var(--f5-surface-3);
+}
+.popup-menu__item:is([data-selected], [data-state='checked']) {
+	background: var(--f5-accent);
+	color: var(--f5-on-accent);
+}
+.popup-menu__item:is([data-selected], [data-state='checked'])[data-highlighted] {
+	background: color-mix(in oklab, var(--f5-accent) 88%, #fff);
+}
+.popup-menu__item[data-disabled] {
+	opacity: 0.45;
+}
+
+/* Page background: Framework5's "waves" preset (set on <body> in app.html). On phones the
+   lines cross the text column, so they are fainter there. */
+@media (max-width: 640px) {
+	body[data-f5-bg='waves'] {
+		--f5-bg-strength: 0.14;
+	}
+}
+
+/* ---- Accent picker (AccentSwitcher.svelte) ------------------------------- */
+/* Framework5 ships five accents (pink, blue, lime, yellow, orange) as
+   :root[data-f5-accent=…]. These seven more follow the same shape. The
+   --site-swatch-* values draw the picker's dots; the F5 ones mirror its hexes. */
+:root {
+	--site-swatch-pink: #ff4fa3;
+	--site-swatch-red: #ff3d4a;
+	--site-swatch-purple: #c46bff;
+	--site-swatch-violet: #8f7bff;
+	--site-swatch-blue: #4d9fff;
+	--site-swatch-cyan: #2fd5e8;
+	--site-swatch-teal: #12a594;
+	--site-swatch-green: #3ddc84;
+	--site-swatch-lime: #9dff3a;
+	--site-swatch-yellow: #ffd60a;
+	--site-swatch-orange: #ff6b1a;
+	--site-swatch-white: #ececf0;
+}
+:root:is([data-f5-accent=purple], [data-f5-accent=violet], [data-f5-accent=cyan], [data-f5-accent=green], [data-f5-accent=red], [data-f5-accent=teal], [data-f5-accent=white]) {
+	--f5-accent-2: color-mix(in oklab, var(--f5-accent) 62%, #fff);
+	--f5-on-accent: #111113;
+	--f5-accent-soft: color-mix(in oklab, var(--f5-accent) 20%, var(--f5-surface-1));
+}
+:root[data-f5-accent=purple] { --f5-accent: var(--site-swatch-purple); --f5-accent-rgb: 196 107 255; }
+:root[data-f5-accent=violet] { --f5-accent: var(--site-swatch-violet); --f5-accent-rgb: 143 123 255; }
+:root[data-f5-accent=cyan] { --f5-accent: var(--site-swatch-cyan); --f5-accent-rgb: 47 213 232; }
+:root[data-f5-accent=green] { --f5-accent: var(--site-swatch-green); --f5-accent-rgb: 61 220 132; }
+:root[data-f5-accent=red] { --f5-accent: var(--site-swatch-red); --f5-accent-rgb: 255 61 74; }
+:root[data-f5-accent=teal] { --f5-accent: var(--site-swatch-teal); --f5-accent-rgb: 18 165 148; }
+:root[data-f5-accent=white] { --f5-accent: var(--site-swatch-white); --f5-accent-2: #fff; --f5-accent-rgb: 236 236 240; }
+
+.accent-swatch {
+	width: 14px;
+	height: 14px;
+	flex: none;
+	border-radius: 50%;
+	background: var(--swatch);
+	box-shadow: 0 0 0 1px rgb(255 255 255 / 0.18);
+}
+/* The checked row is filled with the accent, so its dot turns solid dark (like the text). */
+[data-state='checked'] .accent-swatch {
+	background: var(--f5-on-accent);
+	box-shadow: none;
+}
+
+/* Error / 404 page (routes/+error.svelte): a widget drawn as a monitor, the status
+   code on its inset screen in the accent, centred above the title, line and actions. */
+.error-page {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	min-height: calc(100dvh - 160px);
+	padding-block: 40px 64px;
+}
+.error-screen {
+	width: min(100%, 420px);
+	aspect-ratio: 16 / 10;
+	display: flex;
+}
+.error-screen__body {
+	display: grid;
+	place-items: center;
+	font-family: var(--f5-font-display);
+	font-weight: var(--f5-fw-black);
+	font-size: clamp(84px, 24vw, 132px);
+	line-height: 1;
+	letter-spacing: -0.04em;
+	color: var(--f5-accent);
+	user-select: none;
+}
+@media (max-width: 640px) {
+	.error-screen { width: min(100%, 300px); }
+	.error-page { padding-block: 24px 48px; }
+}
+.error-page .f5-eyebrow {
+	margin: 28px 0 10px;
+}
+.error-page__title {
+	margin: 0;
+	font-family: var(--f5-font-display);
+	font-weight: var(--f5-fw-black);
+	font-size: var(--f5-fs-4xl);
+	line-height: 1.05;
+	letter-spacing: var(--f5-tracking-tight);
+	color: var(--f5-text);
+	text-wrap: balance;
+}
+.error-page__body {
+	margin: 14px 0 0;
+	max-width: 46ch;
+	font-size: var(--f5-fs-md);
+	line-height: 1.5;
+	color: var(--f5-text-2);
+	text-wrap: pretty;
+}
+.error-page__actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 10px;
+	margin-top: 28px;
+}
+@media (prefers-reduced-motion: no-preference) {
+	.error-page > * {
+		animation: error-page-in 300ms ease-out both;
+	}
+	.error-page > :nth-child(2) { animation-delay: 40ms; }
+	.error-page > :nth-child(3) { animation-delay: 80ms; }
+	.error-page > :nth-child(4) { animation-delay: 120ms; }
+	.error-page > :nth-child(5) { animation-delay: 160ms; }
+}
+@keyframes error-page-in {
+	from { opacity: 0; transform: translateY(8px); }
+}
+.credit-btn .f5-btn__label {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4em;
+}
+.credit-logo {
+	display: inline-block;
+	flex: none;
+	height: 1.15em;
+	aspect-ratio: 5.7028;
+	background: var(--f5-credit-logo) no-repeat center / contain;
+}

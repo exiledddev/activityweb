@@ -5,4 +5,4 @@
 	let { ref = $bindable(null), class: className, ...restProps }: CommandPrimitive.ListProps = $props();
 </script>
 
-<CommandPrimitive.List bind:ref data-slot="command-list" class={cn('max-h-[330px] overflow-y-auto overflow-x-hidden p-2', className)} {...restProps} />
+<CommandPrimitive.List bind:ref data-slot="command-list" class={cn('max-h-[360px] overflow-y-auto overflow-x-hidden p-2', className)} {...restProps} />

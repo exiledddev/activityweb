@@ -56,9 +56,69 @@ pub struct RepoRef {
 }
 
 /// Work out where a build's source lives and whether we can follow it.
-/// `renderRes` ("540p"): the internal render size a build uses by default when it is below the game's own.
+/// `renderRes`: the internal render size a build uses by default when it is below the game's own ("540p"), or in the
+/// fair run when it is above it ("1080p").
 fn render_res(p: &Value) -> Option<String> {
     p["renderRes"].as_str().map(str::trim).filter(|s| !s.is_empty()).map(String::from)
+}
+
+/// `fair`: the fair test's notes for a build, kept as its JSON text: `defaultConfig` (its default config's departures
+/// from the console), `points` (each fidelity penalty), `adjustments` (parts we set by hand, and why) as lists of
+/// strings, and `basis` (where its numbers come from). Other keys, empty strings and non-strings are dropped; an
+/// object with none left is stored as NULL.
+fn fair(p: &Value) -> Option<String> {
+    let f = p["fair"].as_object()?;
+    let mut out = serde_json::Map::new();
+    for k in ["defaultConfig", "points", "adjustments"] {
+        let Some(list) = f.get(k).and_then(Value::as_array) else { continue };
+        let items: Vec<Value> = list.iter().filter_map(Value::as_str).map(str::trim).filter(|s| !s.is_empty()).map(Value::from).collect();
+        if !items.is_empty() {
+            out.insert(k.into(), Value::Array(items));
+        }
+    }
+    if let Some(s) = f.get("basis").and_then(Value::as_str).map(str::trim).filter(|s| !s.is_empty()) {
+        out.insert("basis".into(), Value::from(s));
+    }
+    if let Some(i) = integrity(f.get("integrity")) {
+        out.insert("integrity".into(), i);
+    }
+    (!out.is_empty()).then(|| Value::Object(out).to_string())
+}
+
+/// `fair.integrity`: the 4-gate runtime-integrity check (15 Dec 2026). `gates` maps g1..g4 to "pass", "fail" or
+/// "hold" (not verified yet); `overall` is "pass", "reject" or "hold"; `version`, `checkedBy` and `notes` say what was
+/// checked and how. Unknown gate names or values are dropped; with no gate and no overall left it is left out.
+fn integrity(v: Option<&Value>) -> Option<Value> {
+    let i = v?.as_object()?;
+    let mut gates = serde_json::Map::new();
+    if let Some(g) = i.get("gates").and_then(Value::as_object) {
+        for k in ["g1", "g2", "g3", "g4"] {
+            if let Some(s) = g.get(k).and_then(Value::as_str).filter(|s| matches!(*s, "pass" | "fail" | "hold")) {
+                gates.insert(k.into(), Value::from(s));
+            }
+        }
+    }
+    let overall = i.get("overall").and_then(Value::as_str).filter(|s| matches!(*s, "pass" | "reject" | "hold"));
+    if gates.is_empty() && overall.is_none() {
+        return None;
+    }
+    let mut out = serde_json::Map::new();
+    out.insert("gates".into(), Value::Object(gates));
+    if let Some(o) = overall {
+        out.insert("overall".into(), Value::from(o));
+    }
+    for k in ["version", "checkedBy"] {
+        if let Some(s) = i.get(k).and_then(Value::as_str).map(str::trim).filter(|s| !s.is_empty()) {
+            out.insert(k.into(), Value::from(s));
+        }
+    }
+    if let Some(list) = i.get("notes").and_then(Value::as_array) {
+        let items: Vec<Value> = list.iter().filter_map(Value::as_str).map(str::trim).filter(|s| !s.is_empty()).map(Value::from).collect();
+        if !items.is_empty() {
+            out.insert("notes".into(), Value::Array(items));
+        }
+    }
+    Some(Value::Object(out))
 }
 
 /// `consoleFps`: average FPS per console profile, kept as its JSON text. Entries without a known console or a
@@ -233,7 +293,7 @@ pub async fn seed(pool: &SqlitePool, json: &str) -> Result<()> {
             .bind(rec.get("pros").cloned().unwrap_or(Value::Array(vec![])).to_string())
             .bind(rec.get("cons").cloned().unwrap_or(Value::Array(vec![])).to_string())
             .bind(&first_at).bind(&last).bind(&last)
-            .bind("Removed from the old bench reports.")
+            .bind(r["note"].as_str().unwrap_or("Removed from the old bench reports."))
             .execute(&mut *tx).await?;
             let current = snap_from_record(rec, &last);
             let needs_current = history.last().map(|l| !same(l, &current)).unwrap_or(true);
@@ -276,6 +336,8 @@ pub struct SyncReport {
     pub added: Vec<String>,
     pub updated: Vec<String>,
     pub retired_benchmarks: u64,
+    /// Builds retired because they moved from `projects` to `removedBuilds`.
+    pub retired_builds: Vec<String>,
 }
 
 /// Run `sync` when the embedded builds.json differs from the one recorded in `meta.seed_hash`.
@@ -294,9 +356,9 @@ pub async fn sync_if_changed(pool: &SqlitePool) -> Result<Option<SyncReport>> {
 ///   compared with the last *imported* snapshot only, so editor snapshots are never overridden
 ///   by an unchanged record;
 /// - a changed benchmark is appended; a benchmark dropped from the file is retired
-///   (`benchmark_retirements`), never deleted.
-///
-/// `removedBuilds` is not synced: retire builds by hand (see docs/tracking/seed-data.md).
+///   (`benchmark_retirements`), never deleted;
+/// - a `removedBuilds` entry (not a rename) whose build is still active and no longer in
+///   `projects` is retired: `removed_at` and `removed_note` are set, nothing is deleted.
 pub async fn sync(pool: &SqlitePool, json: &str) -> Result<SyncReport> {
     let data: Value = serde_json::from_str(json).context("builds.json is not valid JSON")?;
     let ctx = Ctx::new(&data);
@@ -322,10 +384,11 @@ pub async fn sync(pool: &SqlitePool, json: &str) -> Result<SyncReport> {
         // Descriptive fields: only touched when one of them differs (`IS NOT` also compares NULLs).
         let fields = sqlx::query(
             "UPDATE builds SET name=?1, author=?2, avatar_url=?3, vendors=?4, os=?5, repo_url=?6, releases_url=?7, repo_host=?8,
-                summary=?9, details=?10, pros=?11, cons=?12, low_end_score=?13, low_end_rank=?14, render_res=?16, console_fps=?17
+                summary=?9, details=?10, pros=?11, cons=?12, low_end_score=?13, low_end_rank=?14, render_res=?16, console_fps=?17, fair=?18
              WHERE id=?15 AND (name IS NOT ?1 OR author IS NOT ?2 OR avatar_url IS NOT ?3 OR vendors IS NOT ?4 OR os IS NOT ?5
                 OR repo_url IS NOT ?6 OR releases_url IS NOT ?7 OR repo_host IS NOT ?8 OR summary IS NOT ?9 OR details IS NOT ?10
-                OR pros IS NOT ?11 OR cons IS NOT ?12 OR low_end_score IS NOT ?13 OR low_end_rank IS NOT ?14 OR render_res IS NOT ?16 OR console_fps IS NOT ?17)",
+                OR pros IS NOT ?11 OR cons IS NOT ?12 OR low_end_score IS NOT ?13 OR low_end_rank IS NOT ?14 OR render_res IS NOT ?16 OR console_fps IS NOT ?17
+                OR fair IS NOT ?18)",
         )
         .bind(&name).bind(p["author"].as_str().unwrap_or(""))
         .bind(avatar(p["avatar"].as_str()))
@@ -339,6 +402,7 @@ pub async fn sync(pool: &SqlitePool, json: &str) -> Result<SyncReport> {
         .bind(&id)
         .bind(render_res(p))
         .bind(console_fps(p))
+        .bind(fair(p))
         .execute(&mut *tx).await?;
         changed |= fields.rows_affected() > 0;
 
@@ -361,6 +425,7 @@ pub async fn sync(pool: &SqlitePool, json: &str) -> Result<SyncReport> {
         };
         if differs {
             insert_snapshot(&mut tx, &id, &current, &format!("Updated from the actiVIty data file (builds.json) at {}.", current.at)).await?;
+            sqlx::query("UPDATE snapshots SET added_at=? WHERE id=last_insert_rowid()").bind(&ctx.now).execute(&mut *tx).await?;
             changed = true;
         }
 
@@ -375,6 +440,7 @@ pub async fn sync(pool: &SqlitePool, json: &str) -> Result<SyncReport> {
                 let fresh = (b["title"].as_str().map(String::from), b["note"].as_str().map(String::from), b["frameTime"]["totalFrames"].as_i64(), bench_detail(b));
                 if newest.as_ref() != Some(&fresh) {
                     insert_benchmark(&mut tx, &id, b, &updated).await?;
+                    sqlx::query("UPDATE benchmarks SET added_at=? WHERE id=last_insert_rowid()").bind(&ctx.now).execute(&mut *tx).await?;
                     changed = true;
                 }
             }
@@ -422,6 +488,29 @@ pub async fn sync(pool: &SqlitePool, json: &str) -> Result<SyncReport> {
         if changed {
             sqlx::query("UPDATE builds SET updated_at = MAX(updated_at, ?) WHERE id=?").bind(&updated).bind(&id).execute(&mut *tx).await?;
             report.updated.push(id);
+        }
+    }
+
+    // Builds moved to `removedBuilds` leave the site: retired, with their history kept.
+    let listed: std::collections::HashSet<&str> =
+        data["projects"].as_array().into_iter().flatten().filter_map(|p| p["id"].as_str()).collect();
+    if let Some(removed) = data["removedBuilds"].as_object() {
+        for (name, r) in removed {
+            if r["renamedTo"].is_string() {
+                continue;
+            }
+            let id = slug(name);
+            if listed.contains(id.as_str()) {
+                continue;
+            }
+            let at = to_utc(r["lastSeenAt"].as_str().unwrap_or(&ctx.now));
+            let note = r["note"].as_str().unwrap_or("Removed from the old bench reports.");
+            let done = sqlx::query("UPDATE builds SET removed_at=?, removed_note=? WHERE id=? AND removed_at IS NULL")
+                .bind(&at).bind(note).bind(&id)
+                .execute(&mut *tx).await?;
+            if done.rows_affected() > 0 {
+                report.retired_builds.push(id);
+            }
         }
     }
 
@@ -481,8 +570,8 @@ async fn insert_project(tx: &mut sqlx::SqliteConnection, p: &Value, ctx: &Ctx) -
     let first_at = history.first().map(|s| s.at.clone()).unwrap_or_else(|| updated.clone());
 
     sqlx::query(
-        "INSERT INTO builds (id,name,author,avatar_url,vendors,os,repo_url,releases_url,repo_host,summary,details,pros,cons,low_end_score,low_end_rank,origin,created_at,updated_at,render_res,console_fps)
-         VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'buildwatch-import',?,?,?,?)",
+        "INSERT INTO builds (id,name,author,avatar_url,vendors,os,repo_url,releases_url,repo_host,summary,details,pros,cons,low_end_score,low_end_rank,origin,created_at,updated_at,render_res,console_fps,fair)
+         VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'buildwatch-import',?,?,?,?,?)",
     )
     .bind(&id).bind(&name).bind(p["author"].as_str().unwrap_or(""))
     .bind(avatar(p["avatar"].as_str()))
@@ -492,7 +581,7 @@ async fn insert_project(tx: &mut sqlx::SqliteConnection, p: &Value, ctx: &Ctx) -
     .bind(repo.as_ref().map(|r| r.host.clone()))
     .bind(p["desc"].as_str().unwrap_or("")).bind(p["details"].as_str().unwrap_or(""))
     .bind(p["pros"].to_string()).bind(p["cons"].to_string())
-    .bind(les).bind(ler).bind(&first_at).bind(&updated).bind(render_res(p)).bind(console_fps(p))
+    .bind(les).bind(ler).bind(&first_at).bind(&updated).bind(render_res(p)).bind(console_fps(p)).bind(fair(p))
     .execute(&mut *tx).await?;
 
     // History, then the current state if the last history row doesn't already match it.
@@ -545,7 +634,9 @@ async fn insert_snapshot(tx: &mut sqlx::SqliteConnection, build_id: &str, s: &Sn
 /// Keys come out sorted, so the same benchmark always gives the same text (`sync` compares it).
 fn bench_detail(b: &Value) -> String {
     let mut detail = serde_json::Map::new();
-    for k in ["performance", "vramGrowth", "memory", "memoryTables", "memoryTimeline", "rayTracing"] {
+    // `otherRuns`: the same bench run by other testers on their own PCs, shown beside ours, never scored.
+    // `pair`: the same kit run's other console pass (Series X beside Series S), shown only, never scored.
+    for k in ["performance", "vramGrowth", "memory", "memoryTables", "memoryTimeline", "rayTracing", "otherRuns", "pair", "pacingEstimate"] {
         if let Some(v) = b.get(k) {
             detail.insert(k.into(), v.clone());
         }
@@ -611,6 +702,24 @@ mod tests {
         assert_eq!(metric(Some(&Value::String("85%".into()))), Some(85.0));
         assert_eq!(metric(Some(&Value::String("N/A".into()))), None);
         assert_eq!(metric(Some(&Value::String("27.3".into()))), Some(27.3));
+    }
+
+    #[test]
+    fn keeps_integrity_gates() {
+        let p = serde_json::json!({"fair": {"integrity": {"gates": {"g1": "fail", "g2": "maybe", "g5": "pass", "g4": "pass"},
+            "overall": "reject", "version": " v1 ", "notes": ["x", 2], "other": 1}}});
+        let kept: Value = serde_json::from_str(&fair(&p).unwrap()).unwrap();
+        assert_eq!(kept, serde_json::json!({"integrity": {"gates": {"g1": "fail", "g4": "pass"}, "overall": "reject", "version": "v1", "notes": ["x"]}}));
+        assert_eq!(fair(&serde_json::json!({"fair": {"integrity": {"gates": {"g1": "nope"}}}})), None);
+    }
+
+    #[test]
+    fn keeps_only_fair_notes() {
+        let p = serde_json::json!({"fair": {"defaultConfig": ["Renders 540p.", " ", 3], "basis": "our fair run", "points": [], "adjustments": ["Stability 78."], "other": 1}});
+        let kept: Value = serde_json::from_str(&fair(&p).unwrap()).unwrap();
+        assert_eq!(kept, serde_json::json!({"defaultConfig": ["Renders 540p."], "basis": "our fair run", "adjustments": ["Stability 78."]}));
+        assert_eq!(fair(&serde_json::json!({"fair": {"defaultConfig": []}})), None);
+        assert_eq!(fair(&serde_json::json!({})), None);
     }
 
     #[test]
@@ -704,6 +813,7 @@ mod tests {
         assert_eq!(count(&pool, "SELECT COUNT(*) FROM benchmarks").await, 1, "the old benchmark row stays");
         assert_eq!(count(&pool, "SELECT COUNT(*) FROM snapshots WHERE build_id='alpha'").await, 2);
         assert_eq!(count(&pool, "SELECT COUNT(*) FROM snapshots WHERE build_id='alpha' AND fps=23").await, 1);
+        assert_eq!(count(&pool, "SELECT COUNT(*) FROM snapshots WHERE build_id='alpha' AND fps=23 AND added_at IS NOT NULL").await, 1, "appended rows say when they went live");
         // beta's record did not change, so the editor's snapshot stays the newest one.
         assert_eq!(count(&pool, "SELECT COUNT(*) FROM snapshots WHERE build_id='beta'").await, 2);
         assert_eq!(count(&pool, "SELECT COUNT(*) FROM builds WHERE id='beta' AND vendors='[\"nvidia\",\"amd\"]'").await, 1);
@@ -713,6 +823,31 @@ mod tests {
         let again = sync(&pool, &next).await.unwrap();
         assert!(again.added.is_empty() && again.updated.is_empty() && again.retired_benchmarks == 0, "{again:?}");
         assert_eq!(count(&pool, "SELECT COUNT(*) FROM snapshots").await, 5);
+    }
+
+    #[tokio::test]
+    async fn sync_retires_a_build_moved_to_removed_builds() {
+        let pool = sqlx::sqlite::SqlitePoolOptions::new().max_connections(1).connect("sqlite::memory:").await.unwrap();
+        sqlx::migrate!("./migrations").run(&pool).await.unwrap();
+        seed(&pool, &file(vec![project("alpha", "nvidia".into(), "28", None), project("beta", "nvidia".into(), "20", None)]))
+            .await.unwrap();
+
+        // beta leaves `projects` for `removedBuilds`.
+        let mut next: Value = serde_json::from_str(&file(vec![project("alpha", "nvidia".into(), "28", None)])).unwrap();
+        next["removedBuilds"]["beta"] = serde_json::json!({
+            "lastSeenCommit": "abc", "lastSeenAt": "2026-12-10T08:00:00+02:00", "renamedTo": null,
+            "note": "Closed source.", "record": project("beta", "nvidia".into(), "20", None), "scoreHistory": []
+        });
+        let next = next.to_string();
+        let r = sync(&pool, &next).await.unwrap();
+        assert_eq!(r.retired_builds, vec!["beta"]);
+        assert_eq!(count(&pool, "SELECT COUNT(*) FROM builds WHERE id='beta' AND removed_at='2026-12-10T06:00:00Z' AND removed_note='Closed source.'").await, 1);
+        assert_eq!(count(&pool, "SELECT COUNT(*) FROM builds WHERE removed_at IS NULL").await, 1);
+        assert_eq!(count(&pool, "SELECT COUNT(*) FROM snapshots WHERE build_id='beta'").await, 1, "history stays");
+
+        // Running it again changes nothing.
+        let again = sync(&pool, &next).await.unwrap();
+        assert!(again.retired_builds.is_empty(), "{again:?}");
     }
 
     #[tokio::test]

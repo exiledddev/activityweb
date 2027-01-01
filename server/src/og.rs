@@ -31,17 +31,17 @@ fn meta(page_title: &str, title: &str, description: &str, image: &'static str) -
     Meta { page_title: page_title.into(), title: title.into(), description: description.into(), image }
 }
 
-async fn route_meta(pool: &SqlitePool, path: &str) -> Option<Meta> {
+/// `Ok(None)` means the page does not exist; a database error is kept apart so it never looks like a 404.
+async fn route_meta(pool: &SqlitePool, path: &str) -> Result<Option<Meta>, sqlx::Error> {
     let segs: Vec<&str> = path.split('/').filter(|s| !s.is_empty()).collect();
-    match segs.as_slice() {
-        [] => Some(meta("actiVIty · GTA VI PC build tracker", "Track Progress of Translation Layers", "Community GTA VI PC builds, scored and benchmarked.", "og-home")),
+    Ok(match segs.as_slice() {
+        [] => Some(home()),
         ["builds"] => Some(meta("Builds · actiVIty", "Every build", "Every community GTA VI PC build, ranked by a published score, with benchmarks and repo activity.", "og-builds")),
         ["builds", id] => {
             let row: Option<(String, String)> = sqlx::query_as("SELECT name, summary FROM builds WHERE id = ?")
                 .bind(*id)
                 .fetch_optional(pool)
-                .await
-                .unwrap_or_default();
+                .await?;
             match row {
                 Some((name, summary)) => {
                     let summary = summary.trim();
@@ -55,12 +55,17 @@ async fn route_meta(pool: &SqlitePool, path: &str) -> Option<Meta> {
                 None => None,
             }
         }
+        ["review"] => Some(meta("Under review · actiVIty", "Under review", "Builds that are being checked before they get a score: the repos in review right now.", "og-builds")),
         ["activity"] => Some(meta("Activity · actiVIty", "Activity", "Every score change, release and repo update across the tracked builds, newest first.", "og-activity")),
         ["compare"] => Some(meta("Compare · actiVIty", "Compare two builds", "Put two GTA VI PC builds side by side: score parts, benchmarks and stability.", "og-compare")),
         ["estimate"] => Some(meta("Estimate · actiVIty", "Will it run on my PC?", "Estimate how the GTA VI PC builds run on your hardware, with the factors and a range.", "og-estimate")),
         ["method"] => Some(meta("How scoring works · actiVIty", "How scoring works", "The published formula behind every score: weights, confidence and test rigs.", "og-method")),
         _ => None,
-    }
+    })
+}
+
+fn home() -> Meta {
+    meta("actiVIty · GTA VI PC build tracker", "Track Progress of Translation Layers", "Community GTA VI PC builds, scored and benchmarked.", "og-home")
 }
 
 fn not_found() -> Meta {
@@ -129,9 +134,15 @@ pub async fn shell(State(og): State<Og>, headers: HeaderMap, uri: Uri) -> Respon
     let Ok(html) = tokio::fs::read_to_string(format!("{}/index.html", og.web_dir)).await else {
         return (StatusCode::NOT_FOUND, "The front end is not built (see WEB_DIR).").into_response();
     };
-    let m = route_meta(&og.pool, uri.path()).await;
-    let status = if m.is_some() { StatusCode::OK } else { StatusCode::NOT_FOUND };
-    let m = m.unwrap_or_else(not_found);
+    let (status, m) = match route_meta(&og.pool, uri.path()).await {
+        Ok(Some(m)) => (StatusCode::OK, m),
+        Ok(None) => (StatusCode::NOT_FOUND, not_found()),
+        Err(error) => {
+            // Temporary: crawlers retry a 503, but would drop a real build page on a 404.
+            tracing::error!("could not look up {}: {error}", uri.path());
+            (StatusCode::SERVICE_UNAVAILABLE, home())
+        }
+    };
     let origin = origin(&og, &headers);
     let url = format!("{origin}{}", uri.path());
     (
@@ -158,7 +169,7 @@ pub async fn sitemap(State(og): State<Og>, headers: HeaderMap) -> Response {
     let mut xml = String::from(
         "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n",
     );
-    for path in ["/", "/builds", "/activity", "/compare", "/estimate", "/method"] {
+    for path in ["/", "/builds", "/review", "/activity", "/compare", "/estimate", "/method"] {
         xml.push_str(&format!("  <url><loc>{}</loc></url>\n", esc(&format!("{origin}{path}"))));
     }
     for (id,) in ids {
@@ -206,5 +217,47 @@ mod tests {
         assert!(out.contains("A &quot;b&quot; &lt;c&gt;"));
         assert!(!out.contains("/og/og-home.jpg"));
         assert!(!out.contains("og:start"));
+    }
+
+    async fn test_og(name: &str) -> Og {
+        let dir = std::env::temp_dir().join(format!("activity-og-{name}-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        std::fs::write(dir.join("index.html"), "<head><title>actiVIty</title></head>").unwrap();
+        let pool = sqlx::sqlite::SqlitePoolOptions::new().max_connections(1).connect("sqlite::memory:").await.unwrap();
+        sqlx::query("CREATE TABLE builds (id TEXT, name TEXT, summary TEXT)").execute(&pool).await.unwrap();
+        sqlx::query("INSERT INTO builds VALUES ('darner', 'Darner', '')").execute(&pool).await.unwrap();
+        Og { pool, web_dir: dir.to_string_lossy().into_owned(), site_url: Some("https://x.test".into()) }
+    }
+
+    async fn status(og: &Og, path: &str) -> StatusCode {
+        shell(State(og.clone()), HeaderMap::new(), path.parse().unwrap()).await.status()
+    }
+
+    #[tokio::test]
+    async fn known_pages_are_200_and_unknown_are_404() {
+        let og = test_og("status").await;
+        for path in ["/", "/builds", "/builds/darner", "/review", "/activity", "/compare", "/estimate", "/method"] {
+            assert_eq!(status(&og, path).await, StatusCode::OK, "{path}");
+        }
+        for path in ["/nope", "/builds/nope", "/api", "/api/nope"] {
+            assert_eq!(status(&og, path).await, StatusCode::NOT_FOUND, "{path}");
+        }
+    }
+
+    #[tokio::test]
+    async fn database_error_is_not_a_404() {
+        let og = test_og("dberror").await;
+        og.pool.close().await;
+        assert_eq!(status(&og, "/builds/darner").await, StatusCode::SERVICE_UNAVAILABLE);
+    }
+
+    #[tokio::test]
+    async fn sitemap_lists_pages_and_builds() {
+        let res = sitemap(State(test_og("sitemap").await), HeaderMap::new()).await;
+        let body = axum::body::to_bytes(res.into_body(), usize::MAX).await.unwrap();
+        let xml = String::from_utf8(body.to_vec()).unwrap();
+        for path in ["/review", "/builds/darner"] {
+            assert!(xml.contains(&format!("<loc>https://x.test{path}</loc>")), "{path}");
+        }
     }
 }

@@ -1,10 +1,10 @@
 // Types and fetch helpers for the Rust API (server/src/api.rs).
 
-export type Basis = 'measured' | 'rated' | 'reported';
+export type Basis = 'measured' | 'rated' | 'reported' | 'estimated';
 export type Confidence = 'high' | 'medium' | 'low';
 
 export interface ScorePart {
-	key: 'performance' | 'pacing' | 'stability' | 'graphics' | 'story';
+	key: 'performance' | 'pacing' | 'stability' | 'graphics';
 	label: string;
 	weight: number;
 	value: number | null;
@@ -45,6 +45,10 @@ export interface ConsoleFps {
 	console: 'series-s' | 'series-x';
 	fps: number;
 	ours: boolean;
+	/** An RTX 4070 estimate for a build with no fair run. Shown with "≈". */
+	estimated?: boolean;
+	/** The average of the build's fair runs, each converted to an RTX 4070. Shown with "=". */
+	averaged?: boolean;
 	note?: string;
 }
 
@@ -69,6 +73,9 @@ export interface BuildSummary {
 	renderRes: string | null;
 	/** Average FPS per console profile: our own bench (`ours`) or another tester's benchmark on their PC. */
 	consoleFps: ConsoleFps[] | null;
+	/** The fair test's notes: what the build's own default config does that the console does not, the score's basis,
+	 * and the fidelity points taken off. Null when there are none. */
+	fair: FairNotes | null;
 	repo: RepoSummary | null;
 	repoUrl: string | null;
 	releasesUrl: string | null;
@@ -122,9 +129,21 @@ export interface Overview {
 		reposActiveLast7d: number;
 	};
 	bestVerified: Record<'nvidia' | 'amd', { id: string; name: string; score: number | null } | null>;
+	progress: Progress;
 	builds: BuildSummary[];
 	recentActivity: ActivityEvent[];
 	sync: SyncState;
+}
+
+export interface ProgressDay {
+	date: string;
+	nvidia: { score: number; id: string; name: string } | null;
+	amd: { score: number; id: string; name: string } | null;
+}
+
+export interface Progress {
+	days: ProgressDay[];
+	rescores: { date: string; key: string }[];
 }
 
 export interface Snapshot {
@@ -209,8 +228,21 @@ export interface Benchmark {
 		memoryTables?: Record<string, unknown>;
 		performance?: { footerLeft?: string; footerRight?: string };
 		frameTimeSubtitle?: string;
+		/** The same bench run by other testers on their own PCs. Shown under "PC 2", "PC 3"...; never scored. */
+		otherRuns?: OtherRun[];
+		/** The same kit run's pass on the other console (Series X beside Series S). Shown only, never scored. */
+		pair?: OtherRun;
 	} | null;
 }
+
+/** Another tester's run of the bench: the flat `Benchmark` figures it has, plus its own detail. */
+export type OtherRun = Partial<Omit<Benchmark, 'id' | 'detail' | 'sample' | 'referenceRig'>> & {
+	/** A run from the old test (the build's own settings, before 11 Dec 2026), ours or a tester's. */
+	oldTest?: boolean;
+	/** The same kit run's pass on the other console. */
+	pair?: OtherRun;
+	detail?: Pick<NonNullable<Benchmark['detail']>, 'memory' | 'rayTracing' | 'frameTimeSubtitle'>;
+};
 
 export interface RepoStat {
 	observedAt: string;
@@ -240,11 +272,53 @@ export interface ActivityPage {
 	sync: SyncState;
 }
 
+/** A repo whose Discord review channel is open (server/src/review.rs). No score or links yet. */
+export interface ReviewRepo {
+	/** "owner/repo", lower case as Discord names the channel. */
+	name: string;
+	owner: string;
+	repo: string;
+	position: number;
+	/** When the review channel was made, if the bot sent it. */
+	openedAt: string | null;
+	/** First sync that listed the repo. */
+	firstSeenAt: string;
+}
+
+export interface ReviewList {
+	repos: ReviewRepo[];
+	/** Last time the Discord bot sent the list; null before the first sync. */
+	syncedAt: string | null;
+}
+
+export interface FairNotes {
+	defaultConfig?: string[];
+	/** Each fidelity penalty and why. */
+	points?: string[];
+	/** Parts of the score we set by hand, and why. */
+	adjustments?: string[];
+	basis?: string;
+	/** The 4-gate runtime-integrity check: G1 pipelines, G2 ray-tracing geometry, G3 present sync, G4 loops and mesh. */
+	integrity?: Integrity;
+}
+
+export type GateResult = 'pass' | 'fail' | 'hold';
+
+export interface Integrity {
+	gates: Partial<Record<'g1' | 'g2' | 'g3' | 'g4', GateResult>>;
+	overall?: 'pass' | 'reject' | 'hold';
+	/** The version or commit the gates were checked on. */
+	version?: string;
+	checkedBy?: string;
+	notes?: string[];
+}
+
 export interface Method {
 	weights: { key: string; label: string; weight: number; how: string }[];
 	targetFps: number;
 	minFramesForPacing: number;
 	referenceGpu: string;
+	/** No build scores above this. */
 	confidence: Record<Confidence, string>;
 	minimumCoverage: number;
 	testRigs: { primary: string; lowEnd: string };

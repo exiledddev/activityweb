@@ -40,6 +40,25 @@
 		"change": "Cambiar idioma",
 		"current": "Idioma: {name}"
 	},
+	"accent": {
+		"label": "Color de acento",
+		"change": "Cambiar color de acento",
+		"current": "Color de acento: {name}",
+		"name": {
+			"pink": "Rosa",
+			"red": "Rojo",
+			"purple": "Morado",
+			"violet": "Violeta",
+			"blue": "Azul",
+			"cyan": "Cian",
+			"teal": "Verde azulado",
+			"green": "Verde",
+			"lime": "Lima",
+			"yellow": "Amarillo",
+			"orange": "Naranja",
+			"white": "Blanco"
+		}
+	},
 	"nav": {
 		"main": "Principal",
 		"overview": "Resumen",
@@ -48,9 +67,11 @@
 		"compare": "Comparar",
 		"estimate": "Estimar",
 		"method": "Método",
-		"howScoringWorks": "Cómo funciona la puntuación"
+		"howScoringWorks": "Cómo funciona la puntuación",
+		"review": "En revisión"
 	},
 	"shell": {
+		"builtOn": "Creado con Framework5",
 		"home": "Inicio de actiVIty",
 		"search": "Buscar",
 		"searchTip": "Buscar · {shortcut}",
@@ -61,6 +82,7 @@
 		"compareBuilds": "Comparar builds",
 		"openMenu": "Abrir el menú",
 		"menu": "Menú",
+		"breadcrumb": "Ruta de navegación",
 		"sync": {
 			"preview": "Vista previa con una instantánea de datos. El seguimiento en vivo funciona en el servidor.",
 			"off": "El seguimiento de repos está desactivado",
@@ -123,9 +145,9 @@
 		"basis": {
 			"measured": "Medido",
 			"rated": "Valoración del tester",
-			"reported": "Declarado"
+			"reported": "Declarado",
+			"estimated": "Estimado"
 		},
-		"renderPenalty": "Penalización de gráficos: lo “nativo” es {res} reescalado, no nativo",
 		"link": {
 			"download": "Descargar",
 			"source": "Código",
@@ -143,21 +165,16 @@
 	"score": {
 		"parts": {
 			"performance": {
-				"label": "Rendimiento",
-				"how": "FPS medios frente a un objetivo de {target} FPS, con un máximo de 100. Sale del log del benchmark si lo hay; si no, de los FPS que declaró el tester."
+				"label": "Rendimiento"
 			},
 			"pacing": {
 				"label": "Ritmo de fotogramas",
 				"how": "Porcentaje de fotogramas entregados en menos de 50 ms. Necesita un registro de tiempos de fotograma con al menos {minFrames} fotogramas."
 			},
 			"stability": {
-				"label": "Estabilidad",
-				"how": "Valoración del tester sobre cierres, congelaciones y tirones durante la prueba."
+				"label": "Estabilidad"
 			},
-			"graphics": {
-				"label": "Gráficos",
-				"how": "Valoración del tester de lo fiel que es el apartado visual a la versión de consola."
-			},
+			"graphics": {},
 			"story": {
 				"label": "Progreso de la historia",
 				"how": "Cuánta parte de la historia se puede jugar, según lo declarado."
@@ -186,7 +203,6 @@
 		"console": {
 			"series-s": "Series S",
 			"series-x": "Series X",
-			"ours": "Nuestro bench",
 			"theirs": "Benchmark de otro tester en su PC"
 		}
 	},
@@ -214,9 +230,13 @@
 		"sec": "s"
 	},
 	"progress": {
-		"barLabel": "Progreso general de {vendor}",
-		"phoneNote": "Mejor puntuación <b>verificada</b> por fabricante. Las marcas son builds verificadas.",
-		"note": "Cada barra es la mejor puntuación de actiVIty <b>verificada</b> de ese fabricante. Cada marca es una build verificada. Las builds estimadas nunca mueven una barra."
+		"chartLabel": "{vendor}: mejor puntuación verificada de cada día del {from} al {to}, ahora {value} %.",
+		"fairTest": "Prueba justa",
+		"oldTest": "Prueba anterior",
+		"rescored": "Repuntuado",
+		"none": "Ninguna build verificada",
+		"note": "Cada punto es la mejor puntuación <b>verificada</b> al final de ese día (UTC). Las builds estimadas nunca cuentan.",
+		"noteRescore": "Cada punto es la mejor puntuación <b>verificada</b> al final de ese día (UTC). Las builds estimadas nunca cuentan. El {date} todas las builds se volvieron a puntuar con la prueba justa, así que la línea se corta ahí: los puntos anteriores vienen de la prueba anterior."
 	},
 	"discord": {
 		"title": "Únete al Discord de {name}",
@@ -235,7 +255,7 @@
 		"readOnX": "Lee este post en X →",
 		"loadingPost": "Cargando post…",
 		"follow": "Sigue a @{handle} →",
-		"seePosts": "Ver posts en X →"
+		"seePosts": "Ver posts en X"
 	},
 	"home": {
 		"title": "actiVIty · Seguimiento de builds de GTA VI para PC",
@@ -252,9 +272,11 @@
 		"seeEveryBuild": "Ver todas las builds",
 		"howScoring": "Cómo funciona la puntuación",
 		"overallTitle": "Progreso general",
-		"overallIntro": "Lo cerca que está la mejor build verificada de ser totalmente jugable, por fabricante de GPU.",
+		"overallIntro": "La mejor puntuación verificada por fabricante de GPU al final de cada día, en los últimos 14 días.",
 		"raceTitle": "Sigue el progreso",
 		"raceIntro": "Clasificado por puntuación de actiVIty. Actualizado {ago}.",
+		"raceIntroBy": "Clasificado por {by}. Actualizado {ago}.",
+		"sortBy": "Ordenar por",
 		"layout": "Diseño de la lista",
 		"expanded": "Ampliada",
 		"expandedTip": "Ampliada: muestra los botones de descarga y código",
@@ -263,9 +285,9 @@
 		"lowEnd": "Gama baja",
 		"lowEndNote": "Clasificación hecha a mano por actiVIty en una RTX 5050 con 8 GB de VRAM y 16 GB de RAM. El orden es manual; las puntuaciones se calculan.",
 		"seeAll": {
-			"one": "Ver {count} build →",
-			"many": "Ver los {count} de builds →",
-			"other": "Ver las {count} builds →"
+			"one": "Ver {count} build",
+			"many": "Ver los {count} de builds",
+			"other": "Ver las {count} builds"
 		},
 		"leading": "Lidera la carrera",
 		"bestVerified": "Mejor verificada · {vendor}",
@@ -294,24 +316,13 @@
 		"recentEyebrow": "Actividad reciente",
 		"recentTitle": "Qué ha cambiado últimamente",
 		"recentIntro": "{events} commits, versiones y forks esta semana en {repos} repos.",
-		"seeAllActivity": "Ver toda la actividad →",
+		"seeAllActivity": "Ver toda la actividad",
 		"noActivity": "Aún no hay actividad",
 		"noActivityRan": "El rastreador ya se ha ejecutado, pero todavía no ha visto commits ni versiones.",
 		"noActivityFirst": "El rastreador no ha terminado su primera sincronización. Los commits y versiones aparecerán aquí.",
 		"ctaTitle": "Mira cómo se calcula cada puntuación.",
 		"ctaBody": "Los pesos, las reglas de fiabilidad y las builds en las que no estamos de acuerdo con los antiguos informes de benchmark.",
-		"ctaButton": "Leer el método",
-		"noteAuthor": "@{handle} · Creador de actiVIty"
-	},
-	"notes": {
-		"happened": {
-			"title": "¿Qué le pasó a BuildWatch?",
-			"body": "# Me voy de BuildwatchVI\nDurante los últimos 4 días he estado discutiendo sin parar con Traizer, porque se niega a tener en cuenta mis pruebas de benchmark (las mismas pruebas en las que se basaban originalmente las puntuaciones). Trabajé duro desarrollando la mayor parte de la web, pero es lo que hay.\nEn mi opinión, Traizer ha llevado Buildwatch en la dirección opuesta a la que buscábamos al principio: honestidad con los usuarios, clasificaciones justas y benchmarks objetivos en lugar de favorecer a ciertas builds.\nCNF no es transparente sobre su resolución de renderizado real. Aunque se anuncia como “1080p”, en realidad renderiza a 540p y usa FSR para reescalar la imagen a 1080p.\nEsto es distinto de las builds antiguas de Victory, que renderizaban a los 720p nativos de la Series S antes de reescalar a 1080p. Puede que algunos ya hayáis notado la imagen más borrosa en las builds de CNF.\nOtros tres moderadores/desarrolladores y yo le mostramos estos hallazgos a Traizer, pero se negó a ajustar las puntuaciones. También me impidió añadir varias builds más a la clasificación, aunque mis pruebas mostraban que tenían bastante potencial.\nEn cambio, CNF y sus forks siguen ocupando los primeros puestos de la clasificación.\nNo puedo apoyar una plataforma de benchmarks que ignora su propia metodología de pruebas cada vez que los resultados no encajan con ciertas preferencias.\n\n# Sobre Buildwatch y Portwatch\nOtro problema que tengo con el rumbo actual de Buildwatch es la hostilidad hacia Portwatch.\nTraizer también ha estado alimentando la rivalidad entre Buildwatch y Portwatch. ESTO NO ES UNA COMPETICIÓN, Y NUNCA DEBERÍA SERLO.\nLa cuenta de X de Buildwatch, igual que este servidor de Discord, lleva bastante tiempo burlándose de Portwatch. Me parece un comportamiento infantil, innecesario y totalmente contrario al tipo de comunidad de la que quiero formar parte.\nactiVIty nunca se comportará así.\nLos tres proyectos, actiVIty, Buildwatch y Portwatch, representan mentalidades y prioridades distintas. Es normal que haya contradicciones, que las opiniones difieran y que los enfoques varíen.\nPero eso no significa que un proyecto tenga que ser mejor que otro. Son simplemente enfoques distintos sobre el mismo tema, cada uno con sus prioridades y su filosofía.\nDeberíamos poder no estar de acuerdo sin convertirlo todo en una competición.\n\n# Esto es lo que voy a hacer\nNathan Reed, junto conmigo y varios moderadores más de este servidor, nos vamos a mudar a una nueva web que Nathan y yo hemos desarrollado.\nNuestro objetivo es mantener los valores originales de Buildwatch: pruebas objetivas, resultados transparentes, clasificaciones justas y comunicación honesta con los usuarios.\nNo quiero seguir diciendo a los usuarios que estamos cerca del 90 % cuando los resultados reales no lo respaldan. Todavía no hemos llegado, y puede que no lleguemos pronto.\nInflar artificialmente las clasificaciones o recurrir a técnicas ocultas para que las builds parezcan mejores de lo que son no merece ningún reconocimiento.\n\n# Pido perdón\n• A Traizer, por dejar el proyecto, aunque le planteé mis preocupaciones una y otra vez sobre lo que considero decisiones injustas y parciales, y le avisé de que tendría que irme si seguía así.\n• A los desarrolladores cuyas builds intenté añadir a la web (Bogdy, Vodka, Luna, OceanPort y otros cuyas builds he probado), solo para que Traizer revirtiera mis commits.\n• A la comunidad de Buildwatch, por toda la confusión y el lío alrededor de esta situación.\n• Y a mí mismo, por confiar en Traizer y transferirle la propiedad del servidor porque se sentía “inseguro” (tengo demasiada fe en la humanidad).\n\n# ¡Nuestro nuevo proyecto actiVIty ya está disponible!\nSeguimos adelante con los mismos principios con los que se creó Buildwatch, sin renunciar a la transparencia ni a la justicia.\nPuedes unirte a nosotros si quieres.\nDiscord: https://discord.gg/V3PH3NQwAy\nWeb: https://activity.wtf/?v=2"
-		},
-		"access": {
-			"title": "¿Cómo puedo acceder a BuildWatch?",
-			"body": "Por ahora no tenemos más información que compartir sobre la situación de Buildwatch. Lo único que podemos confirmar es que, como éramos los responsables del hosting, hemos recuperado los servidores.\nLo más probable es que Buildwatch vuelva a estar en línea cuando Traizer configure un nuevo hosting."
-		}
+		"ctaButton": "Leer el método"
 	},
 	"error": {
 		"notFound": "Página no encontrada",
@@ -327,7 +338,6 @@
 			"other": "actiVIty / {count} builds"
 		},
 		"heading": "Todas las builds",
-		"intro": "Clasificadas por la puntuación de actiVIty. La columna de puntuación antigua es la cifra tecleada a mano de los antiguos informes de benchmark; la mantenemos para que veas dónde no coinciden.",
 		"filter": "Filtra por nombre o autor",
 		"filterLabel": "Filtrar builds",
 		"hideRetired": "Ocultar builds retiradas",
@@ -335,11 +345,29 @@
 		"colBuild": "Build",
 		"colFps": "FPS",
 		"colStability": "Estabilidad",
-		"colGraphics": "Gráficos",
 		"colLastChange": "Último cambio",
-		"otherRig": "Medido en {gpu}, no en el equipo de referencia",
-		"noneSeen": "Nada visto",
-		"otherRigNote": "* FPS medidos con una tarjeta gráfica distinta a la del equipo de referencia con RTX 5060 Ti, así que no son directamente comparables."
+		"noneSeen": "Nada visto"
+	},
+	"review": {
+		"title": "En revisión",
+		"eyebrow": {
+			"one": "actiVIty / {count} repo en revisión",
+			"other": "actiVIty / {count} repos en revisión"
+		},
+		"heading": "En revisión",
+		"intro": "Repos que el equipo está revisando ahora. Todavía no tienen puntuación, benchmarks ni descargas.",
+		"badge": "En revisión",
+		"added": "añadido {ago}",
+		"listLabel": "Repos en revisión",
+		"updated": "Lista actualizada {ago}",
+		"emptyTitle": "Nada en revisión ahora mismo",
+		"emptyBody": "Los repos aparecen aquí mientras el equipo los revisa, antes de tener puntuación.",
+		"homeTitle": "En revisión",
+		"homeIntro": "En revisión ahora. Sin puntuación ni descargas todavía.",
+		"seeAll": {
+			"one": "Ver {count} repo en revisión",
+			"other": "Ver los {count} en revisión"
+		}
 	},
 	"activity": {
 		"title": "Actividad",
@@ -396,32 +424,27 @@
 		"title": "Estimar",
 		"eyebrow": "actiVIty / estimar",
 		"heading": "¿Funcionará en mi PC?",
-		"intro": "Una proyección aproximada a partir del benchmark de cada build, ajustada a tu hardware. Es una fórmula, no una prueba, así que da un rango. Si hay testers que han probado la build con tu tarjeta exacta, se muestra esa cifra en su lugar.",
 		"loadError": "No se pudo cargar el estimador.",
 		"setup": "Tu equipo",
 		"build": "Build",
-		"buildHint": "Solo se pueden proyectar las builds con un benchmark base.",
 		"gpu": "Tarjeta gráfica",
 		"cpu": "Procesador",
 		"ram": "Memoria del sistema",
 		"rt": "Trazado de rayos",
 		"off": "No",
 		"on": "Sí",
+		"console": "Perfil de consola",
 		"vram": "Memoria de vídeo: {value} GB, lo habitual en esta tarjeta.",
-		"measured": "Medido por testers con esta tarjeta",
 		"projection": "Proyección aproximada",
-		"measuredBody": "FPS medianos declarados para {build} con una {gpu}, sin trazado de rayos. Importado de los antiguos informes de benchmark.",
 		"wouldGuess": "La fórmula de abajo habría estimado {low}–{high} FPS.",
 		"projectedBody": "Media probable para {build}, con mínimos del 1 % cerca de {low} FPS. Nadie ha probado esta configuración exacta, así que tómalo como orientación.",
 		"barLabel": "Frente a un objetivo de 30 FPS",
 		"barNote": "La barra muestra la cifra central frente a un objetivo de 30 FPS.",
 		"factorsTitle": "Qué cambia la cifra",
-		"factorsNote": "Parte de la media del benchmark de la build y la multiplica por cada factor. Las cifras por encima de 26 FPS se rebajan porque ninguna build ha mantenido más de unos 35 FPS. El rango es de ±25 %.",
 		"factor": {
 			"gpu": "Tarjeta gráfica",
 			"gpuWhy": "La {gpu} tiene el {pct} % de la velocidad de la tarjeta de prueba.",
 			"entry": "Tarjeta de gama de entrada",
-			"entryWhy": "Las tarjetas más lentas que una RTX 4060 pierden aún más fotogramas en estas builds.",
 			"cpu": "Procesador",
 			"cpuWhy": "La traducción carga mucho la CPU; {cpu} tiene una valoración de {rating}.",
 			"ram": "Memoria del sistema",
@@ -430,6 +453,7 @@
 			"vramWhy": "Llegó a un pico de unos {need} GB; tu tarjeta tiene {have} GB.",
 			"vendor": "Soporte del fabricante",
 			"vendorWhy": "Esta build está optimizada para tarjetas {vendor}.",
+			"console": "Perfil de consola",
 			"rt": "Trazado de rayos",
 			"rtWhy": "Activar el trazado de rayos cuesta entre un cuarto y un tercio de los FPS."
 		}
@@ -437,9 +461,7 @@
 	"method": {
 		"title": "Cómo funciona la puntuación",
 		"eyebrow": "actiVIty / método",
-		"intro": "Los antiguos informes de benchmark daban a cada build una única puntuación tecleada a mano. actiVIty ahora la calcula por partes, indica de dónde sale cada una y deja fuera lo que nadie midió en vez de adivinarlo.",
 		"partsTitle": "Las cinco partes",
-		"partsIntro": "Cada build se puntúa en cinco aspectos. El peso de cada uno en la puntuación es fijo y público.",
 		"weightLabel": "Peso de {label}",
 		"togetherTitle": "Cómo se junta todo",
 		"togetherIntro": "Una media ponderada de lo que se midió, y nada más.",
@@ -467,9 +489,7 @@
 				"text": "Estimada, o con muy poco medido como para fiarse."
 			}
 		},
-		"pacingNote": "El ritmo de fotogramas necesita al menos {minFrames} fotogramas registrados. Los FPS de cualquier tarjeta que no sea la {gpu} del equipo de referencia se marcan, porque una tarjeta más rápida hace que una build parezca mejor de lo que es.",
 		"disagreeTitle": "Donde más discrepamos de los antiguos informes de benchmark",
-		"disagreeIntro": "Los mismos datos, puntuados con los pesos públicos en vez de a mano.",
 		"disagreeRow": "{here} aquí · {old} en los informes antiguos · {diff}",
 		"sourcesTitle": "De dónde salen los datos",
 		"sourcesIntro": "Historial importado y, después, fuentes en vivo.",
@@ -477,10 +497,6 @@
 		"historyBody": "Las builds, valoraciones, benchmarks y todo el historial de puntuaciones se importaron de los antiguos informes de benchmark, reconstruidos a partir de cada informe que cambió una puntuación. Los cambios nuevos se registran aquí con quién los hizo y por qué.",
 		"repoTitle": "Actividad del repo",
 		"repoBody": "Los commits, versiones, etiquetas y forks llegan directamente de las API de GitHub y Gitea. Se muestran, nunca se puntúan.",
-		"rigsTitle": "Equipos de prueba",
-		"mainRig": "Equipo principal",
-		"lowEndRig": "Equipo de gama baja",
-		"rigsNote": "Según indica actiVIty. Varios benchmarks se hicieron con otras tarjetas; cada uno dice cuál.",
 		"droppedTitle": "Lo que hemos quitado",
 		"dropped1": "La cuenta atrás hasta el lanzamiento y la predicción de “jugable para”. Nadie puede saber esa fecha.",
 		"dropped2": "Los pasos de “análisis con IA” del estimador. Siempre fue una fórmula fija; ahora lo dice y muestra sus factores.",
@@ -524,7 +540,6 @@
 			"system": "Sistema",
 			"avgFps": "FPS medios",
 			"stability": "Estabilidad",
-			"graphics": "Gráficos",
 			"story": "Historia",
 			"firstRecorded": "Primer registro",
 			"lastChanged": "Último cambio",
@@ -541,8 +556,6 @@
 		"benchmark": "Benchmark",
 		"verdict": "Veredicto: {verdict}",
 		"rigNotRecorded": "Equipo no registrado",
-		"referenceRig": " · equipo de referencia",
-		"notReferenceRig": " · no es el equipo de referencia, así que los FPS no son directamente comparables con otras builds",
 		"fullLog": {
 			"one": "Registro de tiempos de fotograma completo: {frames} fotograma.",
 			"many": "Registro de tiempos de fotograma completo: {frames} de fotogramas.",
@@ -620,7 +633,6 @@
 			"many": "{count} cambios registrados desde el {date}",
 			"other": "{count} cambios registrados desde el {date}"
 		},
-		"oldScoreSeries": "Puntuación antigua (a mano)",
 		"historyAria": "Puntuación de actiVIty y puntuación antigua de {name} a lo largo del tiempo",
 		"oneRecord": "Solo hay un registro por ahora. El gráfico aparecerá tras el primer cambio.",
 		"everyChangeKept": "Cada cambio se guarda. Nada se sobrescribe.",
@@ -631,7 +643,6 @@
 			"status": "Estado",
 			"fps": "FPS",
 			"stability": "Estabilidad",
-			"graphics": "Gráficos",
 			"story": "Historia",
 			"source": "Fuente"
 		},

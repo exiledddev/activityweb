@@ -21,6 +21,6 @@
 		</div>
 	{/each}
 	{#if target}
-		<p class="m-0 text-[12px] text-text-3">{t('fpsBars.targetLine', { target })}</p>
+		<p class="m-0 font-ui text-[13px] text-text-3">{t('fpsBars.targetLine', { target })}</p>
 	{/if}
 </div>

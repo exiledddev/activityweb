@@ -1,5 +1,7 @@
 # Tokens and theming
 
+> **Superseded on the Framework5 redesign.** This page describes the older NCF Mesh & Grain system, which the site no longer imports. For the current look read [README.md](README.md) (Framework5). Writing rules and layout lessons here still apply where they don't conflict.
+
 Every design token the site uses (colour, space, layout, radius, shadow, type, motion), its CSS variable, its Tailwind v4 utility and shadcn-svelte alias, and how light/dark switching works.
 
 > Read this when: you need the right variable or utility for a colour, size, radius, shadow, font size or duration; you are wiring a new shadcn-svelte component; or you are debugging something that looks wrong in one cast.
@@ -47,6 +49,7 @@ Values are in `ncf-tokens.css`; light/dark values and use notes are in `design/n
 | Status | `--danger`, `--danger-hi`, `--danger-soft`, `--on-danger`, `--ok`, `--ok-text`, `--ok-soft`, `--warn`, `--info-soft`, `--info-text`, `--focus` | `bg-danger`, `text-danger-hi`, `bg-danger-soft`, `text-ok-text`, `bg-info-soft text-info-text`, `outline-focus` | Danger for destructive actions and errors; ok/warn for results only; focus ring violet. |
 | Inverted overlays | `--tooltip`, `--tooltip-text`, `--toast-bg`, `--toast-text`, `--toast-ok`, `--scrim` | `bg-tooltip text-tooltip-text`, `bg-toast-bg text-toast-text`, `bg-scrim` | Tooltips and toasts are inverted (dark on light cast, light on dark cast). Scrim has no blur. |
 | Tags, groups, avatars | `--tag-soft-1..3`, `--tag-text-1..3`, `--group-1..6`, `--avatar-1..4` | `bg-tag-soft-1 text-tag-text-1`, `bg-group-2`, `bg-avatar-3` | Tags for assigned categories only; group colours for user-coloured lanes; avatar fills. |
+| Score segments (site-only, `app.css`) | `--score-1..5` | none | Fixed shades of the five `ScoreBar` segments, red (0-20) to green (80-100). `--score-1` = `--danger`, `--score-5` = `--ok`; 2-4 are `oklch()` red-orange, amber, yellow-green with a lighter set for dark and a deeper set for light. Defined in `web/src/app.css` with the same theme selectors as `ncf-tokens.css`. |
 | Mesh | `--mesh-0..4`, `--cover-base-1..3`, `--cover-a-1..3`, `--cover-b-1..3`, `--mark-0..2` | none (deliberately no utilities) | Read only by the mesh classes in `mesh.css`. `--mesh-1` coral, `-2` violet, `-3` blue, `-4` pink, `-0` deep base. |
 | Charts | `--chart-1..5` (defined in `tailwind.css`) | `bg-chart-1`, or `var(--chart-1)` in SVG | `chart-1` = `--mesh-3` blue, `chart-2` = `--mesh-2` violet, `chart-3` = `--mesh-4` pink, `chart-4` = `--mesh-1` coral, `chart-5` = `--group-5` green. Chart marks only. |
 | Unused legacy | `--chrome*`, `--edge`, `--guide`, `--glass*`, `--wall-*`, `--glow`, `--wallpaper`, `--coral`, `--lilac`, `--sun`, `--sky`, `--mint`, `--rose`, `--bright-1..6`, `--paper*`, `--shadow-color`, `--shadow-soft-color` | none | Present because the token file is generated for all NCF products. Wallpaper and glow are transparent on Mesh. Not used by the site. |

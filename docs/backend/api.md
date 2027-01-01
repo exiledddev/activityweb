@@ -20,7 +20,7 @@ Every route registered in `server/src/api.rs` (`router()`), with parameters, res
 - All JSON keys are camelCase (`#[serde(rename_all = "camelCase")]` or literal keys in `json!`).
 - Timestamps are strings. DB-sourced ones are UTC RFC 3339 with second precision and `Z` (e.g. `2026-12-07T17:39:00Z`); `news`/`discord` use `chrono::Utc::now().to_rfc3339()` (sub-second, `+00:00`).
 - Errors: `{"error": "<sentence for the user>"}` with the status code. Any internal error becomes 500 with a fixed message. Exception: Axum extractor rejections (bad query string, bad/missing JSON body fields) return Axum's plain-text body with 400/415/422, not `{"error"}`.
-- No caching headers on `/api/*` (the `/api/v1` routes do set them, see [public-api.md](public-api.md)). The API sets no `Cache-Control` or `ETag`; every request recomputes from the DB. Responses are gzip-compressed by the global `CompressionLayer` when the client sends `Accept-Encoding: gzip`.
+- `/api/overview` and `/api/builds` are cached in memory (`JsonCache` in `AppState`, `CACHE_TTL` 10 s) and sent with `Cache-Control: public, max-age=10`. One request computes a key at a time; the others wait on the lock and get its answer, so a burst never starts a second computation. There is no invalidation: database changes (seed sync, tracker run, editor writes) show within 10 s. Other `/api/*` routes set no `Cache-Control` or `ETag` and recompute from the DB every request (the `/api/v1` routes set their own headers, see [public-api.md](public-api.md)). Responses are gzip-compressed by the global `CompressionLayer` when the client sends `Accept-Encoding: gzip`.
 - No CORS headers on `/api/*` (`/api/v1` allows `GET` from any origin). Front end and API are same-origin (dev uses the Vite proxy in `web/vite.config.ts`).
 - Front-end callers pass the path without `/api`: `api<T>(fetch, '/overview')` fetches `/api/overview`. In the static preview build (`__PREVIEW__`) the same helper reads `./data/*.json` instead.
 - Scores are never stored. Every read endpoint that shows a score calls `score::compute` on the latest snapshot plus the latest benchmark of each build.
@@ -38,7 +38,12 @@ Every route registered in `server/src/api.rs` (`router()`), with parameters, res
 | GET | `/api/estimator` | `estimator` | none | `web/src/routes/estimate/+page.ts` |
 | GET | `/api/news` | `news` | none | `web/src/lib/components/app/CreatorNews.svelte` |
 | GET | `/api/discord` | `discord` | none | `web/src/lib/components/app/DiscordBanner.svelte` |
+| GET | `/api/review` | `review::list` | none | `web/src/routes/review/+page.ts`, `web/src/routes/+page.ts` |
+| PUT | `/api/editor/review` | `review::replace` | review or editor token | the Discord bot on the server, see [../tracking/under-review.md](../tracking/under-review.md) |
 | POST | `/api/editor/builds/{id}/snapshots` | `add_snapshot` | editor token | none (curl / scripts) |
+| POST | `/api/editor/builds` | `bot_publish::create_build` | bot or editor token | the tester bot, see [bot-publish.md](bot-publish.md) |
+| POST | `/api/editor/builds/{id}/benchmarks` | `bot_publish::add_benchmarks` | bot or editor token | the tester bot |
+| PUT | `/api/editor/builds/{id}/integrity` | `bot_publish::set_integrity` | bot or editor token | the tester bot |
 | POST | `/api/editor/sync` | `sync_now` | editor token | none |
 | POST | `/api/editor/news` | `pin_post` | editor token | none (curl) |
 | DELETE | `/api/editor/news/{id}` | `unpin_post` | editor token | none (curl) |
@@ -75,7 +80,7 @@ Reads, per request:
 |---|---|---|
 | `builds` | all rows | `builds: Vec<BuildRow>` |
 | `snapshots` | all rows ordered by `recorded_at, id` | grouped per build; last = current state |
-| `benchmarks` | latest per build (`recorded_at DESC, id DESC`), skipping ids in `benchmark_retirements` | `bench` |
+| `benchmarks` | latest per build (`recorded_at DESC, id DESC`), skipping ids in `benchmark_retirements` | `bench`; each row's `detail` JSON is parsed once on load (`BenchRow::parsed`, giving `scored`, `fair_run`, `pacing_runs`) |
 | `repos` | all rows with a `build_id` | keyed by `build_id` (one repo per build) |
 | `repo_stats` | latest row per repo (`MAX(observed_at)`) | `stats` |
 | `events` | `MAX(created_at)` per repo where `baseline=0` | `last_event` |
@@ -158,6 +163,7 @@ No params. Response:
 {
   counts: { builds, verified, estimated, benchmarked, highConfidence, retired, eventsLast7d, reposActiveLast7d: number },
   bestVerified: { nvidia: {id, name, score: number|null} | null, amd: {...} | null },
+  progress: { days: {date, nvidia: {score, id, name} | null, amd: ... | null}[], rescores: {date, key}[] },
   builds: BuildSummary[],          // ranked, active only
   recentActivity: Event[],         // 8 newest non-baseline events
   sync: SyncState
@@ -167,6 +173,7 @@ No params. Response:
 - `counts.builds/verified/estimated/benchmarked/highConfidence` are over active builds only; `retired` is `COUNT(*) FROM builds WHERE removed_at IS NOT NULL`.
 - `eventsLast7d` / `reposActiveLast7d`: non-baseline events with `created_at` in the last 7 days.
 - `bestVerified[vendor]`: highest `score.value` among verified active builds whose `vendors` contains the vendor.
+- `progress` (`server/src/progress.rs` `daily`): for each of the last 14 UTC days (oldest first, today last), the best verified score per vendor at the end of that day. Each build counts with its newest snapshot and newest unretired benchmark that were live by then (`added_at`, else `recorded_at`; a benchmark retired before then does not count) and only if it was not removed by then. Scored with today's `score.rs`; vendors are the build's current ones. `rescores` lists the days in the window from `progress::RESCORES` (11 Dec 2026, `fairTest`) on which every build was rescored; the home chart breaks its line there.
 - Tables: everything in `load_world`, plus `events`, `builds`, `tracker_runs`, `repos`, `meta`.
 
 ### `GET /api/builds`
@@ -261,6 +268,10 @@ When `enabled` is false (or there are no posts) the front end shows up to 6 pins
 
 All but `inviteUrl` are null until the first successful refresh (and stay null if `TRACKER=off`, since the poller is not started). See [../tracking/discord-banner.md](../tracking/discord-banner.md).
 
+### `GET /api/review`, `PUT /api/editor/review`
+
+The repos under review and the bot's sync that replaces them. Shapes, the name rule and the token are in [../tracking/under-review.md](../tracking/under-review.md#contract).
+
 ### `POST /api/editor/builds/{id}/snapshots`
 
 Header `Authorization: Bearer <EDITOR_TOKEN>`. Body (camelCase, `NewSnapshot`):
@@ -304,7 +315,8 @@ Header `Authorization: Bearer <EDITOR_TOKEN>`. Deletes the pin with that post id
 - Snapshot and benchmark objects also carry `buildId`, which the TS types omit (harmless).
 - `README.md`'s API table does not list `/api/health`, `/api/news` or `/api/discord` (it does list the two `editor/news` routes).
 - `minimumCoverage: 0.5` in `/api/method` is a literal, not shared with the `0.5` threshold inside `score::compute`; change both together.
-- `/api/overview`, `/api/builds` and `/api/builds/{id}` read every row of `snapshots` on each request (`load_world`). Fine at current size; a cache or "latest snapshot" query would be needed if history grows a lot.
+- `/api/builds/{id}` and the `/api/v1` routes read every row of `snapshots` on each request (`load_world`), uncached. `/api/overview` and `/api/builds` do too, at most once per 10 s. Never call `serde_json::from_str` on `BenchRow::detail` in a scoring path: read `BenchRow::parsed()` (15 Dec 2026 outage: parsing `detail` inside every `score::compute` call pushed `/api/overview` past the server's single core).
+- `api::tests::overview_from_real_seed_is_fast` times `overview_value` on the real `builds.json` seed and fails above 100 ms in release mode (`cargo test --release overview -- --nocapture` prints the time).
 
 ## Related
 

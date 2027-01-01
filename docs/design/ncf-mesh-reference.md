@@ -1,5 +1,7 @@
 # ncf-mesh reference map
 
+> **Superseded on the Framework5 redesign.** This page describes the older NCF Mesh & Grain system, which the site no longer imports. For the current look read [README.md](README.md) (Framework5). Writing rules and layout lessons here still apply where they don't conflict.
+
 A guided map of the vendored `design/ncf-mesh/` folder: what each file covers, when to open it, and how to search it with the bundled index.
 
 > Read this when: you need the authoritative source for a design rule or value, you want to know which of the 18 knowledge notes or upstream docs answers your question, or you want to query the index (`index/*.json`) instead of reading everything.

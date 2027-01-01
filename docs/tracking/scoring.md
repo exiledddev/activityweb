@@ -32,22 +32,30 @@ The score is computed on every API request and never stored.
 ```rust
 pub const TARGET_FPS: f64 = 30.0;
 pub const MIN_FRAMES_FOR_PACING: i64 = 1000;
-pub const REFERENCE_GPU: &str = "5060 Ti";
+pub const REFERENCE_GPU: &str = "5050";
 ```
+
+Since 11 Dec 2026 the inputs come from the fair test: every build runs with the console's own settings (Series S, 1080p output from a 720p render), has its frame-rate cap raised to 60 and its shortcuts switched off; performance is measured against the console's 30 FPS (the user's choice, 11 Dec 2026). Builds the fair test has not run yet are estimated (old FPS x 0.86, or a tester's fair FPS scaled to the reference card), are marked not verified and so get low confidence, and have their old default-config benchmark taken off so the estimate is what is scored.
 
 ## The five parts
 
 | # | `key` | Label | Weight | Value (0-100, clamped) | `basis` | When `None` (not measured) |
 |---|---|---|---|---|---|---|
-| 1 | `performance` | Performance | 0.30 | `bench.avg_fps / 30 * 100` if a benchmark with `avg_fps` exists; else `fps / 30 * 100` | `measured` (benchmark) or `reported` (snapshot fps) | no benchmark `avg_fps` and no snapshot `fps` |
-| 2 | `pacing` | Frame pacing | 0.15 | `(1 - over50_ms / total_frames) * 100` | `measured` | no benchmark, `total_frames` or `over50_ms` missing, or `total_frames < 1000` |
-| 3 | `stability` | Stability | 0.25 | `stability` | `rated` | `stability` is NULL |
-| 4 | `graphics` | Graphics | 0.20 | `graphics` | `rated` | `graphics` is NULL |
-| 5 | `story` | Story progress | 0.10 | `story` | `reported` | `story` is NULL (BuildWatch "N/A") |
+| 1 | `performance` | Performance | 0.325 | `bench.avg_fps / 30 * 100` if a benchmark with `avg_fps` exists; else `fps / 30 * 100` | `measured` (benchmark) or `reported` (snapshot fps) | no benchmark `avg_fps` and no snapshot `fps` |
+| 2 | `pacing` | Frame pacing | 0.125 | `(1 - over50_ms / total_frames) * 100` | `measured` | no benchmark, `total_frames` or `over50_ms` missing, or `total_frames < 1000` |
+| 3 | `stability` | Stability | 0.275 | `stability`: the testers' rating; a crash or freeze in the fair runs lowers it | `rated` | `stability` is NULL |
+| 4 | `graphics` | Fidelity | 0.275 | `graphics`: 100 less the build's default-config penalties (-10 for rendering 540p where the console renders 720p, -3 for each other unfair default) and the fair test's (settings not held -5 each, switches given back -10 each, dropped draws up to -10, replacement shaders still on -2, the build's own picture switches left on -2 each). Estimated builds start from their old graphics rating. | `rated` | `graphics` is NULL |
+
+Story progress was a fifth part (0.10) until 15 Dec 2026. It is still stored and shown, but no longer scored; its 0.10 went to the four parts above equally (+0.025 each).
+
+Runtime integrity (15 Dec 2026): `fair.integrity` in builds.json holds the 4-gate check (G1 pipelines, G2 ray-tracing geometry, G3 present sync, G4 loops and mesh) as pass / fail / hold. A failed G1 or G2 takes 3 points off fidelity each and, since 17 Dec 2026, a failed G3 or G4 takes 2 points off each (in `metrics.graphics`, listed in `fair.points`); a rejection also shows a red tag on the build page. Before 17 Dec G3 and G4 cost no points. A G1 failure replaces the older dropped-draws and "lets draws go ahead without their pipeline" points.
 
 Details:
 
 - Performance prefers the benchmark. If a benchmark row has `avg_fps`, the snapshot's `fps` is ignored for scoring.
+- A benchmark whose `specs.scored` is `false` (`api::scored`) is left out of the score and of the summary's `benchmark` field: a tester's fair run on their own PC (shown as PC 1 for builds scored from it, scaled, via the snapshot's `fps`) or an old-test run (the build's own settings, before 11 Dec 2026). The build page still shows it, with `detail.pcNotScored`; `otherRuns` entries with `oldTest: true` are labelled `detail.pcOldTest`.
+- The summary's `benchmark` (compare) is the scored benchmark or, failing that, a tester's fair run (`specs.fair`, `api::fair_run`) with the FPS they sent. The builds list FPS column shows the Series S `consoleFps` tag instead (see below), with "≈". There is no score cap (the 84 cap was removed on 11 Dec 2026).
+- `consoleFps` (the FPS tags under a build's name and the builds list FPS column, not scored) is an RTX 4070 figure since 12 Dec 2026: every usable fair run of the build (ours and the testers') converted to an RTX 4070 with the estimator's curve (`speed = perf^0.42 x entry(perf)`) and averaged, one tag per console, `averaged: true` (shown with "=") where it is the average of the build's own runs on that console, `estimated: true` ("≈", dotted) where it is worked out from the other console. Our 8 GB laptop's Series X runs are left out; a console with no usable run is worked out from the other (x or / 0.78). Builds with no fair run get a Series S tag only: the snapshot's estimated FPS x 1.689 (our laptop to a 4070). The tags never change a score: the ranking stays on our test PC (tester-only builds' snapshot `fps` is a tester's run x 0.43 RTX 5070 Ti, x 0.38 RTX 5090, x 0.45 RX 9070 XT).
 - Performance is capped at 100, so any build averaging 30 FPS or more scores 100 on this part. `benchmarks.target_fps` (often 60 in the data) is not used; the target is always `TARGET_FPS`.
 - Every part value is passed through `clamp100` (0..=100).
 - Each part also carries a human `note` string, e.g. `"640 of 13,499 frames took longer than 50 ms."` or `"Not measured: the log has 8 frames, fewer than 1,000."`. `fmt_int` adds thousands separators.
@@ -98,19 +106,21 @@ else                                             { "low" }
 | `medium` | `verified`, coverage >= 0.65 |
 | `low` | everything else (estimated builds always land here) |
 
-Coverage is compared after rounding to 2 decimals. This matters: the float sum of 0.30 + 0.15 + 0.25 + 0.20 is `0.8999999999999999`, which rounds to `0.9` and passes. If you compare unrounded `wsum`, all-but-story builds would drop to medium.
+Coverage is compared after rounding to 2 decimals. This matters: the float sum of 0.30 + 0.10 + 0.25 + 0.25 can land just under `0.9`, which rounds to `0.9` and passes. If you compare unrounded `wsum`, all-but-story builds would drop to medium.
 
 Confidence is independent of `value`: a build can be `medium` or `low` with a score, and `low` with no score.
 
 ## Benchmark comparability and the reference GPU
 
-- `REFERENCE_GPU = "5060 Ti"`. The reference rig is "NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, 32 GB RAM, Xbox Series X profile" (`builds.json` `siteConstants.testRigPrimary`, published by `/api/method` as `testRigs.primary`).
-- In `compute()`: if `bench.gpu` is empty/NULL **or** contains `"5060 Ti"`, the performance note is `"{fps} FPS average in the benchmark log."`; otherwise the note says it was measured on another card and "is not directly comparable". This only changes the note. The score still uses the FPS.
-- In `api.rs` (`bench_json`, `summary`): `referenceRig = gpu.contains("5060 Ti")`, and `false` when `gpu` is NULL. The build page uses this flag.
+- `REFERENCE_GPU = "5050"`: the fair test's PC, an NVIDIA RTX 5050 Laptop 8 GB. (Before 11 Dec 2026 it was the BuildWatch 5060 Ti rig, still named in `builds.json` `siteConstants.testRigPrimary`.)
+- In `compute()`: if `bench.gpu` is empty/NULL **or** contains `"5050"`, the performance note is `"{fps} FPS average in the benchmark log."`; otherwise the note says it was measured on another card and "is not directly comparable". This only changes the note. The score still uses the FPS.
+- In `api.rs` (`bench_json`, `summary`): `referenceRig = gpu.contains("5050")`, and `false` when `gpu` is NULL. The build page uses this flag.
 - `bench_json` also adds `sample`: `"full"` if `total_frames >= 1000`, `"small"` if > 0, else `"none"`.
 - The match is a case-sensitive substring test.
 
-## Worked example: larpcity (seed data)
+## Worked example: larpcity (seed data, old formula before 11 Dec 2026)
+
+With today's formula the fair-test larpcity run (19.5 FPS, 2,862 of 5,160 frames over 50 ms, stability 92, fidelity 98) gives 0.30 x 65 + 0.10 x 44.5 + 0.25 x 85 + 0.25 x 85 = 66.45 over 0.9 = **74**. The old example below is kept for the arithmetic.
 
 Inputs (newest snapshot + benchmark from `builds.json`): `fps 28`, `stability 85`, `graphics 90`, `story NULL` ("N/A"), `verified true`; benchmark `avg_fps 28.0`, `total_frames 13499`, `over50_ms 640`, `gpu "NVIDIA RTX 5060 Ti 16GB"`.
 
@@ -139,7 +149,8 @@ Run with `cargo test` in `server/`.
 
 | Test | Checks |
 |---|---|
-| `leaves_out_unmeasured_parts` | fps 15, stability 80, graphics 90, no story, verified, no bench -> value 71, coverage 0.75, confidence medium. |
+| `leaves_out_unmeasured_parts` | fps 15, stability 80, fidelity 90, no story, verified, no bench -> value 72, coverage 0.8, confidence medium. |
+| `no_cap_below_100` | fps 30, stability 95, fidelity 100 -> 98: there is no cap below 100. |
 | `small_logs_do_not_count_for_pacing` | benchmark with 8 frames -> pacing part `value` is `None`. |
 | `too_little_data_gives_no_score` | only stability + story (0.35 weight), not verified -> value `None`, confidence low. |
 | `formats_thousands` | `fmt_int(13499) == "13,499"`, `fmt_int(999) == "999"`. |
@@ -165,7 +176,7 @@ Checked `web/src/routes/method/+page.svelte` (and the texts `api.rs` `method()` 
 | High: "Verified by a tester, frame-time log with at least 1,000 frames, and 90% or more of the weight measured." | Same, using coverage rounded to 2 decimals | Matches |
 | Medium: "Verified by a tester and at least 65% of the weight measured." | Same | Matches |
 | Low: "Estimated, or too little measured to lean on." | Same | Matches |
-| "FPS from any card other than the 5060 Ti reference rig is marked" | `compute()` treats a benchmark with no GPU recorded as comparable (no mark in the note), while `api.rs` `referenceRig` is `false` for it | Inconsistent between score.rs and api.rs for NULL GPU |
+| "FPS from any card other than the RTX 5050 Laptop reference rig is marked" | `compute()` treats a benchmark with no GPU recorded as comparable (no mark in the note), while `api.rs` `referenceRig` is `false` for it | Inconsistent between score.rs and api.rs for NULL GPU |
 | Labels Measured / Tester rating / Reported / Not measured | `basis` values `measured` / `rated` / `reported` / `null` | Matches |
 | "Commits, releases, tags and forks come straight from the GitHub and Gitea APIs. They are shown, never scored." | Never scored: true. Tags are only fetched from GitHub, not Gitea. | Minor mismatch (tracker, not score) |
 | "What we dropped: the release-date countdown and the 'playable by' prediction" | The home page shows no ETA countdown; `SinceRelease.svelte` only counts up from the EXE release | Matches |
@@ -185,3 +196,12 @@ Checked `web/src/routes/method/+page.svelte` (and the texts `api.rs` `method()` 
 - [../backend/api.md](../backend/api.md), [../backend/database.md](../backend/database.md)
 - [../frontend/routes.md](../frontend/routes.md), [../frontend/components.md](../frontend/components.md)
 - [../glossary.md](../glossary.md)
+- Presentation (12 Dec 2026, user): our RTX 5050 Laptop runs are shown exactly like testers' runs: every run is titled "<build> · fair run, <date>", run notes do not say which run the score uses, the build page shows one note for every PC and no "reference rig" text, and the method page has no test-rig card. The data side is the scratch pipeline's last step, `neutral.py`. Scores are unchanged by this.
+- Bench config and launchers (12 Dec 2026, user): the method page's "The bench config" section (`#bench-config`) lists every setting the fair bench runs with, from `web/src/lib/data/bench-config.json` (the kit's `fair/profiles/series-{s,x}.ini` plus its build switches). Each build's Benchmark tab ends with "Its own launcher vs the bench", the build's `fair.defaultConfig` list: what its own launcher and defaults set differently, read from its source at the tested version (scratch pipeline step `launcher.py`, after `neutral.py`). Text only; points and scores are unchanged.
+- 12 Dec 2026 (user): GIMZZY (renamed "GIMZZY (4.7 update)") is scored from its first fair run. The run has no per-frame log, and frame pacing is left out of the score (user) rather than estimated from per-second FPS: the frame counts are taken off its `frameTime`, the other frame-time figures stay as estimates. victory-lowmem keeps its estimate (user). Data step: the scratch pipeline's `update1212.py`, after `launcher.py`.
+- 13 Dec 2026 (user): fidelity for clancy-larp was recalculated from scratch: 89 (-3 FSR/DLSS in place of the game's own upscaler, -3 and -2 for its 87 replacement shaders, -3 draws go ahead without their pipeline; its gamma "finding" is the kit comparing the game's step 15 with clancy's 2.40, the same value). Its hand fidelity (92) is gone and it scores 79. Data step: scratch `update1213.py`.
+- 24 Dec 2026 (user): tequila v0.5.2, larp-more-better v0.8.1, clancy-larp v2.0.1, mothercore v0.4.0-rc7b and Dagorhir v0.4.1 are scored from their 24 Dec fair runs. For these, crashes in warm-up passes are left out of stability (they are still named in the build's text), and the -3 for DLSS/FSR in place of the game's own upscaler is charged to every one of them; before, only clancy-larp, mothercore, Dagorhir and funk-larp had it. Default-config points go by what the build does on an 8 GB NVIDIA card, its first-start preset included. mothercore's G2 is a fail now: its earlier pass was wrong.
+- 25 Dec 2026 (user): RAFx NVIDIA v1.2.5 and PegasusVI v3.2.0 are new; Vertex 3.3.0 and VIcious Cycle (source of 19 Dec) are scored from their 25 Dec fair runs. The -3 for DLSS/FSR in place of the game's own upscaler is charged as on 24 Dec. PegasusVI's five settings that could not be held at the console's values are charged once (-5), not one by one. VIcious Cycle's console values are checked now, so its fidelity no longer comes from the old graphics rating.
+- 25 Dec 2026 (user): Shiraz 3.3.0 and VIgilante 3.1.4 are new, and SHADDER v12.0 is scored from its 25 Dec fair run. SHADDER's default-config points go by the preset its own starter picks on an 8 GB card (DLSS quality, 2x frame generation), no longer by the engine's 540p default.
+- 29 Dec 2026 (user): Bedrock, Vodka Continued and Nebula are new; Shiraz, LarpRTX, mothercore, tequila, PegasusVI and Coroq are scored again. All nine come from Freecam flights (Meridian 0.4.4: six city zones, 339 s, one warm-up and one measured flight, the console's own settings and ray tracing), not the open-world run with ray tracing at its lowest, so their frame rates are not comparable with the other builds' until those fly too. Such a run has "Freecam flight" in its title; `api.rs` `freecam()` keeps the two scenes apart in frame pacing. Stability is 80 for all nine. Bedrock's G4 is left at "hold": no verdict on its 65,536-round loop limit yet.
+- 29 Dec 2026 (user): clancy-larp v3.1.1 is scored from its Freecam flight too (same scene and rules as the nine above). Its render-size points go by the 58% its launcher suggests on desktop 8 GB cards, as for v2.0.1; on slower and laptop cards it suggests half the output size. One earlier flight crashed in the last zone and is not counted.
