@@ -334,7 +334,8 @@ async fn add_benchmarks(State(st): State<AppState>, Path(id): Path<String>, h: H
 }
 
 /// The open-world pass a console's FPS comes from: ray tracing at its lowest on Series S, as everywhere on the site,
-/// and on as the console has it on Series X (owner's decision, 20 Dec 2026; those runs are labelled).
+/// and on as the console has it on Series X (owner's decision, 20 Dec 2026; those runs are labelled). A Freecam run
+/// comes in the same pass but keeps the console's ray tracing on both: the bot marks it `observation.ray_tracing`.
 fn fair_pass<'a>(payload: &'a Value, tag: &str) -> Option<&'a Value> {
     ["/passes", "/kit/passes", "/kit/fairbench/passes", "/fairbench/passes"].iter().find_map(|at| match payload.pointer(at)? {
         Value::Object(m) => m.get(&format!("{tag}.json")).or_else(|| m.get(tag)),
@@ -349,9 +350,9 @@ fn good_fps(v: &Value) -> Option<f64> {
 
 /// One tester's pass as the build page's "other PC" run (`OtherRun` in web/src/lib/api.ts).
 fn shown_run(o: &Value, generated_at: i64) -> Option<Value> {
-    let (console, tag, ray_tracing) = match o["console"].as_str()?.trim().to_ascii_uppercase().as_str() {
-        "S" => ("Xbox Series S", "openworld-rtoff", "Lowest (fair test)"),
-        "X" => ("Xbox Series X", "openworld", "On (the console's own setting)"),
+    let (console, tag) = match o["console"].as_str()?.trim().to_ascii_uppercase().as_str() {
+        "S" => ("Xbox Series S", "openworld-rtoff"),
+        "X" => ("Xbox Series X", "openworld"),
         _ => return None,
     };
     let text = |v: &Value| v.as_str().map(str::trim).filter(|s| !s.is_empty()).map(|s| s.chars().take(100).collect::<String>());
@@ -359,14 +360,24 @@ fn shown_run(o: &Value, generated_at: i64) -> Option<Value> {
     let pass = fair_pass(&o["payload_json"], tag);
     let fps = pass.and_then(|p| good_fps(&p["avg_fps"])).or_else(|| good_fps(&o["fps"]))?;
     let release = text(&o["release_tag"]).unwrap_or_default();
-    let rt_on = if pass.is_some() && tag == "openworld" { ", ray tracing on" } else { "" };
+    let console_rt = tag == "openworld" || o["observation"]["ray_tracing"] == "console";
+    let ray_tracing = if console_rt { "On (the console's own setting)" } else { "Lowest (fair test)" };
+    let commit = text(&o["observation"]["commit"]).filter(|c| *c != release && c.chars().all(|c| c.is_ascii_hexdigit()));
+    let settings = match o["observation"]["settings"].as_str() {
+        Some("held") => " The bench kit confirmed the console's settings.",
+        Some("partly") => " The bench kit could not confirm every console setting.",
+        Some("unchecked") => " Not verified: the bench kit could not check the console's settings.",
+        _ => "",
+    };
+    let rt_on = if pass.is_some() && console_rt { ", ray tracing on" } else { "" };
     let at = DateTime::from_timestamp(generated_at, 0)?.to_rfc3339_opts(SecondsFormat::Secs, true);
     let mut run = json!({
         "title": format!("{release} · tester run ({}{rt_on})", &console[5..]).trim_start_matches(" · "),
         "gpu": gpu, "cpu": text(&o["observation"]["cpu"]).or_else(|| text(&o["pc_info_json"]["cpu"])),
         "consoleProfile": console, "avgFps": (fps * 10.0).round() / 10.0, "recordedAt": at,
         "rayTracing": pass.map(|_| ray_tracing),
-        "note": "A tester's run, sent by the actiVIty tester bot. Shown for reference, not counted in the score.",
+        "note": format!("A tester's run, sent by the actiVIty tester bot. Shown for reference, not counted in the score.{settings}{}",
+            commit.map(|c| format!(" Commit {c}.")).unwrap_or_default()),
     });
     for (from, to) in [
         ("median_fps", "medianFps"), ("low1_fps", "low1Fps"), ("min_fps", "minFps"), ("max_fps", "maxFps"), ("total_frames", "totalFrames"),
@@ -751,6 +762,23 @@ mod tests {
         assert_eq!((&d["score"], &d["rank"], &d["benchmark"]), (&Value::Null, &Value::Null, &Value::Null));
         let (c, r) = s.send(&benchmark("newport", json!([]), 200)).await;
         assert_eq!((c, r["error"].as_str()), (400, Some("no_usable_runs")));
+    }
+
+    #[test]
+    fn a_run_says_its_ray_tracing_commit_and_settings() {
+        let mut o = observation("7", "S", Some(45.5), 45.5);
+        let plain = shown_run(&o, 100).unwrap();
+        assert_eq!((&plain["title"], &plain["rayTracing"]), (&json!("v1 · tester run (Series S)"), &json!("Lowest (fair test)")));
+        assert!(plain["note"].as_str().unwrap().ends_with("not counted in the score."));
+        o["observation"]["ray_tracing"] = json!("console");
+        o["observation"]["commit"] = json!("fbf2a23");
+        o["observation"]["settings"] = json!("unchecked");
+        let run = shown_run(&o, 100).unwrap();
+        assert_eq!((&run["title"], &run["rayTracing"]), (&json!("v1 · tester run (Series S, ray tracing on)"), &json!("On (the console's own setting)")));
+        assert!(run["note"].as_str().unwrap().ends_with("Not verified: the bench kit could not check the console's settings. Commit fbf2a23."));
+        o["observation"]["commit"] = json!("not a commit");
+        o["observation"]["settings"] = json!("anything else");
+        assert_eq!(shown_run(&o, 100).unwrap()["note"], plain["note"]);
     }
 
     #[tokio::test]
