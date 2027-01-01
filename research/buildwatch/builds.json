@@ -5522,11 +5522,11 @@
         "consoleRuns": [
           {
             "console": "series-s",
-            "gpu": "RTX 5070 Ti",
-            "avg": 70.05,
-            "median": 71.18,
-            "low1": 44.3,
-            "version": "v2026.12.27-ma.1"
+            "gpu": "RTX 5080",
+            "avg": 44.29,
+            "median": 44.18,
+            "low1": 23.2,
+            "version": "v2026.12.31-ma.1"
           },
           {
             "console": "series-x",
@@ -18820,7 +18820,7 @@
           ],
           "v4": {
             "gates": {
-              "g0": "hold",
+              "g0": "pass",
               "g1": "pass",
               "g2": "hold",
               "g3": "hold",
@@ -18829,7 +18829,8 @@
             },
             "version": "v1.6.0",
             "notes": [
-              "Carried over to the v4 rules from a check under the earlier rules."
+              "Carried over to the v4 rules from a check under the earlier rules.",
+              "G0: passes, as decided by the actiVIty team on 1 Jan 2027."
             ]
           }
         },
@@ -19024,7 +19025,7 @@
       "url": "https://github.com/larpalpatin/LarpCeption",
       "releasesUrl": "https://github.com/larpalpatin/LarpCeption/releases",
       "updated": "2027-01-01T00:00:00Z",
-      "desc": "LarpCeption: 54.5 FPS on Series S and 34.5 FPS on Series X on an RTX 5070 Ti, at the console's own settings.",
+      "desc": "LarpCeption: 48.8 FPS on Series S and 34.5 FPS on Series X on an RTX 5070 Ti, at the console's own settings.",
       "details": "LarpCeption v1.2.0-rea-super2 (larp base) benched on 10 Dec on a RTX 5050 Laptop GPU 8 GB, Ryzen 7 260, 31 GB RAM, on Series S and Series X. The old test used the Series S open world with ray tracing at its lowest (17.8 FPS; Series X 15.4). With ray tracing on high: prologue 27.2 FPS, open world 16.3 (Series X 24.7 and 14.5). No crashes or freezes. Lowest video memory of the batch. It renders at 960 × 544 by default (0.5 scale), so its graphics are rated 71, as CNF.",
       "metrics": {
         "story": "N/A",
@@ -19126,6 +19127,14 @@
             "version": "v1.2.0-rea-super2"
           },
           {
+            "console": "series-s",
+            "gpu": "RTX 5080",
+            "avg": 43.05,
+            "median": 44.01,
+            "low1": 27.19,
+            "version": "v1.2.0-rea-super2"
+          },
+          {
             "console": "series-x",
             "gpu": "RTX 5070 Ti",
             "avg": 34.53,
@@ -19151,7 +19160,7 @@
       "verified": true,
       "url": "https://github.com/ka1qux/clancy-larp",
       "updated": "2026-12-29T16:19:43Z",
-      "desc": "clancy-larp: 60.6 FPS on Series S and 38.3 FPS on Series X on an RTX 5070 Ti, at the console's own settings.",
+      "desc": "clancy-larp: 44.8 FPS on Series S and 38.3 FPS on Series X on an RTX 5070 Ti, at the console's own settings.",
       "details": "clancy-larp v3.1.1 by ka1qux. Freecam flight on 29 Dec 2026 on an RTX 5050 Laptop GPU 8 GB: Series S with the console's own settings and ray tracing, one warm-up and one measured flight of 339 seconds over six city zones. 22.7 FPS (1% low 15.9). 90.7% of frames came in under 50 ms; the longest took 88 ms. An earlier try crashed in the last zone (the graphics device was removed); it is not counted in the score. The NVIDIA driver gave it a 512 MB shader heap; builds in this set had 512 or 1,024 MB, which may move the frame rate. Freecam results are a set of their own: do not compare them with open-world runs. Stability is 80 until testers rate it.",
       "metrics": {
         "story": "N/A",
@@ -20999,19 +21008,11 @@
         "consoleRuns": [
           {
             "console": "series-s",
-            "gpu": "RTX 5070 Ti",
-            "avg": 60.49,
-            "median": 60.96,
-            "low1": 42.09,
-            "version": "v2.1.0"
-          },
-          {
-            "console": "series-s",
-            "gpu": "RTX 5070 Ti",
-            "avg": 60.72,
-            "median": 61.34,
-            "low1": 38.3,
-            "version": "v2.1.0"
+            "gpu": "RTX 5080",
+            "avg": 44.78,
+            "median": 45.35,
+            "low1": 29.24,
+            "version": "v3.1.18"
           },
           {
             "console": "series-x",
@@ -21044,7 +21045,7 @@
       "verified": true,
       "url": "https://github.com/cixxwastaken/larp-rtx",
       "updated": "2026-12-29T15:33:56Z",
-      "desc": "LarpRTX: 67.7 FPS on Series S and 46.3 FPS on Series X on an RTX 5070 Ti, at the console's own settings.",
+      "desc": "LarpRTX: 56.1 FPS on Series S and 46.3 FPS on Series X on an RTX 5070 Ti, at the console's own settings.",
       "details": "LarpRTX v0.5.3 by cixxwastaken. Freecam flight on 29 Dec 2026 on an RTX 5050 Laptop GPU 8 GB: Series S with the console's own settings and ray tracing, one warm-up and one measured flight of 339 seconds over six city zones. 27.1 FPS (1% low 18.4). 99.1% of frames came in under 50 ms; the longest took 83 ms. The NVIDIA driver gave it a 1024 MB shader heap; builds in this set had 512 or 1,024 MB, which may move the frame rate. Freecam results are a set of their own: do not compare them with open-world runs. Stability is 80 until testers rate it.",
       "metrics": {
         "story": "N/A",
@@ -21138,6 +21139,14 @@
             "avg": 67.73,
             "median": 68.75,
             "low1": 42.8,
+            "version": "v0.5.3"
+          },
+          {
+            "console": "series-s",
+            "gpu": "RTX 5080",
+            "avg": 44.44,
+            "median": 45.15,
+            "low1": 30.17,
             "version": "v0.5.3"
           },
           {
@@ -24376,7 +24385,7 @@
       "verified": false,
       "url": "https://github.com/kaix777/kaixabank",
       "updated": "2026-12-14T08:45:00Z",
-      "desc": "Kaixabank: 61.9 FPS on Series S and 47.1 FPS on Series X on an RTX 5070 Ti, at the console's own settings. On an NVIDIA RTX 5070 it ran at 2.7 FPS.",
+      "desc": "Kaixabank: 68.4 FPS on Series S and 50.3 FPS on Series X on an RTX 5070 Ti, at the console's own settings. On an NVIDIA RTX 5070, v2.0.1 ran at 2.7 FPS.",
       "details": "Kaixabank by kaix777, a larp-family build (larp, clancy-larp and Darner work) tuned for AMD RDNA 3 cards, with its own launcher. Testers' fair runs on 13 and 14 Dec 2026: Series S with the console's own settings at 60 FPS, ray tracing at its lowest. v2.0.1 on an RX 7800 XT: open world 50.5 FPS, Series X 31.3, no crashes or freezes. On an RTX 5070 the same version ran at 2.7 FPS: its shaders never finished compiling. Passed all 4 runtime-integrity gates on v2.0.1. Not run on our PC yet.",
       "metrics": {
         "story": "N/A",
@@ -25107,19 +25116,19 @@
         "consoleRuns": [
           {
             "console": "series-s",
-            "gpu": "RX 7800 XT",
-            "avg": 48.39,
-            "median": 49.5,
-            "low1": 17.19,
-            "version": "v2.0.1"
+            "gpu": "RX 6950 XT",
+            "avg": 55.44,
+            "median": 58.33,
+            "low1": 14.7,
+            "version": "v2.3.2"
           },
           {
             "console": "series-x",
-            "gpu": "RX 7800 XT",
-            "avg": 33.84,
-            "median": 36.45,
-            "low1": 7.05,
-            "version": "v2.0.1"
+            "gpu": "RX 6950 XT",
+            "avg": 37.43,
+            "median": 38.44,
+            "low1": 18.44,
+            "version": "v2.3.2"
           }
         ]
       }
@@ -25136,7 +25145,7 @@
       "verified": true,
       "url": "https://github.com/recompdev/tequila",
       "updated": "2026-12-29T09:26:52Z",
-      "desc": "tequila: 57.1 FPS on Series S and 52.5 FPS on Series X on an RTX 5070 Ti, at the console's own settings.",
+      "desc": "tequila: 31.3 FPS on Series S and 52.5 FPS on Series X on an RTX 5070 Ti, at the console's own settings.",
       "details": "tequila v0.8.2 by recompdev. Freecam flight on 29 Dec 2026 on an RTX 5050 Laptop GPU 8 GB: Series S with the console's own settings and ray tracing, one warm-up and one measured flight of 339 seconds over six city zones. 24.5 FPS (1% low 12.5). 88.9% of frames came in under 50 ms; the longest took 113 ms. The set weather did not hold in three of the six zones of the flight; its effect on the frame rate was not measured. The NVIDIA driver gave it a 512 MB shader heap; builds in this set had 512 or 1,024 MB, which may move the frame rate. Freecam results are a set of their own: do not compare them with open-world runs. Stability is 80 until testers rate it.",
       "metrics": {
         "story": "N/A",
@@ -26724,11 +26733,11 @@
         "consoleRuns": [
           {
             "console": "series-s",
-            "gpu": "RX 6950 XT",
-            "avg": 46.24,
-            "median": 46.89,
-            "low1": 32.38,
-            "version": "v1.0.0"
+            "gpu": "RTX 5080",
+            "avg": 31.27,
+            "median": 31.56,
+            "low1": 20.61,
+            "version": "v1.1.0"
           },
           {
             "console": "series-x",
@@ -28362,7 +28371,7 @@
       "url": "https://git.gtahub.st/proneon/Vertex",
       "releasesUrl": "https://git.gtahub.st/proneon/Vertex/releases",
       "updated": "2026-12-25T09:24:49Z",
-      "desc": "Vertex: 56.1 FPS on Series S and 36.9 FPS on Series X on an RTX 5070 Ti, at the console's own settings.",
+      "desc": "Vertex: 56.1 FPS on Series S and 38.2 FPS on Series X on an RTX 5070 Ti, at the console's own settings.",
       "details": "Vertex 3.3.0 by proneon, based on VIctory and the LARP family, fair run on 25 Dec 2026 on an RTX 5050 Laptop GPU 8 GB: Series S with the console's own settings at 60 FPS, ray tracing at its lowest. Open world 21.4 FPS (1% low 2), 22.1 FPS with the console's ray tracing, prologue 27.4 FPS. 80.3% of open-world frames came in under 50 ms. No crashes, but the open world stood still once for 5.7 seconds. The run used the build's own DLSS at the console's render size, because the picture was black with the game's own upscaler. Built from its published source and run without the launcher; five files missing there were taken from its earlier source.",
       "metrics": {
         "story": "N/A",
@@ -29559,6 +29568,14 @@
             "median": 50.18,
             "low1": 20.91,
             "version": "v4.0.1"
+          },
+          {
+            "console": "series-x",
+            "gpu": "RX 6950 XT",
+            "avg": 29.37,
+            "median": 29.9,
+            "low1": 17.95,
+            "version": "v4.0.1"
           }
         ]
       },
@@ -29579,7 +29596,7 @@
       "url": "https://github.com/FaelSemW/Rafx-Nvidia",
       "releasesUrl": "https://github.com/FaelSemW/Rafx-Nvidia/releases",
       "updated": "2026-12-25T14:16:04Z",
-      "desc": "RAFx NVIDIA: 62.3 FPS on Series S and 39.0 FPS on Series X on an RTX 5070 Ti, at the console's own settings.",
+      "desc": "RAFx NVIDIA: 62.3 FPS on Series S and 39.6 FPS on Series X on an RTX 5070 Ti, at the console's own settings.",
       "details": "RAFx NVIDIA v1.2.5 by FaelSemW, a build for NVIDIA cards with its own launcher, fair run on 25 Dec 2026 on an RTX 5050 Laptop GPU 8 GB: Series S with the console's own settings at 60 FPS, ray tracing at its lowest. Open world 24.2 FPS (1% low 12.3), 24.3 FPS with the console's ray tracing, prologue 33.1 FPS. 95.3% of open-world frames came in under 50 ms. No crashes. Stability is 80 until testers rate it.",
       "metrics": {
         "story": "N/A",
@@ -30053,6 +30070,14 @@
             "avg": 39.03,
             "median": 39.53,
             "low1": 19.9,
+            "version": "v1.2.6"
+          },
+          {
+            "console": "series-x",
+            "gpu": "RTX 5070",
+            "avg": 30.56,
+            "median": 30.69,
+            "low1": 15.85,
             "version": "v1.2.6"
           }
         ]
@@ -30595,7 +30620,7 @@
       "url": "https://github.com/2archiver/Shiraz",
       "releasesUrl": "https://github.com/2archiver/Shiraz/releases",
       "updated": "2026-12-29T12:10:01Z",
-      "desc": "Shiraz: 54.6 FPS on Series S and about 35.7 FPS on Series X on an RTX 5070 Ti, at the console's own settings.",
+      "desc": "Shiraz: 51.6 FPS on Series S and about 33.7 FPS on Series X on an RTX 5070 Ti, at the console's own settings.",
       "details": "Shiraz 3.8 by 2archiver. Freecam flight on 29 Dec 2026 on an RTX 5050 Laptop GPU 8 GB: Series S with the console's own settings and ray tracing, one warm-up and one measured flight of 339 seconds over six city zones. 29.7 FPS (1% low 13.2). 96.2% of frames came in under 50 ms; the longest took 161 ms. The NVIDIA driver gave it a 1024 MB shader heap; builds in this set had 512 or 1,024 MB, which may move the frame rate. Freecam results are a set of their own: do not compare them with open-world runs. Stability is 80 until testers rate it.",
       "metrics": {
         "story": "N/A",
@@ -31088,11 +31113,11 @@
         "consoleRuns": [
           {
             "console": "series-s",
-            "gpu": "RTX 5060",
-            "avg": 25.09,
-            "median": 25.89,
-            "low1": 12.66,
-            "version": "v4.0"
+            "gpu": "RTX 3050",
+            "avg": 17.54,
+            "median": 18.13,
+            "low1": 7.51,
+            "version": "v4.2"
           }
         ]
       },
@@ -31608,7 +31633,7 @@
       "url": "https://git.gtahub.st/Canigia/ViceBar",
       "releasesUrl": "https://git.gtahub.st/Canigia/ViceBar/releases",
       "updated": "2026-12-26T08:56:51Z",
-      "desc": "ViceBar: 66.0 FPS on Series S and about 43.2 FPS on Series X on an RTX 5070 Ti, at the console's own settings.",
+      "desc": "ViceBar: 57.3 FPS on Series S and about 37.5 FPS on Series X on an RTX 5070 Ti, at the console's own settings.",
       "details": "ViceBar v1.0.1 by Canigia, an Italian build from the LARP family with its own launcher, fair run on 26 Dec 2026 on an RTX 5050 Laptop GPU 8 GB: Series S with the console's own settings at 60 FPS, ray tracing at its lowest. Open world 34.5 FPS (1% low 21.7), 35.6 FPS with the console's ray tracing, prologue 42.1 FPS. 99.9% of open-world frames came in under 50 ms. No crashes, and no stall longer than 0.3 seconds. Stability is 80 until testers rate it.",
       "metrics": {
         "story": "N/A",
@@ -32085,6 +32110,14 @@
             "avg": 30.35,
             "median": 30.68,
             "low1": 18.73,
+            "version": "v2.0.0"
+          },
+          {
+            "console": "series-s",
+            "gpu": "RTX 5080",
+            "avg": 48.6,
+            "median": 49.57,
+            "low1": 32.57,
             "version": "v2.0.0"
           }
         ]
@@ -33121,7 +33154,7 @@
       "url": "https://github.com/sanzaru-js/Bedrock",
       "releasesUrl": "https://github.com/sanzaru-js/Bedrock/releases",
       "updated": "2026-12-29T06:55:06Z",
-      "desc": "Bedrock: 67.9 FPS on Series S and 52.1 FPS on Series X on an RTX 5070 Ti, at the console's own settings.",
+      "desc": "Bedrock: 67.9 FPS on Series S and 49.2 FPS on Series X on an RTX 5070 Ti, at the console's own settings.",
       "details": "Bedrock v0.9.1-bedrock.1 by sanzaru-js, a larp fork that starts with the console's own picture. Freecam flight on 29 Dec 2026 on an RTX 5050 Laptop GPU 8 GB: Series S with the console's own settings and ray tracing, one warm-up and one measured flight of 339 seconds over six city zones. 28.0 FPS (1% low 16.9). 98.9% of frames came in under 50 ms; the longest took 120 ms. The NVIDIA driver gave it a 512 MB shader heap; builds in this set had 512 or 1,024 MB, which may move the frame rate. Freecam results are a set of their own: do not compare them with open-world runs. Stability is 80 until testers rate it.",
       "metrics": {
         "story": "N/A",
@@ -33214,6 +33247,14 @@
             "median": 70.0,
             "low1": 45.16,
             "version": "v0.9.1-bedrock.1"
+          },
+          {
+            "console": "series-x",
+            "gpu": "RX 6950 XT",
+            "avg": 34.43,
+            "median": 35.45,
+            "low1": 23.4,
+            "version": "v0.9.1-bedrock.1"
           }
         ]
       },
@@ -33282,7 +33323,7 @@
       "url": "https://git.gtahub.st/ClemEsBot1/vodka-continued",
       "releasesUrl": "https://git.gtahub.st/ClemEsBot1/vodka-continued/releases",
       "updated": "2026-12-29T06:05:00Z",
-      "desc": "Vodka Continued: 68.0 FPS on Series S and 47.5 FPS on Series X on an RTX 5070 Ti, at the console's own settings.",
+      "desc": "Vodka Continued: 44.5 FPS on Series S and 47.5 FPS on Series X on an RTX 5070 Ti, at the console's own settings.",
       "details": "Vodka Continued 1.1.3 by ClemEsBot1, a community continuation of an older larp fork. Freecam flight on 29 Dec 2026 on an RTX 5050 Laptop GPU 8 GB: Series S with the console's own settings and ray tracing, one warm-up and one measured flight of 339 seconds over six city zones. 31.0 FPS (1% low 20.5). 99.8% of frames came in under 50 ms; the longest took 74 ms. The NVIDIA driver gave it a 1024 MB shader heap; builds in this set had 512 or 1,024 MB, which may move the frame rate. Freecam results are a set of their own: do not compare them with open-world runs. Stability is 80 until testers rate it.",
       "metrics": {
         "story": "N/A",
@@ -33376,19 +33417,11 @@
         "consoleRuns": [
           {
             "console": "series-s",
-            "gpu": "RTX 5060",
-            "avg": 31.54,
-            "median": 32.07,
-            "low1": 21.02,
-            "version": "v1.1.4"
-          },
-          {
-            "console": "series-s",
-            "gpu": "RX 6950 XT",
-            "avg": 54.65,
-            "median": 55.6,
-            "low1": 35.97,
-            "version": "v1.1.4"
+            "gpu": "RTX 5080",
+            "avg": 44.54,
+            "median": 45.58,
+            "low1": 30.19,
+            "version": "v1.1.6-beta.1"
           },
           {
             "console": "series-x",
@@ -33465,7 +33498,7 @@
       "url": "https://github.com/nebulabeta/NebulaLauncher",
       "releasesUrl": "https://github.com/nebulabeta/NebulaLauncher/releases",
       "updated": "2026-12-29T05:14:52Z",
-      "desc": "Nebula: 72.8 FPS on Series S and about 47.6 FPS on Series X on an RTX 5070 Ti, at the console's own settings.",
+      "desc": "Nebula: 42.8 FPS on Series S and 38.9 FPS on Series X on an RTX 5070 Ti, at the console's own settings.",
       "details": "Nebula v1.46.1 by nebulabeta, a launcher with its own engine, a fork of tequila 0.8.1. Freecam flight on 29 Dec 2026 on an RTX 5050 Laptop GPU 8 GB: Series S with the console's own settings and ray tracing, one warm-up and one measured flight of 339 seconds over six city zones. 28.8 FPS (1% low 16.6). 98.4% of frames came in under 50 ms; the longest took 86 ms. The set weather did not hold in three of the six zones of the flight; its effect on the frame rate was not measured. The NVIDIA driver gave it a 1024 MB shader heap; builds in this set had 512 or 1,024 MB, which may move the frame rate. Freecam results are a set of their own: do not compare them with open-world runs. Stability is 80 until testers rate it.",
       "metrics": {
         "story": "N/A",
@@ -33557,11 +33590,27 @@
         "consoleRuns": [
           {
             "console": "series-s",
-            "gpu": "RTX 5050 Laptop",
-            "avg": 28.8,
-            "median": 29.2,
-            "low1": 16.6,
-            "version": "v1.46.1"
+            "gpu": "RTX 3050",
+            "avg": 15.22,
+            "median": 15.98,
+            "low1": 8.07,
+            "version": "moteur-2.2.0"
+          },
+          {
+            "console": "series-s",
+            "gpu": "RTX 5070",
+            "avg": 33.27,
+            "median": 33.66,
+            "low1": 22.86,
+            "version": "moteur-2.2.0"
+          },
+          {
+            "console": "series-x",
+            "gpu": "RTX 5070",
+            "avg": 29.54,
+            "median": 30.16,
+            "low1": 18.91,
+            "version": "moteur-2.2.0"
           }
         ]
       },
