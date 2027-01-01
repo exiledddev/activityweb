@@ -52,7 +52,6 @@ Bugs, doc/code mismatches and design-rule violations found while these docs were
 - `countUp` (GSAP) sets `node.textContent` and has no `update`, so animated numbers likely go stale after the 60 s overview refresh or build-to-build navigation (not verified in a browser).
 - `/activity` "What we follow" cards link to `/builds/null` when `buildId` is null.
 - `/activity` `more()` and `/builds` `toggleRetired()` have no `catch`; `/compare` and `/builds` fail silently.
-- `/estimate` has `vram` state but no input to change it.
 - `BuildDetail.repoDetail` in `api.ts` is typed with fields the server doesn't send; `BuildDetail.repoStats` is fetched but never rendered.
 - Values duplicated from server config: X handles in `CreatorNews` and the home credits, the Discord invite in `DiscordBanner`.
 - `package.json` maps `#lib` to a missing `src/lib/index.js`; `components.json` names a missing `#lib/hooks`.

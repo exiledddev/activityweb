@@ -124,7 +124,7 @@ Loader: `const { overview } = await parent()`. `a` = `?a` or the first build; `b
 Loader: `api<Model>(fetch, '/estimator')` → `{ model, error }`.
 
 - Only builds with `model.buildBaselines[id]` are selectable. Defaults: first such build, GPU `rtx5050m`, CPU `7600x` (or the middle of the list), RAM `32`, Series S, ray tracing `off`.
-- Inputs: build, GPU, CPU (grouped by `cpu.group`) `Select`s; RAM `Tabs` 8/16/32/64; RT `Tabs` off/on. VRAM is always the GPU's `defaultVram` (changing GPU resets `vram` to null; there is no control to set it).
+- Inputs: build, GPU, CPU (grouped by `cpu.group`) `Select`s; RAM `Tabs` 8/16/32/64; RT `Tabs` off/on. VRAM number `Input`, 1 to 64 GB, starting at the GPU's `defaultVram` (changing GPU resets it).
 - Calls `estimate(m, buildId, gpu, cpu, Number(ram), vramGb, rt === 'on')` reactively (`$derived`).
 - Result card: measured FPS (when `measuredFairFps` has this build, console profile and GPU, RT off) with the formula's range for contrast, or the projected `low–high` range and 1% low. A bar shows the value against 30 FPS. Second card lists `factors` (label, `×value`, why).
 - Formula: see [data-and-state.md](data-and-state.md#estimatorts) and [../tracking/estimator.md](../tracking/estimator.md).
@@ -150,7 +150,6 @@ Loader: `api<Method>(fetch, '/method')` → `{ method, error }`.
 - `/activity` "What we follow" links to `/builds/{r.buildId}` even when `buildId` is null (gives `/builds/null`).
 - `/activity` `more()` and `/builds` `toggleRetired()` have no `catch`; an API failure becomes an unhandled rejection with no message to the user (the activity button does reset `loading`).
 - `/compare` silently shows "Pick a build." if a build id fails to load.
-- `/estimate` says "Video memory: N GB, the usual amount for this card" and the `vram` state exists, but there is no input to change it.
 - The 60 s `invalidate('app:overview')` re-renders overview figures, but numbers animated with `countUp` may not update (see [motion.md](motion.md)).
 - Tab selections (home list tab, build detail tab, `/builds` sort/filter) are not in the URL, so they reset on reload and cannot be linked.
 

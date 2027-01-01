@@ -12,7 +12,7 @@ The `/estimate` page ("Will it run on my PC?") projects a build's FPS on the vis
 | `server/src/api.rs` `estimator()` | `GET /api/estimator`: returns the model file verbatim (`include_str!`, `Content-Type: application/json`). |
 | `web/src/lib/estimator.ts` | Types (`Gpu`, `Cpu`, `Baseline`, `Model`, `Factor`, `Estimate`) and `estimate()`. |
 | `web/src/routes/estimate/+page.ts` | Loads the model from `/api/estimator`. |
-| `web/src/routes/estimate/+page.svelte` | Form (build, GPU, CPU, RAM 8/16/32/64, console profile Series S/X, RT off/on), result card, factor list. |
+| `web/src/routes/estimate/+page.svelte` | Form (build, GPU, CPU, RAM 8/16/32/64, VRAM 1–64 GB, console profile Series S/X, RT off/on), result card, factor list. |
 | `web/src/lib/components/app/SinceRelease.svelte` | Home-page release timer (hard-coded, unrelated to the estimator). |
 
 ## Where it runs
@@ -41,7 +41,11 @@ Against all 27 fair runs (ours and testers', both consoles): median miss 9%. On 
 
 ### What the page shows
 
-The measured FPS or the projected range, the 1% low, a line saying where the build's baseline comes from (`estimate.basis.*`), and the factors.
+The measured FPS or the projected range, the 1% low, a line saying where the build's baseline comes from (`estimate.basis.*`), and the factors. If the entered VRAM differs from `gpu.defaultVram`, a measured result also says it is for the GPU model and that the VRAM only changes the formula range: `measuredFairFps` is keyed by GPU id and does not tell capacity variants apart.
+
+### VRAM input
+
+Starts at `gpu.defaultVram` and resets to it when the GPU changes. Accepts whole GB from 1 to 64; it is rounded and clamped when it loses focus, and an empty field returns to the default. The value goes to `estimate()` as `vramGb`, where it drives the VRAM shortfall factor and, below `smallVramGb` (10 GB), which Series X ratio is used.
 
 ## The model file
 
@@ -49,7 +53,7 @@ See [seed-data.md](seed-data.md) for the full schema. In short:
 
 | Key | Type | Used by `estimator.ts` |
 |---|---|---|
-| `gpus` | 43 x `{id, name, vendor ('nvidia'/'amd'), perf, defaultVram}`; `perf` relative to RTX 5060 Ti = 1.0 | yes |
+| `gpus` | 43 x `{id, name, vendor ('nvidia'/'amd'), perf, defaultVram}`; `perf` relative to RTX 5060 Ti = 1.0 | yes; `defaultVram` seeds the VRAM field |
 | `cpus` | 57 x `{id, name, group, perf}` | yes |
 | `buildBaselines` | 15 x `{avg, low, peak, gpuPerf, cpuPerf, cpuW, gpuW, vramNeed, ramNeed, amdPenalty, nvPenalty, baseStab}` keyed by build id | yes (`peak`, `cpuW`, `baseStab` are not used) |
 | `consoleProfile` | `{baseline: 'series-s', seriesXOverS: 0.78, smallVramGb: 10, seriesXOverSSmallVram: 0.29, _basis}` | yes |
