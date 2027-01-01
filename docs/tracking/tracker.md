@@ -92,6 +92,8 @@ No token. Errors on the list calls fail the repo, as for GitHub. GitLab's projec
 
 Titles: first line of the commit message (body: the rest, max 600 chars), release name (else tag), tag name, fork `full_name`. Inserts are `INSERT OR IGNORE`, so re-seeing an event does nothing; `events_added` counts real inserts. All times go through `seed::to_utc` (RFC 3339, UTC, seconds).
 
+Tags and releases store their tag name in `events.tag`. The feed's `tag` list shows each of a repo's tags once, with or without a release, as the newest event that has it.
+
 `baseline = 1` is set only on tags seen on a repo's first successful run (`last_ok_at IS NULL`). See [history-and-events.md](history-and-events.md).
 
 ## HTTP behaviour: ETags, retries, rate limits
@@ -200,7 +202,7 @@ Add it to the `"discord.gg" | "fluxer.gg"` style arms in `repo_ref` with a reaso
 - **ETag saved before events are stored.** If a GitHub repo fails partway (e.g. rate limit on `/tags`), the events already fetched for that repo are discarded but their ETags were saved, so the next run gets `304` and skips them. They come back only when the list changes (and only if still within the first page).
 - A repo's first run marks only tags as `baseline`. Up to 50 commits, 30 releases and 30 forks from before tracking began go into the feed with their real (old) dates.
 - No lock between runs: a manual sync during a scheduled run gives two concurrent runs. Inserts are idempotent, but `tracker_runs` gets two overlapping rows.
-- The method page says tags come from "the GitHub and Gitea APIs"; Gitea tags are not fetched.
+- The method page says tags come from "the GitHub and Gitea APIs"; Gitea tags are not fetched, so a Gitea repo's Tags list only has the tags of its releases.
 - Gitea list-call failures are silent (not in `last_error`).
 - `reqwest` `RequestBuilder::header` appends, so GitHub requests carry two `Accept` headers (`application/json` and `application/vnd.github+json`). Harmless so far.
 

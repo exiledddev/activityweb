@@ -39,6 +39,8 @@ struct NewEvent {
     kind: &'static str,
     actor: Option<String>,
     title: String,
+    /// The tag itself, or the one a release was made from.
+    tag: Option<String>,
     body: Option<String>,
     url: Option<String>,
     created_at: String,
@@ -75,6 +77,7 @@ fn gitlab_commits(key: &str, list: &[Value]) -> Vec<NewEvent> {
         Some(NewEvent {
             id: format!("{key}:commit:{}", c["id"].as_str()?),
             kind: "commit",
+            tag: None,
             actor: s(&c["author_name"]),
             title, body,
             url: s(&c["web_url"]),
@@ -91,6 +94,7 @@ fn gitlab_releases(key: &str, list: &[Value]) -> Vec<NewEvent> {
         Some(NewEvent {
             id: format!("{key}:release:{tag}"),
             kind: "release",
+            tag: Some(tag.clone()),
             actor: s(&r["author"]["username"]),
             title: s(&r["name"]).unwrap_or_else(|| tag.clone()),
             body: s(&r["description"]).map(|b| b.chars().take(600).collect()),
@@ -108,6 +112,7 @@ fn gitlab_tags(key: &str, web: &str, list: &[Value], first_run: bool) -> Vec<New
         Some(NewEvent {
             id: format!("{key}:tag:{name}:{}", t["commit"]["id"].as_str().unwrap_or_default()),
             kind: "tag",
+            tag: Some(name.clone()),
             actor: None,
             url: Some(format!("{web}/-/tags/{name}")),
             title: name,
@@ -123,6 +128,7 @@ fn gitlab_forks(key: &str, list: &[Value]) -> Vec<NewEvent> {
     list.iter().map(|f| NewEvent {
         id: format!("{key}:fork:{}", f["id"]),
         kind: "fork",
+        tag: None,
         actor: s(&f["owner"]["username"]).or(s(&f["namespace"]["path"])),
         title: s(&f["path_with_namespace"]).unwrap_or_default(),
         body: None,
@@ -266,9 +272,9 @@ impl Tracker {
         let mut added = 0;
         for e in evs {
             let r = sqlx::query(
-                "INSERT OR IGNORE INTO events (id,repo_key,kind,actor,title,body,url,created_at,seen_at,time_is_estimate,baseline) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                "INSERT OR IGNORE INTO events (id,repo_key,kind,actor,title,tag,body,url,created_at,seen_at,time_is_estimate,baseline) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
             )
-            .bind(&e.id).bind(key).bind(e.kind).bind(&e.actor).bind(&e.title).bind(&e.body).bind(&e.url)
+            .bind(&e.id).bind(key).bind(e.kind).bind(&e.actor).bind(&e.title).bind(&e.tag).bind(&e.body).bind(&e.url)
             .bind(&e.created_at).bind(&seen).bind(e.time_is_estimate as i64).bind(e.baseline as i64)
             .execute(&self.pool).await?;
             added += r.rows_affected() as i64;
@@ -310,6 +316,7 @@ impl Tracker {
                 evs.push(NewEvent {
                     id: format!("{}:commit:{sha}", r.key),
                     kind: "commit",
+                    tag: None,
                     actor: s(&c["author"]["login"]).or(s(&c["commit"]["author"]["name"])),
                     title, body,
                     url: s(&c["html_url"]),
@@ -328,6 +335,7 @@ impl Tracker {
                 evs.push(NewEvent {
                     id: format!("{}:release:{}", r.key, rel["id"]),
                     kind: "release",
+                    tag: s(&rel["tag_name"]),
                     actor: s(&rel["author"]["login"]),
                     title: s(&rel["name"]).unwrap_or_else(|| tag.clone()),
                     body: s(&rel["body"]).map(|b| b.chars().take(600).collect()),
@@ -346,6 +354,7 @@ impl Tracker {
                 evs.push(NewEvent {
                     id: format!("{}:tag:{name}:{sha}", r.key),
                     kind: "tag",
+                    tag: Some(name.clone()),
                     actor: None,
                     title: name.clone(),
                     body: None,
@@ -363,6 +372,7 @@ impl Tracker {
                 evs.push(NewEvent {
                     id: format!("{}:fork:{}", r.key, f["id"]),
                     kind: "fork",
+                    tag: None,
                     actor: s(&f["owner"]["login"]),
                     title: s(&f["full_name"]).unwrap_or_default(),
                     body: None,
@@ -399,6 +409,7 @@ impl Tracker {
                 evs.push(NewEvent {
                     id: format!("{}:commit:{sha}", r.key),
                     kind: "commit",
+                    tag: None,
                     actor: s(&c["author"]["login"]).or(s(&c["commit"]["author"]["name"])),
                     title, body,
                     url: s(&c["html_url"]).or(Some(format!("{web}/commit/{sha}"))),
@@ -413,6 +424,7 @@ impl Tracker {
                 evs.push(NewEvent {
                     id: format!("{}:release:{}", r.key, rel["id"]),
                     kind: "release",
+                    tag: s(&rel["tag_name"]),
                     actor: s(&rel["author"]["login"]),
                     title: s(&rel["name"]).or(s(&rel["tag_name"])).unwrap_or_default(),
                     body: s(&rel["body"]).map(|b| b.chars().take(600).collect()),
@@ -427,6 +439,7 @@ impl Tracker {
                 evs.push(NewEvent {
                     id: format!("{}:fork:{}", r.key, f["id"]),
                     kind: "fork",
+                    tag: None,
                     actor: s(&f["owner"]["login"]),
                     title: s(&f["full_name"]).unwrap_or_default(),
                     body: None,
