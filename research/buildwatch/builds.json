@@ -68,7 +68,7 @@
       },
       {
         "name": "mandy",
-        "url": "https://git.leonida.now/leonida/mandy/releases"
+        "url": "https://git.getmandy.ch/Mandy/Mandy/releases"
       },
       {
         "name": "JAXE",
@@ -3551,7 +3551,7 @@
       "vendor": "nvidia",
       "os": "windows",
       "verified": false,
-      "url": "https://git.leonida.now/leonida/mandy/releases",
+      "url": "https://git.getmandy.ch/Mandy/Mandy/releases",
       "updated": "2026-12-07T17:39:00Z",
       "desc": "Leonida Continued: its own Direct3D 12 runtime grown from VIctory, with DLSS and frame generation. The fastest NVIDIA build tested, with a clean picture and no crashes.",
       "details": "Continuation of NotRexed's Leonida project. Plays through its own d3d12 runtime (leonida.exe), which builds itself and translates every shader before the game starts. Tested on the Series S profile with DLSS Quality, no frame generation and no ray tracing.",
@@ -3624,7 +3624,7 @@
           "rawUrl": "https://raw.githubusercontent.com/Traizeryt/websiteport/ac74f7179256fb33d4ec9322b3470a59db9833bd/images/builds/mandy/open-world-5.jpg"
         }
       ],
-      "releasesUrl": "https://git.leonida.now/leonida/mandy/releases",
+      "releasesUrl": "https://git.getmandy.ch/Mandy/Mandy/releases",
       "derived": {
         "vendors": [
           "nvidia"
@@ -3638,7 +3638,7 @@
           "fps": 15.0
         },
         "metricsNotApplicable": [],
-        "repoHost": "git.leonida.now",
+        "repoHost": "git.getmandy.ch",
         "isGitHubRepo": false,
         "githubRepo": null,
         "trackedByActivityMonitor": false,
@@ -17024,7 +17024,7 @@
       ],
       "os": "windows",
       "verified": false,
-      "url": "https://gitgud.io/Jrjy3/ReVIve",
+      "url": "https://git.gtahub.st/Jrjy3/ReVIve",
       "updated": "2026-12-09T19:52:00Z",
       "desc": "ReVIve, an AMD-focused VIctory port: not fair-tested yet. A tester's old-test run on an RX 9070 XT under Linux had very uneven frame pacing.",
       "details": "ReVIve (AMD-focused VIctory port, commit 9a4306b) was run by another tester on an RX 9070 XT with a Ryzen 7 5800X3D under Linux (GE-Proton 11): Series S prologue 14.1 FPS, open world 13.2 FPS; Series X 11.3 and 10.3 FPS. No crashes or freezes, but 2493 of 2703 frames took over 50 ms (median 86.9 ms). Hair and edges look grainy (dithered).",

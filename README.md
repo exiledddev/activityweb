@@ -15,7 +15,7 @@ A tracker for community GTA VI PC port builds: who is ahead, why, and what chang
 - **Confidence is shown.** High needs a verified build, a frame-time log of at least 1,000 frames and 90% of the weight measured.
 - **Benchmarks are flagged when they are not comparable**: FPS from a card other than the reference RTX 5060 Ti is marked.
 - **History is kept.** Every change is a new row with a time, a source, who made it and why. The 138-commit score history from websiteport is imported, including builds that were renamed or removed.
-- **More sources are tracked.** GitHub and Gitea/Forgejo hosts (git.gtahub.st, git.leonida.now), with ETags, rename following, repo stats over time and a log of every sync. Sources that can't be tracked (Discord, Fluxer invites, private builds) say so.
+- **More sources are tracked.** GitHub and Gitea/Forgejo hosts (git.gtahub.st, git.getmandy.ch), with ETags, rename following, repo stats over time and a log of every sync. Sources that can't be tracked (Discord, Fluxer invites, private builds) say so.
 - **No theatre.** No countdowns, no fixed release prediction, no fake "AI analysis" in the estimator: it is a formula, shows its factors and gives a range.
 
 ## Why SQLite
