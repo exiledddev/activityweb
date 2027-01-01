@@ -34,8 +34,7 @@
 			"few": "{count} buildy",
 			"many": "{count} buildów",
 			"other": "{count} buildu"
-		},
-		"notRetested": "Jeszcze nie przetestowano ponownie"
+		}
 	},
 	"language": {
 		"label": "Język",
@@ -691,7 +690,6 @@
 		"noScreenshots": "Brak zrzutów ekranu",
 		"noScreenshotsBody": "actiVIty nie ma zrzutów ekranu dla tego buildu.",
 		"imageTitle": "{name} · {n} z {total}",
-		"openSourceWeb": "Otwórz źródło w sieci",
-		"oldTestScore": "Stary test: {score} (już się nie liczy, zobacz historię)"
+		"openSourceWeb": "Otwórz źródło w sieci"
 	}
 }

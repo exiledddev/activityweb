@@ -190,7 +190,7 @@
 			<Badge variant="tag">{vendorLabel(b.vendors)}</Badge>
 			<Badge variant="tag">{osLabel(b.os)}</Badge>
 			<Badge variant="tag">{b.status ?? t('common.unknown')}</Badge>
-			<Badge variant={b.verified ? 'tag-1' : 'tag-2'}>{t(b.verified ? 'common.verifiedByTester' : b.oldTestScore != null ? 'common.notRetested' : 'detail.estimatedNotTested')}</Badge>
+			<Badge variant={b.verified ? 'tag-1' : 'tag-2'}>{t(b.verified ? 'common.verifiedByTester' : 'detail.estimatedNotTested')}</Badge>
 			{#if integrityRed}
 				<Badge variant="tag-danger" title={t('detail.integrityTagHint')}>{failedGates.length ? t('detail.integrityFailed', { gates: failedGates.join(', ') }) : t('detail.integrityRejected')}</Badge>
 			{:else if integ?.overall === 'pass'}
@@ -223,10 +223,9 @@
 						<Confidence score={b.score} />
 						<span>·</span>
 						<span>{t('detail.hadScore', { score: b.reportedScore ?? t('detail.noScoreLower') })}</span>
-						{#if b.oldTestScore != null}<span>· {t('detail.oldTestScore', { score: b.oldTestScore })}</span>{/if}
 						{#if b.rank}<span>· {t('build.rank', { rank: b.rank })}</span>{/if}
 					</div>
-					{#if b.score?.parts.length}
+					{#if b.score}
 						<ScoreBreakdown score={b.score} />
 					{/if}
 					<a href="/method" class="mt-auto font-semibold text-signal-hi">{t('detail.howMeasured')}</a>
@@ -312,7 +311,7 @@
 				[t('detail.fact.measuredWeight'), b.score ? pct(b.score.coverage * 100) : null],
 				[t('common.oldScore'), b.reportedScore],
 				[t('detail.fact.status'), b.status],
-				[t('detail.fact.tested'), t(b.verified ? 'common.verified' : b.oldTestScore != null ? 'common.notRetested' : 'common.estimated')],
+				[t('detail.fact.tested'), t(b.verified ? 'common.verified' : 'common.estimated')],
 				[t('detail.fact.vendor'), vendorLabel(b.vendors)],
 				[t('detail.fact.system'), osLabel(b.os)],
 				[t('detail.fact.avgFps'), b.benchmark?.avgFps ?? b.metrics?.fps ?? null],
@@ -563,7 +562,7 @@
 									<td class="whitespace-nowrap">{date(h.recordedAt, true)}</td>
 									<td class="num font-semibold">{h.derivedScore ?? '–'}</td>
 									<td class="num text-text-2">{h.reportedScore ?? '–'}</td>
-									<td class="whitespace-nowrap">{h.status} · {t(h.verified ? 'common.verified' : 'common.estimated')}{#if h.oldTest} · {t('progress.oldTest')}{/if}</td>
+									<td class="whitespace-nowrap">{h.status} · {t(h.verified ? 'common.verified' : 'common.estimated')}</td>
 									<td class="num">{h.fps ?? '–'}</td>
 									<td class="num">{h.stability ?? '–'}</td>
 									<td class="num">{h.graphics ?? '–'}</td>

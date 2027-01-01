@@ -82,7 +82,7 @@
 			<span class="flex min-w-0 flex-col gap-1">
 				<span class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1"><span class="min-w-0 truncate text-[16px] font-bold text-text phone:text-[17px]">{build.name}</span><ConsoleFps list={build.consoleFps} compact /></span>
 				<span class="truncate font-ui text-[13px] text-text-3">
-					{build.author} · {vendorLabel(build.vendors)} · {osLabel(build.os)} · {build.status ?? t('common.unknown')} · {t(build.verified ? 'common.verified' : build.oldTestScore != null ? 'common.notRetested' : 'common.estimated')}
+					{build.author} · {vendorLabel(build.vendors)} · {osLabel(build.os)} · {build.status ?? t('common.unknown')} · {t(build.verified ? 'common.verified' : 'common.estimated')}
 				</span>
 				<span class="hidden truncate font-ui text-[13px] text-text-3 phone:block">{activity}</span>
 				{#if note}<PenaltyTag text={note.text} tone={note.tone} />{/if}
@@ -133,7 +133,7 @@
 		<span class="flex min-w-0 flex-col gap-0.5">
 			<span class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1"><span class="min-w-0 truncate text-[16px] font-bold text-text">{build.name}</span><ConsoleFps list={build.consoleFps} compact /></span>
 			<span class="truncate font-ui text-[13px] text-text-3">
-				{build.author} · {vendorLabel(build.vendors)} · {osLabel(build.os)} · {build.status ?? t('common.unknown')} · {t(build.verified ? 'common.verified' : build.oldTestScore != null ? 'common.notRetested' : 'common.estimated')}
+				{build.author} · {vendorLabel(build.vendors)} · {osLabel(build.os)} · {build.status ?? t('common.unknown')} · {t(build.verified ? 'common.verified' : 'common.estimated')}
 			</span>
 			<span class="hidden truncate font-ui text-[13px] text-text-3 phone:block">{activity}</span>
 			{#if note}<PenaltyTag text={note.text} tone={note.tone} />{/if}

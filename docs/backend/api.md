@@ -99,8 +99,7 @@ Reads, per request:
   reportedScore: number | null, // BuildWatch hand-typed score, latest snapshot
   metrics: { fps, stability, graphics, story: number | null } | null,
   score: Score | null,          // score::compute(latest snapshot, latest benchmark)
-  scoreDelta: number | null,    // current score minus the last different historic derived score; never against an old-test row
-  oldTestScore: number | null,  // what the old test gave a build with no fair run yet (its score.value, rank and metrics are null)
+  scoreDelta: number | null,    // current score minus the last different historic derived score
   benchmark: { gpu: string|null, avgFps: number|null, totalFrames: number|null, referenceRig: boolean } | null,
   lowEnd: { rank: number, score: number | null } | null,
   repo: {

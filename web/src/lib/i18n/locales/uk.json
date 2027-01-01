@@ -34,8 +34,7 @@
 			"few": "{count} збірки",
 			"many": "{count} збірок",
 			"other": "{count} збірки"
-		},
-		"notRetested": "Ще не перевірено повторно"
+		}
 	},
 	"language": {
 		"label": "Мова",
@@ -691,7 +690,6 @@
 		"noScreenshots": "Немає скриншотів",
 		"noScreenshotsBody": "В actiVIty немає скриншотів цієї збірки.",
 		"imageTitle": "{name} · {n} з {total}",
-		"openSourceWeb": "Відкрити код в інтернеті",
-		"oldTestScore": "Старий тест: {score} (більше не враховується, див. історію)"
+		"openSourceWeb": "Відкрити код в інтернеті"
 	}
 }

@@ -724,9 +724,9 @@
       "basis": "old"
     },
     "darner": {
-      "avg": 30.0,
-      "low": 15.0,
-      "peak": 42.0,
+      "avg": 14.6,
+      "low": 7.3,
+      "peak": 20.4,
       "gpuPerf": 0.5,
       "cpuPerf": 0.96,
       "cpuW": 0.58,
@@ -736,7 +736,7 @@
       "amdPenalty": 1.0,
       "nvPenalty": 1.0,
       "baseStab": 80,
-      "basis": "tester"
+      "basis": "old"
     },
     "revictory": {
       "avg": 13.8,
@@ -754,9 +754,9 @@
       "basis": "old"
     },
     "mandy": {
-      "avg": 28.1,
-      "low": 14.1,
-      "peak": 39.3,
+      "avg": 12.9,
+      "low": 6.5,
+      "peak": 18.1,
       "gpuPerf": 0.5,
       "cpuPerf": 0.96,
       "cpuW": 0.58,
@@ -766,7 +766,7 @@
       "amdPenalty": 0.95,
       "nvPenalty": 1.0,
       "baseStab": 69,
-      "basis": "tester"
+      "basis": "old"
     },
     "foxhound": {
       "avg": 6.8,
@@ -784,9 +784,9 @@
       "basis": "tester"
     },
     "victory-ma": {
-      "avg": 28.0,
-      "low": 14.0,
-      "peak": 39.2,
+      "avg": 12.9,
+      "low": 6.5,
+      "peak": 18.1,
       "gpuPerf": 0.5,
       "cpuPerf": 0.96,
       "cpuW": 0.58,
@@ -796,7 +796,7 @@
       "amdPenalty": 0.88,
       "nvPenalty": 1.0,
       "baseStab": 80,
-      "basis": "tester"
+      "basis": "old"
     },
     "leila": {
       "avg": 12.0,
@@ -829,9 +829,9 @@
       "basis": "tester"
     },
     "vividia": {
-      "avg": 23.2,
-      "low": 11.6,
-      "peak": 32.5,
+      "avg": 12.0,
+      "low": 6.0,
+      "peak": 16.8,
       "gpuPerf": 0.5,
       "cpuPerf": 0.96,
       "cpuW": 0.58,
@@ -841,12 +841,12 @@
       "amdPenalty": 0.88,
       "nvPenalty": 1.0,
       "baseStab": 80,
-      "basis": "tester"
+      "basis": "old"
     },
     "victory-lowmem": {
-      "avg": 5.1,
-      "low": 2.5,
-      "peak": 7.1,
+      "avg": 13.8,
+      "low": 6.9,
+      "peak": 19.3,
       "gpuPerf": 0.5,
       "cpuPerf": 0.96,
       "cpuW": 0.58,
@@ -856,12 +856,12 @@
       "amdPenalty": 0.88,
       "nvPenalty": 1.0,
       "baseStab": 85,
-      "basis": "tester"
+      "basis": "old"
     },
     "miranda": {
-      "avg": 5.8,
-      "low": 2.9,
-      "peak": 8.1,
+      "avg": 14.6,
+      "low": 7.3,
+      "peak": 20.4,
       "gpuPerf": 0.5,
       "cpuPerf": 0.96,
       "cpuW": 0.58,
@@ -871,12 +871,12 @@
       "amdPenalty": 0.88,
       "nvPenalty": 1.0,
       "baseStab": 71,
-      "basis": "tester"
+      "basis": "old"
     },
     "project-echidna": {
-      "avg": 6.2,
-      "low": 3.1,
-      "peak": 8.7,
+      "avg": 12.9,
+      "low": 6.5,
+      "peak": 18.1,
       "gpuPerf": 0.5,
       "cpuPerf": 0.96,
       "cpuW": 0.58,
@@ -886,7 +886,7 @@
       "amdPenalty": 0.88,
       "nvPenalty": 1.0,
       "baseStab": 70,
-      "basis": "tester"
+      "basis": "old"
     },
     "victory-bogdy": {
       "avg": 21.4,
@@ -934,9 +934,9 @@
       "basis": "old"
     },
     "victory-rtx3050-4gb": {
-      "avg": 1.9,
-      "low": 0.9,
-      "peak": 2.7,
+      "avg": 4.3,
+      "low": 2.1,
+      "peak": 6.0,
       "gpuPerf": 0.5,
       "cpuPerf": 0.96,
       "cpuW": 0.58,
@@ -946,12 +946,12 @@
       "amdPenalty": 0.88,
       "nvPenalty": 1.0,
       "baseStab": 80,
-      "basis": "tester"
+      "basis": "old"
     },
     "luna": {
-      "avg": 6.8,
-      "low": 3.4,
-      "peak": 9.5,
+      "avg": 14.8,
+      "low": 7.4,
+      "peak": 20.7,
       "gpuPerf": 0.5,
       "cpuPerf": 0.96,
       "cpuW": 0.58,
@@ -961,7 +961,7 @@
       "amdPenalty": 0.88,
       "nvPenalty": 1.0,
       "baseStab": 92,
-      "basis": "tester"
+      "basis": "old"
     },
     "shadder": {
       "avg": 19.7,
@@ -1039,9 +1039,9 @@
       "basis": "tester"
     },
     "revive": {
-      "avg": 18.5,
-      "low": 9.2,
-      "peak": 25.9,
+      "avg": 11.4,
+      "low": 5.7,
+      "peak": 16.0,
       "gpuPerf": 0.5,
       "cpuPerf": 0.96,
       "cpuW": 0.58,
@@ -1051,7 +1051,7 @@
       "amdPenalty": 1.0,
       "nvPenalty": 0.25,
       "baseStab": 80,
-      "basis": "tester"
+      "basis": "old"
     },
     "funk": {
       "avg": 19.4,
@@ -1099,9 +1099,9 @@
       "basis": "old"
     },
     "larpception": {
-      "avg": 21.8,
-      "low": 10.9,
-      "peak": 30.5,
+      "avg": 15.3,
+      "low": 7.7,
+      "peak": 21.4,
       "gpuPerf": 0.5,
       "cpuPerf": 0.96,
       "cpuW": 0.58,
@@ -1111,7 +1111,7 @@
       "amdPenalty": 0.88,
       "nvPenalty": 1.0,
       "baseStab": 92,
-      "basis": "tester"
+      "basis": "old"
     }
   },
   "consoleProfile": {

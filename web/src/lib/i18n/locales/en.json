@@ -1,6 +1,5 @@
 {
 	"common": {
-		"notRetested": "Not retested yet",
 		"notMeasured": "Not measured",
 		"notMeasuredLower": "not measured",
 		"nothingMatches": "Nothing matches.",
@@ -566,10 +565,10 @@
 			"estimates": {
 				"title": "Fair runs and estimates",
 				"1": "Every fair run is shown on the build's Benchmark tab with the frame rate it got.",
-				"2": "A build with no fair run at all has no score or rank. Its old-test results stay in its history.",
+				"2": "A build with no fair run at all uses its old frame rate × 0.86, the usual drop from old runs to fair runs.",
 				"3": "Estimates are not verified, so their confidence is always low, and their frame pacing is not measured.",
 				"4": "Their default-config list is filled in where we have read the build's source or launcher.",
-				"5": "The FPS tags and the builds list show an RTX 4070, a mid-range card: every fair run of the build converted with the estimator's curve and averaged (\"=\"). A build with no fair run has no tag."
+				"5": "The FPS tags and the builds list show an RTX 4070, a mid-range card: every fair run of the build converted with the estimator's curve and averaged (\"=\"). A build with no fair run shows an estimate (\"≈\")."
 			}
 		},
 		"why": {
@@ -636,7 +635,7 @@
 					"new": "Worked out from the four parts"
 				}
 			},
-			"outro": "Scores from the old test stay in each build's history. They no longer count: a build without a fair run has no score until it is tested.",
+			"outro": "Scores from the old test stay in each build's history. A build without a fair run yet keeps an estimate until we test it.",
 			"more": "Read the fair test rules"
 		},
 		"benchConfig": {
@@ -651,7 +650,6 @@
 		}
 	},
 	"detail": {
-		"oldTestScore": "Old test: {score} (no longer counts, see History)",
 		"eyebrow": "Builds / {author}",
 		"retiredOn": "Retired on {date}.",
 		"sourceCode": "Source code",

@@ -38,7 +38,7 @@
 	const seriesS = (b: BuildSummary) => b.consoleFps?.find((c) => c.console === 'series-s')?.fps ?? -1;
 	const total = (b: BuildSummary) => b.score?.value ?? -1;
 	// Builds with no fair run still carry the old imported graphics rating: they rank under every fair-tested build.
-	const oldRating = (b: BuildSummary) => !!b.fair?.basis?.includes('old graphics rating');
+	const oldRating = (b: BuildSummary) => !!b.fair?.basis?.includes('no fair run');
 	const fidelity = (b: BuildSummary) => part(b, 'graphics') - (oldRating(b) ? 1000 : 0);
 	const sorted = $derived.by(() => {
 		const b: BuildSummary[] = o?.builds ?? [];
@@ -46,8 +46,7 @@
 		// Ties on the part go to the faster build, then to the overall rank.
 		const keyed = b.map((x, i) => ({ x, i, k: sortBy === 'performance' ? [part(x, 'performance'), seriesS(x)] : [fidelity(x), total(x)] }));
 		keyed.sort((a, z) => z.k[0] - a.k[0] || z.k[1] - a.k[1] || a.i - z.i);
-		// A build with only old-test results has no score, so no rank in any order.
-		return keyed.map(({ x }, i) => ({ ...x, rank: x.score?.value == null ? undefined : i + 1 }));
+		return keyed.map(({ x }, i) => ({ ...x, rank: i + 1 }));
 	});
 	const lists = $derived.by(() => {
 		const b: BuildSummary[] = sorted;

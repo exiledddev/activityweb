@@ -388,39 +388,6 @@ pub(crate) fn inputs(s: &SnapRow, b: Option<&BenchRow>) -> Inputs {
     }
 }
 
-/// A build's old-test marks, from its `fair` notes: `oldTest` (no fair run yet, so its current record is still the old
-/// test's) and `oldTestUntil` (imported rows before this moment are; a fair run replaced them).
-#[derive(Default)]
-pub(crate) struct OldTest {
-    current: bool,
-    until: Option<String>,
-}
-
-impl OldTest {
-    pub(crate) fn of(b: &BuildRow) -> Self {
-        let fair = b.fair.as_deref().and_then(|s| serde_json::from_str::<Value>(s).ok()).unwrap_or(Value::Null);
-        OldTest { current: fair["oldTest"] == json!(true), until: fair["oldTestUntil"].as_str().map(String::from) }
-    }
-
-    /// Whether the newest row is an old-test result, which gives no score or rank. An editor's own numbers count.
-    fn unscored(&self, newest: &SnapRow) -> bool {
-        self.current && newest.source != "editor"
-    }
-
-    /// Whether a history row is an old-test result: kept and shown, never compared with a fair-test score.
-    pub(crate) fn row(&self, s: &SnapRow) -> bool {
-        s.source != "editor"
-            && (self.current
-                || self.until.as_deref().is_some_and(|u| s.recorded_at.as_str() < u)
-                || s.added_at.as_deref().is_some_and(|a| a < FAIR_TEST_FROM)
-                // A BuildWatch commit: the old bench reports. The reason text does not tell, new builds get it too.
-                || s.source_ref.is_some())
-    }
-}
-
-/// The day every build was rescored with the fair test.
-const FAIR_TEST_FROM: &str = "2026-12-11";
-
 fn bench_json(b: &BenchRow) -> Value {
     let mut v = serde_json::to_value(b).unwrap();
     v["detail"] = serde_json::from_str(&b.detail).unwrap_or(Value::Null);
@@ -475,19 +442,11 @@ fn summary(w: &World, b: &BuildRow) -> Value {
     let hist = w.snaps.get(&b.id).map(|v| v.as_slice()).unwrap_or(&[]);
     let cur = hist.last();
     let bench = w.bench.get(&b.id);
-    let old = OldTest::of(b);
-    let unscored = cur.is_some_and(|s| old.unscored(s));
-    let mut sc = cur.map(|s| if unscored { score::unscored() } else { score::compute(&inputs(s, bench)) });
-    // A fair run replaced the FPS, but the fidelity rating is still the old test's: say so.
-    if cur.is_some_and(|s| s.source != "editor") && b.fair.as_deref().is_some_and(|f| f.contains("old graphics rating kept")) {
-        for p in sc.iter_mut().flat_map(|s| s.parts.iter_mut()).filter(|p| p.key == "graphics") {
-            p.note = p.note.replace("fidelity in the fair test", "fidelity rating from the old test, kept until it is rated again");
-        }
-    }
+    let sc = cur.map(|s| score::compute(&inputs(s, bench)));
     // Change in the derived score since the last snapshot that moved it.
     let mut delta: Option<i64> = None;
     if let (Some(sc), Some(_)) = (&sc, cur) {
-        for prev in hist.iter().rev().skip(1).take_while(|s| !old.row(s)) {
+        for prev in hist.iter().rev().skip(1) {
             let p = score::compute(&inputs(prev, bench));
             if p.value != sc.value {
                 delta = match (sc.value, p.value) { (Some(a), Some(b)) => Some(a - b), _ => None };
@@ -502,10 +461,8 @@ fn summary(w: &World, b: &BuildRow) -> Value {
         "vendors": vendors, "os": b.os, "summary": b.summary,
         "status": cur.map(|s| s.status.clone()), "verified": cur.map(|s| s.verified).unwrap_or(false),
         "reportedScore": cur.and_then(|s| s.reported_score),
-        "metrics": cur.filter(|_| !unscored).map(|s| json!({"fps": s.fps, "stability": s.stability, "graphics": s.graphics, "story": s.story})),
+        "metrics": cur.map(|s| json!({"fps": s.fps, "stability": s.stability, "graphics": s.graphics, "story": s.story})),
         "score": sc, "scoreDelta": delta,
-        // What the old test gave a build that has no fair run yet: history, never ranked.
-        "oldTestScore": cur.filter(|_| unscored).and_then(|s| score::compute(&inputs(s, bench)).value),
         "benchmark": bench.filter(|b| scored(b) || fair_run(b)).map(|b| json!({"gpu": b.gpu, "avgFps": b.avg_fps, "totalFrames": b.total_frames, "referenceRig": b.gpu.as_deref().map(|g| g.contains(score::REFERENCE_GPU)).unwrap_or(false)})),
         "lowEnd": b.low_end_rank.map(|r| json!({"rank": r, "score": b.low_end_score})),
         "renderRes": b.render_res,
@@ -623,11 +580,9 @@ async fn build_detail(State(st): State<AppState>, Path(id): Path<String>) -> Api
     };
     let b = w.builds.iter().find(|b| b.id == id).unwrap();
     let bench = w.bench.get(&id);
-    let old = OldTest::of(b);
     let history: Vec<Value> = w.snaps.get(&id).into_iter().flatten().map(|sn| {
         let mut v = serde_json::to_value(sn).unwrap();
         v["derivedScore"] = json!(score::compute(&inputs(sn, bench)).value);
-        v["oldTest"] = json!(old.row(sn));
         v
     }).collect();
     let benchmarks: Vec<BenchRow> = sqlx::query_as("SELECT * FROM benchmarks WHERE build_id=? AND id NOT IN (SELECT benchmark_id FROM benchmark_retirements) ORDER BY recorded_at DESC, id DESC").bind(&id).fetch_all(&st.pool).await?;
@@ -837,49 +792,6 @@ mod tests {
         // Clients that only send `before` keep the old meaning.
         let (events, _) = event_page(&pool, None, None, Some("2026-12-20T00:00:00Z"), None, 3).await.unwrap();
         assert!(events.is_empty());
-    }
-
-    #[tokio::test]
-    async fn old_test_results_are_history_only() {
-        let pool = seeded().await;
-        let w = load_world(&pool).await.unwrap();
-        let list = ranked(&w, false);
-        let get = |id: &str| list.iter().find(|b| b["id"] == json!(id)).unwrap();
-        let unscored: Vec<&Value> = list.iter().filter(|b| b["fair"]["oldTest"] == json!(true)).collect();
-        assert_eq!(unscored.len(), 10);
-        for b in unscored {
-            assert!(b["score"]["value"].is_null() && b["rank"].is_null() && b["metrics"].is_null() && b["consoleFps"].is_null(), "{}", b["id"]);
-            assert!(b["oldTestScore"].is_i64(), "{}", b["id"]);
-            assert!(!w.snaps[b["id"].as_str().unwrap()].is_empty());
-        }
-        // No build is scored from an old frame rate any more.
-        assert!(list.iter().all(|b| b["score"]["value"].is_null() || !b["fair"]["basis"].as_str().unwrap_or("").starts_with("old FPS")));
-        // Rescored from a fair run: no change is shown against the old test, whose row stays in the history.
-        let d = get("darner");
-        assert!(d["score"]["value"].is_i64() && d["scoreDelta"].is_null() && d["oldTestScore"].is_null());
-        let note = |b: &Value| b["score"]["parts"].as_array().unwrap().iter().find(|p| p["key"] == json!("graphics")).unwrap()["note"].as_str().unwrap().to_string();
-        assert!(note(d).contains("from the old test") && note(get("bedrock")).contains("in the fair test"));
-        let old = OldTest::of(w.builds.iter().find(|b| b.id == "darner").unwrap());
-        let rows = &w.snaps["darner"];
-        assert!(!old.row(rows.last().unwrap()) && rows[..rows.len() - 1].iter().all(|s| old.row(s)));
-        // A scored build's newest row is never an old-test one.
-        for b in w.builds.iter().filter(|b| b.removed_at.is_none() && get(&b.id)["score"]["value"].is_i64()) {
-            assert!(!OldTest::of(b).row(w.snaps[&b.id].last().unwrap()), "{}", b.id);
-        }
-        // Every failed integrity gate has its penalty listed.
-        for b in &list {
-            for (gate, cost) in [("g1", 3), ("g2", 3), ("g3", 2), ("g4", 2)] {
-                if b["fair"]["integrity"]["gates"][gate] == json!("fail") {
-                    let want = format!("-{cost} {}", gate.to_uppercase());
-                    assert!(b["fair"]["points"].as_array().is_some_and(|ps| ps.iter().any(|p| p.as_str().unwrap().contains(&want))), "{} {gate}", b["id"]);
-                }
-            }
-        }
-        // An editor's own numbers score a build again.
-        sqlx::query("INSERT INTO snapshots (build_id,recorded_at,source,editor,reason,status,verified,fps,stability,graphics) VALUES ('whiplash','2027-01-02T00:00:00Z','editor','e','fair run','Playable',1,20,80,80)")
-            .execute(&pool).await.unwrap();
-        let w = load_world(&pool).await.unwrap();
-        assert!(ranked(&w, false).iter().any(|b| b["id"] == json!("whiplash") && b["score"]["value"].is_i64() && b["rank"].is_i64()));
     }
 
     async fn seeded() -> SqlitePool {
