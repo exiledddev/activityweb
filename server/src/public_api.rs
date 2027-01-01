@@ -422,6 +422,8 @@ struct ActivityQuery {
     build: Option<String>,
     kind: Option<String>,
     before: Option<String>,
+    #[serde(rename = "beforeId")]
+    before_id: Option<String>,
     limit: Option<i64>,
 }
 
@@ -429,22 +431,12 @@ async fn activity(State(st): State<AppState>, h: HeaderMap, Query(q): Query<Acti
     authorize(&st, &h, &KeyQuery { key: q.key.clone() }, Need::Data, true).await?;
     let o = origin(&st, &h);
     let limit = q.limit.unwrap_or(25).clamp(1, 100);
-    let mut sql = format!("{EVENT_SELECT} WHERE e.baseline=0");
-    if q.build.is_some() { sql.push_str(" AND r.build_id = ?"); }
-    if q.kind.is_some() { sql.push_str(" AND e.kind = ?"); }
-    if q.before.is_some() { sql.push_str(" AND e.created_at < ?"); }
-    sql.push_str(" ORDER BY e.created_at DESC LIMIT ?");
-    let mut query = sqlx::query_as::<_, EventRow>(AssertSqlSafe(sql));
-    if let Some(b) = &q.build { query = query.bind(b); }
-    if let Some(k) = &q.kind { query = query.bind(k); }
-    if let Some(b) = &q.before { query = query.bind(b); }
-    let mut events = query.bind(limit + 1).fetch_all(&st.pool).await?;
-    let more = events.len() as i64 > limit;
-    events.truncate(limit as usize);
+    let (events, more) = crate::api::event_page(&st.pool, q.build.as_deref(), q.kind.as_deref(), q.before.as_deref(), q.before_id.as_deref(), limit).await?;
     let page = match &q.build { Some(b) => format!("{o}/activity?build={}", enc(b)), None => format!("{o}/activity") };
     Ok(ok(json!({
         "events": events.iter().map(|e| public_event(&o, e)).collect::<Vec<_>>(),
         "nextBefore": if more { events.last().map(|e| e.created_at.clone()) } else { None },
+        "nextBeforeId": if more { events.last().map(|e| e.id.clone()) } else { None },
         "url": page,
     })))
 }
