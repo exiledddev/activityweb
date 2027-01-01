@@ -21,7 +21,7 @@ export interface Score {
 
 export interface RepoSummary {
 	key: string;
-	kind: 'github' | 'gitea' | 'untracked';
+	kind: 'github' | 'gitea' | 'gitlab' | 'untracked';
 	host: string;
 	webUrl: string;
 	untrackedReason: string | null;

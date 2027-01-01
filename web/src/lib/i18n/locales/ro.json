@@ -307,7 +307,7 @@
 			"other": "{count} de build-uri retrase sunt încă în evidență"
 		},
 		"tracked": "Urmărit la sursă",
-		"trackedBody": "Commit-urile, versiunile și fork-urile vin direct de pe GitHub și Gitea. Activitatea nu mișcă niciodată un scor.",
+		"trackedBody": "Commit-urile, versiunile și fork-urile vin direct de pe GitHub, GitLab și Gitea. Activitatea nu mișcă niciodată un scor.",
 		"trackedFact": {
 			"one": "{count} repo urmărit",
 			"few": "{count} repo-uri urmărite",
@@ -397,6 +397,7 @@
 		"retiredSuffix": "{name} (retras)",
 		"github": "GitHub",
 		"gitea": "Gitea",
+		"gitlab": "GitLab",
 		"readError": "Nu a putut fi citit la ultima verificare",
 		"readAgo": "Citit {ago}",
 		"notChecked": "Neverificat încă"
@@ -503,7 +504,7 @@
 		"historyTitle": "Build-uri și istoric",
 		"historyBody": "Build-urile, notele, benchmarkurile și istoricul complet al scorurilor au fost importate din rapoartele vechi de benchmark, reconstruite din fiecare raport care a schimbat un scor. Schimbările noi sunt înregistrate aici, cu cine le-a făcut și de ce.",
 		"repoTitle": "Activitatea repo-ului",
-		"repoBody": "Commit-urile, versiunile, tagurile și fork-urile vin direct din API-urile GitHub și Gitea. Sunt afișate, nu punctate.",
+		"repoBody": "Commit-urile, versiunile, tagurile și fork-urile vin direct din API-urile GitHub, GitLab și Gitea. Sunt afișate, nu punctate.",
 		"droppedTitle": "La ce am renunțat",
 		"dropped1": "Numărătoarea inversă până la lansare și predicția „jucabil până la”. Nimeni nu poate ști data aceea.",
 		"dropped2": "Pașii de „analiză AI” din estimator. A fost mereu o formulă fixă; acum spune asta și își arată factorii.",
@@ -556,6 +557,7 @@
 			"notPossible": "Imposibilă",
 			"githubApi": "API GitHub",
 			"giteaApi": "API Gitea",
+			"gitlabApi": "API GitLab",
 			"lastActivity": "Ultima activitate",
 			"lastChecked": "Ultima verificare"
 		},

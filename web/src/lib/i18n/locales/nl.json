@@ -300,7 +300,7 @@
 			"other": "{count} gestopte builds nog in het archief"
 		},
 		"tracked": "Gevolgd bij de bron",
-		"trackedBody": "Commits, releases en forks komen rechtstreeks van GitHub en Gitea. Activiteit verandert nooit een score.",
+		"trackedBody": "Commits, releases en forks komen rechtstreeks van GitHub, GitLab en Gitea. Activiteit verandert nooit een score.",
 		"trackedFact": {
 			"one": "{count} repo gevolgd",
 			"other": "{count} repo's gevolgd"
@@ -382,6 +382,7 @@
 		"retiredSuffix": "{name} (gestopt)",
 		"github": "GitHub",
 		"gitea": "Gitea",
+		"gitlab": "GitLab",
 		"readError": "Kon niet worden gelezen bij de laatste controle",
 		"readAgo": "Gelezen {ago}",
 		"notChecked": "Nog niet gecontroleerd"
@@ -488,7 +489,7 @@
 		"historyTitle": "Builds en geschiedenis",
 		"historyBody": "Builds, beoordelingen, benchmarks en de volledige scoregeschiedenis zijn geïmporteerd uit oude benchmarkrapporten, opnieuw opgebouwd uit elk rapport dat een score veranderde. Nieuwe wijzigingen worden hier vastgelegd met wie ze maakte en waarom.",
 		"repoTitle": "Repo-activiteit",
-		"repoBody": "Commits, releases, tags en forks komen rechtstreeks uit de API's van GitHub en Gitea. Ze worden getoond, nooit gescoord.",
+		"repoBody": "Commits, releases, tags en forks komen rechtstreeks uit de API's van GitHub, GitLab en Gitea. Ze worden getoond, nooit gescoord.",
 		"droppedTitle": "Wat we hebben geschrapt",
 		"dropped1": "De countdown naar de releasedatum en de “speelbaar vanaf”-voorspelling. Niemand kan die datum weten.",
 		"dropped2": "De “AI-analyse”-stappen in de schatting. Het was altijd een vaste formule; dat staat er nu ook bij, met de factoren.",
@@ -541,6 +542,7 @@
 			"notPossible": "Niet mogelijk",
 			"githubApi": "GitHub-API",
 			"giteaApi": "Gitea-API",
+			"gitlabApi": "GitLab-API",
 			"lastActivity": "Laatste activiteit",
 			"lastChecked": "Laatst gecontroleerd"
 		},

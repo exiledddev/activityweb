@@ -138,12 +138,23 @@ pub fn is_archive(host: &str, rest: &str) -> bool {
         || [".zip", ".7z", ".rar", ".tar.gz", ".tgz"].iter().any(|e| path.ends_with(e))
 }
 
+/// Hosts that run GitLab (`/api/v4`). Nothing in a URL says so, so other self-hosted ones are added here.
+fn is_gitlab(host: &str) -> bool {
+    matches!(host, "gitlab.com" | "gitgud.io") || host.starts_with("gitlab.")
+}
+
 pub fn repo_ref(url: &str) -> Option<RepoRef> {
     let rest = url.strip_prefix("https://").or_else(|| url.strip_prefix("http://"))?;
     let mut parts = rest.split('/').filter(|p| !p.is_empty());
     let host = parts.next()?.to_lowercase();
-    let owner = parts.next().unwrap_or("").to_string();
-    let name = parts.next().unwrap_or("").trim_end_matches(".git").to_string();
+    let (owner, name) = if is_gitlab(&host) {
+        // Projects can sit in nested groups (group/sub/project); pages inside one follow a "-" part.
+        let path: Vec<&str> = parts.take_while(|p| *p != "-").collect();
+        let (name, groups) = path.split_last().map_or(("", &[][..]), |(n, g)| (*n, g));
+        (groups.join("/"), name.trim_end_matches(".git").to_string())
+    } else {
+        (parts.next().unwrap_or("").to_string(), parts.next().unwrap_or("").trim_end_matches(".git").to_string())
+    };
     let (kind, reason): (&'static str, Option<String>) = match host.as_str() {
         "github.com" if !owner.is_empty() && !name.is_empty() => ("github", None),
         "discord.gg" | "fluxer.gg" => (
@@ -153,6 +164,7 @@ pub fn repo_ref(url: &str) -> Option<RepoRef> {
         "anonymous.4open.science" => ("untracked", Some("Hosted as an anonymous snapshot, which has no activity feed.".into())),
         // A source archive to download (CNF's src.zip on Fluxer's file host, GIMZZY's on gofile): not a repository.
         _ if is_archive(&host, rest) => ("untracked", Some("A source code download (archive file), which has no activity feed.".into())),
+        h if is_gitlab(h) && !owner.is_empty() && !name.is_empty() => ("gitlab", None),
         _ if !owner.is_empty() && !name.is_empty() => ("gitea", None),
         _ => ("untracked", Some(format!("{host} has no repository API we can read."))),
     };
@@ -747,6 +759,11 @@ mod tests {
         assert!(zip.web_url.ends_with("src.zip?ex=1&hm=2"));
         assert_eq!(repo_ref("https://gofile.io/d/xcniqJn7").unwrap().kind, "untracked");
         assert_eq!(repo_ref("https://git.example.org/o/n").unwrap().kind, "gitea");
+        let gl = repo_ref("https://gitgud.io/Jrjy3/ReVIve/-/releases").unwrap();
+        assert_eq!((gl.kind, gl.key.as_str(), gl.web_url.as_str()), ("gitlab", "gitgud.io/Jrjy3/ReVIve", "https://gitgud.io/Jrjy3/ReVIve"));
+        let nested = repo_ref("https://gitlab.com/group/sub/project.git").unwrap();
+        assert_eq!((nested.kind, nested.owner.as_str(), nested.name.as_str()), ("gitlab", "group/sub", "project"));
+        assert_eq!(repo_ref("https://gitlab.com/group").unwrap().kind, "untracked");
     }
 
     #[tokio::test]

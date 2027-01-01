@@ -17024,7 +17024,7 @@
       ],
       "os": "windows",
       "verified": false,
-      "url": "https://git.gtahub.st/Jrjy3/ReVIve",
+      "url": "https://gitgud.io/Jrjy3/ReVIve",
       "updated": "2026-12-09T19:52:00Z",
       "desc": "ReVIve, an AMD-focused VIctory port: not fair-tested yet. A tester's old-test run on an RX 9070 XT under Linux had very uneven frame pacing.",
       "details": "ReVIve (AMD-focused VIctory port, commit 9a4306b) was run by another tester on an RX 9070 XT with a Ryzen 7 5800X3D under Linux (GE-Proton 11): Series S prologue 14.1 FPS, open world 13.2 FPS; Series X 11.3 and 10.3 FPS. No crashes or freezes, but 2493 of 2703 frames took over 50 ms (median 86.9 ms). Hair and edges look grainy (dithered).",

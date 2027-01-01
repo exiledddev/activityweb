@@ -307,7 +307,7 @@
 			"other": "{count} builds aposentadas continuam no registro"
 		},
 		"tracked": "Acompanhado na fonte",
-		"trackedBody": "Commits, releases e forks vêm direto do GitHub e do Gitea. A atividade nunca mexe numa pontuação.",
+		"trackedBody": "Commits, releases e forks vêm direto do GitHub, do GitLab e do Gitea. A atividade nunca mexe numa pontuação.",
 		"trackedFact": {
 			"one": "{count} repositório acompanhado",
 			"many": "{count} de repositórios acompanhados",
@@ -392,6 +392,7 @@
 		"retiredSuffix": "{name} (aposentada)",
 		"github": "GitHub",
 		"gitea": "Gitea",
+		"gitlab": "GitLab",
 		"readError": "Não foi possível ler na última verificação",
 		"readAgo": "Lido {ago}",
 		"notChecked": "Ainda não verificado"
@@ -498,7 +499,7 @@
 		"historyTitle": "Builds e histórico",
 		"historyBody": "Builds, notas, benchmarks e todo o histórico de pontuações foram importados dos relatórios de benchmark antigos, reconstruídos a partir de cada relatório que mudou uma pontuação. As novas mudanças são registradas aqui com quem fez e por quê.",
 		"repoTitle": "Atividade do repositório",
-		"repoBody": "Commits, releases, tags e forks vêm direto das APIs do GitHub e do Gitea. Eles são mostrados, nunca pontuados.",
+		"repoBody": "Commits, releases, tags e forks vêm direto das APIs do GitHub, do GitLab e do Gitea. Eles são mostrados, nunca pontuados.",
 		"droppedTitle": "O que deixamos de lado",
 		"dropped1": "A contagem regressiva para o lançamento e a previsão de “jogável até”. Ninguém tem como saber essa data.",
 		"dropped2": "As etapas de “análise por IA” do estimador. Sempre foi uma fórmula fixa; agora isso fica claro e os fatores aparecem.",
@@ -551,6 +552,7 @@
 			"notPossible": "Não é possível",
 			"githubApi": "API do GitHub",
 			"giteaApi": "API do Gitea",
+			"gitlabApi": "API do GitLab",
 			"lastActivity": "Última atividade",
 			"lastChecked": "Última verificação"
 		},

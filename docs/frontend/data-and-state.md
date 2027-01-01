@@ -64,7 +64,7 @@ Not used by the front end: `/api/health` (used by the preview script), `GET /api
 | `Confidence` | `'high' \| 'medium' \| 'low'` |
 | `ScorePart` | `key` (`performance`/`pacing`/`stability`/`graphics`/`story`), `label`, `weight`, `value \| null`, `basis \| null`, `note` |
 | `Score` | `value \| null`, `coverage` (0–1), `confidence`, `parts: ScorePart[]` |
-| `RepoSummary` | `key`, `kind` (`github`/`gitea`/`untracked`), `host`, `webUrl`, `untrackedReason`, `unavailableStatus`, `lastCheckedAt`, `lastEventAt`, `eventsLast7d`, `stars`, `forks`, `pushedAt` |
+| `RepoSummary` | `key`, `kind` (`github`/`gitea`/`gitlab`/`untracked`), `host`, `webUrl`, `untrackedReason`, `unavailableStatus`, `lastCheckedAt`, `lastEventAt`, `eventsLast7d`, `stars`, `forks`, `pushedAt` |
 | `Metrics` | `fps`, `stability`, `graphics`, `story` (all `number \| null`) |
 | `BuildSummary` | `id`, `rank?`, `name`, `author`, `avatarUrl`, `vendors: ('nvidia'\|'amd')[]`, `os`, `summary`, `status`, `verified`, `reportedScore` (v1 hand score), `metrics`, `score`, `scoreDelta`, `benchmark { gpu, avgFps, totalFrames, referenceRig }`, `lowEnd { rank, score }`, `renderRes` (`"540p"` or null), `consoleFps` (`ConsoleFps[]` or null: `console`, `fps`, `ours`, `note?`), `repo`, `repoUrl`, `releasesUrl`, `repoHost`, `imageCount`, `updatedAt`, `createdAt`, `removedAt`, `removedNote` |
 | `ActivityEvent` | `id`, `repoKey`, `kind` (`commit`/`release`/`tag`/`fork`), `actor`, `title`, `body`, `url`, `createdAt`, `seenAt`, `timeIsEstimate`, `buildId`, `buildName` |
@@ -112,7 +112,7 @@ Summary of the formula (full description and the model's origin: [../tracking/es
 | `basisLabel(b)` | `'Measured'`, `'Tester rating'`, `'Reported'`, `'Not measured'`. |
 | `initials(name)` | First alphanumeric character, upper-cased, or `'?'`. |
 | `buildIcons(b)` | Candidate icon URLs: `avatarUrl` if it is `http(s):`, `./` or `/`, then `https://avatars.githubusercontent.com/{owner}?s=96` for GitHub repo URLs. Consumed by `Cover`. |
-| `buildLinks(b)` → `BuildLink[]` | GitHub/Gitea repos: Download (`releasesUrl` or `{webUrl}/releases`) + GitHub/Source. Other `repoUrl`: Discord / Fluxer community link for `discord.gg`, `discord.com`, `fluxer.gg`, else Download. `kind` is `'download' \| 'source' \| 'community'`. |
+| `buildLinks(b)` → `BuildLink[]` | GitHub/Gitea/GitLab repos: Download (`releasesUrl` or `{webUrl}/releases`, GitLab `/-/releases`) + GitHub/Source. Other `repoUrl`: Discord / Fluxer community link for `discord.gg`, `discord.com`, `fluxer.gg`, else Download. `kind` is `'download' \| 'source' \| 'community'`. |
 | `metricParts(text)` | Splits prose into `{ text, metric }` parts using the `METRIC` regex (ranks, FPS, ms, %, frame counts, resolutions, RTX/RX/Ryzen names, GB, version numbers). Used by `Metrics.svelte`. |
 | `progressColor(value)` | `oklch(0.72 0.17 hue)` with hue 25 → 145 as value goes 0 → 100 (red → green). Used by `ScoreBreakdown` (`ScoreBar` uses the fixed `--score-1..5` segment shades instead). |
 

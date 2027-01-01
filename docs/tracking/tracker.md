@@ -1,6 +1,6 @@
 # Repo tracker
 
-`server/src/tracker.rs` follows each build's source repository on GitHub and on Gitea/Forgejo hosts, records repo stats over time, turns commits/releases/tags/forks into events, and logs every run.
+`server/src/tracker.rs` follows each build's source repository on GitHub, GitLab and Gitea/Forgejo hosts, records repo stats over time, turns commits/releases/tags/forks into events, and logs every run.
 
 > Read this when: activity is missing or stale, you hit rate limits, you want to track a new host or repo, or you are changing `tracker.rs`.
 
@@ -8,8 +8,8 @@
 
 | Path | What it does |
 |---|---|
-| `server/src/tracker.rs` | `Tracker` (`new`, `spawn`, `run_once`, `get`, `record_stats`, `insert_events`, `mark_gone`, `github`, `gitea`). |
-| `server/src/seed.rs` | `repo_ref(url)`: decides host, `kind` (`github` / `gitea` / `untracked`), key and untracked reason. `insert_repo`. |
+| `server/src/tracker.rs` | `Tracker` (`new`, `spawn`, `run_once`, `get`, `record_stats`, `insert_events`, `mark_gone`, `github`, `gitea`, `gitlab`). |
+| `server/src/seed.rs` | `repo_ref(url)`: decides host, `kind` (`github` / `gitea` / `gitlab` / `untracked`), key and untracked reason. `insert_repo`. |
 | `server/src/main.rs` | Reads `GITHUB_TOKEN`, `POLL_SECONDS`, `TRACKER`; starts the loop; handles the `sync` subcommand. |
 | `server/src/api.rs` | `sync_state()` (reads `tracker_runs`), `POST /api/editor/sync`, activity endpoints. |
 | `server/migrations/0001_init.sql` | `repos`, `repo_stats`, `events`, `http_cache`, `tracker_runs`. |
@@ -24,6 +24,7 @@
 | `github.com/<owner>/<name>` | `github` | Yes, `Tracker::github` |
 | `discord.gg`, `fluxer.gg` | `untracked` | No. Reason: "Shared through an invite link on {host}, which has no public activity feed." |
 | `anonymous.4open.science` | `untracked` | No. Reason: "Hosted as an anonymous snapshot, which has no activity feed." |
+| `gitlab.com`, `gitgud.io`, `gitlab.*` with `<group>/<name>` (groups can nest) | `gitlab` | Yes, `Tracker::gitlab` (`/api/v4`) |
 | any other host with `<owner>/<name>` | `gitea` | Yes, `Tracker::gitea` (assumes Gitea/Forgejo `/api/v1`) |
 | any other host without owner/name | `untracked` | No. Reason: "{host} has no repository API we can read." |
 | URL not starting with `http` (e.g. Whiplash's `#`) | no `repos` row at all | No |
@@ -36,7 +37,7 @@ With the seed data this gives 20 `github` repos (15 current builds + 5 retired),
 
 1. Insert a `tracker_runs` row with `started_at`.
 2. `SELECT ... FROM repos WHERE kind != 'untracked' ORDER BY key`.
-3. For each repo: `github(r)` if `kind = 'github'`, otherwise `gitea(r)`.
+3. For each repo: `github(r)` if `kind = 'github'`, `gitlab(r)` if `'gitlab'`, otherwise `gitea(r)`.
    - Success: `UPDATE repos SET last_checked_at=now, last_ok_at=now, last_error=NULL`.
    - Error: `UPDATE repos SET last_checked_at=now, last_error=msg`, push `"{key}: {msg}"` to the run's errors. If the message contains `"rate limit"`, stop the run (remaining repos are skipped).
 4. Update the run row: `finished_at`, `repos_checked`, `events_added`, `errors` (JSON array of strings).
@@ -67,6 +68,18 @@ If the repo call returns 404/451 the method returns early (no other calls). If i
 | `GET {base}/forks?limit=30` | `fork` events |
 
 No tags, no rename following, no token. Errors on the three list calls are ignored (`if let Ok(...)`), unlike GitHub where they fail the repo.
+
+### GitLab (`Tracker::gitlab`), base `https://{host}/api/v4/projects/{owner%2Fname}`
+
+| Call | Used for |
+|---|---|
+| `GET {base}` | Must contain `path_with_namespace`, else error "{host} does not look like a GitLab server". Rename following, `record_stats` (via `gitlab_stats`). |
+| `GET {base}/repository/commits?per_page=50` | `commit` events |
+| `GET {base}/releases?per_page=30` | `release` events (`upcoming_release` skipped); the id uses the tag name |
+| `GET {base}/repository/tags?per_page=100` | `tag` events (tags with a `release` skipped) |
+| `GET {base}/forks?per_page=30` | `fork` events |
+
+No token. Errors on the list calls fail the repo, as for GitHub. GitLab's project call has no watcher count, and no issue count when issues are off.
 
 ### Event ids and fields
 
@@ -101,7 +114,7 @@ Titles: first line of the commit message (body: the rest, max 600 chars), releas
 
 A GitHub repo costs 5 requests per run (1 if it is gone). With the seed data that is about 100 GitHub requests per run.
 
-## Rename following (GitHub only)
+## Rename following (GitHub and GitLab)
 
 GitHub redirects renamed/transferred repos and `reqwest` follows the redirect. If the returned `full_name` differs from `owner/name`, the tracker runs `UPDATE repos SET owner=?, name=?, web_url='https://github.com/{full_name}'`. The repo `key` is not changed, so existing events and `repo_stats` stay attached. `builds.repo_url` is not updated.
 
@@ -163,10 +176,14 @@ The schema comment says one build has at most one repo, and `api.rs` keys repos 
 
 Nothing to do: any unknown host with `/<owner>/<name>` is classified as `gitea`. Check the host answers `GET /api/v1/repos/{owner}/{name}` with a `full_name`.
 
-### Add a different kind of host (e.g. GitLab)
+### Add a self-hosted GitLab
+
+Hosts named `gitlab.*` work already. For another name, add it to `is_gitlab` in `server/src/seed.rs`, and if a database has the repo already, add a migration like `0013_gitlab_repos.sql`.
+
+### Add a different kind of host
 
 1. `server/src/seed.rs` `repo_ref`: add a `match` arm returning the new kind (and add a test in `classifies_hosts`).
-2. `server/src/tracker.rs`: add a method like `gitlab(&self, r: &RepoRow) -> Result<i64>` using `self.get`, `record_stats` (add a field mapping), `insert_events`, `mark_gone`; add the arm in `run_once` (today `_ => self.gitea(r)` catches everything not `github`).
+2. `server/src/tracker.rs`: add a method like `newhost(&self, r: &RepoRow) -> Result<i64>` using `self.get`, `record_stats` (add a field mapping), `insert_events`, `mark_gone`; add the arm in `run_once` (`_ => self.gitea(r)` catches everything else).
 3. Existing rows are not reclassified: update `repos.kind` by SQL for repos already seeded.
 4. `web/src/lib/api.ts` `RepoSummary.kind` union, and any UI that switches on kind.
 5. `cargo test`, then `cargo run --release -- sync` and check `tracker_runs.errors`.
