@@ -307,6 +307,8 @@ export interface FairNotes {
 	oldTest?: boolean;
 	/** Imported history rows before this moment are old-test results a fair run replaced. */
 	oldTestUntil?: string;
+	/** The old-test FPS that fair run replaced. */
+	oldTestFps?: number;
 	/** The 4-gate runtime-integrity check: G1 pipelines, G2 ray-tracing geometry, G3 present sync, G4 loops and mesh. */
 	integrity?: Integrity;
 }

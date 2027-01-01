@@ -64,7 +64,7 @@ fn render_res(p: &Value) -> Option<String> {
 
 /// `fair`: the fair test's notes for a build, kept as its JSON text: `defaultConfig` (its default config's departures
 /// from the console), `points` (each fidelity penalty), `adjustments` (parts we set by hand, and why) as lists of
-/// strings, `basis` (where its numbers come from), and the old-test marks `oldTest` and `oldTestUntil`. Other keys, empty strings and non-strings are dropped; an
+/// strings, `basis` (where its numbers come from), and the old-test marks `oldTest`, `oldTestUntil` and `oldTestFps`. Other keys, empty strings and non-strings are dropped; an
 /// object with none left is stored as NULL.
 fn fair(p: &Value) -> Option<String> {
     let f = p["fair"].as_object()?;
@@ -85,6 +85,9 @@ fn fair(p: &Value) -> Option<String> {
     }
     if let Some(s) = f.get("oldTestUntil").and_then(Value::as_str).filter(|s| !s.is_empty()) {
         out.insert("oldTestUntil".into(), Value::from(to_utc(s)));
+    }
+    if let Some(n) = f.get("oldTestFps").and_then(Value::as_f64) {
+        out.insert("oldTestFps".into(), Value::from(n));
     }
     if let Some(i) = integrity(f.get("integrity")) {
         out.insert("integrity".into(), i);

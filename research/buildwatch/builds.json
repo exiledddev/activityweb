@@ -2952,7 +2952,8 @@
             "G4: mesh dispatches run their x groups only, and its loop limits are 128/256/4096 caps."
           ]
         },
-        "oldTestUntil": "2027-01-01T00:00:00Z"
+        "oldTestUntil": "2027-01-01T00:00:00Z",
+        "oldTestFps": 14.6
       },
       "benchmark": null
     },
@@ -3868,7 +3869,8 @@
             "G4: mesh dispatches run their x groups only, and its loop limits are 128/256/4096 caps."
           ]
         },
-        "oldTestUntil": "2027-01-01T00:00:00Z"
+        "oldTestUntil": "2027-01-01T00:00:00Z",
+        "oldTestFps": 12.9
       },
       "benchmark": null
     },
@@ -5356,7 +5358,8 @@
             "G4: mesh dispatches run their x groups only and indirect DispatchMeshX calls are dropped."
           ]
         },
-        "oldTestUntil": "2027-01-01T00:00:00Z"
+        "oldTestUntil": "2027-01-01T00:00:00Z",
+        "oldTestFps": 12.9
       },
       "benchmark": {
         "title": "VIctory-MA ma.2 · fair run, 11 Dec 2026 (Series S)",
@@ -8030,7 +8033,8 @@
             "G4: mesh dispatches run their x groups only, and its loop limits are 128/256/4096 caps."
           ]
         },
-        "oldTestUntil": "2027-01-01T00:00:00Z"
+        "oldTestUntil": "2027-01-01T00:00:00Z",
+        "oldTestFps": 12.0
       },
       "consoleFps": [
         {
@@ -9034,7 +9038,8 @@
           "checkedBy": "the actiVIty verification table (15 Dec 2026)",
           "version": "341cb5a"
         },
-        "oldTestUntil": "2027-01-01T00:00:00Z"
+        "oldTestUntil": "2027-01-01T00:00:00Z",
+        "oldTestFps": 13.8
       },
       "benchmark": {
         "title": "victory-lowmem · fair run, 11 Dec 2026 (Series S)",
@@ -9993,7 +9998,8 @@
             "G4: mesh dispatches run as DispatchMesh(x, 1, 1), y and z dropped."
           ]
         },
-        "oldTestUntil": "2027-01-01T00:00:00Z"
+        "oldTestUntil": "2027-01-01T00:00:00Z",
+        "oldTestFps": 14.6
       },
       "consoleFps": [
         {
@@ -11001,7 +11007,8 @@
             "G4: mesh dispatches run as DispatchMesh(x, 1, 1), y and z dropped."
           ]
         },
-        "oldTestUntil": "2027-01-01T00:00:00Z"
+        "oldTestUntil": "2027-01-01T00:00:00Z",
+        "oldTestFps": 12.9
       },
       "benchmark": {
         "title": "Project Echidna · fair run, 13 Dec 2026 (Series S)",
@@ -12771,7 +12778,8 @@
             "G4: indirect mesh dispatches are dropped, and its loop limits are 128/256/4096 caps."
           ]
         },
-        "oldTestUntil": "2027-01-01T00:00:00Z"
+        "oldTestUntil": "2027-01-01T00:00:00Z",
+        "oldTestFps": 4.3
       },
       "consoleFps": [
         {
@@ -13317,7 +13325,8 @@
             "Not checked: its repository holds patches for another source tree, not the source itself."
           ]
         },
-        "oldTestUntil": "2027-01-01T00:00:00Z"
+        "oldTestUntil": "2027-01-01T00:00:00Z",
+        "oldTestFps": 14.8
       },
       "benchmark": null
     },
@@ -17200,7 +17209,8 @@
             "G4: indirect mesh dispatches are dropped, and its loop limits are 128/256/4096 caps."
           ]
         },
-        "oldTestUntil": "2027-01-01T00:00:00Z"
+        "oldTestUntil": "2027-01-01T00:00:00Z",
+        "oldTestFps": 11.4
       },
       "benchmark": null
     },
@@ -18526,7 +18536,8 @@
             "G4: mesh dispatches run their x groups only, and its loop limits are 128/256/4096 caps."
           ]
         },
-        "oldTestUntil": "2027-01-01T00:00:00Z"
+        "oldTestUntil": "2027-01-01T00:00:00Z",
+        "oldTestFps": 15.3
       },
       "benchmark": null
     },

@@ -389,17 +389,19 @@ pub(crate) fn inputs(s: &SnapRow, b: Option<&BenchRow>) -> Inputs {
 }
 
 /// A build's old-test marks, from its `fair` notes: `oldTest` (no fair run yet, so its current record is still the old
-/// test's) and `oldTestUntil` (imported rows before this moment are; a fair run replaced them).
+/// test's), `oldTestUntil` (imported rows before this moment are; a fair run replaced them) and `oldTestFps` (the FPS it
+/// replaced: an imported row at that very moment with this FPS is the old result again, from a data file put back).
 #[derive(Default)]
 pub(crate) struct OldTest {
     current: bool,
     until: Option<String>,
+    fps: Option<f64>,
 }
 
 impl OldTest {
     pub(crate) fn of(b: &BuildRow) -> Self {
         let fair = b.fair.as_deref().and_then(|s| serde_json::from_str::<Value>(s).ok()).unwrap_or(Value::Null);
-        OldTest { current: fair["oldTest"] == json!(true), until: fair["oldTestUntil"].as_str().map(String::from) }
+        OldTest { current: fair["oldTest"] == json!(true), until: fair["oldTestUntil"].as_str().map(String::from), fps: fair["oldTestFps"].as_f64() }
     }
 
     /// Whether the newest row is an old-test result, which gives no score or rank. An editor's own numbers count.
@@ -411,7 +413,7 @@ impl OldTest {
     pub(crate) fn row(&self, s: &SnapRow) -> bool {
         s.source != "editor"
             && (self.current
-                || self.until.as_deref().is_some_and(|u| s.recorded_at.as_str() < u)
+                || self.until.as_deref().is_some_and(|u| s.recorded_at.as_str() < u || (s.recorded_at == u && self.fps.is_some() && s.fps == self.fps))
                 || s.added_at.as_deref().is_some_and(|a| a < FAIR_TEST_FROM)
                 // A BuildWatch commit: the old bench reports. The reason text does not tell, new builds get it too.
                 || s.source_ref.is_some())
@@ -880,6 +882,41 @@ mod tests {
             .execute(&pool).await.unwrap();
         let w = load_world(&pool).await.unwrap();
         assert!(ranked(&w, false).iter().any(|b| b["id"] == json!("whiplash") && b["score"]["value"].is_i64() && b["rank"].is_i64()));
+    }
+
+    /// The data file was pushed, reverted and pushed again (1 Jan 2027): the revert's rows are old-test results.
+    #[tokio::test]
+    async fn a_reverted_data_file_leaves_only_old_test_rows() {
+        let new: Value = serde_json::from_str(include_str!("../../research/buildwatch/builds.json")).unwrap();
+        let mut old = new.clone();
+        let mut ids = vec![];
+        for p in old["projects"].as_array_mut().unwrap().iter_mut().filter(|p| p["fair"]["oldTestUntil"].is_string()) {
+            let was = p["scoreHistory"].as_array_mut().unwrap().pop().unwrap();
+            assert_eq!(was["fps"].as_str().unwrap().parse::<f64>().unwrap(), p["fair"]["oldTestFps"].as_f64().unwrap(), "{}", p["id"]);
+            p["updated"] = was["at"].clone();
+            p["metrics"]["fps"] = was["fps"].clone();
+            p["metrics"]["graphics"] = was["graphics"].clone();
+            let fair = p["fair"].as_object_mut().unwrap();
+            fair.remove("oldTestUntil");
+            fair.remove("oldTestFps");
+            ids.push(p["id"].as_str().unwrap().to_string());
+        }
+        assert_eq!(ids.len(), 11);
+        let pool = sqlx::sqlite::SqlitePoolOptions::new().max_connections(1).connect("sqlite::memory:").await.unwrap();
+        sqlx::migrate!("./migrations").run(&pool).await.unwrap();
+        crate::seed::seed(&pool, &old.to_string()).await.unwrap();
+        for file in [&new, &old, &new] {
+            crate::seed::sync(&pool, &file.to_string()).await.unwrap();
+        }
+        let w = load_world(&pool).await.unwrap();
+        let list = ranked(&w, false);
+        for id in &ids {
+            let b = list.iter().find(|b| b["id"] == json!(id)).unwrap();
+            assert!(b["score"]["value"].is_i64() && b["rank"].is_i64() && b["scoreDelta"].is_null(), "{id}");
+            let marks = OldTest::of(w.builds.iter().find(|b| &b.id == id).unwrap());
+            let last: Vec<bool> = w.snaps[id].iter().rev().take(4).map(|s| marks.row(s)).collect();
+            assert_eq!(last, [false, true, false, true], "{id}");
+        }
     }
 
     async fn seeded() -> SqlitePool {
