@@ -1013,17 +1013,21 @@ mod tests {
         let text = o.to_string();
         assert!(off.iter().all(|id| !text.contains(&format!("\"{id}\""))));
         assert_eq!(o["counts"]["eventsLast7d"], json!(1));
-        // Its source could not be checked: listed, without a rank.
+        // Checked and passed since its source opened: ranked.
         let sea = all.iter().find(|b| b["id"] == json!("oceandrive")).unwrap();
-        assert!(sea["score"]["value"].is_i64() && sea["rank"].is_null());
+        assert!(sea["score"]["value"].is_i64() && sea["rank"].is_i64());
         // A later check lets it back in, with its history; another build leaves by the same file.
         for p in data["projects"].as_array_mut().unwrap() {
             if p["id"] == json!("shadder") { p["fair"]["integrity"]["v4"]["gates"]["g0"] = json!("pass"); }
             if p["id"] == json!("darner") { p["fair"]["integrity"]["v4"]["gates"]["g0"] = json!("fail"); }
+            if p["id"] == json!("oceandrive") { p["fair"]["integrity"]["v4"]["gates"]["g0"] = json!("unverified"); }
         }
         crate::seed::sync(&pool, &data.to_string()).await.unwrap();
         let w = load_world(&pool).await.unwrap();
         let all = ranked(&w, true);
+        // A build whose source cannot be checked: listed, without a rank.
+        let sea = all.iter().find(|b| b["id"] == json!("oceandrive")).unwrap();
+        assert!(sea["score"]["value"].is_i64() && sea["rank"].is_null());
         assert!(all.iter().any(|b| b["id"] == json!("shadder")) && !all.iter().any(|b| b["id"] == json!("darner")));
     }
 
