@@ -948,7 +948,7 @@ mod tests {
         let list = ranked(&w, false);
         let get = |id: &str| list.iter().find(|b| b["id"] == json!(id)).unwrap();
         let unscored: Vec<&Value> = list.iter().filter(|b| b["fair"]["oldTest"] == json!(true)).collect();
-        assert_eq!(unscored.len(), 6);
+        assert_eq!(unscored.len(), 5);
         for b in unscored {
             assert!(b["score"]["value"].is_null() && b["rank"].is_null() && b["metrics"].is_null() && b["consoleFps"].is_null(), "{}", b["id"]);
             assert!(b["oldTestScore"].is_i64(), "{}", b["id"]);

@@ -12352,243 +12352,6 @@
       }
     },
     {
-      "id": "whiplash",
-      "rankOverall": 20,
-      "rankByVendor": {
-        "nvidia": 16
-      },
-      "name": "Whiplash",
-      "author": "DexNom Team",
-      "avatar": "",
-      "score": 55,
-      "status": "In-Game",
-      "vendor": "nvidia",
-      "os": "windows",
-      "verified": false,
-      "url": "#",
-      "updated": "2026-12-08T01:10:00Z",
-      "desc": "High-end private build targeting 1:1 console parity.",
-      "details": "Project Whiplash is a restricted access effort focusing on reaching visual and performance parity with the Xbox Series X version. It targets 1440p native rendering with advanced ray tracing optimizations for both NVIDIA and AMD hardware.",
-      "metrics": {
-        "story": "20%",
-        "stability": "80%",
-        "graphics": "90%",
-        "fps": "10.3"
-      },
-      "pros": [
-        "Targeting 1:1 visual match with Xbox Series X version.",
-        "Unified optimizations for both NVIDIA and AMD architectures.",
-        "Experimental 1440p native rendering support."
-      ],
-      "cons": [
-        "shit fps",
-        "not ready yet at all."
-      ],
-      "derived": {
-        "vendors": [
-          "nvidia"
-        ],
-        "os": "windows",
-        "scorePct": 55,
-        "metricsNumeric": {
-          "story": 20.0,
-          "stability": 80.0,
-          "graphics": 90.0,
-          "fps": 12.0
-        },
-        "metricsNotApplicable": [],
-        "repoHost": "none",
-        "isGitHubRepo": false,
-        "githubRepo": null,
-        "trackedByActivityMonitor": false,
-        "downloadButton": "none",
-        "imagesShown": false,
-        "imageCount": 0,
-        "imagesHostedLocally": 0,
-        "hasBenchmark": false,
-        "lowEndRank": null,
-        "lowEndScore": null,
-        "countsTowardReadinessBar": true,
-        "prosCount": 3,
-        "consCount": 2
-      },
-      "scoreHistory": [
-        {
-          "at": "2026-11-29T05:50:43+02:00",
-          "commit": "73b461c",
-          "score": 60,
-          "status": "Private",
-          "verified": null,
-          "fps": "TBD",
-          "stability": "TBD",
-          "graphics": "80%",
-          "story": "TBD"
-        },
-        {
-          "at": "2026-11-29T18:23:32+02:00",
-          "commit": "2f30a1e",
-          "score": 50,
-          "status": "Private",
-          "verified": null,
-          "fps": "TBD",
-          "stability": "TBD",
-          "graphics": "80%",
-          "story": "TBD"
-        },
-        {
-          "at": "2026-11-29T18:36:18+02:00",
-          "commit": "bd2260b",
-          "score": 50,
-          "status": "Private",
-          "verified": false,
-          "fps": "TBD",
-          "stability": "TBD",
-          "graphics": "80%",
-          "story": "TBD"
-        },
-        {
-          "at": "2026-11-29T20:04:33+02:00",
-          "commit": "a2d6d17",
-          "score": 50,
-          "status": "Private",
-          "verified": null,
-          "fps": "TBD",
-          "stability": "TBD",
-          "graphics": "80%",
-          "story": "TBD"
-        },
-        {
-          "at": "2026-11-29T20:11:36+02:00",
-          "commit": "bbb2929",
-          "score": 50,
-          "status": "Private",
-          "verified": false,
-          "fps": "TBD",
-          "stability": "TBD",
-          "graphics": "80%",
-          "story": "TBD"
-        },
-        {
-          "at": "2026-11-30T17:44:09+02:00",
-          "commit": "439ae92",
-          "score": 55,
-          "status": "In-Game",
-          "verified": true,
-          "fps": "12",
-          "stability": "80%",
-          "graphics": "90%",
-          "story": "30%"
-        },
-        {
-          "at": "2026-11-30T23:40:42+02:00",
-          "commit": "18e643b",
-          "score": 55,
-          "status": "In-Game",
-          "verified": true,
-          "fps": "12",
-          "stability": "80%",
-          "graphics": "90%",
-          "story": "20%"
-        },
-        {
-          "at": "2026-12-04T17:51:54+02:00",
-          "commit": "27ed374",
-          "score": 55,
-          "status": "In-Game",
-          "verified": true,
-          "fps": "N/A",
-          "stability": "N/A",
-          "graphics": "N/A",
-          "story": "N/A"
-        },
-        {
-          "at": "2026-12-04T17:54:10+02:00",
-          "commit": "d6d0350",
-          "score": 55,
-          "status": "In-Game",
-          "verified": true,
-          "fps": "12",
-          "stability": "80%",
-          "graphics": "90%",
-          "story": "20%"
-        },
-        {
-          "at": "2026-12-04T17:59:23+02:00",
-          "commit": "c4714fc",
-          "score": 55,
-          "status": "In-Game",
-          "verified": true,
-          "fps": "N/A",
-          "stability": "N/A",
-          "graphics": "N/A",
-          "story": "N/A"
-        },
-        {
-          "at": "2026-12-04T18:00:49+02:00",
-          "commit": "10456a3",
-          "score": 55,
-          "status": "In-Game",
-          "verified": true,
-          "fps": "12",
-          "stability": "80%",
-          "graphics": "90%",
-          "story": "20%"
-        },
-        {
-          "at": "2026-12-04T18:24:41+02:00",
-          "commit": "c2d1a3c",
-          "score": 55,
-          "status": "In-Game",
-          "verified": true,
-          "fps": "N/A",
-          "stability": "N/A",
-          "graphics": "N/A",
-          "story": "N/A"
-        },
-        {
-          "at": "2026-12-04T18:32:41+02:00",
-          "commit": "67f2a86",
-          "score": 55,
-          "status": "In-Game",
-          "verified": true,
-          "fps": "12",
-          "stability": "80%",
-          "graphics": "90%",
-          "story": "20%"
-        }
-      ],
-      "images": [],
-      "fair": {
-        "defaultConfig": [
-          "Not checked yet: we have not read its source or launcher for the fair test."
-        ],
-        "points": [],
-        "adjustments": [],
-        "basis": "old test only: no fair run yet, so it has no score; its old results are in its history",
-        "integrity": {
-          "gates": {
-            "g1": "hold",
-            "g2": "hold",
-            "g3": "hold",
-            "g4": "hold"
-          },
-          "overall": "hold",
-          "notes": [
-            "Not checked: no source link has been given."
-          ],
-          "v4": {
-            "gates": {
-              "g0": "unverified"
-            },
-            "notes": [
-              "No source link is known, so gate 0 could not be checked."
-            ]
-          }
-        },
-        "oldTest": true
-      }
-    },
-    {
       "id": "victory-rtx3050-4gb",
       "rankOverall": 21,
       "rankByVendor": {
@@ -38430,6 +38193,219 @@
       },
       "scoreHistory": [],
       "note": "Discontinued."
+    },
+    "Whiplash": {
+      "lastSeenCommit": "ac74f71",
+      "lastSeenAt": "2027-01-02T05:35:29+00:00",
+      "record": {
+        "rankOverall": 20,
+        "rankByVendor": {
+          "nvidia": 16
+        },
+        "name": "Whiplash",
+        "author": "DexNom Team",
+        "avatar": "",
+        "score": 55,
+        "status": "In-Game",
+        "vendor": "nvidia",
+        "os": "windows",
+        "verified": false,
+        "url": "#",
+        "updated": "2026-12-08T01:10:00Z",
+        "desc": "High-end private build targeting 1:1 console parity.",
+        "details": "Project Whiplash is a restricted access effort focusing on reaching visual and performance parity with the Xbox Series X version. It targets 1440p native rendering with advanced ray tracing optimizations for both NVIDIA and AMD hardware.",
+        "metrics": {
+          "story": "20%",
+          "stability": "80%",
+          "graphics": "90%",
+          "fps": "10.3"
+        },
+        "pros": [
+          "Targeting 1:1 visual match with Xbox Series X version.",
+          "Unified optimizations for both NVIDIA and AMD architectures.",
+          "Experimental 1440p native rendering support."
+        ],
+        "cons": [
+          "shit fps",
+          "not ready yet at all."
+        ],
+        "images": [],
+        "fair": {
+          "defaultConfig": [
+            "Not checked yet: we have not read its source or launcher for the fair test."
+          ],
+          "points": [],
+          "adjustments": [],
+          "basis": "old test only: no fair run yet, so it has no score; its old results are in its history",
+          "integrity": {
+            "gates": {
+              "g1": "hold",
+              "g2": "hold",
+              "g3": "hold",
+              "g4": "hold"
+            },
+            "overall": "hold",
+            "notes": [
+              "Not checked: no source link has been given."
+            ],
+            "v4": {
+              "gates": {
+                "g0": "unverified"
+              },
+              "notes": [
+                "No source link is known, so gate 0 could not be checked."
+              ]
+            }
+          },
+          "oldTest": true
+        }
+      },
+      "scoreHistory": [
+        {
+          "at": "2026-11-29T05:50:43+02:00",
+          "commit": "73b461c",
+          "score": 60,
+          "status": "Private",
+          "verified": null,
+          "fps": "TBD",
+          "stability": "TBD",
+          "graphics": "80%",
+          "story": "TBD"
+        },
+        {
+          "at": "2026-11-29T18:23:32+02:00",
+          "commit": "2f30a1e",
+          "score": 50,
+          "status": "Private",
+          "verified": null,
+          "fps": "TBD",
+          "stability": "TBD",
+          "graphics": "80%",
+          "story": "TBD"
+        },
+        {
+          "at": "2026-11-29T18:36:18+02:00",
+          "commit": "bd2260b",
+          "score": 50,
+          "status": "Private",
+          "verified": false,
+          "fps": "TBD",
+          "stability": "TBD",
+          "graphics": "80%",
+          "story": "TBD"
+        },
+        {
+          "at": "2026-11-29T20:04:33+02:00",
+          "commit": "a2d6d17",
+          "score": 50,
+          "status": "Private",
+          "verified": null,
+          "fps": "TBD",
+          "stability": "TBD",
+          "graphics": "80%",
+          "story": "TBD"
+        },
+        {
+          "at": "2026-11-29T20:11:36+02:00",
+          "commit": "bbb2929",
+          "score": 50,
+          "status": "Private",
+          "verified": false,
+          "fps": "TBD",
+          "stability": "TBD",
+          "graphics": "80%",
+          "story": "TBD"
+        },
+        {
+          "at": "2026-11-30T17:44:09+02:00",
+          "commit": "439ae92",
+          "score": 55,
+          "status": "In-Game",
+          "verified": true,
+          "fps": "12",
+          "stability": "80%",
+          "graphics": "90%",
+          "story": "30%"
+        },
+        {
+          "at": "2026-11-30T23:40:42+02:00",
+          "commit": "18e643b",
+          "score": 55,
+          "status": "In-Game",
+          "verified": true,
+          "fps": "12",
+          "stability": "80%",
+          "graphics": "90%",
+          "story": "20%"
+        },
+        {
+          "at": "2026-12-04T17:51:54+02:00",
+          "commit": "27ed374",
+          "score": 55,
+          "status": "In-Game",
+          "verified": true,
+          "fps": "N/A",
+          "stability": "N/A",
+          "graphics": "N/A",
+          "story": "N/A"
+        },
+        {
+          "at": "2026-12-04T17:54:10+02:00",
+          "commit": "d6d0350",
+          "score": 55,
+          "status": "In-Game",
+          "verified": true,
+          "fps": "12",
+          "stability": "80%",
+          "graphics": "90%",
+          "story": "20%"
+        },
+        {
+          "at": "2026-12-04T17:59:23+02:00",
+          "commit": "c4714fc",
+          "score": 55,
+          "status": "In-Game",
+          "verified": true,
+          "fps": "N/A",
+          "stability": "N/A",
+          "graphics": "N/A",
+          "story": "N/A"
+        },
+        {
+          "at": "2026-12-04T18:00:49+02:00",
+          "commit": "10456a3",
+          "score": 55,
+          "status": "In-Game",
+          "verified": true,
+          "fps": "12",
+          "stability": "80%",
+          "graphics": "90%",
+          "story": "20%"
+        },
+        {
+          "at": "2026-12-04T18:24:41+02:00",
+          "commit": "c2d1a3c",
+          "score": 55,
+          "status": "In-Game",
+          "verified": true,
+          "fps": "N/A",
+          "stability": "N/A",
+          "graphics": "N/A",
+          "story": "N/A"
+        },
+        {
+          "at": "2026-12-04T18:32:41+02:00",
+          "commit": "67f2a86",
+          "score": 55,
+          "status": "In-Game",
+          "verified": true,
+          "fps": "12",
+          "stability": "80%",
+          "graphics": "90%",
+          "story": "20%"
+        }
+      ],
+      "note": "Private build with no public source."
     }
   }
 }
