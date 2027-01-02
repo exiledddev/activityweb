@@ -21,6 +21,7 @@ The SQLite schema in `server/migrations/` (`0001_init.sql` through `0013_gitlab_
 | `server/migrations/0014_listed_builds.sql` | Adds the `listed_builds` view: `builds` without those that fail gate 0. Everything public reads this, not `builds`. |
 | `server/migrations/0015_console_runs.sql` | Adds `snapshots.console_runs`: the fair runs a score came from, as JSON. |
 | `server/migrations/0016_release_tags.sql` | Adds `events.tag`, filled for older releases from their link. |
+| `server/migrations/0017_mothercore_owner.sql` | Moves mothercore's repo row, stats and events to its new GitHub owner (a transferred repo keeps its history). |
 | `server/src/main.rs` | Opens the DB (WAL, foreign keys, busy timeout) and runs `sqlx::migrate!`. |
 | `server/src/seed.rs` | Fills `builds`, `snapshots`, `benchmarks`, `images`, `repos`, `meta` on first start; `sync` adds rows (and `benchmark_retirements`) when `builds.json` changes. |
 | `server/src/tracker.rs` | Writes `repos` status, `repo_stats`, `events`, `http_cache`, `tracker_runs`. |

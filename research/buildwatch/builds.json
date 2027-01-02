@@ -17406,8 +17406,8 @@
     {
       "id": "mothercore",
       "name": "mothercore",
-      "author": "motherforge",
-      "avatar": "https://github.com/motherforge.png?size=88",
+      "author": "ScikuVRC",
+      "avatar": "https://github.com/ScikuVRC.png?size=88",
       "status": "Playable",
       "vendor": [
         "nvidia",
@@ -17415,7 +17415,7 @@
       ],
       "os": "windows",
       "verified": true,
-      "url": "https://github.com/motherforge/mothercore",
+      "url": "https://github.com/ScikuVRC/mothercore",
       "updated": "2026-12-29T10:39:18Z",
       "desc": "mothercore: 60.6 FPS on Series S and 37.2 FPS on Series X on an RTX 5070 Ti, at the console's own settings.",
       "details": "mothercore v0.4.4.1 by motherforge. Freecam flight on 29 Dec 2026 on an RTX 5050 Laptop GPU 8 GB: Series S with the console's own settings and ray tracing, one warm-up and one measured flight of 339 seconds over six city zones. 23.2 FPS (1% low 12.1). 87.7% of frames came in under 50 ms; the longest took 280 ms. The NVIDIA driver gave it a 512 MB shader heap; builds in this set had 512 or 1,024 MB, which may move the frame rate. Freecam results are a set of their own: do not compare them with open-world runs. Stability is 80 until testers rate it.",
