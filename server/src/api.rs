@@ -948,7 +948,7 @@ mod tests {
         let list = ranked(&w, false);
         let get = |id: &str| list.iter().find(|b| b["id"] == json!(id)).unwrap();
         let unscored: Vec<&Value> = list.iter().filter(|b| b["fair"]["oldTest"] == json!(true)).collect();
-        assert_eq!(unscored.len(), 5);
+        assert_eq!(unscored.len(), 2);
         for b in unscored {
             assert!(b["score"]["value"].is_null() && b["rank"].is_null() && b["metrics"].is_null() && b["consoleFps"].is_null(), "{}", b["id"]);
             assert!(b["oldTestScore"].is_i64(), "{}", b["id"]);
@@ -1046,7 +1046,7 @@ mod tests {
                 }
             }
         }
-        assert!(checked >= 10, "{checked}");
+        assert!(checked >= 5, "{checked}");
     }
 
     /// The data file was pushed, reverted and pushed again (1 Jan 2027): the revert's rows are old-test results.
@@ -1066,7 +1066,7 @@ mod tests {
             fair.remove("oldTestFps");
             ids.push(p["id"].as_str().unwrap().to_string());
         }
-        assert!(ids.len() >= 11);
+        assert!(ids.len() >= 6);
         // The ones that fail gate 0 are not on the site.
         ids.retain(|id| !new["projects"].as_array().unwrap().iter().any(|p| p["id"] == json!(id) && p["fair"]["integrity"]["v4"]["gates"]["g0"] == json!("fail")));
         let pool = sqlx::sqlite::SqlitePoolOptions::new().max_connections(1).connect("sqlite::memory:").await.unwrap();

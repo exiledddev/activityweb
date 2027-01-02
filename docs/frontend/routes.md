@@ -64,7 +64,7 @@ Sections, top to bottom:
 2. Creator credit: "Created by" + two `CreatorChip small` (handles `tlafinas`, `nathanRdev`, hard-coded).
 3. Hero (`mesh-hero`): date, `o.counts.builds`, heading, links to `/builds` and `/method`.
 4. "Overall progress" card: `OverallProgress progress={o.progress}` and `SinceRelease` (time since the EXE release).
-5. "Track Progress" card: list layout toggle (expanded/compact, stored in `prefs.raceLayout`), `Tabs` with `all` / `nvidia` / `amd` / `lowend` (counts shown on wide screens). Each tab shows the first 8 of its list as `BuildRow build={b} actions={expanded}`. `lowend` is builds with `lowEnd`, sorted by `lowEnd.rank`, with an explanatory note. Footer link "See all N builds" to `/builds` (N follows the active tab).
+5. "Track Progress" card: list layout toggle (expanded/compact, stored in `prefs.raceLayout`), `Tabs` with `all` / `nvidia` / `amd` / `lowend` (counts shown on wide screens). Each tab shows the first 8 of its list as `BuildRow build={b} actions={expanded}`. `lowend` (its tab is hidden while no listed build has a low-end rank) is builds with `lowEnd`, sorted by `lowEnd.rank`, with an explanatory note. Footer link "See all N builds" to `/builds` (N follows the active tab).
 6. "Leading the race" (`mesh-section`): `top = o.builds[0]`; summary through `Metrics`; three cards: score (`countUp`, `Confidence`, `ScoreBar`), and best verified NVIDIA / AMD from `o.bestVerified` (each `countUp` + `ScoreBar`, linked to the build).
 7. `CreatorNews` ("Latest on X").
 8. "Why trust these numbers": three cards with counts from `o.counts.highConfidence`, `o.counts.retired`, `o.sync.trackedRepos`.
