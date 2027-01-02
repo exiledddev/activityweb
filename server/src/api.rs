@@ -654,7 +654,13 @@ pub(crate) async fn overview_value(pool: &SqlitePool, tracker_enabled: bool, pol
     let (active_7d,): (i64,) = sqlx::query_as(AssertSqlSafe(format!("SELECT COUNT(DISTINCT repo_key) FROM events WHERE baseline=0 AND created_at >= ? AND {LISTED_EVENTS}"))).bind(&week_ago).fetch_one(pool).await?;
     let recent = sqlx::query_as::<_, EventRow>(AssertSqlSafe(format!("{EVENT_SELECT} WHERE e.baseline=0 ORDER BY e.created_at DESC LIMIT 8"))).fetch_all(pool).await?;
     let (retired,): (i64,) = sqlx::query_as("SELECT COUNT(*) FROM listed_builds WHERE removed_at IS NOT NULL").fetch_one(pool).await?;
+    // When a score last changed on the site: a sync that changed one, or a newer row (an editor's).
+    let (scores_at,): (Option<String>,) = sqlx::query_as(
+        "SELECT MAX(at) FROM (SELECT value at FROM meta WHERE key='scores_at'
+            UNION ALL SELECT COALESCE(added_at, recorded_at) FROM snapshots UNION ALL SELECT COALESCE(added_at, recorded_at) FROM benchmarks)",
+    ).fetch_one(pool).await?;
     Ok(json!({
+        "scoresUpdatedAt": scores_at,
         "counts": {
             "builds": builds.len(),
             "verified": count(&|b| b["verified"] == json!(true)),

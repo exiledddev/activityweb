@@ -103,7 +103,7 @@
 		</Card.Root>
 
 		<!-- The race -->
-		<Card.Root class="mx-auto w-full max-w-[1000px]" tight title={t('home.raceTitle')} subtitle={sortBy === 'score' ? t('home.raceIntro', { ago: ago(o.builds[0]?.updatedAt) }) : t('home.raceIntroBy', { by: t(sortLabels[sortBy]), ago: ago(o.builds[0]?.updatedAt) })} data-reveal>
+		<Card.Root class="mx-auto w-full max-w-[1000px]" tight title={t('home.raceTitle')} subtitle={sortBy === 'score' ? t('home.raceIntro', { ago: ago(o.scoresUpdatedAt) }) : t('home.raceIntroBy', { by: t(sortLabels[sortBy]), ago: ago(o.scoresUpdatedAt) })} data-reveal>
 			{#snippet actions()}
 				{#if tab !== 'lowend'}
 					<div class="race-sort f5-segmented f5-segmented--sm" role="group" aria-label={t('home.sortBy')}>

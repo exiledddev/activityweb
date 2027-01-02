@@ -122,6 +122,8 @@ export interface SyncState {
 }
 
 export interface Overview {
+	/** When a score last changed on the site. */
+	scoresUpdatedAt: string | null;
 	counts: {
 		builds: number;
 		verified: number;

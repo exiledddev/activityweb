@@ -393,6 +393,8 @@ pub async fn sync(pool: &SqlitePool, json: &str) -> Result<SyncReport> {
     let data: Value = serde_json::from_str(json).context("builds.json is not valid JSON")?;
     let ctx = Ctx::new(&data);
     let mut report = SyncReport::default();
+    // Whether a record, run, gate verdict or benchmark changed: what the home page's "Updated" line dates.
+    let mut rescored = false;
     let mut tx = pool.begin().await?;
 
     for p in data["projects"].as_array().context("projects missing")? {
@@ -401,6 +403,7 @@ pub async fn sync(pool: &SqlitePool, json: &str) -> Result<SyncReport> {
         if exists.is_none() {
             insert_project(&mut tx, p, &ctx).await?;
             report.added.push(id);
+            rescored = true;
             continue;
         }
 
@@ -410,6 +413,9 @@ pub async fn sync(pool: &SqlitePool, json: &str) -> Result<SyncReport> {
         let repo = url.as_deref().and_then(repo_ref);
         let (les, ler) = url.as_ref().and_then(|u| ctx.low_end.get(u)).map(|(s, r)| (Some(*s), Some(*r))).unwrap_or((None, None));
         let mut changed = false;
+
+        let (old_fair,): (Option<String>,) = sqlx::query_as("SELECT fair FROM builds WHERE id=?").bind(&id).fetch_one(&mut *tx).await?;
+        rescored |= old_fair != fair(p);
 
         // Descriptive fields: only touched when one of them differs (`IS NOT` also compares NULLs).
         let fields = sqlx::query(
@@ -457,6 +463,7 @@ pub async fn sync(pool: &SqlitePool, json: &str) -> Result<SyncReport> {
             insert_snapshot(&mut tx, &id, &current, &format!("Updated from the actiVIty data file (builds.json) at {}.", current.at)).await?;
             sqlx::query("UPDATE snapshots SET added_at=? WHERE id=last_insert_rowid()").bind(&ctx.now).execute(&mut *tx).await?;
             changed = true;
+            rescored = true;
         }
 
         // Benchmark: append a new one, or retire the imported ones the file no longer has.
@@ -472,6 +479,7 @@ pub async fn sync(pool: &SqlitePool, json: &str) -> Result<SyncReport> {
                     insert_benchmark(&mut tx, &id, b, &updated).await?;
                     sqlx::query("UPDATE benchmarks SET added_at=? WHERE id=last_insert_rowid()").bind(&ctx.now).execute(&mut *tx).await?;
                     changed = true;
+                    rescored = true;
                 }
             }
             None => {
@@ -482,6 +490,7 @@ pub async fn sync(pool: &SqlitePool, json: &str) -> Result<SyncReport> {
                 ).bind(&ctx.now).bind(&id).execute(&mut *tx).await?;
                 report.retired_benchmarks += retired.rows_affected();
                 changed |= retired.rows_affected() > 0;
+                rescored |= retired.rows_affected() > 0;
             }
         }
 
@@ -544,6 +553,9 @@ pub async fn sync(pool: &SqlitePool, json: &str) -> Result<SyncReport> {
         }
     }
 
+    if rescored {
+        sqlx::query("INSERT OR REPLACE INTO meta (key,value) VALUES ('scores_at', ?)").bind(&ctx.now).execute(&mut *tx).await?;
+    }
     sqlx::query("INSERT OR REPLACE INTO meta (key,value) VALUES ('seed_hash', ?), ('synced_at', ?)")
         .bind(data_hash(json))
         .bind(&ctx.now)
@@ -856,6 +868,19 @@ mod tests {
         assert_eq!(count(&pool, "SELECT COUNT(*) FROM snapshots WHERE build_id='beta'").await, 2);
         assert_eq!(count(&pool, "SELECT COUNT(*) FROM builds WHERE id='beta' AND vendors='[\"nvidia\",\"amd\"]'").await, 1);
         assert_eq!(count(&pool, "SELECT COUNT(*) FROM snapshots WHERE build_id='gamma'").await, 1);
+
+        // A changed tag does not date the scores anew, a changed gate verdict does.
+        let reset = "UPDATE meta SET value='2026-12-06T00:00:00Z' WHERE key='scores_at'";
+        let unmoved = "SELECT COUNT(*) FROM meta WHERE key='scores_at' AND value='2026-12-06T00:00:00Z'";
+        assert_eq!(sqlx::query(reset).execute(&pool).await.unwrap().rows_affected(), 1, "the new records set it");
+        let mut edited: Value = serde_json::from_str(&next).unwrap();
+        edited["projects"][1]["vendor"] = "nvidia".into();
+        assert_eq!(sync(&pool, &edited.to_string()).await.unwrap().updated, vec!["beta"]);
+        assert_eq!(count(&pool, unmoved).await, 1);
+        edited["projects"][1]["fair"] = serde_json::json!({ "integrity": { "v4": { "gates": { "g1": "fail" } } } });
+        sync(&pool, &edited.to_string()).await.unwrap();
+        assert_eq!(count(&pool, unmoved).await, 0);
+        let next = edited.to_string();
 
         // Running it again changes nothing.
         let again = sync(&pool, &next).await.unwrap();

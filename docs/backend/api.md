@@ -162,6 +162,7 @@ No params. Response:
 
 ```ts
 {
+  scoresUpdatedAt: string | null,  // when a score last changed on the site (meta `scores_at`, or a newer snapshot/benchmark)
   counts: { builds, verified, estimated, benchmarked, highConfidence, retired, eventsLast7d, reposActiveLast7d: number },
   bestVerified: { nvidia: {id, name, score: number|null} | null, amd: {...} | null },
   progress: { days: {date, nvidia: {score, id, name} | null, amd: ... | null}[], rescores: {date, key}[] },
