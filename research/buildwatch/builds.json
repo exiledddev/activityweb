@@ -32132,8 +32132,7 @@
       "score": 0,
       "status": "Playable",
       "vendor": [
-        "nvidia",
-        "amd"
+        "nvidia"
       ],
       "os": "windows",
       "verified": true,
